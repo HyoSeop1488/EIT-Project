@@ -144,3 +144,126 @@ def extract_batch(X: np.ndarray, feature_name: str = "F1_dv_norm") -> np.ndarray
     if feature_name not in EXTRACTORS:
         raise KeyError(f"Unknown feature family {feature_name!r}; expected one of {list(EXTRACTORS)}")
     return EXTRACTORS[feature_name](X)
+
+
+def extract_f_abs(X: np.ndarray) -> np.ndarray:
+    """Cheap sign-invariant magnitude feature `|X|` (ported from Stage 3B-Explore-ML)."""
+    return np.abs(np.atleast_2d(np.asarray(X, dtype=np.float64)))
+
+
+def normalize_global_l2(
+    V: np.ndarray,
+    V_ref: np.ndarray,
+    eps: float = 1e-15,
+) -> np.ndarray:
+    """Compute dimensionless `(V - V_ref) / ||V_ref||_2` per frame (real or complex).
+
+    Preferred over `channelwise_abs`, which amplifies white noise on small opposite-side channels.
+    """
+    v_arr = np.asarray(V)
+    r_arr = np.asarray(V_ref)
+    if v_arr.ndim == 1:
+        denom = float(np.linalg.norm(r_arr))
+        return (v_arr - r_arr) / denom if denom > eps else np.zeros_like(v_arr)
+    norms = np.linalg.norm(r_arr, axis=-1, keepdims=True)
+    safe = np.where(norms > eps, norms, 1.0)
+    return np.where(norms > eps, (v_arr - r_arr) / safe, 0.0)
+
+
+def rescale_alpha_real(
+    v: np.ndarray,
+    v_ref: np.ndarray,
+    normalize: bool = False,
+    eps: float = 1e-30,
+) -> tuple[np.ndarray, np.ndarray | float]:
+    """Remove global scalar gain jump via `alpha = <v, v_ref> / <v_ref, v_ref>`.
+
+    Returns `(residual, alpha)` where `residual = v - alpha * v_ref` (optionally divided by `||v_ref||_2`).
+    Supports 1D `(M,)` frames or 2D `(N, M)` batches against 1D or 2D `v_ref`.
+    """
+    v_arr = np.asarray(v, dtype=np.float64)
+    r_arr = np.asarray(v_ref, dtype=np.float64)
+    is_1d = v_arr.ndim == 1
+    if is_1d:
+        denom = float(np.dot(r_arr, r_arr))
+        alpha = float(np.dot(v_arr, r_arr) / denom) if denom > eps else 1.0
+        res = v_arr - alpha * r_arr
+        if normalize:
+            nr = float(np.linalg.norm(r_arr))
+            res = res / nr if nr > eps else np.zeros_like(res)
+        return res, alpha
+
+    r2 = r_arr[None, :] if r_arr.ndim == 1 else r_arr
+    denom = np.sum(r2 * r2, axis=1, keepdims=True)
+    num = np.sum(v_arr * r2, axis=1, keepdims=True)
+    alpha_vec = np.where(denom > eps, num / np.where(denom > eps, denom, 1.0), 1.0)
+    res = v_arr - alpha_vec * r2
+    if normalize:
+        nr = np.linalg.norm(r2, axis=1, keepdims=True)
+        res = np.where(nr > eps, res / np.where(nr > eps, nr, 1.0), 0.0)
+    return res, alpha_vec[:, 0]
+
+
+def align_alpha_complex(
+    v: np.ndarray,
+    v_ref: np.ndarray,
+    normalize: bool = False,
+    eps: float = 1e-30,
+) -> tuple[np.ndarray, np.ndarray | complex]:
+    """Remove global complex gain and phase offset via `alpha_c = <v_ref, v> / <v_ref, v_ref>`.
+
+    Minimizes `||v - alpha_c * v_ref||_2` (conjugate-linear in `v_ref`, matching `np.vdot(v_ref, v)`).
+    Returns `(residual, alpha_c)` where `residual = v - alpha_c * v_ref` (optionally `/ ||v_ref||_2`).
+    """
+    v_arr = np.asarray(v, dtype=np.complex128)
+    r_arr = np.asarray(v_ref, dtype=np.complex128)
+    if v_arr.ndim == 1:
+        denom = complex(np.vdot(r_arr, r_arr))
+        alpha_c = complex(np.vdot(r_arr, v_arr) / denom) if abs(denom) > eps else 1.0 + 0.0j
+        res = v_arr - alpha_c * r_arr
+        if normalize:
+            nr = float(np.linalg.norm(r_arr))
+            res = res / nr if nr > eps else np.zeros_like(res)
+        return res, alpha_c
+
+    r2 = r_arr[None, :] if r_arr.ndim == 1 else r_arr
+    denom = np.sum(np.conj(r2) * r2, axis=1, keepdims=True)
+    num = np.sum(np.conj(r2) * v_arr, axis=1, keepdims=True)
+    alpha_vec = np.where(np.abs(denom) > eps, num / np.where(np.abs(denom) > eps, denom, 1.0), 1.0 + 0.0j)
+    res = v_arr - alpha_vec * r2
+    if normalize:
+        nr = np.linalg.norm(r2, axis=1, keepdims=True)
+        res = np.where(nr > eps, res / np.where(nr > eps, nr, 1.0), 0.0)
+    return res, alpha_vec[:, 0]
+
+
+def calibrate_ci_complex(
+    v_f1: np.ndarray,
+    v_f2: np.ndarray,
+    v_ref_f1: np.ndarray,
+    v_ref_f2: np.ndarray,
+    eps: float = 1e-30,
+) -> Dict[str, np.ndarray]:
+    """Per-channel complex ratio calibration `c_i = v_ref_f2 / v_ref_f1` for dual-frequency fdEIT.
+
+    Suppresses static inter-frequency gain/phase mismatch (e.g., Nolte `14833292` profile) to
+    machine precision on clean reference frames:
+        ddv_fd_c      = v_f2 - c_i * v_f1
+        ddv_fd_c_norm = ddv_fd_c / ||v_ref_f2||_2
+    """
+    v1 = np.asarray(v_f1, dtype=np.complex128)
+    v2 = np.asarray(v_f2, dtype=np.complex128)
+    r1 = np.asarray(v_ref_f1, dtype=np.complex128)
+    r2 = np.asarray(v_ref_f2, dtype=np.complex128)
+
+    safe_r1 = np.where(np.abs(r1) > eps, r1, 1.0 + 0.0j)
+    c_i = np.where(np.abs(r1) > eps, r2 / safe_r1, 0.0 + 0.0j)
+    ddv_fd_c = v2 - c_i * v1
+    norms = np.linalg.norm(r2, axis=-1, keepdims=True)
+    safe_n = np.where(norms > eps, norms, 1.0)
+    ddv_fd_c_norm = np.where(norms > eps, ddv_fd_c / safe_n, 0.0 + 0.0j)
+    return {
+        "c_i": c_i,
+        "ddv_fd_c": ddv_fd_c,
+        "ddv_fd_c_norm": ddv_fd_c_norm,
+    }

@@ -2,11 +2,11 @@
 
 ## 1. Current Snapshot (Updated 2026-12-26)
 
-- **Branch / Remote:** `main` (`origin` → `HyoSeop1488/EIT-Project`, **PUBLIC**)
-- **Latest Committed `HEAD`:** `5ab385d` (`docs(readme): tighten verified precision, rounding, and Colab instructions`)
+- **Branch / Remote:** `feat/step3b-1` (branched from `main` at `db1b743`; `origin` → `HyoSeop1488/EIT-Project`, **PUBLIC**)
+- **Latest Committed `HEAD`:** `db1b743` (`docs(agents): tighten verified fdEIT SNR margins and paulopinheiro contrast range`)
 - **Exploration Checkpoint Commit:** `0a5e530` (`chore(audit): checkpoint stage1c-c and stage3b physics/ml/cem/tinygn/3d/fdeit explorations`)
-- **Working Tree Before This Task:** Clean (no pre-existing uncommitted changes). `AGENTS.md` (new) and `eit_audit/progress.md` (updated) are **UNCOMMITTED_PENDING_REVIEW**.
-- **Core Code Boundary:** `src/`, `configs/`, and `notebooks/` still reflect the **Stage 3A baseline** (`adj_d1` 208-ch PEM, `23.5 KiB` `MLP int8` bundle). All **12** dual-frequency (`10 kHz / 100 kHz`) tissue slots in [`configs/dielectric_params.json`](../configs/dielectric_params.json) remain `null` (`UNVERIFIED_NEEDS_LITERATURE`).
+- **Working Tree State (`Step 3B-1` — `UNCOMMITTED_PENDING_REVIEW`):** Modified `configs/dielectric_params.json`, `src/__init__.py`, `src/features.py`, `eit_audit/progress.md`; new `src/protocols.py`, `src/cem_2d.py`, `src/tinygn.py`, `eit_audit/stage3b_1/`. Stopped before `git add` / `git commit` / `git push`.
+- **Core Code Boundary:** Stage 3A baseline (`adj_d1` 208-ch PEM, `23.5 KiB` `MLP int8` bundle) remains fully backward-compatible (`--smoke` `max |diff| = 3.75e-06`). Promoted `Step 3B-1` helpers (`protocols.py`, `cem_2d.py`, `tinygn.py`, `features.py` calibration extensions) and `configs/dielectric_params.json` (`schema 1.1`) sit uncommitted on `feat/step3b-1` pending review. In `configs/dielectric_params.json`, **`8`** core dual-freq (`10/100 kHz`) slots are `VERIFIED_PRIMARY_LITERATURE`, **`1`** is `VERIFIED_PRIMARY_LITERATURE_PROXY_COMPOSITE_TISSUE` (`scalp` → `muscle` proxy), **`1`** is `VERIFIED_PRIMARY_LITERATURE_FRESH_AND_CLOTTED_BRACKET` (`hemorrhage`; clotted `ε_r=5000.0` `PARAMETRIC_PLACEHOLDER`), and **`2`** remain `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK` (`vasogenic_edema`, `glioblastoma`). `README.md` and `notebooks/colab_runner.ipynb` still describe the Stage 3A baseline pending refresh.
 - **Repository License:** No `LICENSE` file exists at repo root (`TBD`).
 - **Local Environment:** `./.venv_eit` (`Python 3.11.15`; `pyeit==1.2.4` [BSD], `numpy==2.4.6`, `scipy==1.17.1`, `pandas==3.1.2`, `matplotlib==3.11.2`, `scikit-learn==1.9.1`; `torch`/`yaml` absent locally).
 - **Locked Project Scope:** Binary anomaly detection (`Normal` vs `Anomaly` + coarse `8`-sector / `4`-quadrant localization; pathology classification deferred); 16-electrode circular belt (`22.5°` spacing); priority modes (1) cranial/head and (2) extremity/soft tissue; target band `10–100 kHz` fdEIT.
@@ -72,13 +72,20 @@
    - Pathology separation (`thin`, `skip5_d6`, `ddv_fd_c_pct`, dB from unrounded CSV floats): `0.02–0.09%` (`60.9–74.0 dB` @ `0 dB`) spans dispersive `10–20 mm` cases (`0.0208%–0.0944%`, plus `20 mm` `hemorrhage_fresh` `0.0182%` ≈ `74.8 dB`; clotted blood flips phase **`+110.44°`** [`20 mm`] / **`+112.06°`** [`10 mm`]), excluding weaker `10 mm` (`edema*` `0.0110%` ≈ `79.2 dB`, `flat_sig*` `0.0074%` ≈ `82.6 dB`, `nondisp*` `0.0078%` ≈ `82.1 dB`, `hemorrhage_fresh` `0.0038%` ≈ `88.3 dB`) and `20 mm` `flat_sig*` (`0.0072%` ≈ `82.8 dB`) / `nondisp*` (`0.0084%` ≈ `81.5 dB`).
    - **Simultaneous `10/100 kHz` `c_i`-calibrated `fdEIT` (`skip5_d6`)** suppresses `±0.25°` jitter **`84.9×`** (`flat_z`: `1.038% → 0.0122%`) / **`41.8×`** (`yang_z`: `0.0248%`); async `±0.50°` worsens to **`2.924%`** (`hybrid_full`: `2.980%`). `1-el 5×` dry contact at `100 kHz` only (`0.238%`) hurts `4.3×` more than at `10 kHz` only (`0.055%`). Per-channel `c_i` clears Nolte-modeled AFE mismatch (`159.80% → 1.19e-14%`). *Caveat: **2D slice (`h_z=1 m`) only; `fdEIT` 3D `NOT_YET_TESTED`.***
 
+### 2.3 Promoted Modular Core (`Step 3B-1`, `feat/step3b-1` — `UNCOMMITTED_PENDING_REVIEW`)
+
+- **Report & Verification:** [`stage3b_1_report.md`](stage3b_1/stage3b_1_report.md) | [`verify_step3b1.json`](stage3b_1/results/verify_step3b1.json) (`ALL_PASS`, `8.137 s`, `0` frozen/protected edits, `0` hygiene hits).
+- **Dielectric Promotion ([`configs/dielectric_params.json`](../configs/dielectric_params.json), schema `1.1`):** Preserved `verified_pdf_single_range_10_100kHz` and `assumptions_currently_used_in_stage2a` verbatim vs `HEAD`. Populated `12` core dual-freq (`10/100 kHz`) slots (`8` `VERIFIED_PRIMARY_LITERATURE`, `1` `scalp` `muscle` proxy, `1` `hemorrhage` fresh/clotted bracket with clotted `ε_r=5000.0` `PARAMETRIC_PLACEHOLDER`, `2` `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK` for `vasogenic_edema` & `glioblastoma`), plus `contact_impedance_anchor_yang2017` and `11` raw Cole–Cole sensitivity entries.
+- **Modular `src/` Helpers:** Added [`src/protocols.py`](../src/protocols.py) (`8` protocols incl. `adj_d1=208`, `skip5_d6=192`, `opp_unique_d8=96`, `hybrid_budget=200`, `hybrid_full=400`, `rel-order`, `flip+180°`, exact axis-flip maps), [`src/cem_2d.py`](../src/cem_2d.py) (real `float64` & non-Hermitian symmetric `complex128` 2D CEM, `h_z=1.0 m` slice, `tag_offset`/`shift_tags_for_air`, 4th-order FD check), [`src/tinygn.py`](../src/tinygn.py) (unclipped Tikhonov/NOSER `TinyGN`, polar grid + SVD, simulated `int8`, `TinyCircular1DCNN`), and non-destructive extensions in [`src/features.py`](../src/features.py) (`extract_f_abs`, `normalize_global_l2`, `rescale_alpha_real`, `align_alpha_complex`, `calibrate_ci_complex`).
+- **Key Verified Checks:** Stage 3A `--smoke` parity `max |diff| = 3.75e-06` (`<= 1e-5`); `opp_unique_d8` `0` antiparallel dups; `rel-order` `45°` `np.roll` `4.66e-15`; CEM real `rec=4.47e-15`, `J_fd4=6.89e-08`; CEM complex `real_par=1.14e-15`, `imag_leak=0.0`, `rec=6.67e-15`, `J_fd4=2.40e-08`; `c_i` Nolte-profile normal residual `9.73e-15%` (`skip5_d6`, raw `163.46%`); `TinyCircular1DCNN` grad check `2.63e-06`; `ESTIMATED_INT8_BYTES` combined `5,788 B` (`skip5_d6`, `17,580` MACs) / `5,968 B` (`hybrid_full`, `25,196` MACs). *Caveat: 2D unit-depth slice (`h_z=1 m`), `ESTIMATED_INT8_BYTES` / `SIMULATED_INT8_EVAL` / `DESKTOP_CPU_TIMING_ONLY`; `3D fdEIT` `NOT_YET_TESTED`.*
+
 ---
 
 ## 3. Verified Open Caveats & Evidence Gaps
 
 | Area | Verified Status | Open Gap / Required Label |
 |---|---|---|
-| `configs/dielectric_params.json` | Single-range project PDF values intact | All `12` dual-freq (`10/100 kHz`) slots still `null` (`UNVERIFIED_NEEDS_LITERATURE`) |
+| `configs/dielectric_params.json` | Schema `1.1` on `feat/step3b-1` (`UNCOMMITTED_PENDING_REVIEW`): single-range intact + `8` verified + `1` `scalp` proxy + `1` `hemorrhage` bracket promoted | `vasogenic_edema` & `glioblastoma` remain `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK`; clotted `ε_r=5000.0` `PARAMETRIC_PLACEHOLDER` |
 | Pathology dispersion (`GBM*`, `edema*`) | Single-range anchors + sensitivity brackets | Dual-freq `σ`/`ε_r` `NEEDS_MANUAL_CITATION_CHECK` (primary human tables) |
 | Clotted blood `ε_r` | `σ=0.07942 S/m` @ `50 kHz` (Yang 2016/2017) | `ε_r=5000` is `PARAMETRIC_PLACEHOLDER` |
 | 3D `fdEIT` attenuation | `tdEIT` 3D FVM tested (`64.4–70.1 dB` `20 mm`) | Non-Hermitian complex 3D `fdEIT` solver **`NOT_YET_TESTED`** |
@@ -93,9 +100,9 @@
 
 ## 4. Future Plans & Improvements (Ordered Roadmap)
 
-1. **`Step 3B-1` (branch `feat/step3b-1`, on user go-ahead):**
-   - Promote the `9` verified Gabriel (1996c)/IFAC App. C tissues + dual-state `hemorrhage` bracket from `proposed_dielectric_params_verified.json` into `configs/dielectric_params.json` (keep `glioblastoma`/`vasogenic_edema` tagged `NEEDS_MANUAL_CITATION_CHECK`).
-   - Integrate canonical `rel-order`, `skip5_d6`/`hybrid_full`, `c_i` calibration, verified CEM helpers, and `TinyGN`/`CircCNN_tiny` modules into `src/` with unit/invariant tests and `--smoke` parity.
+1. **`Step 3B-1` (`feat/step3b-1`, `DONE` — `UNCOMMITTED_PENDING_REVIEW`):**
+   - Promoted the `9` verified Gabriel (1996c)/IFAC App. C tissues (`8` strict + `scalp` `muscle` proxy) + dual-state `hemorrhage` bracket from `proposed_dielectric_params_verified.json` into `configs/dielectric_params.json` (kept `glioblastoma`/`vasogenic_edema` tagged `NEEDS_MANUAL_CITATION_CHECK`, clotted `ε_r=5000.0` `PARAMETRIC_PLACEHOLDER`).
+   - Added `src/protocols.py`, `src/cem_2d.py`, `src/tinygn.py`, and calibration extensions in `src/features.py`; verified via `eit_audit/stage3b_1/scripts/verify_step3b1.py` (`ALL_PASS`, `8.137 s`, `--smoke` `max |diff| = 3.75e-06`). Awaiting user review & commit on `feat/step3b-1`.
 2. **Hardware AFE Reference Audit (`#4B`):** Audit candidate AFE/MUX datasheets, SNR budgets (`lock-in` / matched filtering + `K`-frame averaging), simultaneous `10/100 kHz` excitation feasibility, `z_l` pre-scan gating, and patient-safety current limits before locking prototype BOM.
 3. **Optional 3D `fdEIT` & Robustness Upgrade:** Run non-Hermitian complex 3D solver on `3888381` (plus finer voxelization / multi-subject head variance, larger lesion brackets, and optional multi-ring/hemispherical electrode check).
 4. **Primary Literature Check (`GBM*` & `vasogenic_edema*`):** Manually verify peer-reviewed human multi-frequency (`10/100 kHz`) conductivity & permittivity data.
@@ -126,5 +133,6 @@
 | 2026-12-26 | 7 read-only explorations checkpoint | `stage1c_ext/stage1c_c/` + 6 `stage3b_explore_*/` + `.gitignore` | `0a5e530` |
 | 2026-12-26 | `README.md` exploration summary | Summary table, caveats, open items | `0561331` |
 | 2026-12-26 | `README.md` precision & rounding pass | Verified `dB`, `SI/MiB`, links, Colab cell notes | `5ab385d` |
-| 2026-12-26 | `AGENTS.md` (new) & `eit_audit/progress.md` (updated) | Operational rules, verified landmines, full Stage 1A–3B handoff log | `UNCOMMITTED_PENDING_REVIEW` |
-| 2026-12-26 | Precision micro-fix on `AGENTS.md` & `eit_audit/progress.md` | Verified `fdEIT` 2D SNR margins (`60.5–73.6 dB` @ `0 dB` / `70.5–83.6 dB` @ `+10 dB`) and `paulopinheiro` `150–201×` contrast (`B1–B7` `150–200×`, `B8` `151–201×`); confirmed `5.5×` raw `‖ΔU‖` ratio (`5.541656×`) OK | `UNCOMMITTED_PENDING_REVIEW` |
+| 2026-12-26 | `AGENTS.md` (new) & `eit_audit/progress.md` (updated) | Operational rules, verified landmines, full Stage 1A–3B handoff log | `dc3370e` |
+| 2026-12-26 | Precision micro-fix on `AGENTS.md` & `eit_audit/progress.md` | Verified `fdEIT` 2D SNR margins (`60.5–73.6 dB` @ `0 dB` / `70.5–83.6 dB` @ `+10 dB`) and `paulopinheiro` `150–201×` contrast (`B1–B7` `150–200×`, `B8` `151–201×`); confirmed `5.5×` raw `‖ΔU‖` ratio (`5.541656×`) OK | `db1b743` |
+| 2026-12-26 | `Step 3B-1` on `feat/step3b-1`: `configs/dielectric_params.json`, `src/{__init__,protocols,cem_2d,features,tinygn}.py`, `eit_audit/stage3b_1/` | Schema `1.1` promoted (`8+1+1` cited/proxy/bracket, `2` `NEEDS_MANUAL_CITATION_CHECK`, clotted `ε_r` `PARAMETRIC_PLACEHOLDER`); `verify_step3b1.py` `ALL_PASS` (`8.137 s`, Stage 3A `--smoke` `max |diff| = 3.75e-06`, `0` hygiene hits / `0` frozen edits) | `UNCOMMITTED_PENDING_REVIEW` |
