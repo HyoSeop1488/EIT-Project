@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-27",
+  "mode": "READ_ONLY_LITERATURE_AUDIT",
+  "config_inspected": "configs/dielectric_params.json (schema 1.1)",
+  "baseline_3d_ref": "eit_audit/stage3b_explore_comp3d/results/expA_signal_decomp.csv (G2a opp_unique_d8, 30 mm)",
+  "lit_cache_note": "OA XMLs/PDFs fetched into eit_audit/stage3b_explore_lit_pathology/lit_cache/ (gitignored, <15 MB).",
+  "anchors_from_config": {
+    "white_matter_gabriel1996c": {
+      "sigma_10kHz_S_m": 0.069483,
+      "eps_r_10kHz": 12467.95,
+      "sigma_100kHz_S_m": 0.081846,
+      "eps_r_100kHz": 2107.63,
+      "sigma_200kHz_S_m_cole_cole": 0.086766,
+      "eps_r_200kHz_cole_cole": 1288.62,
+      "sigma_ratio_100k_10k": 1.1779,
+      "eps_r_ratio_100k_10k": 0.1690,
+      "doi": "10.1088/0031-9155/41/11/003"
+    },
+    "gray_matter_gabriel1996c": {
+      "sigma_10kHz_S_m": 0.114870,
+      "eps_r_10kHz": 22241.13,
+      "sigma_100kHz_S_m": 0.133668,
+      "eps_r_100kHz": 3221.84,
+      "sigma_200kHz_S_m_cole_cole": 0.140637,
+      "eps_r_200kHz_cole_cole": 2009.91,
+      "sigma_ratio_100k_10k": 1.1636,
+      "eps_r_ratio_100k_10k": 0.1449,
+      "doi": "10.1088/0031-9155/41/11/003"
+    },
+    "blood_fresh_gabriel1996c": {
+      "sigma_10kHz_S_m": 0.700038,
+      "eps_r_10kHz": 5248.17,
+      "sigma_100kHz_S_m": 0.702922,
+      "eps_r_100kHz": 5120.01,
+      "sigma_200kHz_S_m_cole_cole": 0.710338,
+      "eps_r_200kHz_cole_cole": 4925.30,
+      "sigma_ratio_100k_10k": 1.0041,
+      "eps_r_ratio_100k_10k": 0.9756,
+      "doi": "10.1088/0031-9155/41/11/003"
+    },
+    "csf_gabriel1996_ifac": {
+      "sigma_10kHz_S_m": 2.0,
+      "eps_r_10kHz": 109.0,
+      "sigma_100kHz_S_m": 2.0,
+      "eps_r_100kHz": 109.0,
+      "doi_or_db": "https://niremf.ifac.cnr.it/docs/DIELECTRIC/AppendixC.html"
+    }
+  },
+  "slots": {
+    "glioblastoma": {
+      "current_config": {
+        "sigma_f1_10kHz_S_m": 0.300,
+        "eps_r_f1_10kHz": 33361.69,
+        "sigma_f2_100kHz_S_m": 0.375,
+        "eps_r_f2_100kHz": 4832.77,
+        "sigma_ratio_100k_10k": 1.250,
+        "eps_r_ratio_100k_10k": 0.1449,
+        "sigma_f1_over_WM": 4.3176,
+        "sigma_f2_over_WM": 4.5818,
+        "eps_r_over_GM": 1.500,
+        "status": "PARAMETRIC_PATHOLOGY_BRACKET"
+      },
+      "audit_verdict": {
+        "sigma_magnitude": "SUPPORTED (aligned with human ex vivo 200 kHz mean 0.353 ± 0.133 S/m, solid 0.369 S/m, perinecrotic 0.260 S/m; bracket also covers 140 Hz in vivo 0.200–0.256 S/m and 50 kHz in vivo tumor span 0.103–0.435 S/m)",
+        "eps_r_magnitude": "PLAUSIBLE_SLIGHTLY_UNDERSTATED_VS_200kHz (Rasool 2023 200 kHz mean 3896.8 = 1.94x Gabriel GM@200k, solid 4382.6 = 2.18x GM@200k, perinecrotic 2916.9 = 1.45x GM@200k, SD ±2461.9)",
+        "dual_freq_10_100kHz_dispersion": "NEEDS_MANUAL_CITATION_CHECK (no fetched human peer-reviewed study tabulates both sigma and eps_r at both 10 kHz and 100 kHz)"
+      },
+      "verified_bracket": {
+        "sigma_S_m": {
+          "low_perinecrotic_or_140Hz": 0.200,
+          "mid_ex_vivo_200kHz_mean": 0.353,
+          "solid_200kHz_mean": 0.369,
+          "high_plus1sd_200kHz": 0.486,
+          "note": "Exact 10 kHz vs 100 kHz slope UNVERIFIED; test flat (0% sigma jump), WM-matched (+17.8%), and +25% brackets."
+        },
+        "eps_r_at_200kHz": {
+          "perinecrotic_mean": 2916.875,
+          "overall_mean": 3896.778,
+          "overall_sd": 2461.872,
+          "solid_mean": 4382.589,
+          "novotal_table1_ref": 2000.0,
+          "note": "Dimensionless relative permittivity; Rasool 2023 contains a unit typo printing 'Farad/m'."
+        }
+      },
+      "primary_evidence": [
+        {
+          "citation": "Rasool RT (2023), Doctoral Dissertation, Universitaet Regensburg (Proescholdt group)",
+          "title": "Dielektrische Eigenschaften von intrakraniellen Tumoren zur Verbesserung der Behandlung von Glioblastomen mit elektrischen Wechselfeldern (TTFields)",
+          "doi": "10.5283/epub.54718",
+          "extraction_method": "OA_FULL_TEXT_PDF (Table 1 p.23, Table 2 p.38, Table 3 p.39, Table 4 p.43, Sec 4.2.1 p.40, Sec 4.3.1 p.44-45)",
+          "species": "human",
+          "condition": "ex vivo freshly resected (<~15 min transport noted), parallel-plate cell, Keysight E4980AL LCR meter",
+          "temperature": "room temperature (no statistically significant diff vs 35 C: conductivity p=0.823, Fig 14; permittivity n.s., Fig 20)",
+          "sample_size": "204 GBM measurements (Table 2 lists n=39 GBM patients, 12 anaplastic glioma, 7 LGG; Sec 4.2.1 text says 54 patients — discrepancy logged)",
+          "measurement_frequency_hz": 200000,
+          "reported_values": {
+            "gbm_all_sigma_S_m": {"mean": 0.353, "sd": 0.133, "se": 0.00929},
+            "gbm_solid_sigma_S_m": {"mean": 0.369},
+            "gbm_perinecrotic_sigma_S_m": {"mean": 0.260, "p_vs_solid": 0.0008},
+            "gbm_all_eps_r": {"mean": 3896.778, "sd": 2461.872, "se": 172.366, "unit_typo_in_thesis": "Farad/m"},
+            "gbm_solid_eps_r": {"mean": 4382.589},
+            "gbm_perinecrotic_eps_r": {"mean": 2916.875},
+            "lgg_who2_sigma_S_m": {"n_meas": 28, "mean": 0.325, "sd": 0.171},
+            "lgg_who2_eps_r": {"n_meas": 28, "mean": 2538.122, "sd": 1574.297},
+            "metastasis_sigma_S_m": {"n_meas": 112, "mean": 0.317, "sd": 0.109},
+            "metastasis_eps_r": {"n_meas": 112, "mean": 4245.766, "sd": 1805.101},
+            "meningioma_sigma_S_m": {"n_meas": 143, "mean": 0.203, "sd": 0.075},
+            "meningioma_eps_r": {"n_meas": 143, "mean": 4331.536, "sd": 1480.247},
+            "novotal_table1_200kHz": {"scalp": [0.25, 10000], "skull": [0.013, 200], "csf": [1.79, 110], "gm": [0.25, 3000], "wm": [0.12, 2000], "tumor": [0.24, 2000], "core": [1.0, 110]}
+          },
+          "limitations": [
+            "Single reported frequency (200 kHz only); 10 kHz and 100 kHz spectra not tabulated despite 20 Hz-1 MHz LCR sweep",
+            "Unit typo prints 'Farad/m' for dimensionless relative permittivity eps_r",
+            "Patient count discrepancy (Table 2: n=39 GBM vs Sec 4.2.1: 54 malignant glioma patients; 39+12=51)",
+            "Thesis (institutional repository), not peer-reviewed journal article (paired with Proescholdt et al. 2019/2023 Neuro-Oncology abstracts)"
+          ],
+          "verification_status": "VERIFIED_200kHz_EX_VIVO_DISSERTATION_NEEDS_10_100kHz_SPECTRUM"
+        },
+        {
+          "citation": "Abboud T, Hahn G, Just A, Paidhungat M, Nazarenus A, Mielke D, Rohde V (2021), Brain Stimulation 14(5)",
+          "title": "An insight into electrical resistivity of white matter and brain tumors",
+          "doi": "10.1016/j.brs.2021.08.023",
+          "pmid": "34481094",
+          "extraction_method": "PUBMED_ABSTRACT_XML (full text paywalled — Elsevier)",
+          "species": "human",
+          "condition": "in vivo intraoperative bipolar probe, constant current 0.7 uA",
+          "temperature": "in vivo body temp (~37 C, not numerically stated in abstract)",
+          "sample_size": "n=92 total (WHO II: 16, WHO III: 10, WHO IV/GBM: 33, metastasis: 33)",
+          "measurement_frequency_hz": 140,
+          "reported_values": {
+            "wm_outside_edema_ohm_m": "13.3 ± 1.7 (sigma=0.0752 S/m [0.0667, 0.0862])",
+            "gbm_who4_enhancing_ohm_m": "5.0 ± 1.0 (sigma=0.2000 S/m [0.1667, 0.2500], 2.66x WM_out)",
+            "gbm_who4_necrotic_ohm_m": "3.9 ± 1.1 (sigma=0.2564 S/m [0.2000, 0.3571], 3.41x WM_out)"
+          },
+          "limitations": [
+            "Measured at 140 Hz (alpha-dispersion / electrode polarization regime), NOT 10-100 kHz",
+            "No permittivity (eps_r) reported in abstract",
+            "Full text paywalled"
+          ],
+          "verification_status": "NEEDS_MANUAL_CITATION_CHECK"
+        },
+        {
+          "citation": "Latikka J, Kuurne T, Eskola H (2001), Phys. Med. Biol. 46(6):1611-1616",
+          "title": "Conductivity of living intracranial tissues",
+          "pmid": "11419622",
+          "extraction_method": "PUBMED_ABSTRACT_XML (full text paywalled — IOP)",
+          "species": "human",
+          "condition": "in vivo monopolar needle electrode",
+          "temperature": "in vivo body temp",
+          "sample_size": "n=9 patients",
+          "measurement_frequency_hz": 50000,
+          "reported_values": {
+            "gm_ohm_m": "3.51 (sigma=0.2849 S/m)",
+            "wm_ohm_m": "3.91 (sigma=0.2558 S/m)",
+            "csf_ohm_m": "0.80 (sigma=1.250 S/m)",
+            "tumor_range_ohm_m": "2.30 to 9.70 (sigma=0.1031 to 0.4348 S/m)"
+          },
+          "limitations": [
+            "Single frequency (50 kHz), no permittivity, abstract does not break down tumor range by histology (GBM vs others)",
+            "Full text paywalled"
+          ],
+          "verification_status": "NEEDS_MANUAL_CITATION_CHECK"
+        },
+        {
+          "citation": "Proescholdt MA et al. (2023), Neuro-Oncology 25(Suppl 2):ii30, P02.06.B",
+          "doi": "10.1093/neuonc/noad137.091",
+          "extraction_method": "OPENALEX_ABSTRACT (conference abstract; OUP PDF not fetched)",
+          "species": "human",
+          "sample_size": "n=130 total (GBM n=39)",
+          "measurement_frequency_hz": "20 Hz - 1 MHz sweep (exact per-freq values not in abstract)",
+          "limitations": ["Conference abstract only; no numerical sigma/eps_r table in abstract"],
+          "verification_status": "NEEDS_MANUAL_CITATION_CHECK"
+        }
+      ],
+      "maxwell_wagner_fdEIT_impact_vs_current": {
+        "proxy_metric": "|dC| = |C(100k)-C(10k)| where C=(gamma-gamma_bg)/(gamma+2*gamma_bg) (analytical single-sphere dipole proxy, NOT 3D FVM rerun)",
+        "current_gbm_disp_0.300_to_0.375_vs_WM": {"abs_dC": 0.0206, "phase_deg": -29.9},
+        "rasool_wm_matched_0.300_to_0.353_vs_WM": {"abs_dC": 0.0085, "phase_deg": -99.9, "delta_vs_current_dB": -7.69},
+        "rasool_solid_flat_0.369_vs_WM": {"abs_dC": 0.0519, "phase_deg": -173.4, "delta_vs_current_dB": 8.03},
+        "current_flat_0.375_vs_WM": {"abs_dC": 0.0520, "phase_deg": -171.5, "delta_vs_current_dB": 8.04},
+        "rasool_perinecrotic_flat_0.260_vs_WM": {"abs_dC": 0.0585, "phase_deg": -174.1, "delta_vs_current_dB": 9.07},
+        "qualitative_conclusion": "HUGE sensitivity to unverified 10->100 kHz sigma dispersion! At +17.7% (matching WM/GM), fdEIT signal collapses ~7.7 dB; if flat (0%), fdEIT jumps ~+8 to +9 dB AND phase flips from -30 deg to -173 deg. Keep dual-freq GBM strictly flagged NEEDS_MANUAL_CITATION_CHECK."
+      },
+      "recommended_config_status": "KEEP_PARAMETRIC_PATHOLOGY_BRACKET_NEEDS_MANUAL_CITATION_CHECK"
+    },
+    "vasogenic_edema": {
+      "current_config": {
+        "sigma_f1_10kHz_S_m": 0.118,
+        "eps_r_f1_10kHz": 12467.95,
+        "sigma_f2_100kHz_S_m": 0.123,
+        "eps_r_f2_100kHz": 2107.63,
+        "bracket_low_high_f1": [0.118, 0.16],
+        "bracket_low_high_f2": [0.12, 0.18],
+        "sigma_ratio_100k_10k": 1.0424,
+        "eps_r_ratio_100k_10k": 0.1690,
+        "sigma_f1_over_WM": 1.6983,
+        "sigma_f2_over_WM": 1.5028,
+        "status": "PARAMETRIC_PATHOLOGY_BRACKET"
+      },
+      "audit_verdict": {
+        "sigma_origin_verified": "0.118 S/m matches Abboud et al. (2021) in vivo human WM within peritumoral edema (8.5 ± 1.6 ohm*m -> 0.1176 S/m, ±1 SD [0.0990, 0.1449] S/m, 1.56x WM outside edema 13.3 ± 1.7 ohm*m -> 0.0752 S/m), BUT AT 140 Hz, NOT 10-100 kHz!",
+        "plasma_proxy_warning": "Lok et al. (2023) PMC9723310 assigns 0.71 S/m to vasogenic edema strictly as a blood-plasma modeling proxy (citing Gabriel 1996a), NOT a measured brain-edema value.",
+        "cytotoxic_vs_vasogenic_distinction": "DO NOT conflate cytotoxic/ischemic edema with vasogenic edema! Yang 2016 photothrombotic ischemic lesion (GM cortex, rabbit 37 C) has sigma 0.128 -> 0.146 S/m (+14.2%, 10->100 kHz), which is -20% vs normal GM (cell swelling shrinking ECF), NOT elevated ECF like vasogenic edema (+56% vs WM in Abboud 2021).",
+        "eps_r_and_dual_freq": "NEEDS_MANUAL_CITATION_CHECK (zero open primary human tables found reporting vasogenic edema sigma AND eps_r at 10 kHz and 100 kHz)"
+      },
+      "verified_bracket": {
+        "vasogenic_in_vivo_140Hz_S_m": {"low_m1sd": 0.0990, "mean": 0.1176, "high_p1sd": 0.1449, "ratio_vs_wm_out": 1.565},
+        "modeling_plasma_proxy_S_m": {"value": 0.71, "status": "UNMEASURED_MODELING_PROXY_BLOOD_PLASMA"},
+        "cytotoxic_ischemic_rabbit_37C_S_m_eps_r": {
+          "10kHz": {"sigma_4a": 0.1270, "sigma_cd": 0.1279, "eps_r_4b": 17903, "eps_r_cd": 19615},
+          "50kHz": {"sigma_4a": 0.1383, "sigma_cd": 0.1396, "eps_r_4b": 5202, "eps_r_cd": 5516},
+          "100kHz": {"sigma_4a": 0.1439, "sigma_cd": 0.1461, "eps_r_4b": 2973, "eps_r_cd": 3360},
+          "status": "APPROX_DIGITIZED_EX_VIVO_RABBIT_GM_ISCHEMIA_NOT_VASOGENIC"
+        }
+      },
+      "primary_evidence": [
+        {
+          "citation": "Abboud T et al. (2021), Brain Stimulation 14(5)",
+          "doi": "10.1016/j.brs.2021.08.023",
+          "pmid": "34481094",
+          "extraction_method": "PUBMED_ABSTRACT_XML (full text paywalled — Elsevier)",
+          "species": "human",
+          "condition": "in vivo intraoperative bipolar probe, WM within vs outside peritumoral edema",
+          "sample_size": "n=92 patients",
+          "measurement_frequency_hz": 140,
+          "reported_values": {
+            "wm_within_edema_ohm_m": "8.5 ± 1.6 (sigma=0.1176 S/m [0.0990, 0.1449])",
+            "wm_outside_edema_ohm_m": "13.3 ± 1.7 (sigma=0.0752 S/m [0.0667, 0.0862])"
+          },
+          "limitations": ["140 Hz (not 10-100 kHz)", "No permittivity reported", "Full text paywalled"],
+          "verification_status": "NEEDS_MANUAL_CITATION_CHECK"
+        },
+        {
+          "citation": "Lok E, Clark M, Liang O, Malik T, Koo S, Wong ET (2023), Adv. Radiat. Oncol. 8(1):101046",
+          "doi": "10.1016/j.adro.2022.101046",
+          "pmcid": "PMC9723310",
+          "extraction_method": "OA_FULL_TEXT_XML (NCBI eutils)",
+          "species": "human MRI FEM modeling (not tissue measurement)",
+          "reported_values": {
+            "vasogenic_edema_proxy": "0.71 S/m (blood plasma conductivity proxy, citing Gabriel et al. 1996a)",
+            "cytotoxic_edema_proxy": "0.14 S/m (gray matter proxy, citing McCann et al. 2019)",
+            "interstitial_edema_proxy": "2.0 S/m (CSF proxy, citing Latikka & Eskola 2019)"
+          },
+          "limitations": ["Computational proxy substitution, NOT direct measurement of human vasogenic edema"],
+          "verification_status": "MODELING_PROXY_ONLY"
+        },
+        {
+          "citation": "Yang L, Zhang G, Song J, Dai M, Xu C, Dong X, Fu F (2016), Sensors 16(11):1942",
+          "doi": "10.3390/s16111942",
+          "pmcid": "PMC5134601",
+          "extraction_method": "APPROX_DIGITIZED from Fig 4a-d (300 DPI PDF render, cross-checked vs Fig 5a/b & text)",
+          "species": "New Zealand rabbit (2 ± 0.5 kg)",
+          "condition": "ex vivo photothrombotic GM-cortex ischemic/cytotoxic edema (40 min irradiation + 40 min post-onset), <15 min post-mortem",
+          "temperature": "37 C, 60% humidity (incubator)",
+          "sample_size": "n=10 (+1 histology)",
+          "measurement_frequency_hz": "10 Hz - 1 MHz (51 steps)",
+          "reported_values": {
+            "10kHz": {"sigma_4a": 0.1270, "sigma_cd": 0.1279, "eps_r_4b": 17903, "eps_r_cd": 19615},
+            "50kHz": {"sigma_4a": 0.1383, "sigma_cd": 0.1396, "eps_r_4b": 5202, "eps_r_cd": 5516},
+            "100kHz": {"sigma_4a": 0.1439, "sigma_cd": 0.1461, "eps_r_4b": 2973, "eps_r_cd": 3360},
+            "relative_vs_normal_gm": "approx -20% sigma across spectrum (Fig 5a); eps_r approx -10% (Fig 5b)"
+          },
+          "limitations": [
+            "Cytotoxic/ischemic GM lesion — NOT vasogenic WM edema",
+            "Rabbit ex vivo (not human in vivo)",
+            "Fig 4c/d y-axis label typo 'Ohm*cm' actually plots Ohm*mm (10x factor verified against Fig 4a and Yang 2017 Table 1)"
+          ],
+          "verification_status": "APPROX_DIGITIZED_CYTOTOXIC_ISCHEMIC_CONTROL_ONLY"
+        },
+        {
+          "citation": "McCann H, Pisano G, Beltrachini L (2019), Brain Topogr. 32:825-858",
+          "doi": "10.1007/s10548-019-00710-2",
+          "pmcid": "PMC6708046",
+          "extraction_method": "OA_FULL_TEXT_XML search (NCBI eutils)",
+          "reported_values": {"edema_mentions": 0, "clot_or_hemorrhage_mentions": 0},
+          "verification_status": "CONFIRMED_NO_EDEMA_OR_CLOT_DATA"
+        }
+      ],
+      "maxwell_wagner_fdEIT_impact_vs_current": {
+        "current_edema_0.118_to_0.123_wm_er_vs_WM": {"abs_dC": 0.0462, "phase_deg": -177.3},
+        "plasma_proxy_0.71_flat_wm_er_vs_WM": {"abs_dC": 0.0377, "phase_deg": -163.9, "delta_vs_current_dB": -1.77},
+        "plasma_proxy_0.71_flat_csf_er109_vs_WM": {"abs_dC": 0.0380, "phase_deg": -161.6},
+        "ischemic_yang2016_vs_GM": {"abs_dC": 0.0081, "phase_deg": 136.5},
+        "qualitative_conclusion": "Even if true vasogenic edema sigma were as high as 0.71 S/m (plasma proxy), Maxwell-Wagner fdEIT contrast vs WM shifts by only -1.8 dB (both saturate toward conductive inclusion; tdEIT would grow sharply). By contrast, cytotoxic/ischemic GM edema (Yang 2016) is ~5.7x weaker in fdEIT contrast than current vasogenic WM bracket because its dispersion tracks GM/WM. Keep dual-freq vasogenic_edema flagged NEEDS_MANUAL_CITATION_CHECK."
+      },
+      "recommended_config_status": "KEEP_PARAMETRIC_PATHOLOGY_BRACKET_NEEDS_MANUAL_CITATION_CHECK_ADD_140HZ_NOTE"
+    },
+    "hemorrhage_clotted_blood_yang2016": {
+      "current_config": {
+        "sigma_f1_10kHz_S_m": 0.07942,
+        "eps_r_f1_10kHz": 5000.0,
+        "sigma_f2_100kHz_S_m": 0.07942,
+        "eps_r_f2_100kHz": 5000.0,
+        "sigma_ratio_100k_10k": 1.000,
+        "eps_r_ratio_100k_10k": 1.000,
+        "phase_10kHz_deg": 2.01,
+        "phase_100kHz_deg": 19.30,
+        "eps_r_status": "PARAMETRIC_PLACEHOLDER"
+      },
+      "audit_verdict": {
+        "sigma_magnitude": "SUPPORTED for retracted parenchymal rabbit clot (Yang 2017 Table 1 exact 0.07942 S/m @ 50 kHz; Yang 2016 digitized Fig 4a/cd: 0.0782-0.0797 @ 10 kHz -> 0.0792 @ 50 kHz -> 0.0809-0.0827 @ 100 kHz, mild +3.5-3.8% rise). Unresolved contrast vs Takamatsu 2022 human whole-blood coagulation ('small' sigma shift — likely un-retracted serum-retained clot vs retracted ICH clot).",
+        "eps_r_magnitude_and_dispersion": "CURRENT 5000.0 FLAT IS ~25-51% OVERSTATED vs Yang 2016 digitized rabbit clot (approx 3,994 @ 10 kHz -> 3,320 @ 100 kHz from Z_real/Z_imag, or 4,386 -> 3,852 from Fig 4a/b; mild -12% to -17% negative dispersion). Order of magnitude (~3k-4.4k) IS realistic; human retracted hematoma eps_r at 10/100 kHz remains UNVERIFIED."
+      },
+      "verified_bracket_rabbit_ex_vivo_37C": {
+        "method_tag": "APPROX_DIGITIZED (300 DPI render of Yang 2016 Fig 4a-d, cross-validated to 0.28-0.35% vs Yang 2017 Table 1 at 50 kHz)",
+        "10kHz": {
+          "sigma_4a_S_m": 0.0797, "sigma_4a_sd_span": [0.0628, 0.0936],
+          "sigma_cd_S_m": 0.0782,
+          "w_eps_4b_S_m": 0.00244, "eps_r_4b": 4386, "eps_r_4b_pm1px": 676,
+          "w_eps_cd_S_m": 0.00222, "eps_r_cd": 3994, "eps_r_cd_pm1px": 116,
+          "phase_cd_deg": 1.63
+        },
+        "50kHz": {
+          "sigma_table1_yang2017_exact_S_m": 0.07942,
+          "sigma_4a_S_m": 0.0808, "sigma_cd_S_m": 0.0792,
+          "w_eps_4b_S_m": 0.00959, "eps_r_4b": 3448, "eps_r_4b_pm1px": 135,
+          "w_eps_cd_S_m": 0.00973, "eps_r_cd": 3498, "eps_r_cd_pm1px": 24
+        },
+        "100kHz": {
+          "sigma_4a_S_m": 0.0827, "sigma_4a_sd_span": [0.0688, 0.0936],
+          "sigma_cd_S_m": 0.0809,
+          "w_eps_4b_S_m": 0.02143, "eps_r_4b": 3852, "eps_r_4b_pm1px": 68, "eps_r_4b_sd_span": [2771, 3919],
+          "w_eps_cd_S_m": 0.01847, "eps_r_cd": 3320, "eps_r_cd_pm1px": 13,
+          "phase_cd_deg": 12.86
+        },
+        "1MHz": {
+          "sigma_4a_S_m": 0.1225, "sigma_cd_S_m": 0.1236,
+          "w_eps_cd_S_m": 0.10545, "eps_r_cd": 1896
+        },
+        "axis_label_bug_note": "Yang 2016 Fig 4c/d y-axis prints '(Ohm*cm)', but exact numerical agreement with Fig 4a/b and Yang 2017 Table 1 (0.28% WM, 0.35% GM, 0.28% clot at 50 kHz) proves values are in Ohm*mm (10x factor)."
+      },
+      "primary_evidence": [
+        {
+          "citation": "Yang L, Zhang G, Song J, Dai M, Xu C, Dong X, Fu F (2016), Sensors 16(11):1942",
+          "doi": "10.3390/s16111942",
+          "pmcid": "PMC5134601",
+          "extraction_method": "OA_PDF_HIGH_RES_DIGITIZATION (Fig 4a-d, p.8) + OA_XML_TEXT (Sec 2.2.1, 2.3.3, 4.2)",
+          "species": "New Zealand rabbit (2 ± 0.5 kg)",
+          "condition": "ex vivo autologous blood ICH clot (0.35 mL injected, 10 min wait + 30 min post-withdrawal; ~280 ± 20 mm^3), Solartron 1260+1294A 4-electrode cell, <15 min post-mortem",
+          "temperature": "37 C, 60% humidity (incubator)",
+          "sample_size": "n=10 (+1 histology)",
+          "measurement_frequency_hz": "10 Hz - 1 MHz (51 steps)",
+          "cross_validation_vs_gabriel1996c": {
+            "wm_eps_r_10kHz": "Yang 13,859 (4b) vs Gabriel 12,468 (+11%)",
+            "wm_eps_r_100kHz": "Yang 2,231 (4b) / 2,406 (cd) vs Gabriel 2,108 (+6-14%)",
+            "gm_eps_r_10kHz": "Yang 21,357 (cd) vs Gabriel 22,241 (-4.0%)",
+            "gm_eps_r_100kHz": "Yang 2,871 (cd) vs Gabriel 3,222 (-10.9%)"
+          },
+          "limitations": [
+            "Rabbit ex vivo (not human)",
+            "Digitized from PDF plot (APPROX_DIGITIZED), exact raw data table not published",
+            "Fig 4c/d y-axis label typo 'Ohm*cm' vs actual Ohm*mm"
+          ],
+          "verification_status": "APPROX_DIGITIZED"
+        },
+        {
+          "citation": "Yang L, Liu W, Chen R, Zhang G, Li W, Fu F, Dong X (2017), Sensors 17(4):791",
+          "doi": "10.3390/s17040791",
+          "pmcid": "PMC5422064",
+          "extraction_method": "LOCAL_CACHED_TEXT (Table 1 p.13 citing ref [8] Yang 2016)",
+          "reported_values": {"clotted_blood_50kHz_S_m": 0.07942, "fresh_blood_50kHz_S_m": 0.7, "wm_50kHz_S_m": 0.1183, "gm_50kHz_S_m": 0.17281, "csf_50kHz_S_m": 1.8},
+          "limitations": ["No permittivity values in Table 1; in vivo whole-head measurements are Z_real/Z_imag (Ohm), not tissue sigma/eps_r"],
+          "verification_status": "VERIFIED_CONDUCTIVITY_ONLY_50kHz"
+        },
+        {
+          "citation": "Fuse T, Sapkota A, Maruyama O, Kosaka R, Yamane T, Takei M (2015), J. Biorheol. 29(1):15-18",
+          "doi": "10.17106/jbr.29.15",
+          "extraction_method": "OA_FULL_TEXT_PDF (4 pages, read visually)",
+          "species": "bovine blood (citrated + thrombin-induced thrombus, 40% Hct)",
+          "temperature": "room temperature",
+          "reported_values": "Normalized relative permittivity only (eps'* at 250 kHz rises linearly with thrombus volume R^2=0.996 and RBC density R^2=0.9526; linear window ~100 kHz - 1 MHz; <100 kHz affected by electrode polarization). No absolute eps_r values reported.",
+          "limitations": ["Bovine, normalized eps'* only, room temp, static in vitro"],
+          "verification_status": "QUALITATIVE_DIRECTION_ONLY"
+        },
+        {
+          "citation": "Takamatsu R, Higuchi K, Suzuki T, Muramatsu D (2022), IEEJ Trans. Electr. Electron. Eng. 17(4):614-616",
+          "doi": "10.1002/tee.23549",
+          "extraction_method": "SEARCH_SUMMARY_ABSTRACT (full text paywalled — Wiley)",
+          "species": "human (untreated fresh whole blood)",
+          "reported_values": "10 kHz - 100 MHz parallel-plate method; concludes conductivity variation due to coagulation is 'sufficiently small' compared with other factors. Exact sigma/eps_r numbers NOT accessible.",
+          "limitations": ["Paywalled full text; likely un-retracted whole blood (retaining serum) vs retracted ICH clot in Yang 2016"],
+          "verification_status": "NEEDS_MANUAL_CITATION_CHECK"
+        }
+      ],
+      "maxwell_wagner_fdEIT_impact_vs_current": {
+        "baseline_G2a_opp_unique_d8_30mm_ctr_comp3d": {"fdC_sub_pct": 0.044429, "snr_0db_dB": 67.0467, "phase_deg": -43.29},
+        "current_er5000_flat_vs_WM": {"abs_dC": 0.0964, "phase_deg": 114.5},
+        "yang2016_cd_vs_WM": {"abs_dC": 0.0641, "phase_deg": 125.8, "delta_vs_current_dB": -3.54, "est_G2a_hem30_ctr_pct": 0.02954, "est_snr_0db_dB": 70.59},
+        "yang2016_4ab_vs_WM": {"abs_dC": 0.0705, "phase_deg": 119.4, "delta_vs_current_dB": -2.72, "est_G2a_hem30_ctr_pct": 0.03249, "est_snr_0db_dB": 69.76},
+        "qualitative_conclusion": "Updating clotted blood from placeholder eps_r=5000 flat to Yang 2016 APPROX_DIGITIZED (3,994->3,320 / 4,386->3,852) keeps the large phase flip intact (+114 deg -> +119-126 deg vs WM) but weakens fdEIT amplitude by ~2.7-3.6 dB (analytical estimate for G2a opp_unique_d8 30 mm ctr: ~0.0295-0.0325%, ~69.8-70.6 dB @ 0 dB vs current 67.05 dB). A 3D FVM rerun is needed for exact numbers."
+      },
+      "recommended_config_status": "REPLACE_PLACEHOLDER_ONLY_AFTER_REVIEW_TAG_APPROX_DIGITIZED_RABBIT_EX_VIVO"
+    }
+  },
+  "paywalled_or_unverified_gaps": [
+    "Human glioblastoma sigma(f) and eps_r(f) at BOTH 10 kHz and 100 kHz (Rasool 2023 reports 200 kHz only; Proescholdt 2019/2023 Neuro-Oncology abstracts lack per-freq tables; Abboud 2021 paywalled Elsevier @ 140 Hz; Latikka 2001 paywalled IOP @ 50 kHz; Lu 1992 covers 5-500 MHz).",
+    "Human vasogenic peritumoral edema sigma(f) and eps_r(f) at 10 kHz and 100 kHz (Abboud 2021 paywalled @ 140 Hz, no eps_r; Lok 2023 0.71 S/m is a blood-plasma modeling proxy, not measured brain edema).",
+    "Human retracted intracerebral hematoma clot sigma(f) and eps_r(f) at 10 kHz and 100 kHz (Yang 2016 is rabbit ex vivo, APPROX_DIGITIZED from Fig 4; Takamatsu 2022 paywalled Wiley on untreated fresh human blood)."
+  ]
+}
