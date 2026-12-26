@@ -1,0 +1,116 @@
+
+================ EXPERIMENT 1: CONTACT IMPEDANCE & SWEAT SHUNTING ================
+
+--- 1A. Static Uniform z_l Sweep (cranial_4layer, skip3_d4 & adj_d1) ---
+          mode protocol  z_ohm_m2  u_norm_ratio_vs_1e4  dv_abs_norm  tumor_rel_shift_pct
+cranial_4layer   adj_d1    0.0001             1.000000     0.009621             0.213443
+cranial_4layer skip3_d4    0.0001             1.000000     0.038240             0.187665
+cranial_4layer   adj_d1    0.0010             1.022910     0.009886             0.214411
+cranial_4layer skip3_d4    0.0010             1.016652     0.039304             0.189728
+cranial_4layer   adj_d1    0.0100             1.078265     0.010513             0.216316
+cranial_4layer skip3_d4    0.0100             1.056104     0.041817             0.194317
+cranial_4layer   adj_d1    0.1000             1.100067     0.010758             0.216971
+cranial_4layer skip3_d4    0.1000             1.071344     0.042796             0.196038
+cranial_4layer   adj_d1    1.0000             1.102910     0.010790             0.217054
+cranial_4layer skip3_d4    1.0000             1.073318     0.042923             0.196260
+
+--- 1B. Dynamic Loose Contact Swings (z_0 = 0.01 Ohm*m^2, cranial_4layer) ---
+    case  z_mult   protocol  ch_kept  false_shift_unmasked_pct  false_shift_masked_pct  tumor_near_masked_pct  sar_near_masked
+  1el_e0     1.5     adj_d1      156                  0.100524                0.033803               0.213688         6.321636
+  1el_e0     1.5   skip3_d4      144                  0.070132                0.030436               0.179291         5.890731
+  1el_e0     1.5 opp_unique       72                  0.067551                0.032109               0.244360         7.610374
+  1el_e0     5.0     adj_d1      156                  0.268261                0.090170               0.213688         2.369820
+  1el_e0     5.0   skip3_d4      144                  0.187122                0.081190               0.179291         2.208299
+  1el_e0     5.0 opp_unique       72                  0.180233                0.085652               0.244360         2.852951
+  1el_e0    20.0     adj_d1      156                  0.330444                0.111057               0.213688         1.924127
+  1el_e0    20.0   skip3_d4      144                  0.230483                0.099996               0.179291         1.792987
+  1el_e0    20.0 opp_unique       72                  0.221997                0.105491               0.244360         2.316399
+2el_e0e1     1.5     adj_d1      132                  0.175996                0.052634               0.201659         3.831320
+2el_e0e1     1.5   skip3_d4      112                  0.118427                0.044692               0.158899         3.555401
+2el_e0e1     1.5 opp_unique       56                  0.113556                0.053528               0.224683         4.197476
+2el_e0e1     5.0     adj_d1      132                  0.471163                0.140722               0.201659         1.433029
+2el_e0e1     5.0   skip3_d4      112                  0.316819                0.119491               0.158899         1.329800
+2el_e0e1     5.0 opp_unique       56                  0.303774                0.143116               0.224683         1.569938
+
+--- 1C. Outer Scalp Sweat/Gel Shunting (sigma_scalp: 0.33 -> 0.66 -> 1.65 S/m) ---
+ sigma_scalp  scalp_mult   protocol  uncalibrated_normal_drift_pct  uncalibrated_tumor_shift_pct  calibrated_tumor_shift_pct  tumor_atten_vs_nom_scalp  u_norm_ratio_vs_nom
+        0.33         1.0     adj_d1                       0.000000                      0.216316                    0.216316                  1.000000             1.000000
+        0.33         1.0   skip3_d4                       0.000000                      0.194317                    0.194317                  1.000000             1.000000
+        0.33         1.0   skip5_d6                       0.000000                      0.243750                    0.243750                  1.000000             1.000000
+        0.33         1.0 opp_unique                       0.000000                      0.259956                    0.259956                  1.000000             1.000000
+        0.66         2.0     adj_d1                      46.289242                     46.264153                    0.177486                  0.820496             0.557387
+        0.66         2.0   skip3_d4                      37.104822                     37.156890                    0.139078                  0.715725             0.634906
+        0.66         2.0   skip5_d6                      33.807826                     33.893712                    0.168019                  0.689310             0.667769
+        0.66         2.0 opp_unique                      32.740769                     32.839821                    0.177843                  0.684127             0.678576
+        1.65         5.0     adj_d1                      77.394978                     77.389986                    0.104564                  0.483387             0.247367
+        1.65         5.0   skip3_d4                      69.690105                     69.704680                    0.074467                  0.383225             0.308568
+        1.65         5.0   skip5_d6                      66.636106                     66.660047                    0.087036                  0.357072             0.338377
+        1.65         5.0 opp_unique                      65.586455                     65.614141                    0.091423                  0.351685             0.348663
+Exp 1 finished in 0.82 s
+
+================ EXPERIMENT 2: 4-LAYER ANATOMICAL CRANIAL HEAD ================
+
+--- 2A. Controlled Dual-Shunting Attenuation (tumor, mid r=0.40, r_inc=10mm) ---
+head_model    protocol  rel_shift_pct_mean  atten_vs_hom  atten_vs_2layer  snr_margin_40db_db  snr_margin_50db_db
+       hom      adj_d1            1.774836      1.000000         0.288410            4.983166           14.983166
+       hom    skip3_d4            1.994256      1.000000         0.494173            5.995617           15.995617
+       hom    skip5_d6            2.292143      1.000000         0.528220            7.204835           17.204835
+       hom hybrid_full            1.979998      1.000000         0.462829            5.933295           15.933295
+    2layer      adj_d1            0.511881      3.467282         1.000000           -5.816616            4.183384
+    2layer    skip3_d4            0.985508      2.023582         1.000000           -0.126798            9.873202
+    2layer    skip5_d6            1.210756      1.893150         1.000000            1.661134           11.661134
+    2layer hybrid_full            0.916400      2.160626         1.000000           -0.758296            9.241704
+    3layer      adj_d1            0.133241     13.320544         3.841783          -17.507273           -7.507273
+    3layer    skip3_d4            0.286898      6.951104         3.435050          -10.845459           -0.845459
+    3layer    skip5_d6            0.378982      6.048156         3.194757           -8.427624            1.572376
+    3layer hybrid_full            0.262118      7.553847         3.496139          -11.630070           -1.630070
+    4layer      adj_d1            0.223196      7.951933         2.293420          -13.026288           -3.026288
+    4layer    skip3_d4            0.202015      9.871815         4.878387          -13.892323           -3.892323
+    4layer    skip5_d6            0.255214      8.981252         4.744078          -11.861903           -1.861903
+    4layer hybrid_full            0.203095      9.749143         4.512185          -13.846035           -3.846035
+
+--- 2A. Controlled Dual-Shunting Attenuation (edema, mid r=0.40, r_inc=10mm) ---
+head_model    protocol  rel_shift_pct_mean  atten_vs_hom  atten_vs_2layer  snr_margin_40db_db  snr_margin_50db_db
+       hom      adj_d1            0.345602      1.000000         0.291834           -9.228475            0.771525
+       hom    skip3_d4            0.385886      1.000000         0.499765           -8.270816            1.729184
+       hom    skip5_d6            0.443098      1.000000         0.534078           -7.070004            2.929996
+       hom hybrid_full            0.383261      1.000000         0.468092           -8.330098            1.669902
+    2layer      adj_d1            0.100859      3.426602         1.000000          -19.925747           -9.925747
+    2layer    skip3_d4            0.192853      2.000939         1.000000          -14.295492           -4.295492
+    2layer    skip5_d6            0.236649      1.872387         1.000000          -12.517914           -2.517914
+    2layer hybrid_full            0.179402      2.136331         1.000000          -14.923467           -4.923467
+    3layer      adj_d1            0.025543     13.530087         3.948544          -31.854486          -21.854486
+    3layer    skip3_d4            0.054701      7.054481         3.525585          -25.240117          -15.240117
+    3layer    skip5_d6            0.072204      6.136763         3.277509          -22.828791          -12.828791
+    3layer hybrid_full            0.049991      7.666598         3.588676          -26.022151          -16.022151
+    4layer      adj_d1            0.042589      8.114859         2.368194          -27.414094          -17.414094
+    4layer    skip3_d4            0.038459     10.033616         5.014454          -28.299965          -18.299965
+    4layer    skip5_d6            0.048571      9.122668         4.872214          -26.272441          -16.272441
+    4layer hybrid_full            0.038670      9.911084         4.639302          -28.252520          -18.252520
+
+--- 2B. Independent-Mesh Localization (head_coarse n=600 -> head_fine n=300) ---
+  Generated 2layer (600 coarse + 300 fine) in 16.58 s
+  Generated 3layer (600 coarse + 300 fine) in 15.96 s
+  Generated 4layer (600 coarse + 300 fine) in 15.91 s
+
+--- 2B. 4-Layer Anatomical Localization Summary (head_fine, n_test=300) ---
+   protocol  snr_db          method  pe_r_mean  ang_err_med_deg   s8_acc  r_bias_slope                hp
+     adj_d1    40.0        Ridge_xy   0.368617        56.684358 0.180000     -0.000708       alpha=1e-03
+     adj_d1    40.0 GN_Tikhonov_abs   0.444187        95.003836 0.133333      0.026751 lam=1e-02,th=0.40
+     adj_d1    50.0        Ridge_xy   0.285252        34.240139 0.376667      0.286756       alpha=1e-05
+     adj_d1    50.0 GN_Tikhonov_abs   0.410605        75.449319 0.203333      0.118259 lam=5e-01,th=0.40
+   skip3_d4    40.0        Ridge_xy   0.377180        69.510547 0.193333      0.008892       alpha=1e-03
+   skip3_d4    40.0 GN_Tikhonov_abs   0.438019        88.737077 0.116667     -0.061138 lam=1e-03,th=0.40
+   skip3_d4    50.0        Ridge_xy   0.300325        31.560872 0.366667      0.233290       alpha=1e-05
+   skip3_d4    50.0 GN_Tikhonov_abs   0.395655        62.194504 0.180000      0.066024 lam=5e-01,th=0.40
+   skip5_d6    40.0        Ridge_xy   0.374562        64.913131 0.196667     -0.011041       alpha=1e-03
+   skip5_d6    40.0 GN_Tikhonov_abs   0.435948        91.579498 0.106667      0.143725 lam=1e-04,th=0.40
+   skip5_d6    50.0        Ridge_xy   0.280518        31.063948 0.386667      0.336478       alpha=1e-05
+   skip5_d6    50.0 GN_Tikhonov_abs   0.387025        66.320822 0.193333      0.096932 lam=5e-01,th=0.40
+hybrid_full    40.0        Ridge_xy   0.360921        62.398347 0.223333      0.013077       alpha=1e-04
+hybrid_full    40.0 GN_Tikhonov_abs   0.437805        92.138016 0.140000      0.090229 lam=1e-02,th=0.40
+hybrid_full    50.0        Ridge_xy   0.275822        29.331193 0.403333      0.339156       alpha=1e-05
+hybrid_full    50.0 GN_Tikhonov_abs   0.399611        61.235644 0.200000      0.130618 lam=5e-01,th=0.40
+Exp 2 finished in 66.15 s
+
+Total experiments wall time: 66.99 s

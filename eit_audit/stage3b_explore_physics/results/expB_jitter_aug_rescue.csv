@@ -1,0 +1,11 @@
+train_regime,model,test_set,auroc,fpr,recall,spec
+RegimeB_AWGN_only,LogReg,test_clean_40dB,0.5310999999999999,0.16,0.18,0.84
+RegimeB_AWGN_only,LogReg,test_jitter1.5_40dB,0.5788000000000001,0.31,0.45,0.69
+RegimeB_AWGN_only,"MLP(32,16)",test_clean_40dB,0.6641000000000001,0.08,0.4,0.92
+RegimeB_AWGN_only,"MLP(32,16)",test_jitter1.5_40dB,0.5137,0.7,0.71,0.30000000000000004
+RegimeB_plus_Jitter1.5,LogReg,test_clean_40dB,0.5871999999999999,0.1,0.27,0.9
+RegimeB_plus_Jitter1.5,LogReg,test_jitter1.5_40dB,0.5386,0.08,0.17,0.92
+RegimeB_plus_Jitter1.5,"MLP(32,16)",test_clean_40dB,0.6221999999999999,0.0,0.1,1.0
+RegimeB_plus_Jitter1.5,"MLP(32,16)",test_jitter1.5_40dB,0.5907,0.07,0.17,0.9299999999999999
+F0_norm_clean_thr,F0_norm,test_clean_40dB,0.8955000000000001,0.03,0.74,0.97
+F0_norm_clean_thr,F0_norm,test_jitter1.5_40dB,0.5831999999999999,1.0,1.0,0.0

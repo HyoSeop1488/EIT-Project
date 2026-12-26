@@ -1,0 +1,211 @@
+{
+  "msh_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/3888381/realistic_tet_mesh_6c.msh",
+  "msh_bytes": 250949058,
+  "gmsh_version": "2.2",
+  "binary": false,
+  "n_nodes": 885214,
+  "n_tets": 5335615,
+  "unit_detected": "mm",
+  "scale_to_mm": 1.0,
+  "bbox_min_mm": [
+    -77.6,
+    -87.64,
+    -71.76
+  ],
+  "bbox_max_mm": [
+    131.13,
+    94.78,
+    143.08
+  ],
+  "span_mm": [
+    208.73,
+    182.42,
+    214.85
+  ],
+  "head_center_mm": [
+    24.25,
+    -0.46,
+    35.69
+  ],
+  "physical_names": {},
+  "tags": [
+    {
+      "tag": 0,
+      "phys_name": "UNNAMED",
+      "n_tets": 1790022,
+      "volume_cm3": 1348.88,
+      "bbox_min_mm": [
+        -77.09,
+        -86.9,
+        -71.4
+      ],
+      "bbox_max_mm": [
+        130.69,
+        94.47,
+        142.8
+      ],
+      "r_mean_mm": 87.39,
+      "r_top_mean_mm": 93.94,
+      "r_p95_mm": 107.17,
+      "voxel_vol_cm3": 6436.28
+    },
+    {
+      "tag": 1,
+      "phys_name": "UNNAMED",
+      "n_tets": 1136978,
+      "volume_cm3": 806.45,
+      "bbox_min_mm": [
+        -69.85,
+        -73.48,
+        -68.9
+      ],
+      "bbox_max_mm": [
+        119.93,
+        75.74,
+        135.93
+      ],
+      "r_mean_mm": 76.85,
+      "r_top_mean_mm": 87.45,
+      "r_p95_mm": 95.94,
+      "voxel_vol_cm3": 808.36
+    },
+    {
+      "tag": 2,
+      "phys_name": "UNNAMED",
+      "n_tets": 104157,
+      "volume_cm3": 56.26,
+      "bbox_min_mm": [
+        -65.07,
+        -67.37,
+        -19.38
+      ],
+      "bbox_max_mm": [
+        115.71,
+        64.16,
+        132.1
+      ],
+      "r_mean_mm": 83.24,
+      "r_top_mean_mm": 91.08,
+      "r_p95_mm": 96.32,
+      "voxel_vol_cm3": 57.85
+    },
+    {
+      "tag": 3,
+      "phys_name": "UNNAMED",
+      "n_tets": 486319,
+      "volume_cm3": 309.29,
+      "bbox_min_mm": [
+        -61.3,
+        -68.85,
+        -13.12
+      ],
+      "bbox_max_mm": [
+        111.49,
+        68.13,
+        126.86
+      ],
+      "r_mean_mm": 66.06,
+      "r_top_mean_mm": 70.82,
+      "r_p95_mm": 87.08,
+      "voxel_vol_cm3": 311.46
+    },
+    {
+      "tag": 4,
+      "phys_name": "UNNAMED",
+      "n_tets": 989899,
+      "volume_cm3": 647.17,
+      "bbox_min_mm": [
+        -62.11,
+        -68.83,
+        -8.15
+      ],
+      "bbox_max_mm": [
+        108.05,
+        69.22,
+        122.2
+      ],
+      "r_mean_mm": 59.66,
+      "r_top_mean_mm": 61.89,
+      "r_p95_mm": 82.1,
+      "voxel_vol_cm3": 645.36
+    },
+    {
+      "tag": 5,
+      "phys_name": "UNNAMED",
+      "n_tets": 828240,
+      "volume_cm3": 591.32,
+      "bbox_min_mm": [
+        -61.06,
+        -65.8,
+        -17.28
+      ],
+      "bbox_max_mm": [
+        104.83,
+        66.06,
+        120.67
+      ],
+      "r_mean_mm": 56.06,
+      "r_top_mean_mm": 58.59,
+      "r_p95_mm": 78.42,
+      "voxel_vol_cm3": 591.74
+    }
+  ],
+  "total_mesh_vol_cm3": 3759.36,
+  "vox_spacing_mm": 2.0,
+  "voxel_volume_check": [
+    {
+      "mesh_tag": 0,
+      "vox_label": 1,
+      "name": "Scalp (t0)",
+      "mesh_cm3": 1348.88,
+      "vox_cm3": 1408.33,
+      "ratio": 1.0441
+    },
+    {
+      "mesh_tag": 1,
+      "vox_label": 2,
+      "name": "Skull compacta (t1)",
+      "mesh_cm3": 806.45,
+      "vox_cm3": 803.98,
+      "ratio": 0.9969
+    },
+    {
+      "mesh_tag": 2,
+      "vox_label": 3,
+      "name": "Skull spongiosa (t2)",
+      "mesh_cm3": 56.26,
+      "vox_cm3": 57.99,
+      "ratio": 1.0308
+    },
+    {
+      "mesh_tag": 3,
+      "vox_label": 4,
+      "name": "CSF (t3)",
+      "mesh_cm3": 309.29,
+      "vox_cm3": 311.59,
+      "ratio": 1.0074
+    },
+    {
+      "mesh_tag": 4,
+      "vox_label": 5,
+      "name": "Gray matter (t4)",
+      "mesh_cm3": 647.17,
+      "vox_cm3": 643.84,
+      "ratio": 0.9949
+    },
+    {
+      "mesh_tag": 5,
+      "vox_label": 6,
+      "name": "White matter (t5)",
+      "mesh_cm3": 591.32,
+      "vox_cm3": 592.24,
+      "ratio": 1.0016
+    }
+  ],
+  "brain_center_mm": [
+    17.08,
+    -0.67,
+    54.62
+  ],
+  "label_convention": "vox_label = mesh_tag + 1 (0=Air)"
+}

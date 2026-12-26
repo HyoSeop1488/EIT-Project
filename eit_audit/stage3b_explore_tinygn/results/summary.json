@@ -1,0 +1,46 @@
+{
+  "wall_time_s": 66.48497170499832,
+  "seed": 42,
+  "labels": {
+    "conductivities": "PARAMETRIC_4LAYER_SINGLE_RANGE_LITERATURE_APPROX",
+    "dual_freq_slots": "UNVERIFIED_NEEDS_LITERATURE",
+    "bytes_and_quant": "ESTIMATED_INT8_BYTES + SIMULATED_INT8_EVAL",
+    "latency": "DESKTOP_CPU_TIMING_ONLY",
+    "contact_impedance_2d": "2D unit-depth slice (h_z = 1 m)"
+  },
+  "counts": {
+    "step1_lam_rows": 36,
+    "step1_noser_rows": 20,
+    "step2_cnn_rows": 12,
+    "step2_pareto_rows": 240,
+    "step3_scalp_atten_rows": 48,
+    "step3_scalp_loc_rows": 16,
+    "step3_joint_rows": 18
+  },
+  "gcv_lcurve": [
+    {
+      "protocol": "skip5_d6",
+      "snr_db": 50.0,
+      "gcv_lam_rel_med": 12.589254117941675,
+      "lcurve_lam_rel_med": 25.11886431509582
+    },
+    {
+      "protocol": "skip5_d6",
+      "snr_db": 60.0,
+      "gcv_lam_rel_med": 2.511886431509581,
+      "lcurve_lam_rel_med": 10.0
+    },
+    {
+      "protocol": "hybrid_full",
+      "snr_db": 50.0,
+      "gcv_lam_rel_med": 25.11886431509582,
+      "lcurve_lam_rel_med": 39.810717055349734
+    },
+    {
+      "protocol": "hybrid_full",
+      "snr_db": 60.0,
+      "gcv_lam_rel_med": 3.1622776601683795,
+      "lcurve_lam_rel_med": 19.952623149688808
+    }
+  ]
+}

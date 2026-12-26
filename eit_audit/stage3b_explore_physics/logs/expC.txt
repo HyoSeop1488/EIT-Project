@@ -1,0 +1,48 @@
+=== Experiment C: Real-Hardware Frontend Perturbations (Nolte 14833292 Profile) ===
+Handedness reversal (flip+180 deg) exact protocol parity max_err=1.83e-15
+
+--- Summary: Per-Channel Gain Imbalance ---
+          mode                    condition       norm_type  norm_shift_med_pct  f0_auroc  f0_fpr  mlp_auroc  mlp_fpr
+     extremity                baseline_40dB       global_l2            0.996614  0.907750   0.090   0.797425    0.035
+     extremity    gain_pm12pct_uncalibrated       global_l2            7.802776  0.736125   1.000   0.664475    1.000
+     extremity      gain_pm12pct_calibrated       global_l2            0.998355  0.906000   0.085   0.796500    0.030
+     extremity      gain_pm12pct_calibrated channelwise_abs           34.392727  0.839350   0.110        NaN      NaN
+     extremity gain_0.55_2.84x_uncalibrated       global_l2           81.126296  0.411825   1.000   0.504875    1.000
+     extremity   gain_0.55_2.84x_calibrated       global_l2            0.948129  0.895850   0.030   0.774625    0.030
+     extremity   gain_0.55_2.84x_calibrated channelwise_abs           34.392727  0.839350   0.110        NaN      NaN
+cranial_2layer                baseline_40dB       global_l2            1.000699  0.715700   0.095   0.704825    0.055
+cranial_2layer    gain_pm12pct_uncalibrated       global_l2            7.410061  0.503625   1.000   0.638125    1.000
+cranial_2layer      gain_pm12pct_calibrated       global_l2            1.007494  0.718075   0.125   0.703925    0.045
+cranial_2layer      gain_pm12pct_calibrated channelwise_abs          162.584063  0.638800   0.000        NaN      NaN
+cranial_2layer gain_0.55_2.84x_uncalibrated       global_l2           72.807703  0.411300   1.000   0.582725    0.000
+cranial_2layer   gain_0.55_2.84x_calibrated       global_l2            0.978376  0.704525   0.095   0.675725    0.025
+cranial_2layer   gain_0.55_2.84x_calibrated channelwise_abs          162.584063  0.638800   0.000        NaN      NaN
+
+--- Summary: +3.0% Session Jump ---
+          mode                            condition  norm_shift_med_pct  f0_auroc  f0_fpr  mlp_auroc  mlp_fpr
+     extremity            session_jump_plus3pct_raw            3.164364  0.682525   1.000   0.617025    0.300
+     extremity session_jump_plus3pct_alpha_rescaled            1.024592  0.905300   0.175   0.786700    0.030
+     extremity                        baseline_40dB            0.996614  0.907750   0.090   0.797425    0.035
+cranial_2layer            session_jump_plus3pct_raw            3.170921  0.508600   1.000   0.616325    0.080
+cranial_2layer session_jump_plus3pct_alpha_rescaled            1.029113  0.712100   0.235   0.700725    0.050
+cranial_2layer                        baseline_40dB            1.000699  0.715700   0.095   0.704825    0.055
+
+--- Summary: +155.7 deg Complex Phase Rotation (PARAMETRIC_PLACEHOLDER) ---
+         case                            tag  applied_phase_deg  estimated_phase_deg  true_fd_shift_pct  raw_rotated_fd_shift_pct  phase_aligned_fd_shift_pct  complex_alpha_aligned_pct
+    normal_bg PARAMETRIC_PLACEHOLDER_COMPLEX              155.7           149.388394          11.943758                187.823757                    5.274629               3.426056e-13
+anomaly_tumor PARAMETRIC_PLACEHOLDER_COMPLEX              155.7           149.388327          11.946964                187.823371                    5.281720               2.625763e-01
+
+--- Summary: Electrode Handedness Reversal (S8 Accuracy @ 40 dB) ---
+                     model                    test_case  s8_acc                             note
+   canonical_int8_MLP64_32                  orig_wiring  0.6800       zero-shot canonical bundle
+   canonical_int8_MLP64_32 flip0_handedness_vs_orig_lbl  0.0475             reflected e->(-e)%16
+   canonical_int8_MLP64_32          flip180_vs_orig_lbl  0.0350 wrong sector map if uncalibrated
+   canonical_int8_MLP64_32   flip180_vs_true_mirror_lbl  0.7375             true mirrored sector
+   canonical_int8_MLP64_32       flip180_inv_calibrated  0.6800         software permutation fix
+     quick_MLP64_32_no_aug                  orig_wiring  0.5425            n8 n=600 -> n10 n=400
+     quick_MLP64_32_no_aug   flip180_vs_true_mirror_lbl  0.5700          unseen mirrored physics
+     quick_MLP64_32_no_aug          flip180_vs_orig_lbl  0.0875                wrong label check
+quick_MLP64_32_flip180_aug                  orig_wiring  0.6475            orig + mirrored train
+quick_MLP64_32_flip180_aug   flip180_vs_true_mirror_lbl  0.6475        recovers mirrored physics
+
+Experiment C done in 59.0s

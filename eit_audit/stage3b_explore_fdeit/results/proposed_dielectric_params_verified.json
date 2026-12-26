@@ -1,0 +1,780 @@
+{
+  "schema_version": "1.1-proposal",
+  "status": "PROPOSAL_ONLY_CONFIGS_UNTOUCHED",
+  "purpose": "Primary-literature-verified 10 kHz / 100 kHz Cole-Cole dielectric properties (Gabriel 1996c PMB 41 Table 1 & C. Gabriel 1996 DTIC Appendix C via IFAC mirror), plus explicitly flagged pathology brackets (Yang et al. 2016/2017 & project PDF single-range anchors). Leave configs/dielectric_params.json untouched until user approval.",
+  "f1_hz": 10000,
+  "f2_hz": 100000,
+  "physical_constants": {
+    "eps0_F_m": 8.8541878128e-12,
+    "admittivity_convention": "gamma(w) = sigma(w) + j * w * eps0 * eps_r(w) = j * w * eps0 * eps*(w)"
+  },
+  "contact_impedance_reference_human_head": {
+    "source_citation": "Yang L, Dai M, Xu C, Zhang G, Li W, Fu F, Shi X, Dong X (2017), PLoS ONE 12(1): e0170563",
+    "doi": "10.1371/journal.pone.0170563",
+    "electrode_area_cm2_nominal": 1.0,
+    "z_10kHz_ohm_est": "420 - 430j (median ~500 ohm referenced in text)",
+    "z_100kHz_ohm_est": "96 - 26j (~100 ohm >100 kHz referenced in text)",
+    "areal_z_10kHz_ohm_m2_est": [
+      0.042,
+      -0.043
+    ],
+    "areal_z_100kHz_ohm_m2_est": [
+      0.0096,
+      -0.0026
+    ],
+    "note": "Exact tuple order in PLoS ONE text lists 6 representative points spanning 10 Hz - 1 MHz (1 decade per point). 1 cm^2 = 1e-4 m^2 conversion yields 2D areal z_l [Ohm*m^2].",
+    "verification_status": "VERIFIED_PRIMARY_LITERATURE_DECADES_INFERRED_FROM_TEXT"
+  },
+  "cole_cole_raw_params": {
+    "blood": {
+      "ef": 4.0,
+      "sigma_i": 0.7,
+      "de": [
+        56.0,
+        5200.0,
+        0.0,
+        0.0
+      ],
+      "tau_s": [
+        8.377e-12,
+        1.3263e-07,
+        0.00015916,
+        0.015915
+      ],
+      "alpha": [
+        0.1,
+        0.1,
+        0.2,
+        0.0
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 582]",
+      "note": "PMB Table 1 rounds tau1=8.38 ps; de3=de4=0 so tau3/tau4 unused."
+    },
+    "bone_cancellous": {
+      "ef": 2.5,
+      "sigma_i": 0.07,
+      "de": [
+        18.0,
+        300.0,
+        20000.0,
+        20000000.0
+      ],
+      "tau_s": [
+        1.3263e-11,
+        7.9577e-08,
+        0.00015916,
+        0.015915
+      ],
+      "alpha": [
+        0.22,
+        0.25,
+        0.2,
+        0.0
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 585]",
+      "note": "Diploe/spongy skull bone proxy; PMB Table 1 rounds tau1=13.26, tau2=79.58, tau3=159.15."
+    },
+    "bone_cortical": {
+      "ef": 2.5,
+      "sigma_i": 0.02,
+      "de": [
+        10.0,
+        180.0,
+        5000.0,
+        100000.0
+      ],
+      "tau_s": [
+        1.3263e-11,
+        7.9577e-08,
+        0.00015916,
+        0.015915
+      ],
+      "alpha": [
+        0.2,
+        0.2,
+        0.2,
+        0.0
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 586]",
+      "note": "Matches compact skull table entry; PMB Table 1 sigma=0.0200 S/m vs project PDF nominal 0.010 S/m (within [0.0043, 0.018] low-freq range!)."
+    },
+    "brain_grey_matter": {
+      "ef": 4.0,
+      "sigma_i": 0.02,
+      "de": [
+        45.0,
+        400.0,
+        200000.0,
+        45000000.0
+      ],
+      "tau_s": [
+        7.958e-12,
+        1.5915e-08,
+        0.0001061,
+        0.005305
+      ],
+      "alpha": [
+        0.1,
+        0.15,
+        0.22,
+        0.0
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 588]",
+      "note": "PMB Table 1 rounds tau1=7.96 ps, tau2=15.92 ns."
+    },
+    "brain_white_matter": {
+      "ef": 4.0,
+      "sigma_i": 0.02,
+      "de": [
+        32.0,
+        100.0,
+        40000.0,
+        35000000.0
+      ],
+      "tau_s": [
+        7.958e-12,
+        7.958e-09,
+        5.3052e-05,
+        0.007958
+      ],
+      "alpha": [
+        0.1,
+        0.1,
+        0.3,
+        0.02
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 589]",
+      "note": "PMB Table 1 rounds tau1=7.96 ps, tau2=7.96 ns, tau3=53.05 us."
+    },
+    "csf": {
+      "ef": 4.0,
+      "sigma_i": 2.0,
+      "de": [
+        65.0,
+        40.0,
+        0.0,
+        0.0
+      ],
+      "tau_s": [
+        7.958e-12,
+        1.592e-09,
+        0.00015916,
+        0.015915
+      ],
+      "alpha": [
+        0.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "C. Gabriel (1996) DTIC Appendix C via IFAC mirror [row 593]",
+      "note": "NOT in PMB 41 Table 1 (17 tissues). IFAC Table 1 also lists Duck (1990) 1.81 S/m vs Gabriel 2.00 S/m."
+    },
+    "fat_infiltrated": {
+      "ef": 2.5,
+      "sigma_i": 0.035,
+      "de": [
+        9.0,
+        35.0,
+        33000.0,
+        10000000.0
+      ],
+      "tau_s": [
+        7.96e-12,
+        1.592e-08,
+        0.00015915,
+        0.015915
+      ],
+      "alpha": [
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291",
+      "note": "Infiltrated fat (average); distinct from non-infiltrated fat in PMB Table 1."
+    },
+    "fat_not_infiltrated": {
+      "ef": 2.5,
+      "sigma_i": 0.01,
+      "de": [
+        3.0,
+        15.0,
+        33000.0,
+        10000000.0
+      ],
+      "tau_s": [
+        7.958e-12,
+        1.5915e-08,
+        0.00015916,
+        0.007958
+      ],
+      "alpha": [
+        0.2,
+        0.1,
+        0.05,
+        0.01
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 600]",
+      "note": "Non-infiltrated adipose tissue (IFAC default 'Fat')."
+    },
+    "muscle": {
+      "ef": 4.0,
+      "sigma_i": 0.2,
+      "de": [
+        50.0,
+        7000.0,
+        1200000.0,
+        25000000.0
+      ],
+      "tau_s": [
+        7.234e-12,
+        3.5368e-07,
+        0.00031831,
+        0.002274
+      ],
+      "alpha": [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 612]",
+      "note": "PMB Table 1 rounds tau1=7.23 ps. Widely used as 1-layer scalp conductivity proxy (~0.34-0.36 S/m at 10-100 kHz)."
+    },
+    "skin_dry": {
+      "ef": 4.0,
+      "sigma_i": 0.0002,
+      "de": [
+        32.0,
+        1100.0,
+        0.0,
+        0.0
+      ],
+      "tau_s": [
+        7.234e-12,
+        3.2481e-08,
+        0.00015916,
+        0.015915
+      ],
+      "alpha": [
+        0.0,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 620]",
+      "note": "Dry epidermis/stratum corneum dominates; ultra-low sigma."
+    },
+    "skin_wet": {
+      "ef": 4.0,
+      "sigma_i": 0.0004,
+      "de": [
+        39.0,
+        280.0,
+        30000.0,
+        30000.0
+      ],
+      "tau_s": [
+        7.958e-12,
+        7.9577e-08,
+        1.592e-06,
+        0.001592
+      ],
+      "alpha": [
+        0.1,
+        0.0,
+        0.16,
+        0.2
+      ],
+      "source": "Gabriel et al. (1996c) PMB 41 Table 1 p. 2291 & IFAC Appendix C [row 621]",
+      "note": "PMB Table 1 rounds tau3=1.59 us; IFAC lists 1.592 us (=1/(2*pi*100kHz))."
+    }
+  },
+  "tissues": {
+    "scalp": {
+      "sigma_f1": 0.340831,
+      "eps_r_f1": 25908.71,
+      "sigma_f2": 0.361849,
+      "eps_r_f2": 8089.15,
+      "proxy_note": "Composite scalp = skin + subcutaneous fat + muscle/galea. Gabriel 1996c 'muscle' gives 0.3408 -> 0.3618 S/m (closest to standard 0.33 S/m head-model scalp proxy). Sensitivity bounds also available via skin_wet (0.0029 -> 0.0658 S/m) and fat_infiltrated (0.0430 -> 0.0434 S/m).",
+      "alternative_layers": {
+        "skin_wet": {
+          "10kHz": {
+            "sigma": 0.0029317332712996864,
+            "eps_r": 29009.851340394198,
+            "omega_eps": 0.016138906351212044,
+            "phase_deg": 79.70413467911278
+          },
+          "50kHz": {
+            "sigma": 0.029369493859547232,
+            "eps_r": 21875.978907487326,
+            "omega_eps": 0.06085077286098054,
+            "phase_deg": 64.2358203599424
+          },
+          "100kHz": {
+            "sigma": 0.06583738989062794,
+            "eps_r": 15356.726566432013,
+            "omega_eps": 0.08543331332819182,
+            "phase_deg": 52.38111047835576
+          }
+        },
+        "skin_dry": {
+          "10kHz": {
+            "sigma": 0.00020408195047052376,
+            "eps_r": 1133.5616082874096,
+            "omega_eps": 0.0006306286931572818,
+            "phase_deg": 72.06755514043999
+          },
+          "50kHz": {
+            "sigma": 0.00027308784078041126,
+            "eps_r": 1126.7574024506798,
+            "omega_eps": 0.003134216715782618,
+            "phase_deg": 85.0203302449234
+          },
+          "100kHz": {
+            "sigma": 0.0004512887187913272,
+            "eps_r": 1119.2126372940043,
+            "omega_eps": 0.006226460014715655,
+            "phase_deg": 85.85449781255855
+          }
+        },
+        "fat_infiltrated": {
+          "10kHz": {
+            "sigma": 0.04295380772167252,
+            "eps_r": 911.5691271575668,
+            "omega_eps": 0.0005071287199382168,
+            "phase_deg": 0.6764239753731616
+          },
+          "50kHz": {
+            "sigma": 0.043273973211392855,
+            "eps_r": 163.26452962331632,
+            "omega_eps": 0.00045414071984513344,
+            "phase_deg": 0.6012711435927605
+          },
+          "100kHz": {
+            "sigma": 0.04340169545064497,
+            "eps_r": 101.494510908955,
+            "omega_eps": 0.0005646393659525163,
+            "phase_deg": 0.7453540075642737
+          }
+        }
+      },
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291) \u2014 Muscle proxy",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 612",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "muscle",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE_PROXY_COMPOSITE_TISSUE"
+    },
+    "compact_skull": {
+      "sigma_f1": 0.02043,
+      "eps_r_f1": 521.63,
+      "sigma_f2": 0.020791,
+      "eps_r_f2": 227.64,
+      "sensitivity_cancellous": {
+        "sigma_f1": 0.082623,
+        "eps_r_f1": 1657.73,
+        "sigma_f2": 0.083892,
+        "eps_r_f2": 471.7
+      },
+      "note": "Gabriel cortical bone (0.0204 -> 0.0208 S/m) slightly exceeds project PDF compact skull nominal 0.010 S/m (range [0.0043, 0.018] S/m). Both cortical and cancellous (0.083 -> 0.084 S/m) are nearly non-dispersive between 10 and 100 kHz.",
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291) \u2014 Bone (cortical)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 586",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "bone_cortical",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "csf": {
+      "sigma_f1": 2.0,
+      "eps_r_f1": 109.0,
+      "sigma_f2": 2.0,
+      "eps_r_f2": 109.0,
+      "note": "Purely ionic electrolyte, flat 2.000 S/m and eps_r=109.0 across 10-100 kHz in C. Gabriel (1996) Appendix C (project PDF cites [1.79, 1.81] S/m from Duck 1990 / Baumann 1997; Yang 2017 Table 1 uses 1.8 S/m). Both 1.79 and 2.00 S/m are frequency-flat.",
+      "source_citation": "Gabriel C (1996), DTIC Report ADA309764 Appendix C (via IFAC-CNR mirror)",
+      "page_or_table": "IFAC Appendix C row 593 (Table 1 p. 431 also cites Duck 1990: 1.81 S/m)",
+      "doi_or_db": "https://niremf.ifac.cnr.it/docs/DIELECTRIC/AppendixC.html",
+      "cole_cole_key": "csf",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "white_matter": {
+      "sigma_f1": 0.069483,
+      "eps_r_f1": 12467.95,
+      "sigma_f2": 0.081846,
+      "eps_r_f2": 2107.63,
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 589",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "brain_white_matter",
+      "note": "Lower than project PDF single-range nominal 0.107 S/m ([0.07, 0.15] S/m) and Yang 2017 Table 1 rabbit WM 0.1183 S/m @ 50 kHz; Gabriel WM captures strong beta-dispersion (eps_r 6956 -> 2108, +18.3% sigma).",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "gray_matter": {
+      "sigma_f1": 0.11487,
+      "eps_r_f1": 22241.13,
+      "sigma_f2": 0.133668,
+      "eps_r_f2": 3221.84,
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 588",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "brain_grey_matter",
+      "note": "Gabriel GM shows strong dispersion: sigma 0.1149 -> 0.1336 S/m (+16.3%), eps_r 22240 -> 3222 (-85.5%). Yang 2017 Table 1 reports rabbit GM 0.17281 S/m @ 50 kHz.",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "vasogenic_edema": {
+      "sigma_f1": 0.118,
+      "eps_r_f1": 12467.95,
+      "sigma_f2": 0.123,
+      "eps_r_f2": 2107.63,
+      "bracket_low_high_f1": [
+        0.118,
+        0.16
+      ],
+      "bracket_low_high_f2": [
+        0.12,
+        0.18
+      ],
+      "eps_r_bracket_note": "Set equal to Gabriel WM eps_r (computed programmatically from Table 1) \u2014 ionic extracellular fluid adds mainly real sigma with modest dispersion (~+4.2% sigma 10->100 kHz). Also test Yang 2016/2017 ischemic/cytotoxic edema direction separately.",
+      "source_citation": "Project PDF single-range 0.118 S/m (vasogenic edema); dual-freq dispersion & eps_r NOT directly tabulated in fetched primary PDFs.",
+      "page_or_table": "configs/dielectric_params.json (Stage 2A); Yang et al. (2016) Sensors 16:1942 notes ischemic tissue ~+20% vs WM in Fig 5a (ex vivo rabbit).",
+      "doi_or_db": "NEEDS_MANUAL_CITATION_CHECK",
+      "verification_status": "PARAMETRIC_PATHOLOGY_BRACKET"
+    },
+    "glioblastoma": {
+      "sigma_f1": 0.3,
+      "eps_r_f1": 33361.69,
+      "sigma_f2": 0.375,
+      "eps_r_f2": 4832.77,
+      "bracket_low_sigma_f1_f2": [
+        0.25,
+        0.3
+      ],
+      "bracket_high_sigma_f1_f2": [
+        0.4,
+        0.5
+      ],
+      "bracket_low_eps_f1_f2": [
+        22241.13,
+        3221.84
+      ],
+      "bracket_high_eps_f1_f2": [
+        44482.25,
+        8054.61
+      ],
+      "note": "Exact human glioblastoma 4-pole Cole-Cole fit NOT in fetched open PDFs; project PDF lists single-range [0.250, 0.500] S/m. Bracket models elevated cellularity/necrosis with +25% beta-dispersion sigma jump (0.300 -> 0.375 S/m) and elevated eps_r (~1.5x GM). Also include a flat-dispersion tumor sensitivity check (0.375 -> 0.375 S/m) so conclusions do NOT depend on assumed dispersion!",
+      "source_citation": "Project PDF single-range [0.250, 0.500] S/m; dual-freq dispersion & eps_r require manual primary-paper verification (e.g., Proescholdt et al. / Latikka et al. 2001).",
+      "page_or_table": "configs/dielectric_params.json (Stage 2A)",
+      "doi_or_db": "NEEDS_MANUAL_CITATION_CHECK",
+      "verification_status": "PARAMETRIC_PATHOLOGY_BRACKET"
+    },
+    "hemorrhage": {
+      "fresh_blood_gabriel": {
+        "sigma_f1": 0.700038,
+        "eps_r_f1": 5248.17,
+        "sigma_f2": 0.702922,
+        "eps_r_f2": 5120.01,
+        "source": "Gabriel (1996c) Table 1 Blood \u2014 hyperacute liquid blood (nearly flat +0.4% sigma, flat eps_r ~5260 -> 5120)"
+      },
+      "clotted_blood_yang2016": {
+        "sigma_f1": 0.07942,
+        "eps_r_f1": 5000.0,
+        "sigma_f2": 0.07942,
+        "eps_r_f2": 5000.0,
+        "source": "Yang et al. (2017) Sensors 17:791 Table 1 (p. 13, citing Yang 2016 Sensors 16:1942): clotted blood 0.07942 S/m @ 50 kHz; Fig 4a shows flat conductivity below 100 kHz. eps_r is PARAMETRIC_PLACEHOLDER (~blood magnitude)."
+      },
+      "sigma_f1": 0.700038,
+      "eps_r_f1": 5248.17,
+      "sigma_f2": 0.702922,
+      "eps_r_f2": 5120.01,
+      "source_citation": "Fresh liquid blood: Gabriel et al. (1996c) PMB 41 Table 1 p. 2291. Clotted blood: Yang et al. (2017) Sensors 17(4):791 Table 1 p. 13 (citing Yang et al. 2016 Sensors 16:1942).",
+      "page_or_table": "Gabriel Table 1 p. 2291; Yang 2017 Table 1 p. 13 & Yang 2016 Fig 4a p. 8",
+      "doi_or_db": "10.1088/0031-9155/41/11/003; 10.3390/s17040791",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE_FRESH_AND_CLOTTED_BRACKET"
+    },
+    "muscle": {
+      "sigma_f1": 0.340831,
+      "eps_r_f1": 25908.71,
+      "sigma_f2": 0.361849,
+      "eps_r_f2": 8089.15,
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 612",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "muscle",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "fat": {
+      "sigma_f1": 0.042954,
+      "eps_r_f1": 911.57,
+      "sigma_f2": 0.043402,
+      "eps_r_f2": 101.49,
+      "alternative_not_infiltrated": {
+        "10kHz": {
+          "sigma": 0.023830530319976954,
+          "eps_r": 1085.2662141105375,
+          "omega_eps": 0.000603760756652895,
+          "phase_deg": 1.451312409993431
+        },
+        "50kHz": {
+          "sigma": 0.024246107544376703,
+          "eps_r": 172.41413613671955,
+          "omega_eps": 0.0004795914953312942,
+          "phase_deg": 1.1331709909650762
+        },
+        "100kHz": {
+          "sigma": 0.024414161415420053,
+          "eps_r": 92.88344832371902,
+          "omega_eps": 0.0005167338696378768,
+          "phase_deg": 1.2125032503070898
+        }
+      },
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291) \u2014 Fat (infiltrated)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 600 (not infiltrated)",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "fat_infiltrated",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "cortical_bone": {
+      "sigma_f1": 0.02043,
+      "eps_r_f1": 521.63,
+      "sigma_f2": 0.020791,
+      "eps_r_f2": 227.64,
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 586",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "bone_cortical",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    },
+    "blood": {
+      "sigma_f1": 0.700038,
+      "eps_r_f1": 5248.17,
+      "sigma_f2": 0.702922,
+      "eps_r_f2": 5120.01,
+      "source_citation": "Gabriel S, Lau RW, Gabriel C (1996c), Phys. Med. Biol. 41, 2271-2293, Table 1 (p. 2291)",
+      "page_or_table": "PMB 41, p. 2291, Table 1; IFAC Appendix C row 582",
+      "doi_or_db": "10.1088/0031-9155/41/11/003",
+      "cole_cole_key": "blood",
+      "verification_status": "VERIFIED_PRIMARY_LITERATURE"
+    }
+  },
+  "evaluated_10_50_100kHz_table": {
+    "blood": {
+      "10kHz": {
+        "sigma": 0.7000382639765778,
+        "eps_r": 5248.169678616742,
+        "omega_eps": 0.0029196881419563756,
+        "phase_deg": 0.23896527755274616
+      },
+      "50kHz": {
+        "sigma": 0.7008009916691674,
+        "eps_r": 5197.699416144093,
+        "omega_eps": 0.014458051358935221,
+        "phase_deg": 1.1818873470881361
+      },
+      "100kHz": {
+        "sigma": 0.7029217385828456,
+        "eps_r": 5120.007905789771,
+        "omega_eps": 0.028483885401352615,
+        "phase_deg": 2.3204774191410733
+      }
+    },
+    "bone_cancellous": {
+      "10kHz": {
+        "sigma": 0.08262299644113945,
+        "eps_r": 1657.731848799587,
+        "omega_eps": 0.0009222377167422807,
+        "phase_deg": 0.6395088153990807
+      },
+      "50kHz": {
+        "sigma": 0.08342175463151486,
+        "eps_r": 613.1726987139933,
+        "omega_eps": 0.0017056165930581125,
+        "phase_deg": 1.1712894187145102
+      },
+      "100kHz": {
+        "sigma": 0.08389188094873141,
+        "eps_r": 471.70193231868586,
+        "omega_eps": 0.0026241959057462672,
+        "phase_deg": 1.7916672877849429
+      }
+    },
+    "bone_cortical": {
+      "10kHz": {
+        "sigma": 0.02043032183345702,
+        "eps_r": 521.6332652678849,
+        "omega_eps": 0.0002901976407618829,
+        "phase_deg": 0.8137895270297489
+      },
+      "50kHz": {
+        "sigma": 0.020641896813463515,
+        "eps_r": 264.18411230214895,
+        "omega_eps": 0.0007348611680035811,
+        "phase_deg": 2.038895442597856
+      },
+      "100kHz": {
+        "sigma": 0.02079100914658735,
+        "eps_r": 227.64068762886978,
+        "omega_eps": 0.0012664221185622665,
+        "phase_deg": 3.485694286794773
+      }
+    },
+    "brain_grey_matter": {
+      "10kHz": {
+        "sigma": 0.11486986852351047,
+        "eps_r": 22241.125201388993,
+        "omega_eps": 0.012373294594274246,
+        "phase_deg": 6.147953675999945
+      },
+      "50kHz": {
+        "sigma": 0.1275219263515445,
+        "eps_r": 5461.503014837357,
+        "omega_eps": 0.015191854080718742,
+        "phase_deg": 6.79370263143835
+      },
+      "100kHz": {
+        "sigma": 0.13366771963027382,
+        "eps_r": 3221.844175357464,
+        "omega_eps": 0.017923925501779403,
+        "phase_deg": 7.637412935024429
+      }
+    },
+    "brain_white_matter": {
+      "10kHz": {
+        "sigma": 0.06948254368602126,
+        "eps_r": 12467.946372804241,
+        "omega_eps": 0.006936230611510857,
+        "phase_deg": 5.700776264330139
+      },
+      "50kHz": {
+        "sigma": 0.07758482582436456,
+        "eps_r": 3548.191710796871,
+        "omega_eps": 0.00986973925939453,
+        "phase_deg": 7.249784002061008
+      },
+      "100kHz": {
+        "sigma": 0.08184648546958923,
+        "eps_r": 2107.628140413447,
+        "omega_eps": 0.011725262836472568,
+        "phase_deg": 8.15267708858916
+      }
+    },
+    "csf": {
+      "10kHz": {
+        "sigma": 2.0000000023021287,
+        "eps_r": 108.99997790591246,
+        "omega_eps": 6.063941573041508e-05,
+        "phase_deg": 0.0017371912942140558
+      },
+      "50kHz": {
+        "sigma": 2.000000057270008,
+        "eps_r": 108.99989764618914,
+        "omega_eps": 0.0003031968553996113,
+        "phase_deg": 0.008685949772755407
+      },
+      "100kHz": {
+        "sigma": 2.000000228645429,
+        "eps_r": 108.99978764140681,
+        "omega_eps": 0.0006063930988150869,
+        "phase_deg": 0.017371880125659978
+      }
+    },
+    "fat_infiltrated": {
+      "10kHz": {
+        "sigma": 0.04295380772167252,
+        "eps_r": 911.5691271575668,
+        "omega_eps": 0.0005071287199382168,
+        "phase_deg": 0.6764239753731616
+      },
+      "50kHz": {
+        "sigma": 0.043273973211392855,
+        "eps_r": 163.26452962331632,
+        "omega_eps": 0.00045414071984513344,
+        "phase_deg": 0.6012711435927605
+      },
+      "100kHz": {
+        "sigma": 0.04340169545064497,
+        "eps_r": 101.494510908955,
+        "omega_eps": 0.0005646393659525163,
+        "phase_deg": 0.7453540075642737
+      }
+    },
+    "fat_not_infiltrated": {
+      "10kHz": {
+        "sigma": 0.023830530319976954,
+        "eps_r": 1085.2662141105375,
+        "omega_eps": 0.000603760756652895,
+        "phase_deg": 1.451312409993431
+      },
+      "50kHz": {
+        "sigma": 0.024246107544376703,
+        "eps_r": 172.41413613671955,
+        "omega_eps": 0.0004795914953312942,
+        "phase_deg": 1.1331709909650762
+      },
+      "100kHz": {
+        "sigma": 0.024414161415420053,
+        "eps_r": 92.88344832371902,
+        "omega_eps": 0.0005167338696378768,
+        "phase_deg": 1.2125032503070898
+      }
+    },
+    "muscle": {
+      "10kHz": {
+        "sigma": 0.3408314964302292,
+        "eps_r": 25908.70793621064,
+        "omega_eps": 0.014413662660903727,
+        "phase_deg": 2.4215785714122084
+      },
+      "50kHz": {
+        "sigma": 0.3518276131511328,
+        "eps_r": 10093.724216423676,
+        "omega_eps": 0.028076957022698287,
+        "phase_deg": 4.562714982295157
+      },
+      "100kHz": {
+        "sigma": 0.36184851278255664,
+        "eps_r": 8089.14872100993,
+        "omega_eps": 0.04500195886478884,
+        "phase_deg": 7.089294719960181
+      }
+    },
+    "skin_dry": {
+      "10kHz": {
+        "sigma": 0.00020408195047052376,
+        "eps_r": 1133.5616082874096,
+        "omega_eps": 0.0006306286931572818,
+        "phase_deg": 72.06755514043999
+      },
+      "50kHz": {
+        "sigma": 0.00027308784078041126,
+        "eps_r": 1126.7574024506798,
+        "omega_eps": 0.003134216715782618,
+        "phase_deg": 85.0203302449234
+      },
+      "100kHz": {
+        "sigma": 0.0004512887187913272,
+        "eps_r": 1119.2126372940043,
+        "omega_eps": 0.006226460014715655,
+        "phase_deg": 85.85449781255855
+      }
+    },
+    "skin_wet": {
+      "10kHz": {
+        "sigma": 0.0029317332712996864,
+        "eps_r": 29009.851340394198,
+        "omega_eps": 0.016138906351212044,
+        "phase_deg": 79.70413467911278
+      },
+      "50kHz": {
+        "sigma": 0.029369493859547232,
+        "eps_r": 21875.978907487326,
+        "omega_eps": 0.06085077286098054,
+        "phase_deg": 64.2358203599424
+      },
+      "100kHz": {
+        "sigma": 0.06583738989062794,
+        "eps_r": 15356.726566432013,
+        "omega_eps": 0.08543331332819182,
+        "phase_deg": 52.38111047835576
+      }
+    }
+  }
+}

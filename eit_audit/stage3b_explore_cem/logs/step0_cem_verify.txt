@@ -1,0 +1,51 @@
+=== Stage 3B-Explore-CEM: Step 0 Verification ===
+Protocol adj_d1      : shape=(208, 4), unique_exc=16
+Protocol skip3_d4    : shape=(192, 4), unique_exc=16
+Protocol skip5_d6    : shape=(192, 4), unique_exc=16
+Protocol opp_unique  : shape=(96, 4), unique_exc=8
+Protocol hybrid_full : shape=(400, 4), unique_exc=32
+Mesh head_coarse : nodes=1233, tri=2336, a=0.095m, b=0.081m, el_len=[7.95, 9.32] mm, regions={'brain': 1056, 'csf': 256, 'skull': 512, 'scalp': 512}
+Mesh head_fine   : nodes=2241, tri=4320, a=0.095m, b=0.081m, el_len=[7.95, 9.32] mm, regions={'brain': 1760, 'csf': 640, 'skull': 960, 'scalp': 960}
+Mesh ext_disk    : nodes=1169, tri=2208, a=0.060m, b=0.060m, el_len=[5.89, 5.89] mm, regions={'bg': 2208}
+Head layer radii (r_norm): brain <= 0.72, CSF (0.72, 0.76], skull (0.76, 0.85], scalp (0.85, 1.00]
+  Approx physical thickness (r_eff=0.090m): CSF=3.60 mm, skull=8.10 mm, scalp=13.50 mm
+  At a=0.095m/b=0.081m: CSF=(3.80/3.24) mm, skull=(8.55/7.29) mm, scalp=(14.25/12.15) mm
+
+--- Mathematical Invariants (4-layer elliptical + inclusion + 50x non-uniform z_l) ---
+Matrix symmetry max|K - K^T|           : 0.000e+00
+Basis vs direct bipolar max|dU|        : 2.220e-15
+Zero-sum gauge max|sum U_l|            : 3.553e-15
+Lagrange multiplier max|mu|            : 1.315e-15
+Electrode current recovery max|I-I_hat|: 1.560e-15
+Current conservation |sum I_hat|       : 1.932e-14
+Exact reciprocity max|V - V_rec|       : 2.376e-14 (rel 6.935e-15)
+
+--- PEM Limiting Convergence (unit disk R=1.0, z_l=1e-7, uniform sigma=1.0) ---
+  coverage=0.500 (width=11.25 deg): ||U_CEM - V_PEM||/||V_PEM|| = 0.105682
+  coverage=0.250 (width= 5.62 deg): ||U_CEM - V_PEM||/||V_PEM|| = 0.035762
+  coverage=0.125 (width= 2.81 deg): ||U_CEM - V_PEM||/||V_PEM|| = 0.015542
+  coverage=0.060 (width= 1.35 deg): ||U_CEM - V_PEM||/||V_PEM|| = 0.007159
+  coverage=0.025 (width= 0.56 deg): ||U_CEM - V_PEM||/||V_PEM|| = 0.002959
+  coverage=0.010 (width= 0.23 deg): ||U_CEM - V_PEM||/||V_PEM|| = 0.001181
+  Cross-check norm ratio vs pyEIT 1.2.4 PEM (n_layer=12): 1.0010 (min/max CEM=0.0123/0.0966, pyEIT=0.0124/0.0965)
+
+--- Adjoint CEM Jacobian vs 4th-Order Central FD (head_coarse, 4-layer, non-uniform z_l) ---
+  tri=   0 (brain): rel_err=5.831e-08, max_abs=2.572e-10
+  tri= 527 (brain): rel_err=3.446e-08, max_abs=8.940e-11
+  tri=1055 (brain): rel_err=7.106e-08, max_abs=2.566e-10
+  tri=1056 (csf  ): rel_err=1.183e-08, max_abs=1.479e-11
+  tri=1183 (csf  ): rel_err=1.257e-08, max_abs=2.007e-11
+  tri=1311 (csf  ): rel_err=9.701e-09, max_abs=9.488e-12
+  tri=1312 (skull): rel_err=2.867e-09, max_abs=2.221e-09
+  tri=1567 (skull): rel_err=1.803e-09, max_abs=9.751e-10
+  tri=1823 (skull): rel_err=2.179e-09, max_abs=1.269e-09
+  tri=1824 (scalp): rel_err=6.191e-10, max_abs=5.187e-11
+  tri=2079 (scalp): rel_err=6.640e-10, max_abs=7.041e-11
+  tri=2335 (scalp): rel_err=8.592e-10, max_abs=7.423e-11
+  Overall max rel err across 12 triangles (400 ch, 4th-order FD eps_rel=1e-03): 7.106e-08
+  ext_disk 4th-order FD (eps_rel=1e-3) max rel err: 7.699e-09
+
+--- Timing Benchmark (single-LU multi-protocol CEM: all 5 protocols) ---
+  ext_disk     (dim=1186, tri=2208): 9.92 ms / solve (all 5 protocols)
+  head_coarse  (dim=1250, tri=2336): 9.83 ms / solve (all 5 protocols)
+  head_fine    (dim=2258, tri=4320): 28.63 ms / solve (all 5 protocols)

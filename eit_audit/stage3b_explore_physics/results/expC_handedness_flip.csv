@@ -1,0 +1,11 @@
+model,test_case,s8_acc,note
+canonical_int8_MLP64_32,orig_wiring,0.68,zero-shot canonical bundle
+canonical_int8_MLP64_32,flip0_handedness_vs_orig_lbl,0.0475,reflected e->(-e)%16
+canonical_int8_MLP64_32,flip180_vs_orig_lbl,0.035,wrong sector map if uncalibrated
+canonical_int8_MLP64_32,flip180_vs_true_mirror_lbl,0.7375,true mirrored sector
+canonical_int8_MLP64_32,flip180_inv_calibrated,0.68,software permutation fix
+quick_MLP64_32_no_aug,orig_wiring,0.5425,n8 n=600 -> n10 n=400
+quick_MLP64_32_no_aug,flip180_vs_true_mirror_lbl,0.57,unseen mirrored physics
+quick_MLP64_32_no_aug,flip180_vs_orig_lbl,0.0875,wrong label check
+quick_MLP64_32_flip180_aug,orig_wiring,0.6475,orig + mirrored train
+quick_MLP64_32_flip180_aug,flip180_vs_true_mirror_lbl,0.6475,recovers mirrored physics

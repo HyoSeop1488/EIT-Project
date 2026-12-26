@@ -1,0 +1,15 @@
+mode,condition,norm_type,f0_auroc,f0_fpr,norm_shift_med_pct,mlp_auroc,mlp_fpr
+extremity,baseline_40dB,global_l2,0.9077500000000001,0.09,0.9966142050707428,0.797425,0.035
+extremity,gain_pm12pct_uncalibrated,global_l2,0.736125,1.0,7.802775962445526,0.6644749999999999,1.0
+extremity,gain_pm12pct_calibrated,global_l2,0.906,0.085,0.9983550344082447,0.7965000000000001,0.03
+extremity,gain_pm12pct_calibrated,channelwise_abs,0.83935,0.11,34.39272705544466,,
+extremity,gain_0.55_2.84x_uncalibrated,global_l2,0.411825,1.0,81.12629600648592,0.504875,1.0
+extremity,gain_0.55_2.84x_calibrated,global_l2,0.8958499999999999,0.03,0.9481287187091483,0.7746249999999999,0.03
+extremity,gain_0.55_2.84x_calibrated,channelwise_abs,0.83935,0.11,34.39272705544466,,
+cranial_2layer,baseline_40dB,global_l2,0.7157,0.095,1.0006985677031868,0.704825,0.055
+cranial_2layer,gain_pm12pct_uncalibrated,global_l2,0.503625,1.0,7.410060511270555,0.638125,1.0
+cranial_2layer,gain_pm12pct_calibrated,global_l2,0.718075,0.125,1.007494344013626,0.703925,0.045
+cranial_2layer,gain_pm12pct_calibrated,channelwise_abs,0.6388,0.0,162.5840625543435,,
+cranial_2layer,gain_0.55_2.84x_uncalibrated,global_l2,0.41129999999999994,1.0,72.80770286238989,0.5827249999999999,0.0
+cranial_2layer,gain_0.55_2.84x_calibrated,global_l2,0.7045250000000001,0.095,0.9783762764430773,0.6757249999999999,0.025
+cranial_2layer,gain_0.55_2.84x_calibrated,channelwise_abs,0.6388,0.0,162.5840625543435,,

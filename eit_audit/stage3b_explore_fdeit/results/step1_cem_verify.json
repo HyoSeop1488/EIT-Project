@@ -1,0 +1,42 @@
+{
+  "thick_coarse": {
+    "n_nodes": 1233,
+    "n_tri": 2336,
+    "real_parity_rel_err": 1.8483459101532383e-15,
+    "imag_leak_rel": 0.0,
+    "gauge_sum_max": 1.9860273225978185e-15,
+    "complex_reciprocity_rel_err": 1.2511574731944082e-14,
+    "bipolar_parity_rel_err": 4.2075257125522533e-16,
+    "v_imag_to_real_ratio": 0.09476351428612241
+  },
+  "thick_fine": {
+    "n_nodes": 2241,
+    "n_tri": 4320,
+    "real_parity_rel_err": 2.7550196744428047e-15,
+    "imag_leak_rel": 0.0,
+    "gauge_sum_max": 2.5894628196555746e-15,
+    "complex_reciprocity_rel_err": 3.630733414884779e-14,
+    "bipolar_parity_rel_err": 1.647563270307847e-15,
+    "v_imag_to_real_ratio": 0.09468373928102311
+  },
+  "thin_coarse": {
+    "n_nodes": 1281,
+    "n_tri": 2432,
+    "real_parity_rel_err": 2.8038467408268475e-15,
+    "imag_leak_rel": 0.0,
+    "gauge_sum_max": 1.831026719408895e-15,
+    "complex_reciprocity_rel_err": 1.4463225591515948e-14,
+    "bipolar_parity_rel_err": 2.622354689906401e-16,
+    "v_imag_to_real_ratio": 0.08239569639402351
+  },
+  "thin_fine": {
+    "n_nodes": 2305,
+    "n_tri": 4448,
+    "real_parity_rel_err": 2.395791122529187e-15,
+    "imag_leak_rel": 0.0,
+    "gauge_sum_max": 5.3475422218306674e-15,
+    "complex_reciprocity_rel_err": 1.8164477277785254e-14,
+    "bipolar_parity_rel_err": 1.0350515372092133e-15,
+    "v_imag_to_real_ratio": 0.08239652700004386
+  }
+}

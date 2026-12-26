@@ -1,0 +1,35 @@
+=== STEP 3: BOUNDED 3D CURRENT-SPREAD CHECK ===
+Gmsh format: v2.2, binary=False, data_size=8, endian=<
+Reading 885,214 v2 nodes (binary=False)...
+Reading 5,335,615 v2 elements (binary=False)...
+Element type counts: {4: 5335615}
+Parsed in 17.62s: nodes=(885214, 3), tets=(5335615, 4), tags=[0 1 2 3 4 5]
+
+=== FULL 885k-NODE MESH 1-SOLVE PROBE (MemAvailable=10.89 GB) ===
+  Assembly: 9.9s | nnz=13,434,882 (~161.2 MB) | CG: 60 iters in 9.4s (0.156s/iter) | res_hist=[(1, 0.5846239343312238), (20, 0.0768783088231704), (40, 0.04423172000411501), (60, 0.051325240986249264)]
+
+Sampled 4.0 mm 3D volume in 8.9s: grid=(55,48,57), active_head_voxels=60,222, iz_belt=33 (z=56.0 mm)
+
+3D Belt electrodes (h_z=16.0 mm, z=[50.0, 66.0] mm): faces/elec=16..26, area=[256.0, 416.0] mm^2, eff_width=[16.0, 26.0] mm
+2D Matched slice (z=56.0 mm, h_z=1000 mm): active_cells=1,624, width=[16.0, 28.0] mm
+
+2D FVM baseline VERIFIED: time=0.01s, recip=8.53e-16, gauge=1.02e-14
+3D FVM baseline VERIFIED (Jacobi-CG): time=17.75s, max_iters=483, max_res=9.95e-10, recip=5.82e-10, gauge=9.88e-08
+3D FVM hom-brain check: time=16.09s, max_iters=362
+3D Baseline ||U_6c||/||U_hom||: {'adj_d1': 1.3151, 'skip5_d6': 1.2007, 'opp_unique': 1.1906}
+
+=== 3D MRI HEAD (h_z=16 mm) vs MATCHED 2D FVM SLICE (h_z=1 m) vs STEP 2 2D CEM ===
+  tumor_10mm_center  | vox= 5 (   320/ 524 mm3) | skip5: 3D=0.0040%  2D_fvm=0.3588% (x88.89)  2D_cem=0.4749% (x117.68) | SNR_0dB=87.9 dB | 7.8s
+  tumor_10mm_front   | vox= 7 (   448/ 524 mm3) | skip5: 3D=0.0088%  2D_fvm=0.4060% (x46.40)  2D_cem=0.1438% (x16.43) | SNR_0dB=81.2 dB | 15.1s
+  tumor_10mm_left    | vox= 9 (   576/ 524 mm3) | skip5: 3D=0.0109%  2D_fvm=0.2251% (x20.57)  2D_cem=0.1568% (x14.33) | SNR_0dB=79.2 dB | 15.8s
+  tumor_20mm_center  | vox=54 (  3456/4189 mm3) | skip5: 3D=0.0312%  2D_fvm=0.6189% (x19.86)  2D_cem=0.7139% (x22.91) | SNR_0dB=70.1 dB | 7.9s
+  tumor_20mm_front   | vox=51 (  3264/4189 mm3) | skip5: 3D=0.0605%  2D_fvm=1.0228% (x16.91)  2D_cem=0.3879% (x6.41) | SNR_0dB=64.4 dB | 16.0s
+  tumor_20mm_left    | vox=73 (  4672/4189 mm3) | skip5: 3D=0.0593%  2D_fvm=0.8371% (x14.12)  2D_cem=0.9356% (x15.78) | SNR_0dB=64.5 dB | 16.0s
+  edema_20mm_center  | vox=54 (  3456/4189 mm3) | skip5: 3D=0.0053%  2D_fvm=0.1372% (x25.76)  2D_cem=0.1449% (x27.21) | SNR_0dB=85.5 dB | 7.1s
+
+=== ELECTRODE HEIGHT SENSITIVITY CHECK (20 mm center tumor, skip5_d6) ===
+  h_z=12.0 mm: tumor_20mm_center skip5_d6 = 0.0312% (16.8s)
+  h_z=20.0 mm: tumor_20mm_center skip5_d6 = 0.0318% (9.3s)
+
+Saved /content/EIT-Project/eit_audit/stage3b_explore_3d/plots/exp3_3d_vs_2d_attenuation.png (179.6 KB)
+Saved /content/EIT-Project/eit_audit/stage3b_explore_3d/results/step3_3d_check.json | total elapsed 224.2s

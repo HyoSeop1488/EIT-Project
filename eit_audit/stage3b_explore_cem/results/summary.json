@@ -1,0 +1,15 @@
+{
+  "wall_time_s": 66.98748135799906,
+  "seed": 42,
+  "label": "PARAMETRIC_4LAYER_SINGLE_RANGE_LITERATURE_APPROX",
+  "dual_freq_slots_status": "UNVERIFIED_NEEDS_LITERATURE",
+  "exp1": {
+    "static_zl_rows": 30,
+    "swing_rows": 48,
+    "sweat_rows": 15
+  },
+  "exp2": {
+    "atten_rows": 120,
+    "loc_rows": 48
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "total_files": 12,
+  "ok_files": 12,
+  "total_bytes_si": 1263976891,
+  "total_mb_si": 1263.977,
+  "disk_free_gb": 114.05,
+  "files": [
+    {
+      "record_id": 24120439,
+      "filename": "HeadPhantom.zip",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/HeadPhantom.zip/content",
+      "expected_bytes": 151384895,
+      "expected_checksum": "md5:a3b7c24dfd85a2248cfe5e3292e9ef92",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/HeadPhantom.zip",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 151384895,
+        "actual_checksum": "md5:a3b7c24dfd85a2248cfe5e3292e9ef92",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 70.98,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "KIT5HeadTank_DataTracking.pdf",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/KIT5HeadTank_DataTracking.pdf/content",
+      "expected_bytes": 602985,
+      "expected_checksum": "md5:260cc02dbb66102ff350c176a882ec50",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/KIT5HeadTank_DataTracking.pdf",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 602985,
+        "actual_checksum": "md5:260cc02dbb66102ff350c176a882ec50",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 1.18,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "GettingStarted.pdf",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/GettingStarted.pdf/content",
+      "expected_bytes": 9115625,
+      "expected_checksum": "md5:876f7385ab6322e76c8dff978581746e",
+      "manifest_match": "NOT_IN_MANIFEST",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/GettingStarted.pdf",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 9115625,
+        "actual_checksum": "md5:876f7385ab6322e76c8dff978581746e",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 8.76,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "README.md",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/README.md/content",
+      "expected_bytes": 3507,
+      "expected_checksum": "md5:a0059e5940ba71f45a689e93f3254f55",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/README.md",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 3507,
+        "actual_checksum": "md5:a0059e5940ba71f45a689e93f3254f55",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 0.43,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "KIT4Agar_KIT5Head_DataTracking.pdf",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.pdf/content",
+      "expected_bytes": 940310,
+      "expected_checksum": "md5:4a2c9de54b19ae49f7d6e4fcbbe84700",
+      "manifest_match": "NOT_IN_MANIFEST",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/KIT4Agar_KIT5Head_DataTracking.pdf",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 940310,
+        "actual_checksum": "md5:4a2c9de54b19ae49f7d6e4fcbbe84700",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 2.81,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "KIT4AgarCylinderTank_DataTracking.pdf",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/KIT4AgarCylinderTank_DataTracking.pdf/content",
+      "expected_bytes": 122671,
+      "expected_checksum": "md5:a277413fa36f07876fd91278f7871454",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/KIT4AgarCylinderTank_DataTracking.pdf",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 122671,
+        "actual_checksum": "md5:a277413fa36f07876fd91278f7871454",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 0.71,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "AgarCylinderPhantom.zip",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/AgarCylinderPhantom.zip/content",
+      "expected_bytes": 12482688,
+      "expected_checksum": "md5:658694f69f64075b6fefec2e2c597131",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/AgarCylinderPhantom.zip",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 12482688,
+        "actual_checksum": "md5:658694f69f64075b6fefec2e2c597131",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 13.13,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 24120439,
+      "filename": "KIT4AgarChestTank_DataTracking.pdf",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/24120439/files/KIT4AgarChestTank_DataTracking.pdf/content",
+      "expected_bytes": 253916,
+      "expected_checksum": "md5:bc092051e120de8437f5f51822139509",
+      "manifest_match": "NOT_IN_MANIFEST",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/24120439/KIT4AgarChestTank_DataTracking.pdf",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 253916,
+        "actual_checksum": "md5:bc092051e120de8437f5f51822139509",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 2.26,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 14833292,
+      "filename": "potato_target.pkl",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/14833292/files/potato_target.pkl/content",
+      "expected_bytes": 588609263,
+      "expected_checksum": "md5:c1a2888b61638cb27c04c994106fe8e5",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/14833292/potato_target.pkl",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 588609263,
+        "actual_checksum": "md5:c1a2888b61638cb27c04c994106fe8e5",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 144.13,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 14833292,
+      "filename": "v0.pkl",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/14833292/files/v0.pkl/content",
+      "expected_bytes": 2350,
+      "expected_checksum": "md5:78e8d6a4e4259c049ffa1bd0c9f59593",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/14833292/v0.pkl",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 2350,
+        "actual_checksum": "md5:78e8d6a4e4259c049ffa1bd0c9f59593",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 1.69,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 14833292,
+      "filename": "pla_target.pkl",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/14833292/files/pla_target.pkl/content",
+      "expected_bytes": 496838915,
+      "expected_checksum": "md5:78d5163d66e7936095b7031ed7f540da",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/14833292/pla_target.pkl",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 496838915,
+        "actual_checksum": "md5:78d5163d66e7936095b7031ed7f540da",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 140.53,
+        "attempt": 1
+      }
+    },
+    {
+      "record_id": 14833292,
+      "filename": "noise.pkl",
+      "license": "cc-by-4.0",
+      "url": "https://zenodo.org/api/records/14833292/files/noise.pkl/content",
+      "expected_bytes": 3619766,
+      "expected_checksum": "md5:b293c66c73b3abb05355a7f9dc2d3396",
+      "manifest_match": "MATCH",
+      "local_path": "/content/EIT-Project/eit_audit/stage1c_ext/downloads/14833292/noise.pkl",
+      "verification": {
+        "status": "OK",
+        "cached": false,
+        "http_status": 200,
+        "actual_bytes": 3619766,
+        "actual_checksum": "md5:b293c66c73b3abb05355a7f9dc2d3396",
+        "size_match": true,
+        "checksum_match": true,
+        "elapsed_s": 7.32,
+        "attempt": 1
+      }
+    }
+  ]
+}

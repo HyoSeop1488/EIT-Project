@@ -51,3 +51,18 @@ eit_audit/stage2a/data/*.npz
 !requirements-colab.txt
 !eit_audit/progress.md
 !eit_audit/**/stage*_report.md
+
+# Third-party literature cache & extracted paper text dumps
+**/lit_cache/
+eit_audit/**/*.pdf
+eit_audit/stage3b_explore_fdeit/logs/gabriel_1996c.txt
+eit_audit/stage3b_explore_fdeit/logs/yang_2016.txt
+eit_audit/stage3b_explore_fdeit/logs/yang_2017.txt
+eit_audit/stage3b_explore_fdeit/logs/yang_2017_contact.txt
+eit_audit/stage1c_ext/stage1c_c/doc_*.txt
+eit_audit/stage1c_ext/stage1c_c/kit_static_scripts_dump.txt
+eit_audit/stage1c_ext/stage1c_c/kit4_kit5_inspect.json
+
+# Derived binary .npz arrays from third-party datasets
+eit_audit/stage1c_ext/stage1c_c/*.npz
+eit_audit/stage3b_explore_3d/results/duneuro_6c_vox2mm.npz

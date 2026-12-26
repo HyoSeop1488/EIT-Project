@@ -1,0 +1,59 @@
+=== STAGE 3B-EXPLORE-fdEIT-LIT EXPERIMENTS ===
+thin_fine:  nodes=2305, tri=4448
+thick_fine: nodes=2241, tri=4320
+
+--- EXP 1: 10 kHz vs 100 kHz Dispersion & Pathology Separation ---
+  [thin_fine | skip5_d6 | 20mm_mid] Healthy bg fd_w residual = 0.888%
+  Pathology                |  td10k% td100k% ddv_fdW% ddv_fdC% | |d2/d1|   ph21° Re(fd/d1) Im(fd/d1) ph(v2,dv2)°
+  glioblastoma_disp        |  0.4354  0.4802   0.0449   0.0467 |  1.0520   -2.51   +0.0981   -0.0019     -178.81
+  glioblastoma_flat_sig    |  0.4868  0.4802   0.0080   0.0072 |  0.9410   -2.43   -0.0127   +0.0044     -178.81
+  glioblastoma_nondisp     |  0.4870  0.4806   0.0078   0.0084 |  0.9414   -2.86   -0.0127   -0.0026     +179.97
+  vasogenic_edema          |  0.1688  0.1387   0.0303   0.0298 |  0.7837   -3.88   -0.1710   -0.0087     +176.68
+  hemorrhage_fresh         |  0.6007  0.6148   0.0170   0.0182 |  0.9764   -1.92   +0.0229   +0.0116     -178.38
+  hemorrhage_clotted       |  0.0461  0.0666   0.0947   0.0944 |  1.3790 +110.44   -1.4344   +1.3365      -91.24
+
+  [thin_fine | skip5_d6 | 10mm_mid]:
+  glioblastoma_disp        | td10=0.1725% td100=0.1925% ddv_fdW=0.0201% ddv_fdC=0.0208% ph21=-2.80°
+  glioblastoma_flat_sig    | td10=0.2000% td100=0.1925% ddv_fdW=0.0078% ddv_fdC=0.0074% ph21=-2.62°
+  glioblastoma_nondisp     | td10=0.2000% td100=0.1926% ddv_fdW=0.0079% ddv_fdC=0.0078% ph21=-3.14°
+  vasogenic_edema          | td10=0.0577% td100=0.0467% ddv_fdW=0.0111% ddv_fdC=0.0110% ph21=-3.91°
+  hemorrhage_fresh         | td10=0.2714% td100=0.2722% ddv_fdW=0.0039% ddv_fdC=0.0038% ph21=-1.98°
+  hemorrhage_clotted       | td10=0.0150% td100=0.0214% ddv_fdW=0.0308% ddv_fdC=0.0307% ph21=+112.06°
+
+--- EXP 2: Simultaneous fdEIT vs Elastic-Belt Jitter Wall (n=40/level) ---
+  Zero-jitter thin_fine parity: 3.89e-07  (Exp 2 loop took 32.2s)
+  z_mode proto        jit° |  td100% fdW_sub% fdC_sub% | supW(x) supC(x) | SAR_td10 SAR_fdC10 SAR_fdC20
+  flat_z skip5_d6     0.25 |   1.038   0.0157   0.0122 |    66.3    84.9 |    0.185     1.700     3.818
+  flat_z hybrid_full  0.25 |   1.085   0.0169   0.0128 |    64.0    85.0 |    0.139     1.294     2.906
+  flat_z skip5_d6     0.50 |   2.026   0.0317   0.0244 |    64.0    83.0 |    0.095     0.852     1.914
+  flat_z hybrid_full  0.50 |   2.129   0.0346   0.0252 |    61.6    84.6 |    0.071     0.657     1.476
+  flat_z skip5_d6     1.50 |   6.113   0.0967   0.0724 |    63.2    84.5 |    0.031     0.287     0.646
+  flat_z hybrid_full  1.50 |   6.223   0.1050   0.0757 |    59.3    82.2 |    0.024     0.218     0.490
+  yang_z skip5_d6     0.25 |   1.038   0.0282   0.0248 |    36.8    41.8 |    0.185     0.750     1.661
+  yang_z hybrid_full  0.25 |   1.085   0.0286   0.0250 |    37.9    43.5 |    0.139     0.595     1.318
+  yang_z skip5_d6     0.50 |   2.026   0.0531   0.0481 |    38.2    42.2 |    0.095     0.388     0.858
+  yang_z hybrid_full  0.50 |   2.129   0.0553   0.0491 |    38.5    43.4 |    0.071     0.303     0.670
+  yang_z skip5_d6     1.50 |   6.113   0.1621   0.1472 |    37.7    41.5 |    0.031     0.127     0.280
+  yang_z hybrid_full  1.50 |   6.223   0.1689   0.1484 |    36.8    41.9 |    0.024     0.100     0.222
+  Async control (+/-0.50°, flat_z): [{'protocol': 'skip5_d6', 'jitter_deg': 0.5, 'async_fd_w_sub_med_pct': 2.9238760642154573, 'async_fd_c_sub_med_pct': 2.924417339528129}, {'protocol': 'hybrid_full', 'jitter_deg': 0.5, 'async_fd_w_sub_med_pct': 2.9787942079051533, 'async_fd_c_sub_med_pct': 2.980103310215193}]
+
+--- EXP 3: Frequency-Dependent z_l(omega) & AFE Mismatch ---
+  [Contact impedance z_l(omega), thin_fine]:
+  flat_0.01_ref            skip5_d6    | unmask fdW=0.0000% fdC=0.0000% | masked(144/192) fdW=0.0000% fdC=0.0000%
+  flat_0.01_ref            hybrid_full | unmask fdW=0.0000% fdC=0.0000% | masked(300/400) fdW=0.0000% fdC=0.0000%
+  unif_drop_0.02_to_0.005  skip5_d6    | unmask fdW=1.5064% fdC=1.5077% | masked(144/192) fdW=1.5154% fdC=1.5168%
+  unif_drop_0.02_to_0.005  hybrid_full | unmask fdW=1.8274% fdC=1.8285% | masked(300/400) fdW=1.8315% fdC=1.8327%
+  yang2017_drop_420_to_96  skip5_d6    | unmask fdW=1.2880% fdC=1.2891% | masked(144/192) fdW=1.3018% fdC=1.3032%
+  yang2017_drop_420_to_96  hybrid_full | unmask fdW=1.5618% fdC=1.5622% | masked(300/400) fdW=1.5712% fdC=1.5720%
+  yang_e0_5x_both_freq     skip5_d6    | unmask fdW=0.1956% fdC=0.1955% | masked(144/192) fdW=0.1082% fdC=0.1082%
+  yang_e0_5x_both_freq     hybrid_full | unmask fdW=0.2077% fdC=0.2075% | masked(300/400) fdW=0.1032% fdC=0.1032%
+  yang_e0_5x_10k_only      skip5_d6    | unmask fdW=0.0549% fdC=0.0550% | masked(144/192) fdW=0.0306% fdC=0.0307%
+  yang_e0_5x_10k_only      hybrid_full | unmask fdW=0.0585% fdC=0.0585% | masked(300/400) fdW=0.0293% fdC=0.0294%
+  yang_e0_5x_100k_only     skip5_d6    | unmask fdW=0.2383% fdC=0.2383% | masked(144/192) fdW=0.1317% fdC=0.1317%
+  yang_e0_5x_100k_only     hybrid_full | unmask fdW=0.2530% fdC=0.2530% | masked(300/400) fdW=0.1257% fdC=0.1257%
+
+  [AFE Mismatch (+155.7° phase + 0.55-2.84x gain spread), Yang 2017 z_l]:
+  skip5_d6    | uncal=159.80% | scalar_a=40.66% | per_ch=1.19e-14% | t20_sig(afe)=0.0438% (ideal 0.0413%) | AFE+jit0.5°: scalar=40.57% perch=0.0508%
+  hybrid_full | uncal=158.15% | scalar_a=43.39% | per_ch=1.04e-14% | t20_sig(afe)=0.0331% (ideal 0.0329%) | AFE+jit0.5°: scalar=43.43% perch=0.0496%
+
+DONE in 39.96 s. Saved CSVs and summary.json to eit_audit/stage3b_explore_fdeit/results

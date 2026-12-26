@@ -1,0 +1,53 @@
+{
+  "invariants": {
+    "matrix_symmetry_max_abs": 0.0,
+    "basis_vs_direct_bipolar_max_abs": 2.220446049250313e-15,
+    "zero_sum_gauge_max_abs": 3.552713678800501e-15,
+    "lagrange_mu_max_abs": 1.315354075659414e-15,
+    "current_recovery_max_abs": 1.5595164049031496e-15,
+    "current_sum_abs": 1.9317880628477724e-14,
+    "reciprocity_max_abs": 2.375877272697835e-14,
+    "reciprocity_max_rel": 6.934983972033136e-15,
+    "jacobian_fd_max_rel_err": 7.106247972094994e-08,
+    "jacobian_fd_max_abs_err": 2.2209851596732832e-09,
+    "jacobian_ext_fd_max_rel_err": 7.699064081061464e-09
+  },
+  "pem_convergence": [
+    {
+      "coverage_frac": 0.5,
+      "width_deg": 11.25,
+      "rel_err_vs_pem": 0.10568217859569261
+    },
+    {
+      "coverage_frac": 0.25,
+      "width_deg": 5.625,
+      "rel_err_vs_pem": 0.03576216410230402
+    },
+    {
+      "coverage_frac": 0.125,
+      "width_deg": 2.8125,
+      "rel_err_vs_pem": 0.015542034701935208
+    },
+    {
+      "coverage_frac": 0.06,
+      "width_deg": 1.3499999999999999,
+      "rel_err_vs_pem": 0.007159112422217618
+    },
+    {
+      "coverage_frac": 0.025,
+      "width_deg": 0.5625,
+      "rel_err_vs_pem": 0.0029588863185003172
+    },
+    {
+      "coverage_frac": 0.01,
+      "width_deg": 0.225,
+      "rel_err_vs_pem": 0.001181141345728531
+    }
+  ],
+  "pyeit_norm_ratio": 1.0009892088352783,
+  "timings_ms": {
+    "ext_disk": 9.921407300134888,
+    "head_coarse": 9.827145200142695,
+    "head_fine": 28.63212489974103
+  }
+}

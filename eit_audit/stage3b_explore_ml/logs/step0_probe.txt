@@ -1,0 +1,46 @@
+=== STEP 0: ENVIRONMENT & API PROBE ===
+Python: 3.11.15 (main, Jun 23 2026, 15:19:43) [Clang 22.1.3 ]
+  numpy: 2.4.6
+  scipy: 1.17.1
+  pandas: 3.1.2
+  matplotlib: 3.11.2
+  sklearn: 1.9.1
+  pyeit: installed
+  torch: MISSING (ModuleNotFoundError)
+Protocol adj_d1: total_ch=208, sub_shapes=[((16, 2), (16, 13, 2))]
+Protocol skip3_d4: total_ch=192, sub_shapes=[((16, 2), (16, 12, 2))]
+Protocol hybrid_full: total_ch=400, sub_shapes=[((16, 2), (16, 13, 2)), ((16, 2), (16, 12, 2))]
+  Single-LU parity [adj_d1]: max_abs_err = 8.882e-15
+  Single-LU parity [skip3_d4]: max_abs_err = 1.421e-14
+  Single-LU parity [hybrid_full]: max_abs_err = 1.421e-14
+  F2_hankel_svd parity (adapted vs src/features.py on adj_d1): max_err = 0.000e+00
+
+=== EXACT 32x SYMMETRY PERMUTATION VERIFICATION (TRANSFORMED-MESH EXACT) ===
+Electrode angles (deg): [0.0, 337.5, 315.0, 292.5, 270.0, 247.5, 225.0, 202.5, 180.0, 157.5, 135.0, 112.5, 90.0, 67.5, 45.0, 22.5]
+Step e0->e1: -22.0 deg (CW)
+Note: n_fan=8 mesh has 8-fold exact triangle symmetry; odd k*22.5 deg flips diagonal split.
+  [adj_d1] 16 shifts max_err=3.997e-15 | 16 flips max_err=4.441e-15 | neg_sign_counts=[0]
+  [skip3_d4] 16 shifts max_err=5.995e-15 | 16 flips max_err=6.661e-15 | neg_sign_counts=[0]
+  [hybrid_full] 16 shifts max_err=5.995e-15 | 16 flips max_err=6.661e-15 | neg_sign_counts=[0]
+
+=== CRITICAL FINDING: `std` ORDER vs EXCITATION-RELATIVE ORDER FOR CIRCULAR-1D-CNN ===
+  pyEIT `parser_meas='std'` (and even 'rotate_meas') sorts meas pairs per row by
+  global electrode index e0..e15, causing wrap-around column jumps across rows!
+  Reordering each row by relative offset (m - ex_a) % 16 makes ALL 16 rotations
+  become a pure np.roll(X_rel, -k, axis=0) with ZERO column permutation/sign flips!
+  [adj_d1] rel-order exact np.roll equivariance across all 16 rotations: max_err=0.000e+00
+  [adj_d1] rel-order row 0 under flip+180 matches rel row 7 (col-reversed), min_err=0.000e+00
+  [skip3_d4] rel-order exact np.roll equivariance across all 16 rotations: max_err=0.000e+00
+  [skip3_d4] rel-order row 0 under flip+180 matches rel row 15 (col-reversed), min_err=2.054e+00
+
+=== TIMING PROBE (single-LU: adj_d1 + skip3_d4 + hybrid_full) ===
+  n_layer=8: nodes=289, elems=512, solve_all3=4.38 ms/sample
+  n_layer=10: nodes=441, elems=800, solve_all3=6.69 ms/sample
+
+=== DATASET BUDGET PLAN (single-LU shared across all 3 protocols) ===
+  Per mode (extremity & cranial 2-layer):
+    train (n_layer=8): 400 normal + 800 single = 1200 samples
+    val   (n_layer=8): 120 normal + 240 single =  360 samples
+    test  (n_layer=10): 200 normal + 400 single = 600 samples
+    multi (n_layer=10):   0 normal + 160 multi2 = 160 samples
+  Total samples: 2 * 2320 = 4640 -> ~26 s total forward generation!

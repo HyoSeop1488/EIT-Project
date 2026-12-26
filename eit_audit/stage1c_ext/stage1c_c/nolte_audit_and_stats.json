@@ -1,0 +1,886 @@
+{
+  "opcode_audits": {
+    "v0.pkl": {
+      "file": "v0.pkl",
+      "bytes": 2350,
+      "proto": 5,
+      "has_ext": false,
+      "elapsed_s": 0.0,
+      "op_summary": {
+        "STACK_GLOBAL": 11,
+        "NEWOBJ": 1,
+        "REDUCE": 9,
+        "BUILD": 4
+      },
+      "unique_globals_count": 11,
+      "unique_globals": [
+        [
+          "builtins",
+          "slice"
+        ],
+        [
+          "numpy",
+          "dtype"
+        ],
+        [
+          "numpy",
+          "ndarray"
+        ],
+        [
+          "numpy.core.multiarray",
+          "_reconstruct"
+        ],
+        [
+          "numpy.core.numeric",
+          "_frombuffer"
+        ],
+        [
+          "pandas._libs.internals",
+          "_unpickle_block"
+        ],
+        [
+          "pandas.core.frame",
+          "DataFrame"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "Index"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "_new_Index"
+        ],
+        [
+          "pandas.core.indexes.range",
+          "RangeIndex"
+        ],
+        [
+          "pandas.core.internals.managers",
+          "BlockManager"
+        ]
+      ],
+      "matches_stage1cb_11": true,
+      "extra_vs_stage1cb": [],
+      "suspicious_globals": [],
+      "not_in_allowlist": []
+    },
+    "noise.pkl": {
+      "file": "noise.pkl",
+      "bytes": 3619766,
+      "proto": 5,
+      "has_ext": false,
+      "elapsed_s": 0.03,
+      "op_summary": {
+        "STACK_GLOBAL": 11,
+        "NEWOBJ": 1,
+        "REDUCE": 312,
+        "BUILD": 106
+      },
+      "unique_globals_count": 11,
+      "unique_globals": [
+        [
+          "builtins",
+          "slice"
+        ],
+        [
+          "numpy",
+          "dtype"
+        ],
+        [
+          "numpy",
+          "ndarray"
+        ],
+        [
+          "numpy.core.multiarray",
+          "_reconstruct"
+        ],
+        [
+          "numpy.core.numeric",
+          "_frombuffer"
+        ],
+        [
+          "pandas._libs.internals",
+          "_unpickle_block"
+        ],
+        [
+          "pandas.core.frame",
+          "DataFrame"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "Index"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "_new_Index"
+        ],
+        [
+          "pandas.core.indexes.range",
+          "RangeIndex"
+        ],
+        [
+          "pandas.core.internals.managers",
+          "BlockManager"
+        ]
+      ],
+      "matches_stage1cb_11": true,
+      "extra_vs_stage1cb": [],
+      "suspicious_globals": [],
+      "not_in_allowlist": []
+    },
+    "pla_target.pkl": {
+      "file": "pla_target.pkl",
+      "bytes": 496838915,
+      "proto": 5,
+      "has_ext": false,
+      "elapsed_s": 2.33,
+      "op_summary": {
+        "STACK_GLOBAL": 11,
+        "NEWOBJ": 1,
+        "REDUCE": 54887,
+        "BUILD": 13725
+      },
+      "unique_globals_count": 11,
+      "unique_globals": [
+        [
+          "builtins",
+          "slice"
+        ],
+        [
+          "numpy",
+          "dtype"
+        ],
+        [
+          "numpy",
+          "ndarray"
+        ],
+        [
+          "numpy.core.multiarray",
+          "_reconstruct"
+        ],
+        [
+          "numpy.core.numeric",
+          "_frombuffer"
+        ],
+        [
+          "pandas._libs.internals",
+          "_unpickle_block"
+        ],
+        [
+          "pandas.core.frame",
+          "DataFrame"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "Index"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "_new_Index"
+        ],
+        [
+          "pandas.core.indexes.range",
+          "RangeIndex"
+        ],
+        [
+          "pandas.core.internals.managers",
+          "BlockManager"
+        ]
+      ],
+      "matches_stage1cb_11": true,
+      "extra_vs_stage1cb": [],
+      "suspicious_globals": [],
+      "not_in_allowlist": []
+    },
+    "potato_target.pkl": {
+      "file": "potato_target.pkl",
+      "bytes": 588609263,
+      "proto": 5,
+      "has_ext": false,
+      "elapsed_s": 2.23,
+      "op_summary": {
+        "STACK_GLOBAL": 10,
+        "NEWOBJ": 1,
+        "REDUCE": 68608,
+        "BUILD": 13729
+      },
+      "unique_globals_count": 10,
+      "unique_globals": [
+        [
+          "builtins",
+          "slice"
+        ],
+        [
+          "numpy",
+          "dtype"
+        ],
+        [
+          "numpy",
+          "ndarray"
+        ],
+        [
+          "numpy.core.multiarray",
+          "_reconstruct"
+        ],
+        [
+          "numpy.core.numeric",
+          "_frombuffer"
+        ],
+        [
+          "pandas._libs.internals",
+          "_unpickle_block"
+        ],
+        [
+          "pandas.core.frame",
+          "DataFrame"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "Index"
+        ],
+        [
+          "pandas.core.indexes.base",
+          "_new_Index"
+        ],
+        [
+          "pandas.core.internals.managers",
+          "BlockManager"
+        ]
+      ],
+      "matches_stage1cb_11": false,
+      "extra_vs_stage1cb": [],
+      "suspicious_globals": [],
+      "not_in_allowlist": []
+    }
+  },
+  "loaded_globals": {
+    "v0.pkl": [
+      [
+        "builtins",
+        "slice"
+      ],
+      [
+        "numpy",
+        "dtype"
+      ],
+      [
+        "numpy",
+        "ndarray"
+      ],
+      [
+        "numpy.core.multiarray",
+        "_reconstruct"
+      ],
+      [
+        "numpy.core.numeric",
+        "_frombuffer"
+      ],
+      [
+        "pandas._libs.internals",
+        "_unpickle_block"
+      ],
+      [
+        "pandas.core.frame",
+        "DataFrame"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "Index"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "_new_Index"
+      ],
+      [
+        "pandas.core.indexes.range",
+        "RangeIndex"
+      ],
+      [
+        "pandas.core.internals.managers",
+        "BlockManager"
+      ]
+    ],
+    "noise.pkl": [
+      [
+        "builtins",
+        "slice"
+      ],
+      [
+        "numpy",
+        "dtype"
+      ],
+      [
+        "numpy",
+        "ndarray"
+      ],
+      [
+        "numpy.core.multiarray",
+        "_reconstruct"
+      ],
+      [
+        "numpy.core.numeric",
+        "_frombuffer"
+      ],
+      [
+        "pandas._libs.internals",
+        "_unpickle_block"
+      ],
+      [
+        "pandas.core.frame",
+        "DataFrame"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "Index"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "_new_Index"
+      ],
+      [
+        "pandas.core.indexes.range",
+        "RangeIndex"
+      ],
+      [
+        "pandas.core.internals.managers",
+        "BlockManager"
+      ]
+    ],
+    "pla_target.pkl": [
+      [
+        "builtins",
+        "slice"
+      ],
+      [
+        "numpy",
+        "dtype"
+      ],
+      [
+        "numpy",
+        "ndarray"
+      ],
+      [
+        "numpy.core.multiarray",
+        "_reconstruct"
+      ],
+      [
+        "numpy.core.numeric",
+        "_frombuffer"
+      ],
+      [
+        "pandas._libs.internals",
+        "_unpickle_block"
+      ],
+      [
+        "pandas.core.frame",
+        "DataFrame"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "Index"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "_new_Index"
+      ],
+      [
+        "pandas.core.indexes.range",
+        "RangeIndex"
+      ],
+      [
+        "pandas.core.internals.managers",
+        "BlockManager"
+      ]
+    ],
+    "potato_target.pkl": [
+      [
+        "builtins",
+        "slice"
+      ],
+      [
+        "numpy",
+        "dtype"
+      ],
+      [
+        "numpy",
+        "ndarray"
+      ],
+      [
+        "numpy.core.multiarray",
+        "_reconstruct"
+      ],
+      [
+        "numpy.core.numeric",
+        "_frombuffer"
+      ],
+      [
+        "pandas._libs.internals",
+        "_unpickle_block"
+      ],
+      [
+        "pandas.core.frame",
+        "DataFrame"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "Index"
+      ],
+      [
+        "pandas.core.indexes.base",
+        "_new_Index"
+      ],
+      [
+        "pandas.core.internals.managers",
+        "BlockManager"
+      ]
+    ]
+  },
+  "files": {
+    "v0.pkl": {
+      "shape": [
+        208,
+        1
+      ],
+      "columns": [
+        "v0"
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "inf_count": 0,
+      "l2_norm": 0.01657183142681735,
+      "min": 0.00012585317865269172,
+      "max": 0.0029549603610244503,
+      "is_real": true
+    },
+    "noise.pkl": {
+      "shape": [
+        100,
+        2
+      ],
+      "columns": [
+        "images",
+        "voltages"
+      ],
+      "voltages_shape": [
+        100,
+        208
+      ],
+      "voltages_dtype": "complex128",
+      "voltages_nan": 0,
+      "voltages_inf": 0,
+      "images_shape": [
+        100,
+        64,
+        64
+      ],
+      "images_dtype": "float32",
+      "images_nan": 0,
+      "images_min": 0.0,
+      "images_max": 1.0
+    },
+    "pla_target.pkl": {
+      "shape": [
+        13718,
+        3
+      ],
+      "columns": [
+        "images",
+        "voltages",
+        "voltage_diff"
+      ],
+      "col_sample_types": {
+        "images": [
+          "ndarray",
+          [
+            64,
+            64
+          ],
+          "float64"
+        ],
+        "voltages": [
+          "ndarray",
+          [
+            208
+          ],
+          "float64"
+        ],
+        "voltage_diff": [
+          "ndarray",
+          [
+            208
+          ],
+          "float64"
+        ]
+      },
+      "voltages_shape": [
+        13718,
+        208
+      ],
+      "voltages_nan": 0,
+      "voltages_inf": 0,
+      "images_shape": [
+        13718,
+        64,
+        64
+      ],
+      "images_nan": 0,
+      "images_unique_vals_sample": [
+        0.0,
+        1.0
+      ],
+      "empty_mask_count": 0,
+      "mask_area_min_med_max": [
+        29.0,
+        29.0,
+        29.0
+      ],
+      "unique_positions_round3": 1248,
+      "frames_per_pos_min_med_max": [
+        1,
+        11.0,
+        11
+      ],
+      "disk_fit": {
+        "n_valid": 13718,
+        "x_min": 4.0,
+        "x_max": 59.0,
+        "y_min": 4.0,
+        "y_max": 59.0,
+        "center_x_bbox": 31.5,
+        "center_y_bbox": 31.5,
+        "radius_bbox": 27.5,
+        "radius_p99": 28.50438562747845,
+        "radius_max": 28.991378028648448,
+        "x_mean": 31.46726928123633,
+        "y_mean": 31.562545560577345
+      },
+      "stored_diff_col": "voltage_diff",
+      "stored_diff_dtype": "float64",
+      "stored_diff_rel_err_vs_V_minus_v0": 1.0000093483112558,
+      "stored_diff_rel_err_vs_absV_minus_v0": 1.0000093483112558,
+      "stored_diff_rel_err_vs_V_minus_meanNoise": 0.999960485373041,
+      "pla_mean_abs_vs_v0_pct": 0.22886281488998989,
+      "pla_mean_c_vs_mean_noise_pct": 18.99336960753891,
+      "pla_mean_abs_vs_mean_abs_noise_pct": 1.948868574319168
+    },
+    "potato_target.pkl": {
+      "shape": [
+        13717,
+        4
+      ],
+      "columns": [
+        "images",
+        "voltages_1khz",
+        "voltages_500khz",
+        "voltage_diff"
+      ],
+      "col_1kHz": "voltages_1khz",
+      "col_500kHz": "voltages_500khz",
+      "col_sample_types": {
+        "images": [
+          "ndarray",
+          [
+            64,
+            64
+          ],
+          "float64"
+        ],
+        "voltages_1khz": [
+          "ndarray",
+          [
+            208
+          ],
+          "complex128"
+        ],
+        "voltages_500khz": [
+          "ndarray",
+          [
+            208
+          ],
+          "complex128"
+        ],
+        "voltage_diff": [
+          "ndarray",
+          [
+            208
+          ],
+          "complex128"
+        ]
+      },
+      "V1_shape": [
+        13717,
+        208
+      ],
+      "V1_nan": 0,
+      "V1_inf": 0,
+      "V500_shape": [
+        13717,
+        208
+      ],
+      "V500_nan": 0,
+      "V500_inf": 0,
+      "images_shape": [
+        13717,
+        64,
+        64
+      ],
+      "images_nan": 0,
+      "empty_mask_count": 0,
+      "unique_positions_round3": 1247,
+      "frames_per_pos_min_med_max": [
+        11,
+        11.0,
+        11
+      ],
+      "disk_fit": {
+        "n_valid": 13717,
+        "x_min": 4.0,
+        "x_max": 59.0,
+        "y_min": 4.0,
+        "y_max": 59.0,
+        "center_x_bbox": 31.5,
+        "center_y_bbox": 31.5,
+        "radius_bbox": 27.5,
+        "radius_p99": 28.50438562747845,
+        "radius_max": 28.991378028648448,
+        "x_mean": 31.46672012830794,
+        "y_mean": 31.56455493183641
+      },
+      "fd_alpha_p10_med_p90": [
+        -1.0078738594127405,
+        -1.0018213822063367,
+        -0.9884452051474606
+      ],
+      "stored_diff_col": "voltage_diff",
+      "stored_diff_dtype": "complex128",
+      "stored_diff_rel_err_vs_raw": 0.9992938550946232,
+      "stored_diff_rel_err_vs_alpha": 1.0000390926994716,
+      "stored_diff_rel_err_vs_mag": 1.0000702088280973,
+      "pot1k_mean_abs_vs_v0_pct": 7.415916921066318,
+      "pot1k_mean_c_vs_mean_noise_pct": 7.080875276456647,
+      "pot500k_norm_over_pot1k_norm_med": 1.3225013156394447
+    }
+  },
+  "alignment": {
+    "v0_vs_pyeit": {
+      "unshifted_pearson_r": 0.9933819466296044,
+      "best_alignment": {
+        "corr": 0.9933819466296044,
+        "shift": 0,
+        "flipped_blocks": false,
+        "flipped_inner": false
+      },
+      "meas_inner13_mean_normed": [
+        0.40666255371026594,
+        0.27726231056017964,
+        0.253031073095377,
+        0.2382512736554827,
+        0.23655188393576615,
+        0.23584675879871833,
+        0.2308388769921761,
+        0.23822026292720488,
+        0.2377304877380124,
+        0.23584205460682736,
+        0.2467660470549962,
+        0.2748548510641191,
+        0.40837591300042503
+      ],
+      "pyeit_inner13_mean_normed": [
+        0.37280359108196665,
+        0.2870982135599222,
+        0.2614877538952856,
+        0.24993222504693402,
+        0.24500176997534723,
+        0.24191796256569606,
+        0.24166078618587522,
+        0.24191796256569556,
+        0.2450017699753473,
+        0.24993222504693452,
+        0.26148775389528645,
+        0.28709821355992227,
+        0.37280359108196626
+      ],
+      "meas_block16_max_ratio": 23.47942572971517,
+      "pyeit_block16_max_ratio": 7.9090612976362,
+      "pyeit_vref_norm": 0.6385625543057276
+    },
+    "mean_abs_noise_vs_pyeit": {
+      "unshifted_pearson_r": 0.9933805015763562,
+      "best_alignment": {
+        "corr": 0.9933805015763564,
+        "shift": 0,
+        "flipped_blocks": true,
+        "flipped_inner": true
+      },
+      "meas_inner13_mean_normed": [
+        0.4039486237214916,
+        0.27537611325955147,
+        0.2512484875531999,
+        0.23658238328037537,
+        0.23494442608917257,
+        0.23416270214318174,
+        0.2289012252977548,
+        0.23695949881508624,
+        0.23933397464242268,
+        0.24030341712301387,
+        0.2533151130429012,
+        0.2786652491293271,
+        0.4080079635851738
+      ],
+      "pyeit_inner13_mean_normed": [
+        0.37280359108196665,
+        0.2870982135599222,
+        0.2614877538952856,
+        0.24993222504693402,
+        0.24500176997534723,
+        0.24191796256569606,
+        0.24166078618587522,
+        0.24191796256569556,
+        0.2450017699753473,
+        0.24993222504693452,
+        0.26148775389528645,
+        0.28709821355992227,
+        0.37280359108196626
+      ],
+      "meas_block16_max_ratio": 23.21988726070755,
+      "pyeit_block16_max_ratio": 7.9090612976362,
+      "pyeit_vref_norm": 0.6385625543057276
+    }
+  },
+  "shifts": {
+    "noise_complex_vs_mean_noise": {
+      "n": 100,
+      "p10_pct": 1.0378859272953014,
+      "median_pct": 2.02128170445576,
+      "mean_pct": 1.9867452297314685,
+      "p90_pct": 3.001598398488454,
+      "max_pct": 3.7451073322456043
+    },
+    "noise_mag_vs_mean_abs_noise": {
+      "n": 100,
+      "p10_pct": 1.0235799421276777,
+      "median_pct": 2.0129684935080325,
+      "mean_pct": 1.9772129736927455,
+      "p90_pct": 2.990214333908369,
+      "max_pct": 3.740492129752662
+    },
+    "noise_mag_vs_v0": {
+      "n": 100,
+      "p10_pct": 1.8061067457312847,
+      "median_pct": 2.756764424349544,
+      "mean_pct": 2.752374111367503,
+      "p90_pct": 3.760976242055647,
+      "max_pct": 4.651143872258521
+    },
+    "noise_re_vs_v0": {
+      "n": 100,
+      "p10_pct": 2.160140282616727,
+      "median_pct": 2.7813566902013918,
+      "mean_pct": 2.831225817684604,
+      "p90_pct": 3.649508895094726,
+      "max_pct": 4.3346747169768625
+    },
+    "pla_1kHz_complex_vs_mean_noise": {
+      "n": 13718,
+      "p10_pct": 18.985859633716792,
+      "median_pct": 19.025676700002226,
+      "mean_pct": 19.088418074288988,
+      "p90_pct": 19.275147741767423,
+      "max_pct": 19.927684249796325
+    },
+    "pla_1kHz_mag_vs_v0": {
+      "n": 13718,
+      "p10_pct": 0.5976582606090549,
+      "median_pct": 1.4719149876901698,
+      "mean_pct": 1.6976505303011895,
+      "p90_pct": 3.0431988879041802,
+      "max_pct": 5.364420122106648
+    },
+    "pla_1kHz_mag_vs_mean_abs_noise": {
+      "n": 13718,
+      "p10_pct": 1.8950538347679826,
+      "median_pct": 2.580357182083446,
+      "mean_pct": 2.6496967337261177,
+      "p90_pct": 3.522921791304746,
+      "max_pct": 5.373828118338444
+    },
+    "pla_1kHz_stored_diff_vs_v0": {
+      "n": 13718,
+      "p10_pct": 18185.36301864955,
+      "median_pct": 18495.60055386408,
+      "mean_pct": 18467.58159602661,
+      "p90_pct": 18734.552696877723,
+      "max_pct": 19156.030770573067
+    },
+    "potato_1kHz_complex_vs_mean_noise": {
+      "n": 13717,
+      "p10_pct": 6.152912748236684,
+      "median_pct": 7.4030517777956915,
+      "mean_pct": 7.6112490667855335,
+      "p90_pct": 9.574523896601955,
+      "max_pct": 11.85353402151331
+    },
+    "potato_1kHz_mag_vs_v0": {
+      "n": 13717,
+      "p10_pct": 6.1589477516414695,
+      "median_pct": 7.609020605432387,
+      "mean_pct": 7.881497592389916,
+      "p90_pct": 10.095512860551914,
+      "max_pct": 12.356824194369862
+    },
+    "potato_1kHz_mag_vs_mean_abs_noise": {
+      "n": 13717,
+      "p10_pct": 5.543651672158346,
+      "median_pct": 6.913459266611052,
+      "mean_pct": 7.149020560984942,
+      "p90_pct": 9.264961681910702,
+      "max_pct": 11.596961045219723
+    },
+    "potato_fd_raw_over_V1": {
+      "n": 13717,
+      "p10_pct": 216.0109856087966,
+      "median_pct": 218.0343771886324,
+      "mean_pct": 217.6345742393878,
+      "p90_pct": 218.834929367983,
+      "max_pct": 219.1057838958019
+    },
+    "potato_fd_mag_over_absV1": {
+      "n": 13717,
+      "p10_pct": 60.08755317690352,
+      "median_pct": 62.31268166558721,
+      "mean_pct": 61.716154609136154,
+      "p90_pct": 63.15302345740948,
+      "max_pct": 63.62350797523067
+    },
+    "potato_fd_alpha_over_V1": {
+      "n": 13717,
+      "p10_pct": 84.43396285640046,
+      "median_pct": 86.13680217950974,
+      "mean_pct": 85.83674403335128,
+      "p90_pct": 87.17851041761858,
+      "max_pct": 87.72584244557504
+    },
+    "potato_fd_alpha_over_alphaV1": {
+      "n": 13717,
+      "p10_pct": 85.08887699670544,
+      "median_pct": 85.85162260800827,
+      "mean_pct": 85.8433110202105,
+      "p90_pct": 86.72049233395724,
+      "max_pct": 87.33550615330549
+    },
+    "potato_fd_stored_diff_over_V1": {
+      "n": 13717,
+      "p10_pct": 151173.5189431259,
+      "median_pct": 159483.2399078791,
+      "mean_pct": 160256.91288983103,
+      "p90_pct": 170561.25565613984,
+      "max_pct": 1977382.0628305194
+    }
+  },
+  "domain_check": {
+    "v0_vs_mean_abs_noise_rel_pct": 1.893483191428369,
+    "v0_vs_abs_mean_noise_rel_pct": 1.8934117010413525,
+    "v0_vs_mean_re_noise_rel_pct": 1.980660445100033,
+    "mean_noise_imag_over_real_norm_pct": 19.246940993076898
+  }
+}

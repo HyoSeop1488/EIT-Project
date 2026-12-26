@@ -1,0 +1,476 @@
+{
+  "seed": 42,
+  "model_caveats": [
+    "PEM_ONLY_NO_CONTACT_IMPEDANCE",
+    "PARAMETRIC_3LAYER_SKULL_CSF_BRAIN_NO_SCALP",
+    "PARAMETRIC_PLACEHOLDER_COMPLEX_PHASE_TEST",
+    "DUAL_FREQ_12_SLOTS_UNVERIFIED_NEEDS_LITERATURE"
+  ],
+  "wall_time_sec": {
+    "expA": 19.4,
+    "expB": 91.1,
+    "expC": 59.0,
+    "plots": 11.0,
+    "total_compute": 180.5
+  },
+  "expA_localization_40dB_2layer": [
+    {
+      "model": "cranial_2layer",
+      "protocol": "adj_d1",
+      "n_meas": 208,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.001,
+      "med_ang_err_deg": 17.733418181314335,
+      "p90_ang_err_deg": 100.6451121657218,
+      "s8_acc": 0.49,
+      "pe_r_mean": 0.2875296357965453,
+      "pe_r_median": 0.2779203192587822,
+      "dv_pct_med_tumor": 0.6574339866638184,
+      "dv_pct_med_edema": 0.15693208575248718
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "skip1_d2",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 10.89787659920226,
+      "p90_ang_err_deg": 63.94282705554792,
+      "s8_acc": 0.595,
+      "pe_r_mean": 0.2769249156624727,
+      "pe_r_median": 0.2868761084138779,
+      "dv_pct_med_tumor": 0.9832984209060669,
+      "dv_pct_med_edema": 0.23262923955917358
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "skip2_d3",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 12.540634532537506,
+      "p90_ang_err_deg": 84.97152179028856,
+      "s8_acc": 0.58,
+      "pe_r_mean": 0.2599097571579317,
+      "pe_r_median": 0.2603132142481233,
+      "dv_pct_med_tumor": 0.8863656520843506,
+      "dv_pct_med_edema": 0.20821529626846313
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "skip3_d4",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 8.9522420034873,
+      "p90_ang_err_deg": 59.04723583164579,
+      "s8_acc": 0.695,
+      "pe_r_mean": 0.2586526587767827,
+      "pe_r_median": 0.2659483825297564,
+      "dv_pct_med_tumor": 1.1674864292144775,
+      "dv_pct_med_edema": 0.26116541028022766
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "skip5_d6",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 9.628221288935823,
+      "p90_ang_err_deg": 60.49781199260949,
+      "s8_acc": 0.63,
+      "pe_r_mean": 0.2631920977316122,
+      "pe_r_median": 0.2649127213113224,
+      "dv_pct_med_tumor": 1.3943852186203003,
+      "dv_pct_med_edema": 0.3058028221130371
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "opp_unique_d8",
+      "n_meas": 96,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 15.092503541707343,
+      "p90_ang_err_deg": 65.93455142848525,
+      "s8_acc": 0.585,
+      "pe_r_mean": 0.2728655476874939,
+      "pe_r_median": 0.2745586028720042,
+      "dv_pct_med_tumor": 1.440558910369873,
+      "dv_pct_med_edema": 0.3240725100040436
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "hybrid_full_adj_s3",
+      "n_meas": 400,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.001,
+      "med_ang_err_deg": 7.504366652752518,
+      "p90_ang_err_deg": 58.018036132698384,
+      "s8_acc": 0.655,
+      "pe_r_mean": 0.2528354696070987,
+      "pe_r_median": 0.2617302500064479,
+      "dv_pct_med_tumor": 1.0943026542663574,
+      "dv_pct_med_edema": 0.247160866856575
+    },
+    {
+      "model": "cranial_2layer",
+      "protocol": "hybrid_budget_adj_s3",
+      "n_meas": 200,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.001,
+      "med_ang_err_deg": 10.19341960690544,
+      "p90_ang_err_deg": 49.04353382886485,
+      "s8_acc": 0.595,
+      "pe_r_mean": 0.25376484096239055,
+      "pe_r_median": 0.25988034868566623,
+      "dv_pct_med_tumor": 1.0939120054244995,
+      "dv_pct_med_edema": 0.24755890667438507
+    }
+  ],
+  "expA_localization_40dB_3layer_csf": [
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "adj_d1",
+      "n_meas": 208,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 100.0,
+      "med_ang_err_deg": 91.31172769670073,
+      "p90_ang_err_deg": 161.23028536106094,
+      "s8_acc": 0.125,
+      "pe_r_mean": 0.37998135199835403,
+      "pe_r_median": 0.3995564806584341,
+      "dv_pct_med_tumor": 0.05516941100358963,
+      "dv_pct_med_edema": 0.010889685712754726
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "skip1_d2",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.01,
+      "med_ang_err_deg": 79.351967072349,
+      "p90_ang_err_deg": 157.73271047987157,
+      "s8_acc": 0.15,
+      "pe_r_mean": 0.3782191014678108,
+      "pe_r_median": 0.39577153769280116,
+      "dv_pct_med_tumor": 0.09324157238006592,
+      "dv_pct_med_edema": 0.018452320247888565
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "skip2_d3",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.01,
+      "med_ang_err_deg": 71.14065458676816,
+      "p90_ang_err_deg": 152.31939836351603,
+      "s8_acc": 0.17,
+      "pe_r_mean": 0.3783171335889912,
+      "pe_r_median": 0.40397535420938213,
+      "dv_pct_med_tumor": 0.08369724452495575,
+      "dv_pct_med_edema": 0.017049388960003853
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "skip3_d4",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 66.36462554987037,
+      "p90_ang_err_deg": 147.95400122082893,
+      "s8_acc": 0.22,
+      "pe_r_mean": 0.3771606127616489,
+      "pe_r_median": 0.39240699739219675,
+      "dv_pct_med_tumor": 0.12578727304935455,
+      "dv_pct_med_edema": 0.02538125216960907
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "skip5_d6",
+      "n_meas": 192,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 53.55271954902348,
+      "p90_ang_err_deg": 149.25463788625515,
+      "s8_acc": 0.195,
+      "pe_r_mean": 0.3703866674119759,
+      "pe_r_median": 0.3826422898299754,
+      "dv_pct_med_tumor": 0.16628989577293396,
+      "dv_pct_med_edema": 0.03350241482257843
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "opp_unique_d8",
+      "n_meas": 96,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.1,
+      "med_ang_err_deg": 85.35070917006897,
+      "p90_ang_err_deg": 160.7385571313756,
+      "s8_acc": 0.135,
+      "pe_r_mean": 0.3795826328693495,
+      "pe_r_median": 0.39973780974012646,
+      "dv_pct_med_tumor": 0.1787014752626419,
+      "dv_pct_med_edema": 0.035675037652254105
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "hybrid_full_adj_s3",
+      "n_meas": 400,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.0031622776601683794,
+      "med_ang_err_deg": 65.46722497943408,
+      "p90_ang_err_deg": 157.92390005765458,
+      "s8_acc": 0.19,
+      "pe_r_mean": 0.37483343625193627,
+      "pe_r_median": 0.39118968035809576,
+      "dv_pct_med_tumor": 0.11276871711015701,
+      "dv_pct_med_edema": 0.022712089121341705
+    },
+    {
+      "model": "cranial_3layer_csf",
+      "protocol": "hybrid_budget_adj_s3",
+      "n_meas": 200,
+      "snr_db": 40.0,
+      "ridge_alpha_ang": 0.01,
+      "med_ang_err_deg": 79.71783738608283,
+      "p90_ang_err_deg": 157.1572144671441,
+      "s8_acc": 0.16,
+      "pe_r_mean": 0.3775843630329301,
+      "pe_r_median": 0.3960030050610752,
+      "dv_pct_med_tumor": 0.1126137524843216,
+      "dv_pct_med_edema": 0.02271365188062191
+    }
+  ],
+  "expB_jitter_rescue": [
+    {
+      "train_regime": "RegimeB_AWGN_only",
+      "model": "LogReg",
+      "test_set": "test_clean_40dB",
+      "auroc": 0.5310999999999999,
+      "fpr": 0.16,
+      "recall": 0.18,
+      "spec": 0.84
+    },
+    {
+      "train_regime": "RegimeB_AWGN_only",
+      "model": "LogReg",
+      "test_set": "test_jitter1.5_40dB",
+      "auroc": 0.5788000000000001,
+      "fpr": 0.31,
+      "recall": 0.45,
+      "spec": 0.69
+    },
+    {
+      "train_regime": "RegimeB_AWGN_only",
+      "model": "MLP(32,16)",
+      "test_set": "test_clean_40dB",
+      "auroc": 0.6641000000000001,
+      "fpr": 0.08,
+      "recall": 0.4,
+      "spec": 0.92
+    },
+    {
+      "train_regime": "RegimeB_AWGN_only",
+      "model": "MLP(32,16)",
+      "test_set": "test_jitter1.5_40dB",
+      "auroc": 0.5137,
+      "fpr": 0.7,
+      "recall": 0.71,
+      "spec": 0.30000000000000004
+    },
+    {
+      "train_regime": "RegimeB_plus_Jitter1.5",
+      "model": "LogReg",
+      "test_set": "test_clean_40dB",
+      "auroc": 0.5871999999999999,
+      "fpr": 0.1,
+      "recall": 0.27,
+      "spec": 0.9
+    },
+    {
+      "train_regime": "RegimeB_plus_Jitter1.5",
+      "model": "LogReg",
+      "test_set": "test_jitter1.5_40dB",
+      "auroc": 0.5386,
+      "fpr": 0.08,
+      "recall": 0.17,
+      "spec": 0.92
+    },
+    {
+      "train_regime": "RegimeB_plus_Jitter1.5",
+      "model": "MLP(32,16)",
+      "test_set": "test_clean_40dB",
+      "auroc": 0.6221999999999999,
+      "fpr": 0.0,
+      "recall": 0.1,
+      "spec": 1.0
+    },
+    {
+      "train_regime": "RegimeB_plus_Jitter1.5",
+      "model": "MLP(32,16)",
+      "test_set": "test_jitter1.5_40dB",
+      "auroc": 0.5907,
+      "fpr": 0.07,
+      "recall": 0.17,
+      "spec": 0.9299999999999999
+    },
+    {
+      "train_regime": "F0_norm_clean_thr",
+      "model": "F0_norm",
+      "test_set": "test_clean_40dB",
+      "auroc": 0.8955000000000001,
+      "fpr": 0.03,
+      "recall": 0.74,
+      "spec": 0.97
+    },
+    {
+      "train_regime": "F0_norm_clean_thr",
+      "model": "F0_norm",
+      "test_set": "test_jitter1.5_40dB",
+      "auroc": 0.5831999999999999,
+      "fpr": 1.0,
+      "recall": 1.0,
+      "spec": 0.0
+    }
+  ],
+  "expC_session_jump": [
+    {
+      "mode": "extremity",
+      "condition": "session_jump_plus3pct_raw",
+      "f0_auroc": 0.682525,
+      "f0_fpr": 1.0,
+      "norm_shift_med_pct": 3.164363948879466,
+      "mlp_auroc": 0.617025,
+      "mlp_fpr": 0.3
+    },
+    {
+      "mode": "extremity",
+      "condition": "session_jump_plus3pct_alpha_rescaled",
+      "f0_auroc": 0.9053000000000001,
+      "f0_fpr": 0.175,
+      "norm_shift_med_pct": 1.0245917534179454,
+      "mlp_auroc": 0.7867,
+      "mlp_fpr": 0.03
+    },
+    {
+      "mode": "extremity",
+      "condition": "baseline_40dB",
+      "f0_auroc": 0.9077500000000001,
+      "f0_fpr": 0.09,
+      "norm_shift_med_pct": 0.9966142050707428,
+      "mlp_auroc": 0.797425,
+      "mlp_fpr": 0.035
+    },
+    {
+      "mode": "cranial_2layer",
+      "condition": "session_jump_plus3pct_raw",
+      "f0_auroc": 0.5086,
+      "f0_fpr": 1.0,
+      "norm_shift_med_pct": 3.170921317126579,
+      "mlp_auroc": 0.616325,
+      "mlp_fpr": 0.08
+    },
+    {
+      "mode": "cranial_2layer",
+      "condition": "session_jump_plus3pct_alpha_rescaled",
+      "f0_auroc": 0.7121000000000001,
+      "f0_fpr": 0.235,
+      "norm_shift_med_pct": 1.029113128212769,
+      "mlp_auroc": 0.700725,
+      "mlp_fpr": 0.05
+    },
+    {
+      "mode": "cranial_2layer",
+      "condition": "baseline_40dB",
+      "f0_auroc": 0.7157,
+      "f0_fpr": 0.095,
+      "norm_shift_med_pct": 1.0006985677031868,
+      "mlp_auroc": 0.704825,
+      "mlp_fpr": 0.055
+    }
+  ],
+  "expC_phase_rotation": [
+    {
+      "case": "normal_bg",
+      "tag": "PARAMETRIC_PLACEHOLDER_COMPLEX",
+      "applied_phase_deg": 155.7,
+      "estimated_phase_deg": 149.3883942052421,
+      "true_fd_shift_pct": 11.943757882416277,
+      "raw_rotated_fd_shift_pct": 187.82375676764528,
+      "phase_aligned_fd_shift_pct": 5.274629253548052,
+      "complex_alpha_aligned_pct": 3.426056355769687e-13
+    },
+    {
+      "case": "anomaly_tumor",
+      "tag": "PARAMETRIC_PLACEHOLDER_COMPLEX",
+      "applied_phase_deg": 155.7,
+      "estimated_phase_deg": 149.3883274728743,
+      "true_fd_shift_pct": 11.94696416279466,
+      "raw_rotated_fd_shift_pct": 187.82337144683717,
+      "phase_aligned_fd_shift_pct": 5.281720091114092,
+      "complex_alpha_aligned_pct": 0.2625762677441875
+    }
+  ],
+  "expC_handedness_flip": [
+    {
+      "model": "canonical_int8_MLP64_32",
+      "test_case": "orig_wiring",
+      "s8_acc": 0.68,
+      "note": "zero-shot canonical bundle"
+    },
+    {
+      "model": "canonical_int8_MLP64_32",
+      "test_case": "flip0_handedness_vs_orig_lbl",
+      "s8_acc": 0.0475,
+      "note": "reflected e->(-e)%16"
+    },
+    {
+      "model": "canonical_int8_MLP64_32",
+      "test_case": "flip180_vs_orig_lbl",
+      "s8_acc": 0.035,
+      "note": "wrong sector map if uncalibrated"
+    },
+    {
+      "model": "canonical_int8_MLP64_32",
+      "test_case": "flip180_vs_true_mirror_lbl",
+      "s8_acc": 0.7375,
+      "note": "true mirrored sector"
+    },
+    {
+      "model": "canonical_int8_MLP64_32",
+      "test_case": "flip180_inv_calibrated",
+      "s8_acc": 0.68,
+      "note": "software permutation fix"
+    },
+    {
+      "model": "quick_MLP64_32_no_aug",
+      "test_case": "orig_wiring",
+      "s8_acc": 0.5425,
+      "note": "n8 n=600 -> n10 n=400"
+    },
+    {
+      "model": "quick_MLP64_32_no_aug",
+      "test_case": "flip180_vs_true_mirror_lbl",
+      "s8_acc": 0.57,
+      "note": "unseen mirrored physics"
+    },
+    {
+      "model": "quick_MLP64_32_no_aug",
+      "test_case": "flip180_vs_orig_lbl",
+      "s8_acc": 0.0875,
+      "note": "wrong label check"
+    },
+    {
+      "model": "quick_MLP64_32_flip180_aug",
+      "test_case": "orig_wiring",
+      "s8_acc": 0.6475,
+      "note": "orig + mirrored train"
+    },
+    {
+      "model": "quick_MLP64_32_flip180_aug",
+      "test_case": "flip180_vs_true_mirror_lbl",
+      "s8_acc": 0.6475,
+      "note": "recovers mirrored physics"
+    }
+  ]
+}

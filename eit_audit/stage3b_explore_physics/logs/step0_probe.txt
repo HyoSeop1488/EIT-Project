@@ -1,0 +1,104 @@
+Python: 3.11.15
+pyeit version: UNKNOWN
+numpy version: 2.4.6
+
+--- protocol.create signature ---
+(n_el: 'int' = 16, dist_exc: 'Union[int, List[int]]' = 1, step_meas: 'int' = 1, parser_meas: 'Union[str, List[str]]' = 'std') -> 'PyEITProtocol'
+
+--- protocol.create source ---
+def create(
+    n_el: int = 16,
+    dist_exc: Union[int, List[int]] = 1,
+    step_meas: int = 1,
+    parser_meas: Union[str, List[str]] = "std",
+) -> PyEITProtocol:
+    """
+    Return an EIT protocol, comprising an excitation and a measuremnet pattern
+
+    Parameters
+    ----------
+    n_el : int, optional
+        number of total electrodes, by default 16
+    dist_exc : Union[int, List[int]], optional
+        distance (number of electrodes) of A to B, by default 1
+        For 'adjacent'- or 'neighbore'-mode (default) use `1` , and
+        for 'apposition'-mode use `n_el/2`. (see `build_exc_pattern`)
+        if a list of integer is passed the excitation will bee stacked together.
+    step_meas : int, optional
+    measurement method (two adjacent electrodes are used for measuring), by default 1 (adjacent).
+        (see `build_meas_pattern`)
+    parser_meas : Union[str, List[str]], optional
+        parsing the format of each frame in measurement/file, by default 'std'.
+        (see `build_meas_pattern`)
+
+    Returns
+    -------
+    PyEITProtocol
+        EIT protocol object
+
+    Raises
+    ------
+    TypeError
+        if dist_exc is not list or an int
+    """
+    if isinstance(dist_exc, int):
+        dist_exc = [dist_exc]
+
+    if not isinstance(dist_exc, list):
+        raise TypeError(f"{type(dist_exc)=} should be a List[int]")
+
+    _ex_mat = [build_exc_pattern_std(n_el, dist) for dist in dist_exc]
+    ex_mat = np.vstack(_ex_mat)
+
+    meas_mat, keep_ba = build_meas_pattern_std(ex_mat, n_el, step_meas, parser_meas)
+    return PyEITProtocol(ex_mat, meas_mat, keep_ba)
+
+
+--- Protocols on n_el=16, step_meas=1, parser_meas='std' ---
+dist_exc=1: ex_mat=(16, 2) (ordered_uniq=16, unordered_uniq=16), meas_mat=(16, 13, 2), n_meas_total=16, per_ex=1, keep_mask=(256,), keep_sum=208, exc_hits_in_meas=0, ex[:3]=[[0, 1], [1, 2], [2, 3]], ex[8:11]=[[8, 9], [9, 10], [10, 11]]
+dist_exc=2: ex_mat=(16, 2) (ordered_uniq=16, unordered_uniq=16), meas_mat=(16, 12, 2), n_meas_total=16, per_ex=1, keep_mask=(256,), keep_sum=192, exc_hits_in_meas=0, ex[:3]=[[0, 2], [1, 3], [2, 4]], ex[8:11]=[[8, 10], [9, 11], [10, 12]]
+dist_exc=3: ex_mat=(16, 2) (ordered_uniq=16, unordered_uniq=16), meas_mat=(16, 12, 2), n_meas_total=16, per_ex=1, keep_mask=(256,), keep_sum=192, exc_hits_in_meas=0, ex[:3]=[[0, 3], [1, 4], [2, 5]], ex[8:11]=[[8, 11], [9, 12], [10, 13]]
+dist_exc=4: ex_mat=(16, 2) (ordered_uniq=16, unordered_uniq=16), meas_mat=(16, 12, 2), n_meas_total=16, per_ex=1, keep_mask=(256,), keep_sum=192, exc_hits_in_meas=0, ex[:3]=[[0, 4], [1, 5], [2, 6]], ex[8:11]=[[8, 12], [9, 13], [10, 14]]
+dist_exc=6: ex_mat=(16, 2) (ordered_uniq=16, unordered_uniq=16), meas_mat=(16, 12, 2), n_meas_total=16, per_ex=1, keep_mask=(256,), keep_sum=192, exc_hits_in_meas=0, ex[:3]=[[0, 6], [1, 7], [2, 8]], ex[8:11]=[[8, 14], [9, 15], [10, 0]]
+dist_exc=8: ex_mat=(16, 2) (ordered_uniq=16, unordered_uniq=8), meas_mat=(16, 12, 2), n_meas_total=16, per_ex=1, keep_mask=(256,), keep_sum=192, exc_hits_in_meas=0, ex[:3]=[[0, 8], [1, 9], [2, 10]], ex[8:11]=[[8, 0], [9, 1], [10, 2]]
+  d=8 anti-parallel pair check (i vs i+8): True
+
+--- EITForward methods ---
+['_check_mesh_protocol_compatibility', 'assemble_pde', 'compute_b_matrix', 'compute_jac', 'solve', 'solve_eit']
+solve_eig/compute_jac: (self, perm: 'Optional[Union[int, float, complex, np.ndarray]]' = None, normalize: 'bool' = False) -> 'Tuple[np.ndarray, np.ndarray]'
+
+--- Mesh & timing benchmark ---
+n_layer= 8: nodes= 289, elems= 512, min_area=5.524272e-03, max_neg=0, mesh=1.6ms, solve=21.17ms/fr, jac=127.2ms, J.shape=(208, 512)
+    band [0.70,0.78): total=  48, sector_min=  6, sector_max=  6
+    band [0.71,0.75): total=   0, sector_min=  0, sector_max=  0
+    band [0.72,0.76): total=   0, sector_min=  0, sector_max=  0
+    band [0.78,1.00]: total= 224, sector_min= 28, sector_max= 28
+n_layer=10: nodes= 441, elems= 800, min_area=3.535534e-03, max_neg=0, mesh=2.0ms, solve=33.92ms/fr, jac=198.8ms, J.shape=(208, 800)
+    band [0.70,0.78): total= 120, sector_min= 15, sector_max= 15
+    band [0.71,0.75): total=  56, sector_min=  7, sector_max=  7
+    band [0.72,0.76): total=  56, sector_min=  7, sector_max=  7
+    band [0.78,1.00]: total= 288, sector_min= 36, sector_max= 36
+    el_pos angles (deg): [0.0, 337.5, 315.0, 292.5, 270.0, 247.5, 225.0, 202.5, 180.0, 157.5, 135.0, 112.5, 90.0, 67.5, 45.0, 22.5]
+    boundary nodes (r>0.999): 80, spacing=4.500 deg
+    unique node radii (rounded 3dp, count=11): [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    el_pos raw diff deg: [337.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5, -22.5]
+    el_pos[0..3]=[361, 436, 431, 426], r=[1.0, 1.0, 1.0, 1.0]
+n_layer=12: nodes= 625, elems=1152, min_area=2.455232e-03, max_neg=0, mesh=2.5ms, solve=55.71ms/fr, jac=280.9ms, J.shape=(208, 1152)
+    band [0.70,0.78): total= 144, sector_min= 18, sector_max= 18
+    band [0.71,0.75): total=  72, sector_min=  9, sector_max=  9
+    band [0.72,0.76): total=  72, sector_min=  9, sector_max=  9
+    band [0.78,1.00]: total= 432, sector_min= 54, sector_max= 54
+n_layer=14: nodes= 841, elems=1568, min_area=1.803844e-03, max_neg=0, mesh=3.1ms, solve=72.48ms/fr, jac=375.8ms, J.shape=(208, 1568)
+    band [0.70,0.78): total= 168, sector_min= 21, sector_max= 21
+    band [0.71,0.75): total=  80, sector_min= 10, sector_max= 10
+    band [0.72,0.76): total=  80, sector_min= 10, sector_max= 10
+    band [0.78,1.00]: total= 600, sector_min= 75, sector_max= 75
+
+--- Elliptical & angular warp sanity check (n_layer=10) ---
+  ellipse a/b=1.05: s=1.0247, area_ratio_mean=1.000000, min_area=3.535534e-03, neg=0
+  ellipse a/b=1.15: s=1.0724, area_ratio_mean=1.000000, min_area=3.535534e-03, neg=0
+  ellipse a/b=1.25: s=1.1180, area_ratio_mean=1.000000, min_area=3.535534e-03, neg=0
+  jitter ±1.50 deg: el_only neg=0 (min=2.67e-03); smooth_warp neg=0 (min=3.44e-03)
+  jitter ±2.25 deg: el_only neg=0 (min=2.06e-03); smooth_warp neg=0 (min=3.22e-03)
+  jitter ±3.00 deg: el_only neg=0 (min=1.44e-03); smooth_warp neg=0 (min=2.99e-03)
+  jitter ±5.00 deg: el_only neg=1 (min=-2.25e-04); smooth_warp neg=0 (min=2.38e-03)

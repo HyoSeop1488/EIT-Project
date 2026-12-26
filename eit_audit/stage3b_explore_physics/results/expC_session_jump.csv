@@ -1,0 +1,7 @@
+mode,condition,f0_auroc,f0_fpr,norm_shift_med_pct,mlp_auroc,mlp_fpr
+extremity,session_jump_plus3pct_raw,0.682525,1.0,3.164363948879466,0.617025,0.3
+extremity,session_jump_plus3pct_alpha_rescaled,0.9053000000000001,0.175,1.0245917534179454,0.7867,0.03
+extremity,baseline_40dB,0.9077500000000001,0.09,0.9966142050707428,0.797425,0.035
+cranial_2layer,session_jump_plus3pct_raw,0.5086,1.0,3.170921317126579,0.616325,0.08
+cranial_2layer,session_jump_plus3pct_alpha_rescaled,0.7121000000000001,0.235,1.029113128212769,0.700725,0.05
+cranial_2layer,baseline_40dB,0.7157,0.095,1.0006985677031868,0.704825,0.055

@@ -1,0 +1,3 @@
+protocol,jitter_deg,async_fd_w_sub_med_pct,async_fd_c_sub_med_pct
+skip5_d6,0.5,2.9238760642154573,2.924417339528129
+hybrid_full,0.5,2.9787942079051533,2.980103310215193

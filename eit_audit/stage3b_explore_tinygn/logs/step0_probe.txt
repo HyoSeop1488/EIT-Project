@@ -1,0 +1,45 @@
+=== STAGE 3B-EXPLORE-TINYGN STEP 0 PROBE ===
+TinyCircular1DCNN gradient check PASSED: max_rel_err=2.626e-06
+  CircCNN_tiny(skip5_d6, C=12, H=12,12,12): {'n_params': 1201, 'n_weights': 1164, 'n_biases': 37, 'macs_binary': 14124, 'macs_sector8': 16224, 'flash_fp32_bytes': 4808, 'est_int8_bytes': 1464}
+  CircCNN_tiny(adj_d1, C=13, H=12,12,12): {'n_params': 1237, 'n_weights': 1200, 'n_biases': 37, 'macs_binary': 14700, 'macs_sector8': 16800, 'flash_fp32_bytes': 4952, 'est_int8_bytes': 1500}
+  CircCNN_tiny(hybrid_full, C=25, H=12,12,12): {'n_params': 1669, 'n_weights': 1632, 'n_biases': 37, 'macs_binary': 21612, 'macs_sector8': 23712, 'flash_fp32_bytes': 6680, 'est_int8_bytes': 1932}
+  CircCNN_nano(skip5_d6, C=12, H=8,8,8):    {'n_params': 641, 'n_weights': 616, 'n_biases': 25, 'macs_binary': 7816, 'macs_sector8': 8768, 'flash_fp32_bytes': 2568, 'est_int8_bytes': 820}
+  CircCNN_nano(hybrid_full, C=25, H=8,8,8):    {'n_params': 953, 'n_weights': 928, 'n_biases': 25, 'macs_binary': 12808, 'macs_sector8': 13760, 'flash_fp32_bytes': 3816, 'est_int8_bytes': 1132}
+  protocol adj_d1      : shape=(208, 4), unique_exc=16, ex0=[0, 1, 3, 2]
+  protocol skip3_d4    : shape=(192, 4), unique_exc=16, ex0=[0, 4, 2, 1]
+  protocol skip5_d6    : shape=(192, 4), unique_exc=16, ex0=[0, 6, 2, 1]
+  protocol opp_unique  : shape=(96, 4), unique_exc=8, ex0=[0, 8, 2, 1]
+  protocol hybrid_full : shape=(400, 4), unique_exc=32, ex0=[0, 1, 3, 2]
+  adj_ex == s3_ex: False, adj_ex == s5_ex: False
+
+--- Mesh Verification ---
+  thick_coarse (0.72/0.76/0.85/1.00): nodes=1233, tri=2336, regions={'brain': 1056, 'csf': 256, 'skull': 512, 'scalp': 512}, min_area=5.437e-06 m^2, el_len=[7.95, 9.32] mm
+    CSF per 8-sector:   [35, 29, 29, 35, 35, 29, 29, 35] (min=29)
+    Skull per 8-sector: [70, 58, 58, 70, 70, 58, 58, 70] (min=58)
+    Scalp per 8-sector: [70, 58, 58, 70, 70, 58, 58, 70] (min=58)
+  thick_fine   (0.72/0.76/0.85/1.00): nodes=2241, tri=4320, regions={'brain': 1760, 'csf': 640, 'skull': 960, 'scalp': 960}, min_area=2.039e-06 m^2, el_len=[7.95, 9.32] mm
+    CSF per 8-sector:   [88, 72, 72, 88, 88, 72, 72, 88] (min=72)
+    Skull per 8-sector: [132, 108, 108, 132, 132, 108, 108, 132] (min=108)
+    Scalp per 8-sector: [132, 108, 108, 132, 132, 108, 108, 132] (min=108)
+  thin_coarse  (0.79/0.83/0.92/1.00): nodes=1281, tri=2432, regions={'brain': 1152, 'csf': 256, 'skull': 512, 'scalp': 512}, min_area=5.966e-06 m^2, el_len=[7.95, 9.32] mm
+    CSF per 8-sector:   [35, 29, 29, 35, 35, 29, 29, 35] (min=29)
+    Skull per 8-sector: [70, 58, 58, 70, 70, 58, 58, 70] (min=58)
+    Scalp per 8-sector: [70, 58, 58, 70, 70, 58, 58, 70] (min=58)
+  thin_fine    (0.79/0.83/0.92/1.00): nodes=2305, tri=4448, regions={'brain': 1888, 'csf': 640, 'skull': 960, 'scalp': 960}, min_area=2.238e-06 m^2, el_len=[7.95, 9.32] mm
+    CSF per 8-sector:   [88, 72, 72, 88, 88, 72, 72, 88] (min=72)
+    Skull per 8-sector: [132, 108, 108, 132, 132, 108, 108, 132] (min=108)
+    Scalp per 8-sector: [132, 108, 108, 132, 132, 108, 108, 132] (min=108)
+  thick thickness [mm] (b=81..a=95): scalp=[12.15, 14.25], skull=[7.29, 8.55], csf=[3.24, 3.80]
+  thin thickness [mm] (b=81..a=95): scalp=[6.48, 7.60], skull=[7.29, 8.55], csf=[3.24, 3.80]
+
+--- Jitter Mesh Verification ---
+  Zero-jitter vs build_head_mesh max|U_diff| = 2.487e-13
+  jitter=±0.25°: min_area=5.331e-06, el_len=[7.95, 9.32] mm, reciprocity abs=2.398e-14, rel=8.552e-15
+  jitter=±0.50°: min_area=5.249e-06, el_len=[7.95, 9.32] mm, reciprocity abs=4.086e-14, rel=1.456e-14
+
+--- Timing Probe ---
+  thick_coarse  : solve=10.09 ms, jac_hyb=56.56 ms
+  thick_fine    : solve=27.84 ms, jac_hyb=107.81 ms
+  thin_coarse   : solve=11.33 ms, jac_hyb=51.71 ms
+  thin_fine     : solve=20.76 ms, jac_hyb=91.40 ms
+  Estimated 800 coarse + 300 fine solves: ~16.7 s per head thickness

@@ -1,0 +1,51 @@
+=== Experiment B: Elastic Belt Mechanics & Jitter Augmentation ===
+Warp check (±1.5 deg, n=20 ext adj): smooth_warp med=9.291% vs el_only med=9.350% (smooth_warp preserves 0 neg areas up to ±5 deg)
+
+Training baseline binary detectors (n8, n_norm=200 + n_anom=200, Regime B) for FPR evaluation...
+
+Running jitter-augmented training rescue test (extremity adj-208, n_tr=400, n_te=200)...
+  Pre-scan norm separation (40dB, ±1.5deg jitter): Normal med=8.77% (p95=12.29%) vs Anomaly med=9.71% (clean anom med=0.93%), F0 AUROC=0.5802
+
+--- Summary: Belt Distortion Median Shift (%) & F0 FPR (@40 dB) [adj_d1] ---
+          mode                 deformation  shift_pct_median  shift_pct_p95  fpr_f0_40db  fpr_mlp_40db
+     extremity     rigid_rot_1.5deg_normal          0.133180       0.133180         0.12          0.06
+     extremity     rigid_rot_5.0deg_normal          0.476295       0.476295         0.76          0.04
+     extremity        iid_jitter_pm0.50deg          2.991885       4.031996         1.00          0.46
+     extremity        iid_jitter_pm1.50deg          9.087647      12.666644         1.00          0.57
+     extremity        iid_jitter_pm2.25deg         14.028595      18.545650         1.00          0.73
+     extremity        local_stretch_1.5deg          1.483799       1.485419         1.00          0.23
+     extremity        local_stretch_3.0deg          2.982048       2.982048         1.00          0.39
+     extremity    ellipse_ab1.05_unmatched          3.880019       3.880019         1.00          0.86
+     extremity ellipse_ab1.05_ref_absorbed          0.000000       0.000000         0.08          0.07
+     extremity    ellipse_ab1.15_unmatched         11.242477      11.242477         1.00          1.00
+     extremity ellipse_ab1.15_ref_absorbed          0.000000       0.000000         0.08          0.07
+     extremity    ellipse_ab1.25_unmatched         18.306175      18.306175         1.00          1.00
+     extremity ellipse_ab1.25_ref_absorbed          0.000000       0.000000         0.08          0.07
+cranial_2layer     rigid_rot_1.5deg_normal          0.287151       0.287151         0.36          0.05
+cranial_2layer     rigid_rot_5.0deg_normal          1.036403       1.036403         1.00          0.06
+cranial_2layer        iid_jitter_pm0.50deg          4.559694       6.138234         1.00          0.44
+cranial_2layer        iid_jitter_pm1.50deg         13.337046      17.708838         1.00          0.50
+cranial_2layer        iid_jitter_pm2.25deg         21.922325      27.188530         1.00          0.51
+cranial_2layer        local_stretch_1.5deg          3.171124       3.181052         1.00          0.56
+cranial_2layer        local_stretch_3.0deg          6.360532       6.400404         1.00          0.48
+cranial_2layer    ellipse_ab1.05_unmatched          7.431315       7.431315         1.00          0.00
+cranial_2layer ellipse_ab1.05_ref_absorbed          0.000000       0.000000         0.09          0.06
+cranial_2layer    ellipse_ab1.15_unmatched         21.269714      21.269714         1.00          0.00
+cranial_2layer ellipse_ab1.15_ref_absorbed          0.000000       0.000000         0.09          0.06
+cranial_2layer    ellipse_ab1.25_unmatched         33.916138      33.916138         1.00          0.00
+cranial_2layer ellipse_ab1.25_ref_absorbed          0.000000       0.000000         0.09          0.06
+
+--- Summary: Jitter Augmentation Rescue (extremity adj-208) ---
+          train_regime      model            test_set  auroc  fpr  recall  spec
+     RegimeB_AWGN_only     LogReg     test_clean_40dB 0.5311 0.16    0.18  0.84
+     RegimeB_AWGN_only     LogReg test_jitter1.5_40dB 0.5788 0.31    0.45  0.69
+     RegimeB_AWGN_only MLP(32,16)     test_clean_40dB 0.6641 0.08    0.40  0.92
+     RegimeB_AWGN_only MLP(32,16) test_jitter1.5_40dB 0.5137 0.70    0.71  0.30
+RegimeB_plus_Jitter1.5     LogReg     test_clean_40dB 0.5872 0.10    0.27  0.90
+RegimeB_plus_Jitter1.5     LogReg test_jitter1.5_40dB 0.5386 0.08    0.17  0.92
+RegimeB_plus_Jitter1.5 MLP(32,16)     test_clean_40dB 0.6222 0.00    0.10  1.00
+RegimeB_plus_Jitter1.5 MLP(32,16) test_jitter1.5_40dB 0.5907 0.07    0.17  0.93
+     F0_norm_clean_thr    F0_norm     test_clean_40dB 0.8955 0.03    0.74  0.97
+     F0_norm_clean_thr    F0_norm test_jitter1.5_40dB 0.5832 1.00    1.00  0.00
+
+Experiment B done in 91.1s

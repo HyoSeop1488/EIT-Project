@@ -1,0 +1,25 @@
+{
+  "total_wall_s": 389.61,
+  "gen_wall_s": 32.63,
+  "circcnn_grad_max_rel_err": 2.625629140105487e-06,
+  "circcnn_45deg_equiv_err": 0.0,
+  "seed": 42,
+  "dataset_counts_per_mode": {
+    "train": 1200,
+    "val": 360,
+    "test": 600,
+    "multi": 160
+  },
+  "mesh_layers": {
+    "train_val": 8,
+    "test_multi": 10
+  },
+  "caveats": [
+    "PEM_ONLY_NO_CONTACT_IMPEDANCE",
+    "CRANIAL_2LAYER_NO_SCALP_NO_CSF",
+    "12_DUAL_FREQ_SLOTS_UNVERIFIED_NEEDS_LITERATURE",
+    "TORCH_ABSENT_PURE_NUMPY_CIRCCNN",
+    "ESTIMATED_INT8_BYTES_AND_SIMULATED_INT8_NOT_MCU_HW",
+    "DESKTOP_CPU_TIMING_ONLY"
+  ]
+}

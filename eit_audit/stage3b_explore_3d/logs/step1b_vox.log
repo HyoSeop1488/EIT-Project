@@ -1,0 +1,40 @@
+Gmsh format: v2.2, binary=False, data_size=8, endian=<
+Reading 885,214 v2 nodes (binary=False)...
+Reading 5,335,615 v2 elements (binary=False)...
+Element type counts: {4: 5335615}
+Parsed in 18.20s: nodes=(885214, 3), tets=(5335615, 4), tags=[0 1 2 3 4 5]
+Tet circum-like max_r percentiles (mm): p50=1.42, p95=1.69, p99=1.80, max=2.15
+Head center (mm): [24.25 -0.46 35.69] | Brain center (mm): [17.08 -0.67 54.62]
+Voxelizing at 2.0 mm -> (108, 94, 111) = 1,126,872 voxels
+Voxelized in 31.1s (exact barycentric hits: 1,351)
+
+=== EXACT VOLUME CHECK (2.0 mm voxel grid vs tet mesh) ===
+  vox=1 (tag=0) Scalp (t0)            : mesh= 1348.9 cm3 | vox= 1408.3 cm3 | ratio=1.0441
+  vox=2 (tag=1) Skull compacta (t1)   : mesh=  806.5 cm3 | vox=  804.0 cm3 | ratio=0.9969
+  vox=3 (tag=2) Skull spongiosa (t2)  : mesh=   56.3 cm3 | vox=   58.0 cm3 | ratio=1.0308
+  vox=4 (tag=3) CSF (t3)              : mesh=  309.3 cm3 | vox=  311.6 cm3 | ratio=1.0074
+  vox=5 (tag=4) Gray matter (t4)      : mesh=  647.2 cm3 | vox=  643.8 cm3 | ratio=0.9949
+  vox=6 (tag=5) White matter (t5)     : mesh=  591.3 cm3 | vox=  592.2 cm3 | ratio=1.0016
+
+=== AXIAL Z-SLICE SCAN (for clean 16-electrode belt plane) ===
+  z= 10.0 mm | dx=194.0 dy=178.0 mm | holes=  5 | skull=87.3 csf= 9.3 brain= 60.0 cm2
+  z= 14.0 mm | dx=196.0 dy=180.0 mm | holes=  3 | skull=81.7 csf=11.2 brain= 73.1 cm2
+  z= 20.0 mm | dx=200.0 dy=178.0 mm | holes=  5 | skull=71.8 csf=19.2 brain= 97.9 cm2
+  z= 24.0 mm | dx=200.0 dy=178.0 mm | holes=  2 | skull=58.5 csf=24.3 brain=120.8 cm2
+  z= 30.0 mm | dx=200.0 dy=178.0 mm | holes=  3 | skull=45.6 csf=22.7 brain=142.6 cm2
+  z= 34.0 mm | dx=200.0 dy=182.0 mm | holes=  5 | skull=44.6 csf=20.8 brain=149.2 cm2
+  z= 40.0 mm | dx=202.0 dy=164.0 mm | holes=  2 | skull=39.0 csf=22.4 brain=156.9 cm2
+  z= 44.0 mm | dx=202.0 dy=164.0 mm | holes=  5 | skull=37.6 csf=24.4 brain=158.7 cm2
+  z= 50.0 mm | dx=202.0 dy=162.0 mm | holes=  6 | skull=36.2 csf=28.3 brain=157.8 cm2
+  z= 54.0 mm | dx=200.0 dy=162.0 mm | holes=  4 | skull=36.6 csf=26.4 brain=159.1 cm2
+  z= 60.0 mm | dx=198.0 dy=164.0 mm | holes=  2 | skull=38.5 csf=30.0 brain=152.0 cm2
+  z= 64.0 mm | dx=196.0 dy=164.0 mm | holes=  5 | skull=39.4 csf=27.0 brain=150.6 cm2
+  z= 70.0 mm | dx=192.0 dy=162.0 mm | holes=  3 | skull=42.0 csf=23.6 brain=145.6 cm2
+  z= 74.0 mm | dx=192.0 dy=160.0 mm | holes=  0 | skull=43.4 csf=22.4 brain=139.6 cm2
+  z= 80.0 mm | dx=186.0 dy=158.0 mm | holes=  0 | skull=45.2 csf=25.9 brain=124.5 cm2
+  z= 84.0 mm | dx=182.0 dy=156.0 mm | holes=  2 | skull=45.4 csf=30.6 brain=111.2 cm2
+  z= 90.0 mm | dx=172.0 dy=154.0 mm | holes=  2 | skull=45.9 csf=31.5 brain= 95.6 cm2
+  z= 94.0 mm | dx=168.0 dy=152.0 mm | holes=  3 | skull=46.4 csf=35.8 brain= 79.6 cm2
+  z=100.0 mm | dx=160.0 dy=146.0 mm | holes=  2 | skull=46.4 csf=40.9 brain= 55.8 cm2
+Saved /content/EIT-Project/eit_audit/stage3b_explore_3d/results/duneuro_6c_vox2mm.npz (0.075 MB)
+Saved /content/EIT-Project/eit_audit/stage3b_explore_3d/plots/exp0_duneuro_6c_ortho_slices.png (107.8 KB) | total time 58.0s
