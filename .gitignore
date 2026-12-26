@@ -18,6 +18,7 @@ __pycache__/
 
 # Large raw downloads, serialized Python objects & heavy artifacts
 eit_audit/stage1b/downloads/
+eit_audit/stage1c_ext/downloads/
 eit_audit/stage2b/results/eehernandez_plot_cache.npz
 *.pkl
 *.pickle
@@ -29,6 +30,14 @@ eit_audit/stage2b/results/eehernandez_plot_cache.npz
 *.pt
 *.pth
 *.onnx
+*.mat
+*.eit
+*.nii
+*.nii.gz
+*.msh
+*.vtk
+*.xls
+*.xlsx
 eit_audit/stage3a/smoke_out/
 
 # Stage 2A generated .npz datasets (5.85 MB total): default to Google Drive.

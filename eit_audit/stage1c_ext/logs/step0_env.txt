@@ -1,0 +1,38 @@
+=== TIMESTAMP ===
+2026-12-26T10:40:39+07:00
+=== PWD ===
+/home/hyo_seop1488/Documents/Programming/AI-ML_Engineer/EIT-Project
+=== CLI CHECKS ===
+zenodo: NOT_FOUND
+go: /usr/bin/go
+brew: NOT_FOUND
+hf: /home/hyo_seop1488/.local/bin/hf
+huggingface-cli: /home/hyo_seop1488/.local/bin/huggingface-cli
+python3: /usr/bin/python3
+=== VENV PYTHON ===
+Python 3.11.15
+venv huggingface_hub: NOT_INSTALLED
+venv pandas: 3.1.2
+=== SYSTEM PYTHON ===
+Python 3.15.3
+sys huggingface_hub: NOT_INSTALLED
+=== hf --help ===
+Traceback (most recent call last):
+  File "/home/hyo_seop1488/.local/bin/hf", line 3, in <module>
+    from huggingface_hub.cli.hf import main
+ModuleNotFoundError: No module named 'huggingface_hub'
+=== hf version ===
+Traceback (most recent call last):
+  File "/home/hyo_seop1488/.local/bin/hf", line 3, in <module>
+    from huggingface_hub.cli.hf import main
+ModuleNotFoundError: No module named 'huggingface_hub'
+=== hf datasets --help ===
+Traceback (most recent call last):
+  File "/home/hyo_seop1488/.local/bin/hf", line 3, in <module>
+    from huggingface_hub.cli.hf import main
+ModuleNotFoundError: No module named 'huggingface_hub'
+=== hf datasets ls --help ===
+Traceback (most recent call last):
+  File "/home/hyo_seop1488/.local/bin/hf", line 3, in <module>
+    from huggingface_hub.cli.hf import main
+ModuleNotFoundError: No module named 'huggingface_hub'

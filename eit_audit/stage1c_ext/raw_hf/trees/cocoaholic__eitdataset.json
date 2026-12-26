@@ -1,0 +1,31 @@
+{
+  "repo": "cocoaholic/eitdataset",
+  "tree": null,
+  "tree_err": "URLError(TimeoutError('_ssl.c:999: The handshake operation timed out'))",
+  "meta": {
+    "_id": "6a6dbf1395953e35cd7c423d",
+    "id": "cocoaholic/eitdataset",
+    "author": "cocoaholic",
+    "sha": "c110620a037b8291b7361c2b9d9181fdabe1f6ba",
+    "lastModified": "2026-08-01T09:40:35.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "region:us"
+    ],
+    "downloads": 5,
+    "likes": 0,
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      }
+    ],
+    "createdAt": "2026-08-01T09:40:35.000Z",
+    "usedStorage": 0,
+    "hashAlgorithm": "sha1",
+    "storageVersion": 1
+  },
+  "meta_status": 200,
+  "readme_status": 404
+}

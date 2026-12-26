@@ -1,0 +1,273 @@
+================ ZENODO 14833292 ================
+TITLE: A Time-Differential and a Frequency-Differential Electrical Impedance Tomography Dataset from Tank Experiments
+DOI: 10.5281/zenodo.14833292 | cDOI: 10.5281/zenodo.14833291 | PUB: 2025-06-25
+CREATORS: ['Nolte, Theresa', 'Gudjons, Lars', 'Hoog Antink, Christoph']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 5 | TOTAL_BYTES: 1094202904 (1094.20 MB SI / 1043.51 MiB)
+  - Dataset_Description.pdf : 5132610 B | md5:1de9bec9af37bb57c8181eb170d6abc2
+  - potato_target.pkl : 588609263 B | md5:c1a2888b61638cb27c04c994106fe8e5
+  - v0.pkl : 2350 B | md5:78e8d6a4e4259c049ffa1bd0c9f59593
+  - pla_target.pkl : 496838915 B | md5:78d5163d66e7936095b7031ed7f540da
+  - noise.pkl : 3619766 B | md5:b293c66c73b3abb05355a7f9dc2d3396
+DESC:
+Electrical Impedance Tomography (EIT) often lacks publicly available datasets, particularly for frequency-differential EIT (fdEIT). This documentation covers two datasets recorded in tank experiments: one for time-differential EIT (tdEIT) and another for fdEIT. These datasets are intended for algorithm development, calculation or training, and validation.
+
+================ ZENODO 24120439 ================
+TITLE: Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)
+DOI: 10.5281/zenodo.24120439 | cDOI: 10.5281/zenodo.24120438 | PUB: 2026-11-10
+CREATORS: ['Hamilton, Sarah', 'Hauptmann, Andreas', 'Hänninen, Asko', 'Kolehmainen, Ville', 'Niskanen, Jukka', 'Savolainen, Tuomo', 'Toivanen, Jussi']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 10 | TOTAL_BYTES: 210628345 (210.63 MB SI / 200.87 MiB)
+  - KIT4Agar_KIT5Head_DataTracking.xlsx : 11182668 B | md5:95d6e9336980f5a5603c344f4ae9f8cb
+  - HeadPhantom.zip : 151384895 B | md5:a3b7c24dfd85a2248cfe5e3292e9ef92
+  - KIT5HeadTank_DataTracking.pdf : 602985 B | md5:260cc02dbb66102ff350c176a882ec50
+  - GettingStarted.pdf : 9115625 B | md5:876f7385ab6322e76c8dff978581746e
+  - README.md : 3507 B | md5:a0059e5940ba71f45a689e93f3254f55
+  - KIT4Agar_KIT5Head_DataTracking.pdf : 940310 B | md5:4a2c9de54b19ae49f7d6e4fcbbe84700
+  - KIT4AgarCylinderTank_DataTracking.pdf : 122671 B | md5:a277413fa36f07876fd91278f7871454
+  - AgarCylinderPhantom.zip : 12482688 B | md5:658694f69f64075b6fefec2e2c597131
+  - AgarChestPhantom.zip : 24539080 B | md5:8514af69c0277f339d5576dd4eb9a598
+  - KIT4AgarChestTank_DataTracking.pdf : 253916 B | md5:bc092051e120de8437f5f51822139509
+DESC:
+This dataset contains open Electrical Impedance Tomography (EIT) measurement data collected from biomedical imaging inspired phantoms with moderate conductivity contrasts. The measurements were made with the KIT4 and KIT5 EIT devices at the University of Eastern Finland. The data are intended for developing and testing EIT image reconstruction algorithms. The dataset includes: Agar cylinder and chest-shaped phantoms (KIT4): thoracic imaging inspired measurements with agar targets. The setups are vertically uniform, with electrodes covering the full depth of the saline, so the data are also suitable for 2D reconstruction algorithms. Head-shaped phantom (KIT5): intracerebral hemorrhage imaging inspired measurements with conductive targets, with and without a resistive skull, for 3D reconstruction algorithms. Computational meshes (2D for the agar phantoms, 3D for the head phantom) and precomputed Jacobians. Example MATLAB codes , with sample reconstructions shown in the getting-started guide. See README.md for the file structure, data formats and instructions for running the example codes. The DataTracking PDFs give a quick overview of every experiment before you download the zips. This dataset is described in: Hamilton, S. J., Hauptmann, A., Hänninen, A., Kolehmainen, V., Niskanen, J., Savolainen, T., & Toivanen, J. (2026). Data Archive for 2D and 3D Electrical Impedance Tomography with moderate conductivity contrast phantoms . arXiv:2611.17225.
+
+================ ZENODO 18440110 ================
+TITLE: EIT dataset with MAX30009 and ADG706
+DOI: 10.5281/zenodo.18440110 | cDOI: 10.5281/zenodo.18440109 | PUB: 2026-01-31
+CREATORS: ['Deng, Tianyi']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 1 | TOTAL_BYTES: 1424816530 (1424.82 MB SI / 1358.81 MiB)
+  - EIT_dataset(MAX30009+ADG706).zip : 1424816530 B | md5:a997c896252fe53e3dd4758949a2a41b
+DESC:
+This is a time difference dataset from EIT, consisting of 200,000 simulation data points built using EIDORS and 79 data points collected by ourselves. The acquisition devices used were MAX30009 and ADG706, with a constant current source excitation of 49.984 kHz 1.28 mA (RMS) and 16 electrodes. The `base` folder contains our basic experiments, including simulation and test datasets of blocks, triangles, and squares, labels, training files, and test files; the `transfer` folder contains the training set, validation set, training scripts, test results on simulation and test datasets, and comparison results with other methods; the `pretrained_checkpoint.pth` file contains pre-trained weights that can be directly used for transfer learning or testing.
+
+================ ZENODO 1203914 ================
+TITLE: 2D electrical impedance tomography dataset
+DOI: 10.5281/zenodo.1203914 | cDOI: 10.5281/zenodo.1203913 | PUB: 2017-04-04
+CREATORS: ['Hauptmann, Andreas', 'Kolehmainen, Ville', 'Mach, Nguyet Minh', 'Savolainen, Tuomo', 'Seppänen, Aku', 'Siltanen, Samuli']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 4 | TOTAL_BYTES: 23609086 (23.61 MB SI / 22.52 MiB)
+  - target_photos.zip : 23201502 B | md5:dbebe6df5c3c8e8f6bcaa0cb0e703915
+  - data_mat_files.zip : 406030 B | md5:ad9f03325cafc9aae8c0149927de8e06
+  - LoadData.m : 1407 B | md5:e34ac0f68692beccea0138014296b025
+  - MD5SUMS : 147 B | md5:aa7b961c93cfabc87f42132a2688b9ad
+DESC:
+This is an open access electrical impedance tomography (EIT) dataset. The EIT measurements were collected from a circular body (a flat tank filled with saline) with various choices of conductive and resistive inclusions. The dataset consists of current patterns and voltage measurements of a circular tank containing different targets (archive file data_mat_files.zip containing 38 MATLAB Data files), photos of the tank and targets (archive file target_photos.zip containing 38 JPEG files), and MATLAB code for reading the data (MATLAB code file LoadData.m). Documentation of the dataset is available at arxiv.org/abs/1704.01178 . See also www.fips.fi/EIT_dataset.php . The data was collected at the University of Eastern Finland.
+
+================ ZENODO 1302331 ================
+TITLE: Dataset from the study: "Brain Haemorrhage Detection using a SVM Classifier with Electrical Impedance Tomography Measurement Frames"
+DOI: 10.5281/zenodo.1302331 | cDOI: 10.5281/zenodo.1302330 | PUB: 2018-06-30
+CREATORS: ['McDermott, Barry']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 2 | TOTAL_BYTES: 484045382 (484.05 MB SI / 461.62 MiB)
+  - SVMClassifierEITFrames.zip : 484041609 B | md5:1338d20cdd547626254004addf784af9
+  - ReadMe.rtf : 3773 B | md5:ef1821732d3fe16e14e1f531ccbf90e2
+DESC:
+This repository contains the scripts and other resources used in: “Brain Haemorrhage Detection using a SVM Classifier with Electrical Impedance Tomography Measurement Frames”, McDermott B et al. 10.1371/journal.pone.0200469 >> THIS DATA IS FREE FOR USE IN ANY SCIENTIFIC RESEARCH WITH CITATION (PLEASE USE THE DOI FOR PRECISE CITATION): DOI 10.1371/journal.pone.0200469 >> IF YOU USE THESE RESOURCES, CITE!!! The repository contains the code and resources to generate the EIT Measurement Frames used in Numerical Models (STL models, code to mesh, code to generate frames) Also included are the Measurement Frames generated from the Phantom Studies. => This is all the data (how to replicate it for numerical studies and the actual data for the phantom part) used in the study Classifier generation, training, testing, cross validation etc uses standard MATLAB methods and resources: fitcsvm() etc. The subfolders are ordered numerically in the logical order of use The subfolders contain text files with more details and description relevant to the contents of the respective subfolder. Note: Software used in this study: At a minimum the first 2 will be needed to be installed on your computer (other methods etc needed are detailed within the folders) MATLAB 2017B ( https://uk.mathworks.com/products/matlab.html ): The primary software tool used throughout EIDORS ( http://eidors3d.sourceforge.net/index.shtml ) : Open Source software package, compatible with MATLAB, with tools for use in Electrical Impedance Tomography studies. Autodesk Fusion 360 ( https://www.autodesk.com/products/fusion-360/overview?mktvar002=685209&mkwid=sMHGuhLcc|pcrid|209188650131|pkw|fusion%20360|pmt|e|pdv|c|slid||pgrid|34851227038|ptaid|kwd-11029869505|&intent=&utm_medium=cpc&utm_source=google&utm_campaign=GGL_Fusion+360_IE_BR_SEM&utm_term=fusion%20360&utm_content=sMHGuhLcc|pcrid|209188650131|pkw|fusion%20360|pmt|e|pdv|c|slid||pgrid|34851227038|ptaid|kwd-11029869505|&gclid=Cj0KCQjw1NzZBRCoARIsAIaMwut5zqUE_d7oieOvw6H3SpU45Jw7vwL5KAKqyRYW20Be6QWE-V3HaB0aAnW0EALw_wcB ): Used to generate the head, brain and lesion STL files. These final STL files are provided in this repository.
+
+================ ZENODO 10986692 ================
+TITLE: Kuopio Tomography Challenge 2023 open electrical impedance tomographic dataset (KTC 2023)
+DOI: 10.5281/zenodo.10986692 | cDOI: 10.5281/zenodo.8252369 | PUB: 2024-04-17
+CREATORS: ['Räsänen, Mikko & Kuusela, Petri & Jauhiainen, Jyrki & Arif, Muhammad & Scheel, Kenneth & Savolainen, Tuomo & Seppänen, Aku']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 4 | TOTAL_BYTES: 6241392 (6.24 MB SI / 5.95 MiB)
+  - Codes_Matlab.zip : 2014484 B | md5:9b52f73c699e9a75af07984d3d885825
+  - EvaluationData_full.zip : 599040 B | md5:340d9751f62001b0cc0e1a869bd429a6
+  - Codes_Python.zip : 3201639 B | md5:aaf8ee2e9fb6c64e5ae6f5d18141e940
+  - EvaluationData.zip : 426229 B | md5:b23be74ac5951ae93a12351552a12c5c
+DESC:
+Notice: v3 update 17.4.2023. Ground truth images were corrected slightly. The older ground truth images had a geometric distortion caused by cropping the photographs to the outer boundary of the imaging chamber, instead of the inner boundary on which the measurement electrodes were located. In addition, version 3 now contains both the limited EIT data used in the challenge evaluation, as well as the full EIT data with no measurements left out. It is recommended to download version v3 and replace the v2 version with it if using the data for research purposes. This dataset is primarily designed for the Kuopio Tomography Challenge 2023 (KTC 2023), but it can be used for generic algorithm research and development in 2D Electric Impedance Tomography (EIT) image reconstruction. The purpose of KTC 2023 is to develop algorithms for electric impedance tomography image reconstruction with limited data. The dataset contains electric impedance tomography data collected from phantoms made up of a cylindrical water chamber with inclusions of varying shapes and sizes present. The data consists of electrical measurements collected using electrodes placed at the chamber boundary, i.e. the values of electric current injected between two electrodes at a time, and the resulting voltages between adjacent electrode pairs. The data has been stored in the MATLAB .mat format. The training dataset contains data measured from five training phantoms. These are designed to facilitate algorithm development and benchmarking for the challenge itself. Four of the training phantoms contained inclusions, which were either resistive or conductive in comparison to the water in the imaging chamber. The fifth training phantom was the imaging chamber filled with only water. We encourage subsampling these datasets to create limited datasets and comparing the reconstruction results to the ground truth obtainable from the full electrode data. The actual challenge data is arranged into seven different difficulty levels, labeled 1-7, with each level containing three different phantoms, labeled A-C. As the difficulty level increases, the number of inclusions increases and their shapes become increasingly complex. Furthermore, the measurement data is made more limited by removing measurements collected by some of the electrodes. At each difficulty level above level 1, the data collected from two of the boundary electrodes is removed. To illustrate a solution to the KTC2023, we have included a simple example reconstruction algorithm, and a Finite Element Method based forward solver used by the reconstruction algorithm. These are provided as both Matlab and Python codes. The reconstructions were computed using linearized difference imaging, and the resulting (EIT) images were then segmented using Otsu's method. The competitors do not need to follow the above procedure, and are encouraged to explore various image reconstruction and segmentation techniques. The full data for all the test phantoms will be released after the Kuopio Tomography Challenge 2023 has ended. This data has now been added to this dataset as EvaluationData.zip. All measurements were conducted at the Process Tomography Laboratory at the University of Eastern Finland.
+
+================ ZENODO 7192883 ================
+TITLE: Experimental Electrical Impedance Tomography Data Set Using the Spectra Bioimpedance and EIT Complete Kit
+DOI: 10.5281/zenodo.7192883 | cDOI: 10.5281/zenodo.7192882 | PUB: 2023-01-27
+CREATORS: ['Jacob Thönes', 'Lisa Krukewitt', 'Sascha Spors']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 5 | TOTAL_BYTES: 50251373 (50.25 MB SI / 47.92 MiB)
+  - square_petg.csv : 12336411 B | md5:bbdccac3f0ffb63cb0c1cd8b045fba9c
+  - triangle_petg.csv : 12525767 B | md5:6d22c805a62e1017b841ab311a775156
+  - Data_Description.pdf : 16119711 B | md5:0d40c99b31fb9ab5806516a62a2d05e9
+  - circle_petg.csv : 9232257 B | md5:262a968766cd034914155ac2bfcd121e
+  - data_description.JSON : 37227 B | md5:901dea0cc0692cf90e8e5790bcfcaa1a
+DESC:
+Abstract The amount of open-source EIT measurement data is low. This data set concerns the acquisition and processing of different measurement data using the SpectraEIT-Kit as well as information about the deposited files. Aknoelegenment Funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – SFB 1270/2 - 299150580.
+
+================ ZENODO 8133612 ================
+TITLE: An Extensive Dataset of Geometric Objects Placed in a Watertank for Electrical Impedance Tomography
+DOI: 10.5281/zenodo.8133612 | cDOI: 10.5281/zenodo.7804747 | PUB: 2023-07-11
+CREATORS: ['Thönes, Jacob Peter', 'Krukewitt, Lisa', 'Spors, Sascha']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 2 | TOTAL_BYTES: 6795460225 (6795.46 MB SI / 6480.66 MiB)
+  - data_csv.zip : 708158446 B | md5:c699b1cdafe8f15b79106e94ec88b305
+  - data_npz.zip : 6087301779 B | md5:f50e7133c7481f231813fa36fa981a59
+DESC:
+Open-access experimental Electrical Impedance Tomography (EIT) data set. The measurements were generated using the ScioSpec EIT device from which 16 electrodes were connected to a phantom tank filled with saline. Four 3D-printed cylindrical objects of different sizes were placed in this tank area-wide. Adjacent and opposite injection patterns have been used to measure large datasets with more than 125000 samples. The tutorial can be found here: https://github.com/JacobTh98/sciospeceit/blob/main/tutorial.ipynb Contact: jacob.thoenes@uni-rostock.de
+
+================ ZENODO 20937062 ================
+TITLE: BREIT: Derived Data and Pretrained Models for Brain Stroke Reconstruction with Multi-Frequency 3D EIT
+DOI: 10.5281/zenodo.20937062 | cDOI: 10.5281/zenodo.20937061 | PUB: 2026-06-26
+CREATORS: ['Abdelmoumene, Djahid', 'Ayad, Ishak', 'Nguyen, Maï K.', 'DAVEAU, Christian']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 6 | TOTAL_BYTES: 12611697166 (12611.70 MB SI / 12027.45 MiB)
+  - breit-pkls-physio-v1.tar : 649082880 B | md5:248e9b276923db703144f1a976d94ea7
+  - breit-pkls-pat-v1.tar : 121169920 B | md5:1fbee350e61995f3e304f95a6d97f76b
+  - breit-pkls-isles-v1.tar : 2163845120 B | md5:fce05c86d6b183707324fde8bd850b34
+  - SHA256SUMS.txt : 526 B | md5:6439bdf0422ec7fb9f85858ed0a49636
+  - breit-pkls-healthy-v1.tar : 1670297600 B | md5:837cc2423efdbc24d5fc2946617e544e
+  - breit-checkpoints-paper-v1.tar : 8007301120 B | md5:0af51ba6bd436d191dc9b9c1cb1b59e9
+DESC:
+Data and model release for BREIT, a framework for brain stroke reconstruction using multi-frequency 3D Electrical Impedance Tomography. This record includes BREIT derived head/tissue geometry tetrahedral element-wise data for ISLES-derived ischemic stroke cases, IXI-derived healthy controls, synthetic physiological cases, and derived UCLH patient geometries, as well as pretrained DeepDbar and dFNOBAR/FNO-U-Net cascade checkpoints. The release supports regeneration of forward EIT simulations, D-bar caches, and reconstruction experiments.
+
+================ ZENODO 1313709 ================
+TITLE: Neonate head mesh for Electrical Impedance Tomography - coarse
+DOI: 10.5281/zenodo.1313709 | cDOI: 10.5281/zenodo.1313685 | PUB: 2018-07-17
+CREATORS: ['Avery James']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 1 | TOTAL_BYTES: 18314970 (18.31 MB SI / 17.47 MiB)
+  - NNmesh_small.tar.gz : 18314970 B | md5:b58b360fe479a67d937c68146ee40f1f
+DESC:
+A head mesh for EIT made by https://github.com/EIT-team/Mesher for https://github.com/EIT-team/PEITS. This archive is used for Travis CI
+
+================ ZENODO 3888381 ================
+TITLE: The WWU DUNEuro reference data set for combined EEG/MEG source analysis
+DOI: 10.5281/zenodo.3888381 | cDOI: 10.5281/zenodo.3888380 | PUB: 2020-06-12
+CREATORS: ['Piastra, Maria Carla', 'Schrader, Sophie', 'Nüßing, Andreas', 'Antonakakis, Marios', 'Medani, Takfarinas', 'Wollbrink, Andreas', 'Engwer, Christian', 'Wolters, Carsten H.']
+ACCESS: open | LICENSE: odc-by | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 3 | TOTAL_BYTES: 1199987337 (1199.99 MB SI / 1144.40 MiB)
+  - realistic_tet_mesh_6c.msh : 250949058 B | md5:247d5f512295fb4fd8fe66031ba059fc
+  - realistic_levelsets_6c.zip : 422085446 B | md5:133dcb8993cf26b4646cab432de6e2fd
+  - sep_sef.zip : 526952833 B | md5:6903a2fed55c0d9e60f352adc2af22b8
+DESC:
+The provided dataset consists of two high-quality realistic head models and combined EEG/MEG data which can be used for state-of-the-art methods in brain research, such as modern finite element methods (FEM) to compute the EEG/MEG forward problems using the software toolbox DUNEuro (http://duneuro.org). A combined EEG/MEG dataset from a somatosensory experiment is provided ( sep_sef.zip ): Somatosensory evoked potentials (SEP) and fields (SEF) were elicited by stimulating the median nerve at the wrist of the right arm with monophasic square-wave electrical pulses with 0.5 ms duration. A random stimulus onset asynchrony between 350 and 450 ms was used and the strength was adjusted to invoke a clear movement of the thumb. The duration of the experiment was 10 minutes for a measurement of 1200 trials and data was acquired with a sampling rate of 1200 Hz and online low pass filtered at 300 Hz. An artifact reduction was achieved by reversing the polarity of the stimulation during the second half of the measurement. A 74-channel EEG (EASYCAP GmbH, Herrsching, Germany), for which the electrode positions were digitized using a Polhemus device (FASTRAK, Polhemus Incorporated, Colchester, Vermont, U.S.A.), and a whole-head MEG with 275 axial gradiometers and 29 reference coils (OMEGA2005, VSM MedTech Ltd., Canada) were used in the measurement. Ethics Statement: One healthy subject (49 years, male) participated in this study. The subject had no history of psychiatric or neurological disorders and had given written informed consent before the experiment. All procedures had been approved by the ethics committee of the University of Erlangen, Faculty of Medicine on 10.05.2011 (Ref. No. 4453). Additionally, two different advanced realistic head models are supplied, which both use a six-compartment segmentation from T1/T2-MRI of the test subject. They differentiate between scalp, skull compacta, skull spongiosa, cerebrospinal fluid (CSF) and gray and white matter tissue. One head model is a tetrahedral volumetric mesh ( realistic_tet_mesh_6c.msh ), while the other provides the geometric information by level-sets for each tissue boundary ( realistic_levelsets_6c.zip ). A detailed description of the construction of the tetrahedral mesh can be found here (subsection 2.3), the main steps are presented in the following. First, the MR images were co-registered and resampled so that the voxels of the anatomical data are cubic. Furthermore, the images were cut sufficiently below the skull of the participant. Subsequently, the segmentation of the T1w and T2w was performed in order to create six volumetric masks representing the six tissue compartments. The brain compartment was segmented via the FreeSurfer software. The remaining preprocessing and creation of the volumetric masks was entirely performed via routines available in FieldTrip . In particular, the scalp and skull segmentations were done via the spm12 software, embedded in FieldTrip. Once the masks were assembled, a volumetric tetrahedral mesh was created using the CGAL software embedded in iso2mesh , resulting in 885,214 nodes and 5,335,615 tetrahedrons. The mesh is provided in gmsh format, including information about the node positions, elements defined by their node indices, and labels for each element indicating the tissue compartment. For the construction of the unfitted head model, a six-compartment voxel segmentation was constructed based on the T1- and T2-weighted MR images, distinguishing between skin, skull compacta and spongiosa, CSF, gray and white matter using SPM12 via Fieldtrip , FSL and internal MATLAB routines. Surfaces were extracted from this voxel segmentation to distinguish between the different tissue compartments. In order to smooth the surfaces while sustaining the available information from the segmentation, we applied an anti-aliasing algorithm created for binary voxel images presented in ( Whitaker, 2000 ). The resulting smoothed surfaces are represented as discrete level-set functions, i.e., by \(N^3\) -dimensional arrays ( \(N\) =257), the value on each node indicates the signed distance to the respective surface.
+
+================ ZENODO 25520786 ================
+TITLE: Noninvasive Electrical Bioimpedance Recordings from Peripheral Arteries with Simultaneously Acquired Electrocardiograms and Photoplethysmograms
+DOI: 10.5281/zenodo.25520786 | cDOI: 10.5281/zenodo.25520785 | PUB: 2026-12-22
+CREATORS: ['Metshein, Margus', 'Annus, Paul', 'Martens, Olev', 'Land, Raul']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 1 | TOTAL_BYTES: 34871402 (34.87 MB SI / 33.26 MiB)
+  - Logs_from_peripheral_artery_EBI_PPG_ECG.zip : 34871402 B | md5:2783c345cee2941ece51d444a25571a2
+DESC:
+The archive Logs_from_peripheral_artery_EBI_PPG_ECG.zip contains recordings of peripheral arterial electrical bioimpedance (EBI) acquired non-invasively, along with simultaneously recorded electrocardiogram (ECG) and photoplethysmogram (PPG) signals. The number of recordings varies by arterial site. Recording labels range from 0 to 7, and some recordings are unnumbered. Gaps in the numbering indicate that corrupted recordings were removed. During the experiment, EBI was measured simultaneously at four excitation frequencies (50, 100, 500, and 1000 kHz) at five arterial sites: the brachial artery in the arm (A), the carotid artery in the neck (B), the radial artery at the wrist (C), the posterior tibial artery in the leg (D), and the ulnar artery at the wrist (E). The impedance signals were recorded using 3M 2228 monitoring electrodes (Maplewood, MN, USA). Reflectance photoplethysmography (rPPG) was recorded using a PulseSensor from World Famous Electronics LLC (New York, NY, USA). The sensor uses a green light-emitting diode (LED) mounted on a printed circuit board (PCB). All the recordings are raw data, not processed in any way. All signals were recorded from a single volunteer. All technical details and analyses are presented in the paper cited below. Each .txt file begins with a header describing the acquisition equipment and its settings. The equipment consisted of an HF2IS impedance spectroscope and an HF2TA transimpedance amplifier, both from Zurich Instruments AG (Zurich, Switzerland). The recorded data in each log file contain 13 columns. Column Contents 1 Timestamp 2 Impedance magnitude at 50 kHz (Ω) 3 Impedance phase at 50 kHz (°) 4 Impedance magnitude at 100 kHz (Ω) 5 Impedance phase at 100 kHz (°) 6 Impedance magnitude at 500 kHz (Ω) 7 Impedance phase at 500 kHz (°) 8 Impedance magnitude at 1000 kHz (Ω) 9 Impedance phase at 1000 kHz (°) 10 ECG signal (V) 11 PPG signal (V) 12 No signal 13 No signal If you publish an analysis based on these data, please cite the following paper as well. Metshein, M., Abdullayev, A., Gautier, A., et al. “Sensor-Location-Specific Joint Acquisition of Peripheral Artery Bioimpedance and Photoplethysmogram for Wearable Applications.” Sensors 2023, 23, 7111. https://doi.org/10.3390/s23167111
+
+================ ZENODO 15671146 ================
+TITLE: EIT Signal Quality and Reconstruction Dataset and Figures with code
+DOI: 10.5281/zenodo.15671146 | cDOI: 10.5281/zenodo.15671145 | PUB: 2025-06-16
+CREATORS: ['Sagar, Md Mainuddin']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 96 | TOTAL_BYTES: 61082152 (61.08 MB SI / 58.25 MiB)
+  - Spectrogram_50_kHz_1_V.png : 267890 B | md5:8e24898382ce25704849aa4ec1804c1e
+  - Raw_figure_all.jpg : 1164093 B | md5:a4de59f6f05c268d48819f26ae3b7f28
+  - EIT_10_kHz_1_V_FFT_PSD.pdf : 18140 B | md5:acd386761b27d8f8bde6ea87b730efe0
+  - full_16_e_a_d_p_w_t.m : 1183 B | md5:ea2a1ed0d67db3094e16ed91572787da
+  - psnr_to_thd.py : 1254 B | md5:09c2e75c1506a7def9f187dedfd31c29
+  - fem_comparison_grid_50_5_c.png : 7494235 B | md5:a3d35bd542264dcafa62d04099b4ffe2
+  - EIT_50_kHz_1_V_FFT_PSD.pdf : 17390 B | md5:79aba374ab704d8878eedbba2c313a10
+  - EIT_50_kHz_5_V_FFT_PSD.pdf : 17395 B | md5:a9a1e242926bf668cb1b12607f83cd0a
+  - 10kHz_1V_FFT.png : 71340 B | md5:9eab69c94f84ca7cfa58a01870296bed
+  - EIT_10_kHz_1_V_FFT_PSD.png : 757011 B | md5:58b4df176b5365ac851b880d0db66d58
+  - Combined_50_kHz_5_V.png : 384891 B | md5:21efe408237f377abbf6c0945bff11a2
+  - Raw_Filtered_10_kHz_1_V.png : 82697 B | md5:88ca96a13a0a52614f5dc852e2b71bb1
+  - newplot.png : 105877 B | md5:87824bab4d6aa26bb801c9d1e15aed8e
+  - Spectrogram_50_kHz_5_V.pdf : 26226 B | md5:ed6026c6c390351df15de8937c6c5d05
+  - STER_10kHz_5V.png : 81716 B | md5:cf2145d44d73773fa5899b8d0286c9d4
+  - Wavelet_50kHz_1V.png : 92529 B | md5:409e5693634b296bdc959210cc0ad83f
+  - PSNR.csv : 194 B | md5:233664af6e934ec446d2d6b4f664e68a
+  - combined_better.py : 3769 B | md5:acddf41297d2fef186ff33223114ef61
+  - 2by2format_python.py : 1307 B | md5:6151ddc82b4c77149ebda81735794e3f
+  - RMSE.csv : 191 B | md5:d8e04234e82cdea915fff44692ded089
+  - THD.csv : 186 B | md5:5bd0206113c07e4dc68edb1f5b83d8ff
+  - Spectrogram_10_kHz_1_V.pdf : 26235 B | md5:0ff84634ee773ae636ec3c9a2d5f82d6
+  - Raw_Filtered_10_kHz_5_V.png : 83190 B | md5:eb0ed01f307cd409af67bb5d6ad9d52b
+  - Coherence.csv : 193 B | md5:3f278bdb961a01d2158ee15bedb25f49
+  - 10kHz_5V_FFT.png : 73268 B | md5:b816c565fa129882c69b7616bb6a5fbc
+  ... (+71 more files)
+DESC:
+# EIT Signal Quality and Reconstruction Dataset This dataset accompanies the submission to *Inverse Problems* titled: "Performance Benchmarking of Five FEM Based Electrical Impedance Tomography (EIT) Image Reconstruction Techniques Using Signal Quality Metrics and Real Hardware Data" Published on 03 February 2026. Digital Object Identifier (DOI): DOI 10.1088/1361-6420/ae3798. Journal online version link: Performance Comparison Study of Electrical Impedance Tomography (EIT) Image Reconstruction Techniques Using Signal Quality Metrics and Real Hardware Data - IOPscience --- ## Contents | File Name | Description | |------------------------|-------------| | `PSNR.csv` | Peak Signal-to-Noise Ratio values across reconstruction methods and signal settings | | `SSIM.csv` | Structural Similarity Index values across conditions | | `CNR.csv` | Contrast-to-Noise Ratio across reconstruction methods | | `RMSE.csv` | Root Mean Square Error of reconstructed images | | `Coherence.csv` | Coherence between injected and received signals | | `STER.csv` | Spectral Energy Ratio per condition | | `THD.csv` | Total Harmonic Distortion (%) in each condition | | `PhaseShift.csv` | Average phase shift (degrees) from original signals | | `SNR_Comparison.csv` | Raw and filtered SNR and gain across four signal setups | --- ## Format Each `.csv` file is organized with: - **Rows** representing reconstruction methods: `BackProjection`, `GaussNewton`, `Tikhonov`, `GREIT`, `EIDORS` - **Columns** representing signal conditions: `10kHz_1Vpp`, `10kHz_5Vpp`, `50kHz_1Vpp`, `50kHz_5Vpp` --- ## License This dataset is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. You may share, adapt, or reuse with proper attribution. --- ## Contact For questions or data clarification or any other assistance, please contact: **MD MAINUDDIN SAGAR** University of Massachusetts Dartmouth GitHub: [https://github.com/Sagar-Massachusetts](https://github.com/Sagar-Massachusetts)
+
+================ ZENODO 16838 ================
+TITLE: EIT data of a human arm
+DOI: 10.5281/zenodo.16838 | cDOI:  | PUB: 2009-06-21
+CREATORS: ['Brown']
+ACCESS: open | LICENSE: cc-by-sa-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 3 | TOTAL_BYTES: 7545578 (7.55 MB SI / 7.20 MiB)
+  - bb-human-arm.shtml : 4092 B | md5:2d458fe5f454080923c98762bafce41e
+  - Rods_arm_1981.xls : 19456 B | md5:565dee5217b844ef8dcdb4ada3212f1b
+  - Rods_arm_1981.pdf : 7522030 B | md5:8f5d218a9cd479958ed51321dbeee2cf
+DESC:
+Authors:Brian Brown Date:27th November 1981Brief Description:Data were recorded from Rod Smallwoood's arm on the 27th November 1981; the dot matrix image which shows the ulna and radius bones. We made a 'radiotherapy type' mould of the arm and then put drawing pins through the plastic (pin head inwards) as electrodes. There two sets of data. One is recorded from the arm and the other is with saline filling the mould. The data were published in: D.C. Barber, B.H. Brown, and I.L. Freeston, "Imaging spatial distributions of resistivity using applied potential tomography", Electronics Letters , 19(22):933-935, 1983 http://digital-library.theiet.org/content/journals/10.1049/el_19830637 License:Creative Commons Artistic License (with Attribution)Attribution Requirement:Use or presentation of these data reference this publication: D.C. Barber, B.H. Brown, and I.L. Freeston, "Imaging spatial distributions of resistivity using applied potential tomography", Electronics Letters , 19(22):933-935, 1983 Format:Data are handwritten and scanned into the linked pdf file. The adjacent drive/receive data sets for both the Uniform(Saline) and Arm data and these are included in the attached Excel file. The are 6 columns of data in the xls file. The first three are for the uniform case and give the two reciprocal data sets and the mean of the two. Columns 4-6 are for the arm. I did a quick reconstruction using columns 3 and 6 as ref and data respectively and it looked OK. Methods:The pdf file that is attached shows the line printer output of the data we recorded from Rod Smallwoood's arm on the 27th November 1981 and the dot matrix image which shows the ulna and radius bones. We made a 'radiotherapy type' mould of the arm and then put drawing pins through the plastic (pin head inwards) as electrodes. There two sets of data. One is recorded from the arm and the other is with saline filling the mould. The pdf file also shows my plot of the XY position of the electrodes. Now the data set on the line printer is a complete data set i.e. Drive 1/2 then 1/3 then 1/4 etc for every combination. I could only find the print out for one of the data sets. However, I found my notebook with the adjacent drive/receive data set and this is page 7 of the pdf file. I have extracted the adjacent drive/receive data sets for both the Uniform(Saline) and Arm data and these are included in the attached Excel file. The are 6 columns of data in the xls file. The first three are for the uniform case and give the two reciprocal data sets and the mean of the two. Columns 4-6 are for the arm. I did a quick reconstruction using columns 3 and 6 as ref and data respectively and it looked OK. The first column of data is 104 point as follows. Drive 1/2 receive 3/4 Drive 1/2 receive 4/5 etc Drive 1/2 receive 16/1 Drive 2/3 receive 4/5 Drive 2/3 receive 5/6 etc Drive 2/3 receive 16/1 Drive 4/5 receive 6/7 Drive 4/5 receive 7/8 etc Drive 4/5 receive 16/1 etc etc Drive 14/15 receive 16/1 The second column is the other reciprocal set. I think these data are the ones used to produce the image in the Electronics Letters paper of 1983 - page 1 of my pdf file.
+
+================ ZENODO 19558489 ================
+TITLE: Electrical Impedance Tomography Reconstruction Enhanced by Ultrasound-Guided Structural Fusion for Layered Tissue Characterization (Datasets)
+DOI: 10.5281/zenodo.19558489 | cDOI: 10.5281/zenodo.19558488 | PUB: 2026-04-15
+CREATORS: ['Sagar, Md Mainuddin']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 1 | TOTAL_BYTES: 39840628 (39.84 MB SI / 37.99 MiB)
+  - Supplementary Files.zip : 39840628 B | md5:22e96c2dc08794381ea62e35c7fc2951
+DESC:
+The datasets title "Multimodal Fusion of Ultrasound and Electrical Impedance Tomography for Soft Tissue Characterization in Layered Biological Phantom Models (Datasets) " published here for the Journal of Electrical Bioimpedance (JOEB) publication, DoI: 10.2478/joeb-2026-0013 of the manuscript titled " Ultrasound-guided structural fusion enhances the interpretability of electrical impedance tomography for layered tissue imaging ". Thanks
+
+================ ZENODO 4475417 ================
+TITLE: Electrical impedance dataset of a thorax shaped tank
+DOI: 10.5281/zenodo.4475417 | cDOI: 10.5281/zenodo.4471804 | PUB: 2021-01-27
+CREATORS: ['Kuutela, Topi']
+ACCESS: open | LICENSE: other-at | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 1 | TOTAL_BYTES: 1716963 (1.72 MB SI / 1.64 MiB)
+  - torso_datas.zip : 1716963 B | md5:5b1a9ab8a7a8e5a715685d8076d7e1d2
+DESC:
+This is a collection of Electrical Impedance Tomography measurements of a thorax cross-section shaped tank with 16 electrodes. These are published primarily for reproducibility and therefore the documentation is incomplete. CREDITS: The measurements were carried out in 2012 by Aku Seppänen (University of Eastern Finland), Stratos Staboulis (Aalto University) and Nuutti Hyvönen (Aalto University). If you have questions about the data, please contact Nuutti Hyvönen (firstname.lastname@aalto.fi). For information about the measurement device, please refer to: Kourunen, J., Savolainen, T., Lehikoinen, A., Vauhkonen, M., and Heikkinen, L. M. - Suitability of a PXI platform for an electrical impedance tomography system. Meas. Sci. Technol. 20 (2009), 015503. DOI: 10.1088/0957-0233/20/1/015503 For a general overview of the measurement setup, please refer to section 4.3 on: Hyvönen, N., and Mustonen, L. - Smoothened electrode model. SIAM J. Appl. Math. 77 (2017), 2250–2271. DOI 10.1137/17M1124292
+
+================ ZENODO 10801591 ================
+TITLE: Simulated EIT circular targets with noise and blur
+DOI: 10.5281/zenodo.10801591 | cDOI: 10.5281/zenodo.10801590 | PUB: 2024-03-27
+CREATORS: ['Gutierrez Beraldo, Roberto']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 5 | TOTAL_BYTES: 115187615 (115.19 MB SI / 109.85 MiB)
+  - cnn_training.py : 6731 B | md5:bedacbc3ec7d57a54e8700fd12913d7b
+  - CNN_training.ipynb : 328186 B | md5:0556e99d6e6045a90677bd25f6fec7d9
+  - ultimate_cnn1.h5 : 13390912 B | md5:6471076db36d25139c05f145e677911e
+  - CNN_output.mat : 3873036 B | md5:aec396f5d164d0af5678d4780d6cc146
+  - CNN_input.mat : 97588750 B | md5:c5dd3ec7e7745fe3129d28838b48792a
+DESC:
+Companion data for the paper "Post-processing electrical impedance tomography reconstructions with incomplete data using convolutional neural networks". See https://github.com/robert-abc/KTC2023-ABC1 for more information. Files: CNN_input.mat: CNN input, the noisy data CNN_output.mat: CNN output, the clean data cnn_training.py: Describes the CNN training using Keras CNN_training.ipynb: Notebook after the CNN training ultimate_cnn1.h5: CNN (keras) file after training We uploaded the files to Google Drive and executed the code using Google Colab. Before executing the code, one should change the current working directory to the folder where the files are.
+
+================ ZENODO 22873415 ================
+TITLE: AnatoEIT synthetic benchmark and reconstruction code
+DOI: 10.5281/zenodo.22873415 | cDOI: 10.5281/zenodo.22873414 | PUB: 2026-09-21
+CREATORS: ['Fang, Hao', 'Li, Lin', 'Teng, Sihao', 'Yuan, Siyi', 'He, Huaiwu', 'Yu, Hao', 'Liu, Zhe', 'Yang, Yunjie']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 1 | TOTAL_BYTES: 50537819 (50.54 MB SI / 48.20 MiB)
+  - AnatoEIT_synthetic_reproducibility.zip : 50537819 B | md5:8f970778d9e8852c9b6269870fd39466
+DESC:
+Synthetic benchmark and reconstruction code accompanying the manuscript ‘AnatoEIT: Reusable CT–EIT Fusion for Volumetric Pulmonary Imaging with Quantified Prior-Mismatch Limits’. The deposit contains an independent 328-channel nonlinear finite-element benchmark, separate forward and inverse discretizations, frozen parameters for five reconstruction methods, mode-adaptive prior-mismatch and crossover records, CT-AGS ablations, and non-clinical source data for the reported figures and tables. Clinical CT and EIT data are excluded because unrestricted redistribution is not authorized by the approvals and participant-consent terms.
+
+================ ZENODO 24502396 ================
+TITLE: SISMET - Synthesized Impedance Spectra Measurements of Epithelial Tissue
+DOI: 10.5281/zenodo.24502396 | cDOI: 10.5281/zenodo.5718938 | PUB: 2021-11-28
+CREATORS: ['Schindler, Benjamin', 'Günzel, Dorothee', 'Schmid, Thomas']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 3 | TOTAL_BYTES: 2452248693 (2452.25 MB SI / 2338.65 MiB)
+  - README.md : 12018 B | md5:9a2b36be516ce793c660da6eff93cb95
+  - data.zip : 2452091664 B | md5:374f7322810f53c274a66e0cd2791793
+  - README.pdf : 145011 B | md5:25533a3b9935fb2d39be3061210ef6b9
+DESC:
+The SISMET dataset consists of synthetic impedance measurements on modeled epithelial tissue as described in [1]. Based on previous work [2], physiological tissue properties were estimated for the HT29/B6 [3], IPECJ 2 [4], and MDCK I (which resembles MDCK C7) [5, 6] cell lines. In this way, appropriate ranges of cell model parameters could be determined both for physiological control conditions and after apical addition of the substance Nystatin. For each cell line and condition, 150,000 values were randomly selected within their ranges. For each sample, a spectral impedance measurement was synthesized for 42 frequencies between 1.3 Hz and 16.35 kHz. Furthermore, the measurements were scattered to account for deviations from the theoretical impedance value due to the experimental setup. For more details see [1]. Important: You are cordially invited to use this dataset for your research or teaching purposes. For example, to compare your impedance analysis approach with ours or to develop new machine learning methods. If you use this dataset for a scientific publication, please cite [1], where the synthesis and original application of this dataset are described in detail. If you have any questions or remarks, please do not hesitate to contact me via email (bschindler at informatik.uni-leipzig.de). Changelog version 1.4 -> updated README-file version 1.3 -> meta information update version 1.2 -> statistical features recalculated (for incorrect variance and median-mean) and added (pairwise differences and ratios) version 1.1 -> clean impedance spectra without error modeling were added. version 1.0 -> initial upload References [1] B. Schindler, D. Günzel, and T. Schmid, “Transcending Two-Path Impedance Spectroscopy with Machine Learning: A Computational Study on Modeling and Quantifying Electric Bipolarity of Epithelia,“ International Journal On Advances in Life Sciences 13(1-2), 2021 [2] T. Schmid, “Automatisierte Analyse von Impedanzspektren mittels konstruktivistischen maschinellen Lernens,” Ph.D. dissertation, Universität Leipzig, Germany, 2018. [3] K. M. Kreusel, M. Fromm, J. D. Schulzke, and U. Hegel, “Cl⁻ secretion in epithelial monolayers of mucus-forming human colon cells (HT-29/B6),” American Journal of Physiology, vol. 261, no. 4 Pt 1, 1991, pp. C574–C582. [4] H. Berschneider, “Development of normal cultured small intestinal epithelial cell lines which transport Na and Cl,” Gastroenterology, vol. 96, 1989, p. A41. [5] M. Gekle, S. Wünsch, H. Oberleithner, and S. Silbernagl, “Characterization of two MDCK-cell subtypes as a model system to study principal cell and intercalated cell properties,” Pflügers Archiv, vol. 428, no. 2, 1994, pp. 157–162. [6] J. C. W. Richardson, V. Scalera, and N. L. Simmons, “Identification of two strains of MDCK cells which resemble separate nephron tubule segments,” Biochimica et Biophysica Acta, vol. 673, 1981, pp. 26–36. [7] D. Günzel et al., “From TER to trans- and paracellular resistance: lessons from impedance spectroscopy,” Annals of the New York Academy of Sciences, vol. 1257, no. 1, 2012, pp. 142–151. [8] T. Schmid, D. Günzel, and M. Bogdan, “Automated quantification of the relation between resistor-capacitor subcircuits from an impedance spectrum,” in Proceedings of the International Joint Conference on Biomedical Engineering Systems and Technologies - Volume 4, ser. BIOSTEC 2014. Setubal, PRT: SCITEPRESS - Science and Technology Publications, Lda, 2014, p. 141–148. https://doi.org/10.5220/0004746501410148 Papers using this dataset [9] B. Schindler, M. Mendikowski, and T. Schmid, “Bridging physical constraints and deep generative models via physics-aware normalizing flows,” Neurocomputing, p. 131880, 2025. [10] B. Schindler, M. Mendikowski, T. Schmid, and S. Verboven, “When to Use Discriminator Ensembles? Cross-Domain Evidence of Multi-Adversarial Learning,” Intelligent Data Engineering and Automated Learning – IDEAL 2025, Springer Nature Switzerland, Cham, pp. 345–357, 2026. [11] B. Schindler and T. Schmid, “Physics-Aware Normalizing Flows: Leveraging Electric Circuit Models in Adversarial Learning,” Proceedings of the 32nd European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN’2024), Bruges, Belgium, 2024. [12] B. Schindler, D. Günzel, and T. Schmid, “Variational in-silico tissue modelling using two-path impedance spectroscopy and normalizing flows,” Proceedings of the 23rd International Conference on Biomedical Applications of Electrical Impedance Tomography, 2023. [13] B. Schindler, D. Günzel, and T. Schmid, “Neural Noise Module: Automated Error Modeling using Adversarial Neural Networks,” Proceedings of the International Conference on Bioelectromagnetism, Electrical Bioimpedance, and Electrical Impedance Tomography 2022, 2022. [14] L. Jurkschat and B. Schindler, “Building a GAN for Replicating Epithelial Impedance Spectra for ML-based Pattern Recognition,” SKILL 2021, Gesellschaft für Informatik, Bonn, pp. 151–156, 2021.
+
+================ ZENODO 1199523 ================
+TITLE: UCLH Stroke EIT Dataset - Subjects
+DOI: 10.5281/zenodo.1199523 | cDOI: 10.5281/zenodo.836841 | PUB: 2017-07-31
+CREATORS: ['Avery, James', 'Goren, Nir', 'Mackle, Eleanor', 'Dowrick, Thomas', 'Witkowska-Wrobel, Anna', 'Holder, David']
+ACCESS: open | LICENSE: cc-by-4.0 | TYPE: {'title': 'Dataset', 'type': 'dataset'}
+TOTAL_FILES: 10 | TOTAL_BYTES: 47163884283 (47163.88 MB SI / 44978.99 MiB)
+  - Subject_03.zip : 4876752566 B | md5:4332b4c52464219f5c8e12a34aa121ad
+  - Subject_06.zip : 4716386765 B | md5:8378d28855c8a6a6576d20c2a60738d2
+  - Subject_05.zip : 4889936079 B | md5:33391a388f3eaeb767d6b62372988a18
+  - Subject_02.zip : 4773244952 B | md5:6afc9589c0df6b185dbecc217d35d808
+  - Subject_07.zip : 4615052942 B | md5:2292216527496987fb7aa05169aa75d8
+  - Subject_01.zip : 4869681761 B | md5:21f513f205fc67444e8244057b6e92d2
+  - Subject_04.zip : 4817612660 B | md5:3d5f4527c12a059d6741be026044c79c
+  - Subject_10.zip : 4320762776 B | md5:0f3aa813317dd7a802970f16d796e341
+  - Subject_09.zip : 4479816711 B | md5:612ccde8a068798db4d5d55f7533ba05
+  - Subject_08.zip : 4804637071 B | md5:9ea999de394f68e9374ef79091afe543
+DESC:
+The UCLH Stroke EIT Dataset - Subject Data Each folder contains the raw data for each subject recording. Full details on the use of these files are given the repository https://github.com/EIT-team/Stroke_EIT_Dataset

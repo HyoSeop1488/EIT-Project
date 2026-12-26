@@ -1,0 +1,19 @@
+                      Experimental                              Background       Current          Electrode
+                         Setup       ID      Target Details     Conductivity     Patterns          Details                                Filename                    Mesh Files                          Jacobian File
+
+
+
+
+AgarCylinderPhantom
+                                     1o0                                                                         1o0_AgarCylinderPhantom_NoInc.mat
+                                                                                   adjacent
+                                                                                    skip-1       16 electrodes
+                                                                                                                                                     mesh_AgarCylinderPhantom_2D_forward_2815.mat
+                                                                1.35 mS/cm          skip-2       width = 2.5cm                                                                                      J_AgarCylinderPhantom.mat
+                                                                                                                                                     mesh_AgarCylinderPhantom_2D_inverse_1197.mat
+                                                                                    skip-3       height = 7cm
+                                                                               all against one
+                                           small = 3.05 mS/cm
+                                     1o1                                                                         1o1_AgarCylinderPhantom_2Incs.mat
+                                           large = 0.67 mS/cm
+

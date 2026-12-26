@@ -1,0 +1,464 @@
+=== STAGE 1C-B SAFE STATIC & STRUCTURAL INSPECTION ===
+
+[1] PDFs & READMEs
+--- 24120439/README.md ---
+# Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)
+
+**Dataset DOI:** https://doi.org/10.5281/zenodo.24120439
+**Version:** 1.0
+
+**Authors:** S. J. Hamilton (Marquette University), A. Hauptmann (University of Oulu; University College London), A. Hänninen (University of Eastern Finland), V. Kolehmainen (University of Eastern Finland), J. Niskanen (University of Eastern Finland), T. Savolainen (University of Eastern Finland), J. Toivanen (University of Eastern Finland)
+
+**Contact:** S. J. Hamilton, sarah.hamilton@marquette.edu
+
+## Overview
+
+Open EIT measurement data from three biomedical imaging inspired phantoms with moderate conductivity contrasts, collected with the KIT4 and KIT5 EIT devices at the University of Eastern Finland, for developing and testing EIT reconstruction algorithms:
+
+- **Agar cylinder phantom** (KIT4, 16 electrodes)
+- **Agar chest-shaped phantom** (KIT4, 16 electrodes)
+- **Head-shaped phantom with resistive skull** (KIT5, 32 electrodes)
+
+The agar phantom setups are vertically uniform, so their data are also suitable for 2D reconstruction algorithms. The head phantom data are intended for 3D reconstruction algorithms.
+
+Computational meshes, precomputed Jacobians and example MATLAB reconstruction codes are included. Sample reconstructions are shown in `GettingStarted.pdf`.
+
+## Start here
+
+| File | Contents |
+|---|---|
+| `GettingStarted.pdf` | Experimental setups, current patterns, electrode ordering, file naming, variables in the data and mesh files, and how to run the example codes |
+| `KIT4Agar_KIT5Head_DataTracking.xlsx` / `.pdf` | All measurements: ID, photo, target and background conductivities, current patterns, electrode details, data file name, mesh and Jacobian files |
+| `KIT4AgarCylinderTank_DataTracking.pdf`<br>`KIT4AgarChestTank_DataTracking.pdf`<br>`KIT5HeadTank_DataTracking.pdf` | The same information for each phantom separately, so you can preview a dataset before downloading its zip |
+| `AgarCylinderPhantom.zip` | Cylinder phantom (2D) |
+| `AgarChestPhantom.zip` | Chest-shaped phantom (2D) |
+| `HeadPhantom.zip` | Head-shaped phantom (3D) |
+
+Each zip contains three folders:
+
+- `Data`: measurement files (`.mat`), computational meshes and the precomputed Jacobian
+- `ExampleCodes`: `LICENSE` (MIT, for the codes), `PlotMesh.m` for visualizing the meshes, plus a linear difference imaging example for the two agar phantoms
+- `Photos`: a photo of each experiment, named to match the data files
+
+Data files are MATLAB v7.3 `.mat` files (HDF5-based, so they can also be read in Python and other languages). Currents are in milliamperes and voltages in volts. The example codes were written and tested in MATLAB R2026a.
+
+## License
+
+Data, meshes and Jacobians: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Example codes (`ExampleCodes` folders): MIT License, see the `LICENSE` file in each `ExampleCodes` folder.
+
+## How to cite
+
+If you use this dataset, please cite:
+
+Hamilton, S. J., Hauptmann, A., Hänninen, A., Kolehmainen, V., Niskanen, J., Savolainen, T., & Toivanen, J. (2026). *Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)* (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24120439
+
+Please also cite the paper describing the dataset. See the Zenodo record (https://doi.org/10.5281/zenodo.24120439) for its current citation.
+  PDF 24120439/KIT4AgarCylinderTank_DataTracking.pdf: Pages:           1 -> extracted 19 lines to eit_audit/stage1c_ext/logs/pdf_24120439_kit4_agar.txt
+  PDF 24120439/KIT5HeadTank_DataTracking.pdf: Pages:           1 -> extracted 102 lines to eit_audit/stage1c_ext/logs/pdf_24120439_kit5_head.txt
+  PDF 14833292/Dataset_Description.pdf: Pages:           4 -> extracted 141 lines to eit_audit/stage1c_ext/logs/pdf_14833292_nolte.txt
+
+[2] Zenodo 14833292 Pickle Static Opcode Audit & Restricted Unpickle
+  FILE v0.pkl (2,350 B): proto=5, op_counts={'STACK_GLOBAL': 11, 'NEWOBJ': 1, 'REDUCE': 9, 'BUILD': 4}
+    unique_globals=[('builtins', 'slice'), ('numpy', 'dtype'), ('numpy', 'ndarray'), ('numpy.core.multiarray', '_reconstruct'), ('numpy.core.numeric', '_frombuffer'), ('pandas._libs.internals', '_unpickle_block'), ('pandas.core.frame', 'DataFrame'), ('pandas.core.indexes.base', 'Index'), ('pandas.core.indexes.base', '_new_Index'), ('pandas.core.indexes.range', 'RangeIndex'), ('pandas.core.internals.managers', 'BlockManager')]
+    unsafe_globals=[('numpy.core.numeric', '_frombuffer'), ('pandas._libs.internals', '_unpickle_block'), ('pandas.core.frame', 'DataFrame'), ('pandas.core.indexes.base', 'Index'), ('pandas.core.indexes.base', '_new_Index'), ('pandas.core.indexes.range', 'RangeIndex'), ('pandas.core.internals.managers', 'BlockManager')], has_ext=False
+    -> STOPPED at opcode audit (unsafe globals or EXT ops present)
+  FILE noise.pkl (3,619,766 B): proto=5, op_counts={'STACK_GLOBAL': 11, 'NEWOBJ': 1, 'REDUCE': 312, 'BUILD': 106}
+    unique_globals=[('builtins', 'slice'), ('numpy', 'dtype'), ('numpy', 'ndarray'), ('numpy.core.multiarray', '_reconstruct'), ('numpy.core.numeric', '_frombuffer'), ('pandas._libs.internals', '_unpickle_block'), ('pandas.core.frame', 'DataFrame'), ('pandas.core.indexes.base', 'Index'), ('pandas.core.indexes.base', '_new_Index'), ('pandas.core.indexes.range', 'RangeIndex'), ('pandas.core.internals.managers', 'BlockManager')]
+    unsafe_globals=[('numpy.core.numeric', '_frombuffer'), ('pandas._libs.internals', '_unpickle_block'), ('pandas.core.frame', 'DataFrame'), ('pandas.core.indexes.base', 'Index'), ('pandas.core.indexes.base', '_new_Index'), ('pandas.core.indexes.range', 'RangeIndex'), ('pandas.core.internals.managers', 'BlockManager')], has_ext=False
+    -> STOPPED at opcode audit (unsafe globals or EXT ops present)
+
+[3] Zenodo 24120439 AgarCylinderPhantom.zip
+  ZIP: eit_audit/stage1c_ext/downloads/24120439/AgarCylinderPhantom.zip (12,482,688 B)
+    members=26, uncomp=12,519,411 B (12.52 MB SI), ratio=1.00x
+    exts={'<noext>': 3, '.ds_store': 1, '.m': 4, '.png': 4, '.mat': 10}
+    unsafe_members=[]
+               0 B  AgarCylinderPhantom/
+          10,244 B  AgarCylinderPhantom/.DS_Store
+             120 B  __MACOSX/AgarCylinderPhantom/._.DS_Store
+               0 B  AgarCylinderPhantom/ExampleCodes/
+               0 B  AgarCylinderPhantom/Photos/
+               0 B  AgarCylinderPhantom/Data/
+           5,444 B  AgarCylinderPhantom/ExampleCodes/PlotMesh.m
+             277 B  __MACOSX/AgarCylinderPhantom/ExampleCodes/._PlotMesh.m
+           1,160 B  AgarCylinderPhantom/ExampleCodes/LICENSE
+             468 B  __MACOSX/AgarCylinderPhantom/ExampleCodes/._LICENSE
+           1,910 B  AgarCylinderPhantom/ExampleCodes/Example_CylinderPhantom_LinearDifferenceImaging.m
+             221 B  __MACOSX/AgarCylinderPhantom/ExampleCodes/._Example_CylinderPhantom_LinearDifferenceImaging.m
+         486,650 B  AgarCylinderPhantom/Photos/1o0_AgarCylinderPhantom_NoInc.png
+             221 B  __MACOSX/AgarCylinderPhantom/Photos/._1o0_AgarCylinderPhantom_NoInc.png
+         501,728 B  AgarCylinderPhantom/Photos/1o1_AgarCylinderPhantom_2Incs.png
+             221 B  __MACOSX/AgarCylinderPhantom/Photos/._1o1_AgarCylinderPhantom_2Incs.png
+          19,458 B  AgarCylinderPhantom/Data/1o0_AgarCylinderPhantom_NoInc.mat
+             220 B  __MACOSX/AgarCylinderPhantom/Data/._1o0_AgarCylinderPhantom_NoInc.mat
+          28,595 B  AgarCylinderPhantom/Data/mesh_AgarCylinderPhantom_2D_inverse_1197.mat
+             221 B  __MACOSX/AgarCylinderPhantom/Data/._mesh_AgarCylinderPhantom_2D_inverse_1197.mat
+      ... (6 more)
+    -> EXTRACTED safely to eit_audit/stage1c_ext/downloads/24120439/extracted
+  Found 5 .mat files
+  -- AgarCylinderPhantom/Data/1o0_AgarCylinderPhantom_NoInc.mat
+    MAT 1o0_AgarCylinderPhantom_NoInc.mat: v7.3 HDF5 (SKIPPED_MISSING_H5PY): Please use HDF reader for matlab v7.3 files, e.g. h5py
+  -- AgarCylinderPhantom/Data/1o1_AgarCylinderPhantom_2Incs.mat
+    MAT 1o1_AgarCylinderPhantom_2Incs.mat: v7.3 HDF5 (SKIPPED_MISSING_H5PY): Please use HDF reader for matlab v7.3 files, e.g. h5py
+  -- AgarCylinderPhantom/Data/J_AgarCylinderPhantom.mat
+    MAT J_AgarCylinderPhantom.mat (11,375,923 B): keys=['J']
+      J: shape=(1264, 1197), dtype=float64, NaN=0, Inf=0, min=-0.0004312, med=-3.064e-10, mean=3.764e-22, std=1.751e-05, max=0.0004527
+  -- AgarCylinderPhantom/Data/mesh_AgarCylinderPhantom_2D_forward_2815.mat
+    MAT mesh_AgarCylinderPhantom_2D_forward_2815.mat (66,174 B): keys=['mesh']
+      struct mesh: shape=(1, 1), fields=('nodes', 'elements', 'surfaceNodes', 'electrodes', 'allElectrodes')
+  -- AgarCylinderPhantom/Data/mesh_AgarCylinderPhantom_2D_inverse_1197.mat
+    MAT mesh_AgarCylinderPhantom_2D_inverse_1197.mat (28,595 B): keys=['mesh']
+      struct mesh: shape=(1, 1), fields=('nodes', 'elements', 'surfaceNodes', 'electrodes', 'allElectrodes')
+  Other text files (2): ['AgarCylinderPhantom/ExampleCodes/Example_CylinderPhantom_LinearDifferenceImaging.m', 'AgarCylinderPhantom/ExampleCodes/PlotMesh.m']
+
+[4] Zenodo 10986692 KTC 2023 v3
+  ZIP: eit_audit/stage1c_ext/downloads/10986692/EvaluationData_full.zip (599,040 B)
+    members=88, uncomp=595,674 B (0.60 MB SI), ratio=1.03x
+    exts={'.mat': 49, '.txt': 1, '.png': 21}
+    unsafe_members=[]
+               0 B  EvaluationData_full/
+               0 B  EvaluationData_full/evaluation_datasets/
+               0 B  EvaluationData_full/evaluation_datasets/level1/
+          19,145 B  EvaluationData_full/evaluation_datasets/level1/data1.mat
+          19,120 B  EvaluationData_full/evaluation_datasets/level1/data2.mat
+          19,149 B  EvaluationData_full/evaluation_datasets/level1/data3.mat
+          19,121 B  EvaluationData_full/evaluation_datasets/level1/ref.mat
+               0 B  EvaluationData_full/evaluation_datasets/level2/
+          19,104 B  EvaluationData_full/evaluation_datasets/level2/data1.mat
+          19,138 B  EvaluationData_full/evaluation_datasets/level2/data2.mat
+          19,109 B  EvaluationData_full/evaluation_datasets/level2/data3.mat
+          19,121 B  EvaluationData_full/evaluation_datasets/level2/ref.mat
+               0 B  EvaluationData_full/evaluation_datasets/level3/
+          19,148 B  EvaluationData_full/evaluation_datasets/level3/data1.mat
+          19,153 B  EvaluationData_full/evaluation_datasets/level3/data2.mat
+          19,114 B  EvaluationData_full/evaluation_datasets/level3/data3.mat
+          19,121 B  EvaluationData_full/evaluation_datasets/level3/ref.mat
+               0 B  EvaluationData_full/evaluation_datasets/level4/
+          19,147 B  EvaluationData_full/evaluation_datasets/level4/data1.mat
+          19,133 B  EvaluationData_full/evaluation_datasets/level4/data2.mat
+      ... (68 more)
+    -> EXTRACTED safely to eit_audit/stage1c_ext/downloads/10986692/extracted/eval
+  Found 49 .mat files in EvaluationData_full
+  -- EvaluationData_full/GroundTruths/level_1/1_true.mat
+    MAT 1_true.mat (660 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.07553, std=0.2642, max=1
+  -- EvaluationData_full/GroundTruths/level_1/2_true.mat
+    MAT 2_true.mat (691 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.1796, std=0.5718, max=2
+  -- EvaluationData_full/GroundTruths/level_1/3_true.mat
+    MAT 3_true.mat (737 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.04431, std=0.2058, max=1
+  -- EvaluationData_full/GroundTruths/level_2/1_true.mat
+    MAT 1_true.mat (710 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.1186, std=0.4724, max=2
+  -- EvaluationData_full/GroundTruths/level_2/2_true.mat
+    MAT 2_true.mat (638 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.02292, std=0.1496, max=1
+  -- EvaluationData_full/GroundTruths/level_2/3_true.mat
+    MAT 3_true.mat (819 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.1925, std=0.5899, max=2
+  -- EvaluationData_full/GroundTruths/level_3/1_true.mat
+    MAT 1_true.mat (898 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.0603, std=0.238, max=1
+  -- EvaluationData_full/GroundTruths/level_3/2_true.mat
+    MAT 2_true.mat (733 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.138, std=0.3449, max=1
+  -- EvaluationData_full/GroundTruths/level_3/3_true.mat
+    MAT 3_true.mat (566 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.02911, std=0.2395, max=2
+  -- EvaluationData_full/GroundTruths/level_4/1_true.mat
+    MAT 1_true.mat (954 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.164, std=0.4921, max=2
+  ZIP: eit_audit/stage1c_ext/downloads/10986692/Codes_Python.zip (3,201,639 B)
+    members=66, uncomp=11,817,092 B (11.82 MB SI), ratio=3.71x
+    exts={'<noext>': 1, '.xml': 5, '.iml': 1, '.geo': 1, '.mat': 15, '.png': 4, '.py': 10, '.txt': 2, '.pyc': 20}
+    unsafe_members=[]
+               0 B  Codes_Python/
+               0 B  Codes_Python/.idea/
+              50 B  Codes_Python/.idea/.gitignore
+               0 B  Codes_Python/.idea/inspectionProfiles/
+             174 B  Codes_Python/.idea/inspectionProfiles/profiles_settings.xml
+             452 B  Codes_Python/.idea/KTCpy_fix_latest.iml
+             189 B  Codes_Python/.idea/misc.xml
+             291 B  Codes_Python/.idea/modules.xml
+           5,416 B  Codes_Python/.idea/workspace-CZC03297RL.xml
+           5,061 B  Codes_Python/.idea/workspace.xml
+           5,124 B  Codes_Python/circ.geo
+               0 B  Codes_Python/GroundTruths/
+             907 B  Codes_Python/GroundTruths/true1.mat
+           1,944 B  Codes_Python/GroundTruths/true1.png
+             825 B  Codes_Python/GroundTruths/true2.mat
+           1,843 B  Codes_Python/GroundTruths/true2.png
+             648 B  Codes_Python/GroundTruths/true3.mat
+           1,528 B  Codes_Python/GroundTruths/true3.png
+             657 B  Codes_Python/GroundTruths/true4.mat
+           1,570 B  Codes_Python/GroundTruths/true4.png
+      ... (46 more)
+    -> EXTRACTED safely to eit_audit/stage1c_ext/downloads/10986692/extracted/codes_python
+  STATIC READ ONLY — Python files (10): ['Codes_Python/KTCAux.py', 'Codes_Python/KTCFwd.py', 'Codes_Python/KTCMeshing.py', 'Codes_Python/KTCPlotting.py', 'Codes_Python/KTCRegularization.py', 'Codes_Python/KTCScoring.py', 'Codes_Python/KTCcircmesh.py', 'Codes_Python/Main_SimData.py', 'Codes_Python/Main_TrainingData.py', 'Codes_Python/main.py']
+  MAT files inside Codes_Python (15): ['Codes_Python/GroundTruths/true1.mat', 'Codes_Python/GroundTruths/true2.mat', 'Codes_Python/GroundTruths/true3.mat', 'Codes_Python/GroundTruths/true4.mat', 'Codes_Python/Mesh_dense.mat', 'Codes_Python/Mesh_sparse.mat', 'Codes_Python/Output/1.mat', 'Codes_Python/Output/2.mat', 'Codes_Python/Output/3.mat', 'Codes_Python/Output/4.mat', 'Codes_Python/TrainingData/data1.mat', 'Codes_Python/TrainingData/data2.mat', 'Codes_Python/TrainingData/data3.mat', 'Codes_Python/TrainingData/data4.mat', 'Codes_Python/TrainingData/ref.mat']
+    Codes_Python/KTCAux.py (77 lines) imports=['import numpy as np', 'from scipy.spatial import Delaunay']
+    Codes_Python/KTCFwd.py (387 lines) imports=['import numpy as np', 'import scipy as sp', 'from KTCMeshing import ELEMENT']
+    Codes_Python/KTCMeshing.py (361 lines) imports=['import numpy as np', 'import os', 'import KTCcircmesh', 'import matplotlib.pyplot as plt', 'from scipy.spatial import Delaunay', 'import numpy as np']
+    Codes_Python/KTCPlotting.py (61 lines) imports=['import matplotlib.pyplot as plt', 'from matplotlib.tri import Triangulation', 'import numpy as np']
+    Codes_Python/KTCRegularization.py (55 lines) imports=['import numpy as np']
+    Codes_Python/KTCScoring.py (129 lines) imports=['import numpy as np', 'import matplotlib.pyplot as plt', 'import scipy.signal as sps']
+    Codes_Python/KTCcircmesh.py (22559 lines) imports=['import numpy as np']
+    Codes_Python/Main_SimData.py (249 lines) imports=['import numpy as np', 'import KTCFwd', 'import KTCMeshing', 'import KTCRegularization', 'import KTCPlotting', 'import KTCScoring', 'import KTCAux', 'import matplotlib.pyplot as plt', 'import scipy as sp']
+    Codes_Python/Main_TrainingData.py (22 lines) imports=['import scipy as sp', 'import main', 'import KTCScoring', 'import matplotlib.pyplot as plt']
+    Codes_Python/main.py (163 lines) imports=['import numpy as np', 'import scipy as sp', 'import KTCFwd', 'import KTCMeshing', 'import KTCRegularization', 'import KTCPlotting', 'import KTCScoring', 'import KTCAux', 'import matplotlib.pyplot as plt', 'import glob']
+  -- Codes_Python/GroundTruths/true1.mat
+    MAT true1.mat (907 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.181, std=0.5033, max=2
+  -- Codes_Python/GroundTruths/true2.mat
+    MAT true2.mat (825 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.1467, std=0.4436, max=2
+  -- Codes_Python/GroundTruths/true3.mat
+    MAT true3.mat (648 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.1685, std=0.5556, max=2
+  -- Codes_Python/GroundTruths/true4.mat
+    MAT true4.mat (657 B): keys=['truth']
+      truth: shape=(256, 256), dtype=uint8, NaN=0, Inf=0, min=0, med=0, mean=0.04375, std=0.2045, max=1
+  -- Codes_Python/Mesh_dense.mat
+    MAT Mesh_dense.mat (1,093,560 B): keys=['Element', 'Element2', 'Element2E', 'ElementE', 'H', 'H2', 'Injref', 'Mpat', 'Nel', 'Node', 'Node2', 'PAUSE_FOR_EACH_TARGET', 'Uelref', 'difficultylevel', 'elcenterangles', 'elfaces', 'elfaces2', 'g', 'g2', 'rmind', 'vincl', 'z']
+      struct Element: shape=(7337, 1), fields=('Topology', 'Electrode')
+      struct Element2: shape=(7337, 1), fields=('Topology', 'Electrode')
+      Element2E: shape=(7337, 1), dtype=object
+      ElementE: shape=(7337, 1), dtype=object
+      H: shape=(7337, 3), dtype=uint16, NaN=0, Inf=0, min=0, med=1923, mean=1920, std=1058, max=3765
+      H2: shape=(7337, 6), dtype=uint16, NaN=0, Inf=0, min=0, med=3766, mean=5642, std=4412, max=1.487e+04
+      Injref: shape=(32, 76), dtype=float64, NaN=0, Inf=0, min=-1.514, med=0, mean=1.826e-19, std=0.3665, max=1.514
+      Mpat: shape=(32, 31), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.25, max=1
+      Nel: shape=(1, 1), dtype=uint8, NaN=0, Inf=0, min=32, med=32, mean=32, std=0, max=32
+      struct Node: shape=(3766, 1), fields=('Coordinate', 'ElementConnection')
+      struct Node2: shape=(14868, 1), fields=('Coordinate', 'ElementConnection')
+      PAUSE_FOR_EACH_TARGET: shape=(1, 1), dtype=uint8, NaN=0, Inf=0, min=1, med=1, mean=1, std=0, max=1
+      Uelref: shape=(2356, 1), dtype=float64, NaN=0, Inf=0, min=-1.555, med=-0.01961, mean=-0.006466, std=0.4389, max=1.61
+      difficultylevel: shape=(1, 1), dtype=uint8, NaN=0, Inf=0, min=1, med=1, mean=1, std=0, max=1
+      elcenterangles: shape=(1, 32), dtype=float64, NaN=0, Inf=0, min=0, med=3.043, mean=3.043, std=1.813, max=6.087
+      elfaces: shape=(1, 32), dtype=object
+      elfaces2: shape=(1, 32), dtype=object
+      g: shape=(3766, 2), dtype=float64, NaN=0, Inf=0, min=-0.115, med=0.002225, mean=0.001702, std=0.05849, max=0.115
+      g2: shape=(14868, 2), dtype=float64, NaN=0, Inf=0, min=-0.115, med=0.002261, mean=0.00172, std=0.05812, max=0.115
+      rmind: shape=(1, 0), dtype=uint8 (empty)
+      vincl: shape=(2356, 1), dtype=uint8, NaN=0, Inf=0, min=1, med=1, mean=1, std=0, max=1
+      z: shape=(32, 1), dtype=float64, NaN=0, Inf=0, min=1e-06, med=1e-06, mean=1e-06, std=0, max=1e-06
+
+[5] Zenodo 1203914 FIPS 2D Circular Saline Tank
+  --- LoadData.m (STATIC TEXT ONLY) ---
+%%%% Loading Open 2D EIT data %%%%
+%
+% Aku Sepp�nen
+% University of Eastern Finland
+% 17.3.2017
+%
+
+% If you wish to use only part of data (not all 79 current injections), select as follows (examples):
+USE_ONLY_PART_PART_OF_DATA = 1;
+InjectionSet = 4; % Change this to use different sets.
+
+if InjectionSet == 1
+    UseTheseInj = 1:16; Injname = 'adjacent';
+elseif InjectionSet == 2
+    UseTheseInj = 17:32; Injname = 'skip1';
+elseif InjectionSet == 3
+    UseTheseInj = 33:48; Injname = 'skip2';
+elseif InjectionSet == 4
+    UseTheseInj = 49:64; Injname = 'skip3';
+elseif InjectionSet == 5
+    UseTheseInj = 65:79; Injname = 'all_against1';
+elseif InjectionSet == 6
+    UseTheseInj = [17:32 49:64]; % combination of skip1 and skip3
+end
+
+% Specify Case:
+savedatapath = 'data_mat_files';
+datasetno = 2; objectno = 5;  % this is one example only (corresponds to Case2.5)
+datamat_file = [savedatapath,'/datamat_',num2str(datasetno),'_',num2str(objectno)]
+
+% Then load the data and pick parts of data accordingly:
+load(datamat_file)
+Ninj = size(CurrentPattern,2); % Total number of current injections
+Nmeas = size(MeasPattern,2); % Number of measurements per current injection
+if USE_ONLY_PART_PART_OF_DATA
+   CurrentPattern = CurrentPattern(:,UseTheseInj);
+   Uel = Uel(:,UseTheseInj);
+   Ninj = length(UseTheseInj); % Number of used current injections
+end
+Uel = Uel(:);
+  ZIP: eit_audit/stage1c_ext/downloads/1203914/data_mat_files.zip (406,030 B)
+    members=79, uncomp=394,118 B (0.39 MB SI), ratio=1.01x
+    exts={'.mat': 76}
+    unsafe_members=[]
+               0 B  data_mat_files/
+          10,123 B  data_mat_files/datamat_1_0.mat
+               0 B  __MACOSX/
+               0 B  __MACOSX/data_mat_files/
+             212 B  __MACOSX/data_mat_files/._datamat_1_0.mat
+          10,164 B  data_mat_files/datamat_1_1.mat
+             212 B  __MACOSX/data_mat_files/._datamat_1_1.mat
+          10,131 B  data_mat_files/datamat_1_2.mat
+             212 B  __MACOSX/data_mat_files/._datamat_1_2.mat
+          10,138 B  data_mat_files/datamat_1_3.mat
+             212 B  __MACOSX/data_mat_files/._datamat_1_3.mat
+          10,140 B  data_mat_files/datamat_1_4.mat
+             212 B  __MACOSX/data_mat_files/._datamat_1_4.mat
+          10,182 B  data_mat_files/datamat_2_1.mat
+             212 B  __MACOSX/data_mat_files/._datamat_2_1.mat
+          10,191 B  data_mat_files/datamat_2_2.mat
+             212 B  __MACOSX/data_mat_files/._datamat_2_2.mat
+          10,171 B  data_mat_files/datamat_2_3.mat
+             212 B  __MACOSX/data_mat_files/._datamat_2_3.mat
+          10,161 B  data_mat_files/datamat_2_4.mat
+      ... (59 more)
+    -> EXTRACTED safely to eit_audit/stage1c_ext/downloads/1203914/extracted
+  Found 38 .mat files
+  -- data_mat_files/datamat_1_0.mat
+    MAT datamat_1_0.mat (10,123 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.389, med=-0.04583, mean=-7.905e-19, std=0.3882, max=1.426
+  -- data_mat_files/datamat_1_1.mat
+    MAT datamat_1_1.mat (10,164 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.423, med=-0.04952, mean=-6.148e-19, std=0.3923, max=1.455
+  -- data_mat_files/datamat_1_2.mat
+    MAT datamat_1_2.mat (10,131 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.355, med=-0.03543, mean=0, std=0.3799, max=1.412
+  -- data_mat_files/datamat_1_3.mat
+    MAT datamat_1_3.mat (10,138 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.373, med=-0.04329, mean=-1.932e-18, std=0.3841, max=1.421
+  -- data_mat_files/datamat_1_4.mat
+    MAT datamat_1_4.mat (10,140 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.38, med=-0.04386, mean=-1.142e-18, std=0.3854, max=1.421
+  -- data_mat_files/datamat_2_1.mat
+    MAT datamat_2_1.mat (10,182 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.383, med=-0.05741, mean=1.669e-18, std=0.3976, max=1.504
+  -- data_mat_files/datamat_2_2.mat
+    MAT datamat_2_2.mat (10,191 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.405, med=-0.05765, mean=-2.723e-18, std=0.4037, max=1.574
+  -- data_mat_files/datamat_2_3.mat
+    MAT datamat_2_3.mat (10,171 B): keys=['CurrentPattern', 'MeasPattern', 'Uel']
+      CurrentPattern: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.414, med=0, mean=-5.27e-19, std=0.5, max=1.414
+      MeasPattern: shape=(16, 16), dtype=int16, NaN=0, Inf=0, min=-1, med=0, mean=0, std=0.3536, max=1
+      Uel: shape=(16, 79), dtype=float64, NaN=0, Inf=0, min=-1.34, med=-0.03253, mean=-5.27e-19, std=0.3663, max=1.369
+
+[6] Zenodo 16838 Rods_arm_1981.xls
+  size=19,456 B, magic=d0cf11e0a1b11ae10000000000000000
+  OLE2/BIFF .xls header: True
+  SKIPPED_MISSING_XLRD (no package install permitted)
+
+[7] Zenodo 25520786 Peripheral Artery EBI + ECG/PPG
+  ZIP: eit_audit/stage1c_ext/downloads/25520786/Logs_from_peripheral_artery_EBI_PPG_ECG.zip (34,871,402 B)
+    members=21, uncomp=197,063,874 B (197.06 MB SI), ratio=5.65x
+    exts={'.txt': 21}
+    unsafe_members=[]
+       9,385,354 B  brachial_loigat_500mV_ECG_PPG1.txt
+       9,318,884 B  brachial_loigat_500mV_ECG_PPG2.txt
+       9,417,654 B  brachial_loigat_500mV_ECG_PPG5.txt
+       9,420,204 B  carotid_loigat_500mV_ECG_PPG.txt
+       9,441,964 B  carotid_loigat_500mV_ECG_PPG1.txt
+       9,405,754 B  carotid_loigat_500mV_ECG_PPG2.txt
+       9,275,024 B  carotid_loigat_500mV_ECG_PPG3.txt
+       9,393,004 B  radial_loigat_500mV_ECG_PPG.txt
+       9,381,104 B  radial_loigat_500mV_ECG_PPG2.txt
+       9,390,284 B  radial_loigat_500mV_ECG_PPG4.txt
+       9,395,894 B  radial_loigat_500mV_ECG_PPG5.txt
+       9,392,324 B  radial_loigat_500mV_ECG_PPG6.txt
+       9,400,994 B  radial_loigat_500mV_ECG_PPG7.txt
+       9,348,974 B  radial_loigat_500mV_ECG_PPG8.txt
+       9,410,514 B  tibial_loigat_500mV_ECG_PPG0.txt
+       9,393,174 B  tibial_loigat_500mV_ECG_PPG1.txt
+       9,318,204 B  tibial_loigat_500mV_ECG_PPG2.txt
+       9,393,684 B  tibial_loigat_500mV_ECG_PPG3.txt
+       9,362,234 B  ulnar_loigat_500mV_ECG_PPG1.txt
+       9,388,584 B  ulnar_loigat_500mV_ECG_PPG2.txt
+      ... (1 more)
+    -> EXTRACTED safely to eit_audit/stage1c_ext/downloads/25520786/extracted
+  Total extracted files: 21
+     9,385,354 B  brachial_loigat_500mV_ECG_PPG1.txt
+     9,318,884 B  brachial_loigat_500mV_ECG_PPG2.txt
+     9,417,654 B  brachial_loigat_500mV_ECG_PPG5.txt
+     9,420,204 B  carotid_loigat_500mV_ECG_PPG.txt
+     9,441,964 B  carotid_loigat_500mV_ECG_PPG1.txt
+     9,405,754 B  carotid_loigat_500mV_ECG_PPG2.txt
+     9,275,024 B  carotid_loigat_500mV_ECG_PPG3.txt
+     9,393,004 B  radial_loigat_500mV_ECG_PPG.txt
+     9,381,104 B  radial_loigat_500mV_ECG_PPG2.txt
+     9,390,284 B  radial_loigat_500mV_ECG_PPG4.txt
+     9,395,894 B  radial_loigat_500mV_ECG_PPG5.txt
+     9,392,324 B  radial_loigat_500mV_ECG_PPG6.txt
+     9,400,994 B  radial_loigat_500mV_ECG_PPG7.txt
+     9,348,974 B  radial_loigat_500mV_ECG_PPG8.txt
+     9,410,514 B  tibial_loigat_500mV_ECG_PPG0.txt
+     9,393,174 B  tibial_loigat_500mV_ECG_PPG1.txt
+     9,318,204 B  tibial_loigat_500mV_ECG_PPG2.txt
+     9,393,684 B  tibial_loigat_500mV_ECG_PPG3.txt
+     9,362,234 B  ulnar_loigat_500mV_ECG_PPG1.txt
+     9,388,584 B  ulnar_loigat_500mV_ECG_PPG2.txt
+     9,430,064 B  ulnar_loigat_500mV_ECG_PPG3.txt
+  -- Preview brachial_loigat_500mV_ECG_PPG1.txt (first 12 lines) --
+    # Zurich Instruments LabOne config v10.3	 
+    SYSTEM/EXTCLK	0,000000
+    SYSTEM/SYNCENABLE	0,000000
+    SYSTEM/SYNCRESET	0,000000
+    DEMODS/0/ADCSELECT	1,000000
+    DEMODS/0/ORDER	4,000000
+    DEMODS/0/TIMECONSTANT	0,003162
+    DEMODS/0/RATE	1798,930921
+    DEMODS/0/TRIGGER	0,000000
+    DEMODS/0/ENABLE	1,000000
+    DEMODS/0/OSCSELECT	0,000000
+    DEMODS/0/HARMONIC	1,000000
+  -- Preview brachial_loigat_500mV_ECG_PPG2.txt (first 12 lines) --
+    # Zurich Instruments LabOne config v10.3	 
+    SYSTEM/EXTCLK	0,000000
+    SYSTEM/SYNCENABLE	0,000000
+    SYSTEM/SYNCRESET	0,000000
+    DEMODS/0/ADCSELECT	1,000000
+    DEMODS/0/ORDER	4,000000
+    DEMODS/0/TIMECONSTANT	0,003162
+    DEMODS/0/RATE	1798,930921
+    DEMODS/0/TRIGGER	0,000000
+    DEMODS/0/ENABLE	1,000000
+    DEMODS/0/OSCSELECT	0,000000
+    DEMODS/0/HARMONIC	1,000000
+  -- Preview brachial_loigat_500mV_ECG_PPG5.txt (first 12 lines) --
+    # Zurich Instruments LabOne config v10.3	 
+    SYSTEM/EXTCLK	0,000000
+    SYSTEM/SYNCENABLE	0,000000
+    SYSTEM/SYNCRESET	0,000000
+    DEMODS/0/ADCSELECT	1,000000
+    DEMODS/0/ORDER	4,000000
+    DEMODS/0/TIMECONSTANT	0,003162
+    DEMODS/0/RATE	1798,930921
+    DEMODS/0/TRIGGER	0,000000
+    DEMODS/0/ENABLE	1,000000
+    DEMODS/0/OSCSELECT	0,000000
+    DEMODS/0/HARMONIC	1,000000
+  -- Preview carotid_loigat_500mV_ECG_PPG.txt (first 12 lines) --
+    # Zurich Instruments LabOne config v10.3	 
+    SYSTEM/EXTCLK	0,000000
+    SYSTEM/SYNCENABLE	0,000000
+    SYSTEM/SYNCRESET	0,000000
+    DEMODS/0/ADCSELECT	1,000000
+    DEMODS/0/ORDER	4,000000
+    DEMODS/0/TIMECONSTANT	0,003162
+    DEMODS/0/RATE	1798,930921
+    DEMODS/0/TRIGGER	0,000000
+    DEMODS/0/ENABLE	1,000000
+    DEMODS/0/OSCSELECT	0,000000
+    DEMODS/0/HARMONIC	1,000000
+
+=== INSPECTION COMPLETE ===

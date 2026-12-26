@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "hf01_eit_full",
+    "query": "electrical impedance tomography",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=electrical+impedance+tomography&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf01_eit_full.json"
+  },
+  {
+    "slug": "hf02_eit_abbr",
+    "query": "EIT",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=EIT&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 96,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf02_eit_abbr.json"
+  },
+  {
+    "slug": "hf03_fdeit",
+    "query": "fdEIT",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=fdEIT&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf03_fdeit.json"
+  },
+  {
+    "slug": "hf04_mfeit",
+    "query": "mfEIT",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=mfEIT&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf04_mfeit.json"
+  },
+  {
+    "slug": "hf05_eidors",
+    "query": "EIDORS",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=EIDORS&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf05_eidors.json"
+  },
+  {
+    "slug": "hf06_ktc2023",
+    "query": "KTC2023",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=KTC2023&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf06_ktc2023.json"
+  },
+  {
+    "slug": "hf07_bioimpedance",
+    "query": "bioimpedance",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=bioimpedance&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 1,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf07_bioimpedance.json"
+  },
+  {
+    "slug": "hf08_eis",
+    "query": "electrical impedance spectroscopy",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=electrical+impedance+spectroscopy&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf08_eis.json"
+  },
+  {
+    "slug": "hf09_cole_cole",
+    "query": "cole-cole",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=cole-cole&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 8,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf09_cole_cole.json"
+  },
+  {
+    "slug": "hf10_dielectric_tissue",
+    "query": "dielectric tissue",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=dielectric+tissue&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf10_dielectric_tissue.json"
+  },
+  {
+    "slug": "hf11_skull_csf_seg",
+    "query": "skull csf brain segmentation",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=skull+csf+brain+segmentation&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf11_skull_csf_seg.json"
+  },
+  {
+    "slug": "hf12_head_mesh_fem",
+    "query": "head mesh FEM",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=head+mesh+FEM&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 0,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hf12_head_mesh_fem.json"
+  },
+  {
+    "slug": "hfs01_supp_impedance",
+    "query": "impedance",
+    "limit": 100,
+    "max_pages": 3,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://huggingface.co/api/datasets?search=impedance&limit=100&full=true"
+    ],
+    "last_status": 200,
+    "error": null,
+    "retrieved": 7,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_hf/hfs01_supp_impedance.json"
+  }
+]

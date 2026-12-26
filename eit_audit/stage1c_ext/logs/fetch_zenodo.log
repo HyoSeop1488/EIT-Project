@@ -1,0 +1,11 @@
+=== Fetching Zenodo (type=dataset, size=25, max_pages=4 -> cap 100) ===
+[ZENODO] z01_eit: status=200 total=41 retrieved=41 pages=2 truncated=False err=None
+[ZENODO] z02_eit_head: status=200 total=7 retrieved=7 pages=1 truncated=False err=None
+[ZENODO] z03_eit_phantom: status=200 total=12 retrieved=12 pages=1 truncated=False err=None
+[ZENODO] z04_eit_freq: status=200 total=4 retrieved=4 pages=1 truncated=False err=None
+[ZENODO] z05_eit_electrode: status=200 total=7 retrieved=7 pages=1 truncated=False err=None
+[ZENODO] z06_eit_tools: status=200 total=8 retrieved=8 pages=1 truncated=False err=None
+[ZENODO] z07_eit_abbrev: status=200 total=15 retrieved=15 pages=1 truncated=False err=None
+[ZENODO] z08_bioimpedance: status=200 total=2 retrieved=2 pages=1 truncated=False err=None
+[ZENODO] z09_dielectric: status=200 total=5 retrieved=5 pages=1 truncated=False err=None
+[ZENODO] z10_head_mesh: status=200 total=1 retrieved=1 pages=1 truncated=False err=None

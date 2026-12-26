@@ -1,0 +1,183 @@
+[
+  {
+    "slug": "z01_eit",
+    "query": "\"electrical impedance tomography\"",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 2,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22&type=dataset&size=25&page=1&sort=bestmatch",
+      "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22&type=dataset&size=25&page=2&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 41,
+    "retrieved": 41,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z01_eit.json"
+  },
+  {
+    "slug": "z02_eit_head",
+    "query": "\"electrical impedance tomography\" AND (head OR brain OR cranial OR stroke OR skull)",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22+AND+%28head+OR+brain+OR+cranial+OR+stroke+OR+skull%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 7,
+    "retrieved": 7,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z02_eit_head.json"
+  },
+  {
+    "slug": "z03_eit_phantom",
+    "query": "\"electrical impedance tomography\" AND (phantom OR tank OR saline OR reference)",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22+AND+%28phantom+OR+tank+OR+saline+OR+reference%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 12,
+    "retrieved": 12,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z03_eit_phantom.json"
+  },
+  {
+    "slug": "z04_eit_freq",
+    "query": "\"electrical impedance tomography\" AND (frequency OR multifrequency OR fdEIT OR mfEIT OR spectroscopic)",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22+AND+%28frequency+OR+multifrequency+OR+fdEIT+OR+mfEIT+OR+spectroscopic%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 4,
+    "retrieved": 4,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z04_eit_freq.json"
+  },
+  {
+    "slug": "z05_eit_electrode",
+    "query": "\"electrical impedance tomography\" AND (electrode OR 16 OR circular OR belt OR \"contact impedance\")",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22+AND+%28electrode+OR+16+OR+circular+OR+belt+OR+%22contact+impedance%22%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 7,
+    "retrieved": 7,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z05_eit_electrode.json"
+  },
+  {
+    "slug": "z06_eit_tools",
+    "query": "EIDORS OR pyEIT OR KTC2023 OR \"Kuopio Tomography Challenge\"",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=EIDORS+OR+pyEIT+OR+KTC2023+OR+%22Kuopio+Tomography+Challenge%22&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 8,
+    "retrieved": 8,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z06_eit_tools.json"
+  },
+  {
+    "slug": "z07_eit_abbrev",
+    "query": "\"EIT\" AND (phantom OR brain OR thorax OR limb OR extremity)",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22EIT%22+AND+%28phantom+OR+brain+OR+thorax+OR+limb+OR+extremity%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 15,
+    "retrieved": 15,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z07_eit_abbrev.json"
+  },
+  {
+    "slug": "z08_bioimpedance",
+    "query": "\"bioimpedance\" AND (\"10 kHz\" OR \"100 kHz\" OR \"multi-frequency\" OR motion OR artifact)",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22bioimpedance%22+AND+%28%2210+kHz%22+OR+%22100+kHz%22+OR+%22multi-frequency%22+OR+motion+OR+artifact%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 2,
+    "retrieved": 2,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z08_bioimpedance.json"
+  },
+  {
+    "slug": "z09_dielectric",
+    "query": "\"dielectric properties\" AND (brain OR skull OR tissue OR \"Cole-Cole\")",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%22dielectric+properties%22+AND+%28brain+OR+skull+OR+tissue+OR+%22Cole-Cole%22%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 5,
+    "retrieved": 5,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z09_dielectric.json"
+  },
+  {
+    "slug": "z10_head_mesh",
+    "query": "(head OR brain) AND (FEM OR mesh OR segmentation) AND (skull AND CSF AND scalp)",
+    "type_filter": "dataset",
+    "page_size": 25,
+    "max_pages": 4,
+    "pages_fetched": 1,
+    "urls_called": [
+      "https://zenodo.org/api/records?q=%28head+OR+brain%29+AND+%28FEM+OR+mesh+OR+segmentation%29+AND+%28skull+AND+CSF+AND+scalp%29&type=dataset&size=25&page=1&sort=bestmatch"
+    ],
+    "last_status": 200,
+    "error": null,
+    "total_hits": 1,
+    "retrieved": 1,
+    "truncated": false,
+    "has_next_after_cap": false,
+    "file": "eit_audit/stage1c_ext/raw_zenodo/z10_head_mesh.json"
+  }
+]

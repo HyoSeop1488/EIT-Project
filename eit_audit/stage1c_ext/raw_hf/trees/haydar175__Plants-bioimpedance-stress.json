@@ -1,0 +1,127 @@
+{
+  "repo": "haydar175/Plants-bioimpedance-stress",
+  "tree": [
+    {
+      "type": "file",
+      "oid": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "size": 2504,
+      "path": ".gitattributes"
+    },
+    {
+      "type": "file",
+      "oid": "1ea5c0f261f4b9711e63759f825ddeab2cbc1e01",
+      "size": 5979666,
+      "lfs": {
+        "oid": "****************************************************************",
+        "size": 5979666,
+        "pointerSize": 132
+      },
+      "xetHash": "****************************************************************",
+      "path": "Iron_Stress.npz"
+    },
+    {
+      "type": "file",
+      "oid": "448223d928a6023bee2aa372ec7fb5eabcc2dbfe",
+      "size": 31682326,
+      "lfs": {
+        "oid": "****************************************************************",
+        "size": 31682326,
+        "pointerSize": 133
+      },
+      "xetHash": "****************************************************************",
+      "path": "New_Data.npz"
+    },
+    {
+      "type": "file",
+      "oid": "16aec1ebaaa91f80c7f18c8002065ee1ec7ebc1f",
+      "size": 5954,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "ca364fb643bc3b696f9e5bf59ebe06a27b3803c8",
+      "size": 6156176,
+      "lfs": {
+        "oid": "****************************************************************",
+        "size": 6156176,
+        "pointerSize": 132
+      },
+      "xetHash": "****************************************************************",
+      "path": "Water_Stress.npz"
+    }
+  ],
+  "tree_status": 200,
+  "meta": {
+    "_id": "6af473e94938d068c781118a",
+    "id": "haydar175/Plants-bioimpedance-stress",
+    "author": "haydar175",
+    "sha": "1120bb9e3ffbc800a443b13051194a6c62d62564",
+    "lastModified": "2026-11-11T14:20:29.000Z",
+    "private": false,
+    "gated": "manual",
+    "disabled": false,
+    "tags": [
+      "task_categories:tabular-classification",
+      "license:cc-by-nc-4.0",
+      "size_categories:1K<n<10K",
+      "region:us",
+      "bioimpedance",
+      "plant-stress",
+      "agriculture",
+      "domain-adaptation",
+      "spectroscopy"
+    ],
+    "description": "\n\t\n\t\t\n\t\n\t\n\t\tTomato Stem Bioimpedance Spectroscopy for Water and Iron Stress\n\t\n\nData for the paper \"On generalization and distributional shift in water and iron plant stress classification using bioimpedance spectroscopy\", Smart Agricultural Technology, vol. 15, 102510 (2026). DOI: 10.1016/j.atech.2026.102510\nCode: github.com/haydar175/Data-Science-for-Plant-Stress-Bioimpedance-under-Distributional-Shift\n\n\t\n\t\t\n\t\n\t\n\t\tDescription\n\t\n\nBioimpedance spectra measured on the stem of tomato plants… See the full description on the dataset page: https://huggingface.co/datasets/haydar175/Plants-bioimpedance-stress.",
+    "downloads": 17,
+    "likes": 0,
+    "cardData": {
+      "license": "cc-by-nc-4.0",
+      "pretty_name": "Tomato Stem Bioimpedance Spectroscopy for Water and Iron Stress",
+      "tags": [
+        "bioimpedance",
+        "plant-stress",
+        "agriculture",
+        "domain-adaptation",
+        "spectroscopy"
+      ],
+      "task_categories": [
+        "tabular-classification"
+      ],
+      "size_categories": [
+        "1K<n<10K"
+      ],
+      "extra_gated_heading": "Request access to the dataset",
+      "extra_gated_prompt": "Access is granted by the authors on request, for research use. Please tell us who you are and how you plan to use the data. By requesting access you agree to cite the paper below in any work that uses the data and not to redistribute the files.",
+      "extra_gated_fields": {
+        "Full name": "text",
+        "Affiliation": "text",
+        "Intended use": "text",
+        "I agree to cite the paper and not to redistribute the data": "checkbox"
+      },
+      "extra_gated_button_content": "Submit request"
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "Iron_Stress.npz"
+      },
+      {
+        "rfilename": "New_Data.npz"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "Water_Stress.npz"
+      }
+    ],
+    "createdAt": "2026-11-11T13:55:53.000Z",
+    "usedStorage": 43818168,
+    "hashAlgorithm": "sha1",
+    "storageVersion": 1
+  },
+  "meta_status": 200,
+  "readme_status": "SKIPPED_GATED"
+}

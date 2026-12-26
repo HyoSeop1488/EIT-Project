@@ -1,0 +1,205 @@
+=== STAGE 1C-B DEEP FOLLOW-UP INSPECTION ===
+
+=== [1] Zenodo 14833292 v0.pkl & noise.pkl (Strict 11-global Allowlist) ===
+  v0.pkl: type=DataFrame, shape=(208, 1), columns=['v0']
+    col 'v0': dtype=float64, len=208
+      first 3 vals: [0.0027041316743745846, 0.0008013840986394311, 0.00042000241044880206]
+  noise.pkl: type=DataFrame, shape=(100, 2), columns=['images', 'voltages']
+    col 'images': dtype=object, len=100
+      cell ndarray shapes={(64, 64): 100}, dtypes={'float64': 100}
+      stacked (100, 64, 64): NaN=0, Inf=0, range=[0, 1]
+    col 'voltages': dtype=object, len=100
+      cell ndarray shapes={(208,): 100}, dtypes={'complex128': 100}
+      stacked (100, 208): NaN=0, Inf=0, |z|=[0.0001185, med=0.0003024, max=0.003136], Re=[5.797e-05, 0.003081], Im=[-5.509e-05, 0.0006487]
+  v0 vs mean(noise.voltages) check (n_frames=100, n_ch=208):
+    ||v0||_2 = 0.0165718, ||mean(complex)||_2 = 0.0167271, zero_ch(v0) = 0
+    ||mean(|V|) - v0|| / ||v0|| = 1.893483% | ||mean(Re(V)) - v0|| / ||v0|| = 1.980660%
+    complex noise CV (||V - mean(V)|| / ||mean(V)||): med=2.0213%, mean=1.9867%, p95=3.1349%, max=3.7451% (SNR_med=33.89 dB)
+    ||std(V_complex, axis=0)|| / ||mean(V_complex)|| = 2.1135%
+    magnitude CV vs v0 (|| |V| - v0 || / ||v0||): med=2.7568%, max=4.6511% (SNR_med=31.19 dB)
+    real-part CV vs v0 (|| Re(V) - v0 || / ||v0||): med=2.7814%, max=4.3347%
+    v0[:8]      = [0.002704, 0.000801, 0.00042, 0.000296, 0.000225, 0.000205, 0.000191, 0.000197]
+    mean|V|[:8] = [0.002705, 0.000801, 0.000419, 0.000295, 0.000223, 0.000204, 0.000189, 0.000195]
+    meanRe [:8] = [0.002657, 0.000794, 0.000412, 0.000289, 0.000219, 0.000201, 0.000185, 0.000191]
+    noise.images min=0.0, max=1.0, unique_vals_count=2
+
+=== [2] Zenodo 24120439 AgarCylinderPhantom Static Code & Meshes ===
+  --- Example_CylinderPhantom_LinearDifferenceImaging.m (STATIC TEXT) ---
+% This is an example code for computing a linear difference estimate of
+% conductivity between two measurements from the agar cylinder phantom.
+
+clear all, close all
+
+
+% 1) Define location of data files.
+filepath = './AgarCylinderPhantom/';
+
+
+% 2) Load two data files and create a difference data vector, dV.
+m1 = load([filepath '1o0_AgarCylinderPhantom_NoInc']);
+m2 = load([filepath '1o1_AgarCylinderPhantom_2Incs']);
+dV = m2.voltages_matrix(:) - m1.voltages_matrix(:);
+
+
+% 3) Form the noise precision matrix, iGe.
+eStd = 0.001; % Exact value not important
+iGe = (1/eStd)^2*eye(length(dV));
+
+
+% 4) Load computational mesh, mesh.
+load([filepath 'mesh_AgarCylinderPhantom_2D_inverse_1197'], 'mesh');
+
+% Visualize the mesh, if PlotMesh is in the current path.
+% PlotMesh(mesh)
+
+
+% 5) Compute the regularization precision matrix, iGs.
+% This example uses a correlation based smoothness regularization.
+% See Lieberman et al. 2010.
+
+% Regularization parameters.
+dsCL = 24.5; % Correlation distance
+cc = 0.01;   % Correlation at correlation distance as percentage of variance
+dsStd = 2.5; % Expected standard deviation of conductivity change
+
+aa = sqrt( -dsCL^2/(2*log(cc)) );
+pVar = dsStd^2;
+g = mesh.nodes;
+N = size(g,1);
+Gamma = zeros(N, N);
+for jj = 1:N
+    gd = g - g(jj,:);
+    gs = sum( gd.^2, 2 );
+    Gamma(:,jj) = pVar*exp( -( gs./(2*aa^2)) );
+end
+Gamma = Gamma + diag(0.01*Gamma(1,1)*ones(N,1)); % Stabilize
+iGs = Gamma\eye(size(Gamma));
+
+
+% 6) Load pre-computed Jacobian matrix, J.
+load([filepath 'J_AgarCylinderPhantom'], 'J')
+
+
+% 7) Compute estimate of conductivity change, ds.
+ds = (J'*iGe*J + iGs)\(J'*iGe*dV);
+
+
+% 8) Plot estimate of conductivity change.
+figure
+patch('faces', mesh.elements, 'vertices', mesh.nodes, ...
+    'facevertexcdata', ds, 'facecolor', 'interp', 'LineStyle', 'none');
+title('estimated change in conductivity')
+  mesh_AgarCylinderPhantom_2D_forward_2815.mat: nodes=(2815, 2), elements=(5258, 3), n_el_struct=(16, 1), allElectrodes=(208, 1), r_nodes=[0.0663, 14.0000]
+  mesh_AgarCylinderPhantom_2D_inverse_1197.mat: nodes=(1197, 2), elements=(2264, 3), n_el_struct=(16, 1), allElectrodes=(64, 1), r_nodes=[0.0663, 14.0000]
+
+=== [3] Zenodo 10986692 KTC 2023 Measurement Arrays ===
+  Evaluation measurement .mat files: 28
+    EvaluationData_full/evaluation_datasets/level1/data1.mat: Inj:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uel:(2356, 1)/float64 NaN=0 Inf=0 [-1.678,1.689]
+    EvaluationData_full/evaluation_datasets/level1/data2.mat: Inj:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uel:(2356, 1)/float64 NaN=0 Inf=0 [-1.554,1.59]
+    EvaluationData_full/evaluation_datasets/level1/data3.mat: Inj:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uel:(2356, 1)/float64 NaN=0 Inf=0 [-1.502,1.684]
+    EvaluationData_full/evaluation_datasets/level1/ref.mat: Injref:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uelref:(2356, 1)/float64 NaN=0 Inf=0 [-1.555,1.61]
+    EvaluationData_full/evaluation_datasets/level2/data1.mat: Inj:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uel:(2356, 1)/float64 NaN=0 Inf=0 [-1.54,1.586]
+    EvaluationData_full/evaluation_datasets/level2/data2.mat: Inj:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uel:(2356, 1)/float64 NaN=0 Inf=0 [-1.468,1.617]
+    EvaluationData_full/evaluation_datasets/level2/data3.mat: Inj:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uel:(2356, 1)/float64 NaN=0 Inf=0 [-1.524,1.581]
+    EvaluationData_full/evaluation_datasets/level2/ref.mat: Injref:(32, 76)/float64 NaN=0 Inf=0 [-1.514,1.514]; Mpat:(32, 31)/int16 NaN=0 Inf=0 [-1,1]; Uelref:(2356, 1)/float64 NaN=0 Inf=0 [-1.555,1.61]
+  level1 ref.mat: Injref=(32, 76), Mpat=(32, 31), Uelref=(2356,), ||Uelref||=21.3
+    level1 (||ref||=21.3, len=2356): data1.mat:9.79%, data2.mat:7.25%, data3.mat:10.92%
+    level2 (||ref||=21.3, len=2356): data1.mat:5.48%, data2.mat:8.65%, data3.mat:7.96%
+    level3 (||ref||=21.3, len=2356): data1.mat:16.28%, data2.mat:13.91%, data3.mat:2.15%
+    level4 (||ref||=21.3, len=2356): data1.mat:12.29%, data2.mat:8.10%, data3.mat:30.00%
+    level5 (||ref||=21.3, len=2356): data1.mat:12.96%, data2.mat:14.58%, data3.mat:6.29%
+    level6 (||ref||=21.3, len=2356): data1.mat:13.11%, data2.mat:14.22%, data3.mat:18.35%
+    level7 (||ref||=21.3, len=2356): data1.mat:16.69%, data2.mat:28.99%, data3.mat:18.27%
+  TrainingData ref.mat: keys=['Injref', 'Mpat', 'Uelref'], Injref=(32, 76), Mpat=(32, 31), Uelref=(2356,), ||ref||=21.3
+    data1.mat: len=2356, NaN=0, Inf=0, ||dV||/||ref||=12.98%
+    data2.mat: len=2356, NaN=0, Inf=0, ||dV||/||ref||=8.65%
+    data3.mat: len=2356, NaN=0, Inf=0, ||dV||/||ref||=7.46%
+    data4.mat: len=2356, NaN=0, Inf=0, ||dV||/||ref||=7.84%
+
+=== [4] Zenodo 1203914 FIPS 2D Circular Saline Tank (All 38 .mat files) ===
+  Total .mat files: 38
+  datamat_1_0.mat: CurrentPattern=(16, 79), MeasPattern=(16, 16), Uel=(16, 79)
+  First 3 adjacent CurrentPattern cols (nonzero el idx, val):
+    col 0: [(0, 1.414), (1, -1.414)]
+    col 1: [(1, 1.414), (2, -1.414)]
+    col 2: [(2, 1.414), (3, -1.414)]
+  First 3 MeasPattern cols (nonzero el idx, val):
+    col 0: [(0, 1), (1, -1)]
+    col 1: [(1, 1), (2, -1)]
+    col 2: [(2, 1), (3, -1)]
+  Non-current-carrying adjacent channels: 208 (expected 16x13 = 208!)
+  ||ref_all(1264)||=13.8, ||ref_adj208||=0.6445
+  Files: ['datamat_1_0.mat', 'datamat_1_1.mat', 'datamat_1_2.mat', 'datamat_1_3.mat', 'datamat_1_4.mat', 'datamat_2_1.mat', 'datamat_2_2.mat', 'datamat_2_3.mat', 'datamat_2_4.mat', 'datamat_2_5.mat', 'datamat_2_6.mat', 'datamat_3_1.mat', 'datamat_3_2.mat', 'datamat_3_3.mat', 'datamat_3_4.mat', 'datamat_3_5.mat', 'datamat_3_6.mat', 'datamat_4_1.mat', 'datamat_4_2.mat', 'datamat_4_3.mat', 'datamat_4_4.mat', 'datamat_5_1.mat', 'datamat_5_2.mat', 'datamat_6_1.mat', 'datamat_6_2.mat', 'datamat_6_3.mat', 'datamat_6_4.mat', 'datamat_6_5.mat', 'datamat_6_6.mat', 'datamat_6_7.mat', 'datamat_7_1.mat', 'datamat_7_2.mat', 'datamat_8_1.mat', 'datamat_8_2.mat', 'datamat_8_3.mat', 'datamat_8_4.mat', 'datamat_8_5.mat', 'datamat_8_6.mat']
+  Total NaN=0, Total Inf=0 across all 38 files
+  Relative shift vs datamat_1_0 (all 1264 ch): min=1.32%, med=11.63%, max=86.54%
+  Relative shift vs datamat_1_0 (adj 208 ch):  min=2.91%, med=25.07%, max=82.32%
+
+=== [5] Zenodo 25520786 Peripheral Artery EBI + ECG/PPG (All 21 files) ===
+  Files found: 21
+  Sample file: brachial_loigat_500mV_ECG_PPG1.txt
+  LabOne config keys (subset of 214):
+    DEMODS/0/ENABLE = 1.000000
+    DEMODS/0/RATE = 1798.930921
+    DEMODS/0/TIMECONSTANT = 0.003162
+    DEMODS/1/ENABLE = 1.000000
+    DEMODS/1/RATE = 1798.930921
+    DEMODS/1/TIMECONSTANT = 0.003162
+    DEMODS/2/ENABLE = 1.000000
+    DEMODS/2/RATE = 1798.930921
+    DEMODS/2/TIMECONSTANT = 0.003162
+    DEMODS/3/ENABLE = 1.000000
+    DEMODS/3/RATE = 1798.930921
+    DEMODS/3/TIMECONSTANT = 0.003162
+    DEMODS/4/ENABLE = 1.000000
+    DEMODS/4/RATE = 1798.930921
+    DEMODS/4/TIMECONSTANT = 0.003162
+    DEMODS/5/ENABLE = 1.000000
+    DEMODS/5/RATE = 1798.930921
+    DEMODS/5/TIMECONSTANT = 0.003162
+    DEMODS/6/ENABLE = 1.000000
+    DEMODS/6/RATE = 1798.930921
+    DEMODS/6/TIMECONSTANT = 0.003162
+    DEMODS/7/ENABLE = 1.000000
+    DEMODS/7/RATE = 1798.930921
+    DEMODS/7/TIMECONSTANT = 0.003162
+    OSCS/0/FREQ = 50000.000000
+    OSCS/1/FREQ = 50000.000000
+    OSCS/2/FREQ = 100000.000000
+    OSCS/3/FREQ = 100000.000000
+    OSCS/4/FREQ = 500000.000000
+    OSCS/5/FREQ = 500000.000000
+  Header (13 cols): ['0,0006', '77,3041', '-16,5349', '63,6946', '-19,5895', '43,4364', '-7,8525', '41,8713', '-33,7427', '-0,0760', '2,4973', '1,0000', '1,0000']
+  Data shape=(55170, 13), dtypes={'0,0006': 'float64', '77,3041': 'float64', '-16,5349': 'float64', '63,6946': 'float64', '-19,5895': 'float64', '43,4364': 'float64', '-7,8525': 'float64', '41,8713': 'float64', '-33,7427': 'float64', '-0,0760': 'float64', '2,4973': 'float64', '1,0000': 1,0000    float64
+1,0000    float64
+dtype: str}
+  First 3 rows:
+   0,0006  77,3041  -16,5349  63,6946  -19,5895  43,4364  -7,8525  41,8713  -33,7427  -0,0760  2,4973  1,0000  1,0000
+0  0.0011  77.3035  -16.5347  63.6946  -19.5897  43.4367  -7.8524  41.8713  -33.7430  -0.0952  2.4939     1.0     1.0
+1  0.0017  77.3028  -16.5345  63.6946  -19.5898  43.4368  -7.8523  41.8712  -33.7433  -0.1004  2.4918     1.0     1.0
+2  0.0022  77.3020  -16.5343  63.6946  -19.5900  43.4370  -7.8522  41.8712  -33.7435  -0.1004  2.4887     1.0     1.0
+
+  Saved full per-file summary to eit_audit/stage1c_ext/logs/zenodo_25520786_summary.json
+  Per-file summary (site | rows | freqs_Hz_cfg | dur_raw | NaN/Inf | col_CV%):
+    brachial_loigat_500mV_ECG_PPG1.txt     | brachial | n= 55170 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.67 | NaN=0 Inf=0 | CV%={'77,3041': 0.0355, '-16,5349': 0.0943, '63,6946': 0.0506, '-19,5895': 0.0475, '43,4364': 0.0477, '-7,8525': 0.1539, '41,8713': 0.0417, '-33,7427': 0.0555, '-0,0760': 253.8445, '2,4973': 0.824, '1,0000': 0.0}
+    brachial_loigat_500mV_ECG_PPG2.txt     | brachial | n= 54779 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.45 | NaN=0 Inf=0 | CV%={'77,4626': 0.0241, '-16,5791': 0.0842, '63,8558': 0.0361, '-19,5956': 0.0576, '43,5795': 0.0412, '-7,8867': 0.152, '41,9818': 0.0349, '-33,8250': 0.0686, '-0,0272': 256.6723, '2,5193': 1.0137, '1,0000': 0.0}
+    brachial_loigat_500mV_ECG_PPG5.txt     | brachial | n= 55360 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.77 | NaN=0 Inf=0 | CV%={'78,9282': 0.0351, '-17,1394': 0.0442, '64,5614': 0.0482, '-19,9031': 0.0374, '43,9370': 0.0568, '-6,7159': 0.1037, '42,4404': 0.0546, '-31,4137': 0.0482, '-0,0565': 245.38, '2,5132': 0.9012, '1,0000': 0.0}
+    carotid_loigat_500mV_ECG_PPG.txt       | carotid  | n= 55375 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.78 | NaN=0 Inf=0 | CV%={'987,4339': 8.6134, '-28,8907': 3.7129, '736,3984': 7.5535, '-19,7497': 4.4386, '751,6750': 7.1192, '20,7376': 1.8708, '1026,3517': 7.3838, '-5,6435': 10.1477, '0,0626': 183.4985, '2,4094': 2.569, '1,0000': 0.0}
+    carotid_loigat_500mV_ECG_PPG1.txt      | carotid  | n= 55503 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.85 | NaN=0 Inf=0 | CV%={'1181,3458': 4.3548, '-31,1674': 2.1994, '868,1356': 3.6224, '-20,7921': 3.2535, '913,1805': 2.5373, '21,5597': 2.4055, '1285,4808': 2.4113, '-5,9874': 6.2501, '-0,0397': 184.9374, '2,5034': 2.7307, '1,0000': 0.0}
+    carotid_loigat_500mV_ECG_PPG2.txt      | carotid  | n= 55290 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.73 | NaN=0 Inf=0 | CV%={'1344,8725': 3.5672, '-34,7568': 2.3256, '964,1293': 2.7377, '-24,0741': 3.6589, '937,7989': 2.3409, '18,6991': 4.9205, '1292,1209': 2.5079, '-7,8406': 5.7423, '-0,0439': 188.7271, '2,4390': 2.7427, '1,0000': 0.0}
+    carotid_loigat_500mV_ECG_PPG3.txt      | carotid  | n= 54521 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.31 | NaN=0 Inf=0 | CV%={'1216,3784': 2.6135, '-35,3895': 1.1559, '858,9192': 2.1482, '-26,7360': 1.585, '766,1519': 2.0564, '16,2672': 3.1627, '1034,2377': 2.2521, '-7,9763': 4.2102, '-0,0925': 190.5067, '2,4302': 2.8788, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG.txt        | radial   | n= 55215 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.69 | NaN=0 Inf=0 | CV%={'81,7399': 0.0497, '-8,6609': 0.4254, '76,5695': 0.0684, '-7,8223': 0.4862, '65,7761': 0.1295, '-2,8811': 0.7978, '61,9047': 0.1508, '-31,7348': 0.0305, '-0,3845': 1092.1765, '2,3008': 3.1206, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG2.txt       | radial   | n= 55145 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.65 | NaN=0 Inf=0 | CV%={'85,6110': 0.0678, '-8,3191': 0.5439, '80,2325': 0.0876, '-7,5555': 0.6622, '69,0075': 0.1599, '-2,6587': 1.1779, '65,0512': 0.1795, '-31,3479': 0.0753, '0,0107': 181.0041, '2,4707': 2.0833, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG4.txt       | radial   | n= 55199 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.68 | NaN=0 Inf=0 | CV%={'87,3787': 0.0871, '-8,3541': 0.149, '81,9910': 0.078, '-7,5405': 0.2237, '70,5160': 0.0719, '-2,2041': 1.0482, '66,5540': 0.0733, '-30,4420': 0.1084, '-0,0299': 204.0249, '2,4894': 3.3694, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG5.txt       | radial   | n= 55232 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.70 | NaN=0 Inf=0 | CV%={'86,6017': 0.1373, '-8,5995': 1.1034, '81,1274': 0.216, '-7,6268': 1.3018, '69,9060': 0.3634, '-2,0972': 4.0981, '66,0473': 0.4176, '-30,2904': 0.2753, '0,0705': 157.4451, '2,4747': 2.6326, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG6.txt       | radial   | n= 55211 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.69 | NaN=0 Inf=0 | CV%={'87,2042': 0.3704, '-8,2336': 0.9861, '81,9666': 0.443, '-7,2410': 1.1521, '71,0619': 0.5853, '-1,7637': 3.7096, '67,3124': 0.6395, '-29,9189': 0.1536, '-0,0287': 159.5021, '2,6255': 2.5627, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG7.txt       | radial   | n= 55262 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.72 | NaN=0 Inf=0 | CV%={'88,2789': 0.0925, '-8,3381': 0.1898, '82,9027': 0.0992, '-7,4454': 0.1577, '71,6878': 0.1006, '-2,2008': 0.6723, '67,8478': 0.0958, '-30,7459': 0.0726, '-0,0702': 197.8994, '2,5647': 2.359, '1,0000': 0.0}
+    radial_loigat_500mV_ECG_PPG8.txt       | radial   | n= 54956 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.55 | NaN=0 Inf=0 | CV%={'88,0641': 0.062, '-8,4155': 0.1422, '82,6559': 0.0643, '-7,4866': 0.1256, '71,4216': 0.0575, '-2,1690': 0.7242, '67,6015': 0.0554, '-30,6321': 0.0539, '-0,0909': 199.2037, '2,5141': 1.941, '1,0000': 0.0}
+    tibial_loigat_500mV_ECG_PPG0.txt       | tibial   | n= 55318 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.75 | NaN=0 Inf=0 | CV%={'112,0129': 0.127, '-9,4697': 0.1481, '103,0171': 0.1227, '-11,0074': 0.156, '77,9078': 0.122, '-9,5232': 0.15, '69,0882': 0.119, '-37,6263': 0.0355, '-0,0406': 201.8379, '2,3609': 5.2753, '1,0000': 0.0}
+    tibial_loigat_500mV_ECG_PPG1.txt       | tibial   | n= 55216 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.69 | NaN=0 Inf=0 | CV%={'112,4513': 0.1238, '-9,5092': 0.118, '103,5043': 0.1202, '-11,0761': 0.0996, '78,1026': 0.1046, '-9,6474': 0.2007, '69,1286': 0.0962, '-37,7469': 0.0583, '-0,0504': 211.8464, '2,3667': 5.3271, '1,0000': 0.0}
+    tibial_loigat_500mV_ECG_PPG2.txt       | tibial   | n= 54775 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.45 | NaN=0 Inf=0 | CV%={'113,0592': 0.1208, '-9,4970': 0.1523, '104,0093': 0.1227, '-11,0627': 0.0917, '78,4622': 0.1119, '-9,6598': 0.1675, '69,3955': 0.098, '-37,7353': 0.0527, '-0,0552': 207.87, '2,4045': 3.9917, '1,0000': 0.0}
+    tibial_loigat_500mV_ECG_PPG3.txt       | tibial   | n= 55219 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.69 | NaN=0 Inf=0 | CV%={'114,6193': 0.1244, '-9,6790': 0.1664, '105,2214': 0.1239, '-11,2317': 0.0994, '79,2101': 0.1098, '-9,7363': 0.305, '69,9882': 0.0892, '-37,7773': 0.1112, '0,0153': 205.4174, '2,4906': 1.7297, '1,0000': 0.0}
+    ulnar_loigat_500mV_ECG_PPG1.txt        | ulnar    | n= 55034 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.59 | NaN=0 Inf=0 | CV%={'221,7607': 0.2324, '-17,2886': 0.5535, '181,3428': 0.1498, '-22,3858': 0.389, '107,0364': 0.1366, '-19,1061': 0.2367, '89,2616': 0.1444, '-45,2702': 0.0841, '-0,0537': 182.062, '2,6603': 2.6033, '1,0000': 0.0}
+    ulnar_loigat_500mV_ECG_PPG2.txt        | ulnar    | n= 55189 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.68 | NaN=0 Inf=0 | CV%={'222,2169': 0.484, '-15,2816': 0.5158, '185,7069': 0.5071, '-20,0773': 0.2938, '115,0521': 0.4846, '-17,4652': 0.2542, '97,2376': 0.484, '-44,4276': 0.1617, '0,1761': 180.7046, '2,4689': 1.9074, '1,0000': 0.0}
+    ulnar_loigat_500mV_ECG_PPG3.txt        | ulnar    | n= 55433 | f=[50000.0, 100000.0, 500000.0, 1000000.0] | fs_cfg=1798.93 | dur=30.81 | NaN=0 Inf=0 | CV%={'222,7998': 0.44, '-15,7033': 1.4069, '185,5154': 0.1265, '-20,4309': 0.8485, '114,2108': 0.1014, '-17,9906': 0.4249, '96,2883': 0.1272, '-45,0858': 0.1713, '-0,0189': 184.2965, '2,4866': 1.3186, '1,0000': 0.0}
+
+=== DEEP INSPECTION COMPLETE ===

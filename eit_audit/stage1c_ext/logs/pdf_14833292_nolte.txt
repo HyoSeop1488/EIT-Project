@@ -1,0 +1,141 @@
+    Documentation for a Time-Differential and a
+     Frequency-Differential Electrical Impedance
+    Tomography Dataset from Tank Experiments
+                                Theresa Nolte
+         KIS*MED, Technische Universität Darmstadt, Darmstadt, Germany
+                                       February 21, 2025
+
+
+                                              Abstract
+         Electrical Impedance Tomography (EIT) often lacks publicly available datasets, particu-
+     larly for frequency-differential EIT (fdEIT). This documentation covers two datasets recorded
+     in a tank experiment: one for time-differential EIT (tdEIT) and another for fdEIT. These
+     datasets are intended for algorithm development, calculation or training, and validation.
+
+
+1    Dataset Metadata
+Experiment Title                Acquisition of Time- and Frequency-Differential Electrical
+                                Impedance Tomography Data
+
+Principal Investigator          Theresa Nolte
+
+Affiliation                     KIS*MED - AI Systems in Medicine, Technische Universität
+                                Darmstadt, Darmstadt, Germany
+
+E-Mail                          nolte@kismed.tu-darmstadt.de
+
+Date of Recording               May - September 2024
+
+Location                        Merckstraße 25 (Building S3|06), 64283 Darmstadt, Germany
+
+Publishing Date                 June 25, 2025
+
+Language                        English
+
+Rights                          Creative Commons Attribution 4.0 International
+
+
+
+
+                                                  1
+2     Data Description and Methodology
+The measurements were performed using an automated EIT system with targets placed in a
+phantom tank filled with saline. Detailed descriptions of the measurement setup, configurations,
+and the recorded data follow.
+
+2.1    Measurement setup
+The measurement setup is shown in Figure 1a). For our fully automated measurement setup, we
+use a computer to control the EIT device and a positioning system responsible for positioning a
+target at distinct positions in the tank.
+
+
+               Positioning system
+
+               EIT-Device
+                             Tank
+
+
+
+
+          a)                                Target                b)
+
+    Figure 1: The EIT system. a) Measurement setup with the PLA target. b) Potato target.
+
+
+Positioning System
+The positioning system enables precise and repeatable placement of the targets. We repurposed a
+3D printer (Ender 3, Shenzhen Creality 3D Technology Co, Ltd.) which is turned by 90 degrees
+and disassembled such that only the x- and z-axis remain. The printer is mounted to a wooden
+board. To ensure a fixed relative positioning between the positioning system and the tank, a
+calibration process is implemented and run before each measurement.
+
+Phantom Tank
+The Plexiglas tank, measuring 19.5 cm in diameter and 15 cm in height, is equipped with two
+electrode rings, each featuring 32 electrodes positioned at 5 cm and 10 cm heights. The tank is
+filled with saline at a conductivity of 5.37 S m−1 .
+
+Targets
+Two targets are employed: a 3D-printed PLA cylinder (1 cm diameter) with near-zero conductivity
+and a potato cylinder (1 cm diameter, 3 cm length) pre-soaked in saline to prevent a drift in
+conductivity. The potato’s conductivity is 0.165 S m−1 at 1 kHz to 2.25 S m−1 at 500 kHz, enabling
+
+                                                2
+frequency-differential measurements. To connect the potato cylinder to the positioning system,
+a connector is used, where the end of the cylinder can be inserted and fixed with two pins (see
+Figure 1b)).
+
+EIT device and measurement procedure
+Using the 32-channel Sciospec Scientific GmbH EIT32 device, measurements are conducted ac-
+cording to a predefined pattern that specifies target positions. The positioning system moves
+the target to the specified position, the measurement is made and saved along with the position
+for each measurement, facilitating comprehensive datasets for time-differential (PLA target) and
+frequency-differential (potato target) analysis.
+
+2.2    Measurement configurations
+
+Number of Electrodes            16
+
+Measurement pattern             Adjacent
+
+Amplitude current               1 mA
+
+Measurement frequency           tdEIT: 1 kHz
+
+                                fdEIT: 1 kHz and 500 kHz
+
+
+
+
+2.3    Recorded data
+Data is recorded by positioning the targets at 1247 defined locations within the tank, as shown in
+Figure 2.
+    The datasets are stored in “pla target.pkl” and “potato target.pkl”. The “pla target.pkl” file
+contains the tdEIT data, with 13 717 data points from 11 different runs. This file includes three
+columns: “images”, which contains the ground truth image (32 × 32 pixels) displaying the po-
+sition of the target, “voltages”, which holds the absolute complex voltage measurements, and
+“voltages diff”, which contains the time-difference voltage measurements against a reference mea-
+surement of the tank without a target. The reference “v0.pkl” is the average of 100 measurements
+of the tank without a target. These measurements are stored in “noise.pkl”.
+    The “potato target.pkl” file contains the fdEIT data, also with 13 717 data points from 11 runs.
+In addition to the “images” column, this file includes two columns for voltage measurements: “volt-
+ages 1kHz” and “voltages 500kHz”, which contain the absolute complex voltage measurements at
+1 kHz and 500 kHz respectively. The column “voltage diff” represents the frequency difference
+voltage measurements.
+
+
+
+
+                                                 3
+                    Figure 2: Diagram of target positions within the tank.
+
+2.4   Related Work
+The datasets are used in Nolte et al.’s “An Automated System for Frequency-Differential Data
+Collection in EIT”, to be published in the Proceedings of the 25th International Conference on
+Biomedical Applications of Electrical Impedance Tomography. All information and figures are
+derived from research conducted for this paper.
+
+
+
+
+                                              4
+

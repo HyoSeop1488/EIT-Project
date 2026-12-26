@@ -1,0 +1,164 @@
+{
+  "repo": "hongxi/eit_ct",
+  "tree": [
+    {
+      "type": "directory",
+      "oid": "169965a1325850a55967f3fafec3fba59cc38ec8",
+      "size": 0,
+      "path": "data"
+    },
+    {
+      "type": "file",
+      "oid": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "size": 2461,
+      "path": ".gitattributes"
+    },
+    {
+      "type": "file",
+      "oid": "2902726163f89eb304c073b37fa2ee59ff219afb",
+      "size": 708,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "0dc651cd745e04bb21f0c1f2d78ca7000966ce96",
+      "size": 58717260,
+      "lfs": {
+        "oid": "37411acbfb03e7a9dc672c7d33917dda166341a8e690b880387e06717695a4f1",
+        "size": 58717260,
+        "pointerSize": 133
+      },
+      "xetHash": "d09b2b9d70abdd300c86262bfff54891b1279fa895f88b391d58e62eb18fe54c",
+      "path": "data/train-00000-of-00001.parquet"
+    },
+    {
+      "type": "file",
+      "oid": "ff751cae51f10183be3a0ae9b059486ccf454e30",
+      "size": 3361835,
+      "lfs": {
+        "oid": "f5b3e4638ed2a262d7ba3db577cd7637e8df011d0749d59b0eb9177fa26454d9",
+        "size": 3361835,
+        "pointerSize": 132
+      },
+      "xetHash": "26dbf707a4a805a8bce7c62ee0ef21e7c9147a4b7d5cc15c6a16fbc442006ea5",
+      "path": "data/valid-00000-of-00001.parquet"
+    }
+  ],
+  "tree_status": 200,
+  "meta": {
+    "_id": "68d0466ea5b5a3c071ceabb6",
+    "id": "hongxi/eit_ct",
+    "author": "hongxi",
+    "sha": "03cb843c06f91ddc82d97f28f2f91824e42ad0b4",
+    "lastModified": "2025-09-21T18:43:28.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "size_categories:1K<n<10K",
+      "format:parquet",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us"
+    ],
+    "downloads": 9,
+    "likes": 0,
+    "cardData": {
+      "dataset_info": {
+        "features": [
+          {
+            "name": "voltage",
+            "dtype": {
+              "array3_d": {
+                "shape": [
+                  1,
+                  16,
+                  16
+                ],
+                "dtype": "float32"
+              }
+            }
+          },
+          {
+            "name": "image",
+            "dtype": {
+              "array3_d": {
+                "shape": [
+                  1,
+                  128,
+                  128
+                ],
+                "dtype": "float32"
+              }
+            }
+          },
+          {
+            "name": "mask",
+            "dtype": {
+              "array3_d": {
+                "shape": [
+                  1,
+                  32,
+                  32
+                ],
+                "dtype": "float32"
+              }
+            }
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 376122296,
+            "num_examples": 5269
+          },
+          {
+            "name": "valid",
+            "num_bytes": 21415200,
+            "num_examples": 300
+          }
+        ],
+        "download_size": 62079095,
+        "dataset_size": 397537496
+      },
+      "configs": [
+        {
+          "config_name": "default",
+          "data_files": [
+            {
+              "split": "train",
+              "path": "data/train-*"
+            },
+            {
+              "split": "valid",
+              "path": "data/valid-*"
+            }
+          ]
+        }
+      ]
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "data/train-00000-of-00001.parquet"
+      },
+      {
+        "rfilename": "data/valid-00000-of-00001.parquet"
+      }
+    ],
+    "createdAt": "2025-09-21T18:39:42.000Z",
+    "usedStorage": 62079095,
+    "hashAlgorithm": "sha1",
+    "storageVersion": 1
+  },
+  "meta_status": 200,
+  "readme_status": 200,
+  "readme_text": "---\ndataset_info:\n  features:\n  - name: voltage\n    dtype:\n      array3_d:\n        shape:\n        - 1\n        - 16\n        - 16\n        dtype: float32\n  - name: image\n    dtype:\n      array3_d:\n        shape:\n        - 1\n        - 128\n        - 128\n        dtype: float32\n  - name: mask\n    dtype:\n      array3_d:\n        shape:\n        - 1\n        - 32\n        - 32\n        dtype: float32\n  splits:\n  - name: train\n    num_bytes: 376122296\n    num_examples: 5269\n  - name: valid\n    num_bytes: 21415200\n    num_examples: 300\n  download_size: 62079095\n  dataset_size: 397537496\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n  - split: valid\n    path: data/valid-*\n---\n"
+}

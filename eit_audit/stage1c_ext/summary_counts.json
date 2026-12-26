@@ -1,0 +1,61 @@
+{
+  "total_unique": 168,
+  "zenodo_unique": 56,
+  "hf_unique": 112,
+  "zenodo_duplicate_concept_dois": {},
+  "zenodo_tier_counts": {
+    "Tier B": 29,
+    "Excluded": 24,
+    "Tier B*": 3
+  },
+  "hf_tier_counts": {
+    "Excluded": 111,
+    "Tier B": 1
+  },
+  "total_tier_counts": {
+    "Tier B": 30,
+    "Excluded": 135,
+    "Tier B*": 3
+  },
+  "kaggle_mirrors": [],
+  "hf_excluded_reasons": {
+    "Substring collision ('cole' / COLE benchmark / person name)": 8,
+    "Username/substring collision ('eitan'/'eitoi'/'eitri')": 72,
+    "NLP/audio/org acronym collision (EiTB/EIT-NLP/Eitaa/TTS)": 17,
+    "Gated (manual) + off-domain": 2,
+    "Robotics impedance control (acronym/term collision)": 3,
+    "Acronym collision (EITL = Ear-in-the-Loop audio)": 1,
+    "Li-ion battery impedance (off-domain)": 1,
+    "Empty repository (0 files, tree=None, no README)": 1,
+    "Acronym collision (EIT-1M = EEG-Image-Text)": 2,
+    "Image-only .tif files (216 images, 267 MB, no README, no license, no numerical arrays)": 1,
+    "Gated (manual approval) + non-human tomato stem bioimpedance": 1,
+    "Mechanical insertion impedance / non-EIT": 2
+  },
+  "zenodo_excluded_reasons": {
+    "Agricultural plant/crop root SIP/EIT (non-biomedical)": 1,
+    "Porcine thorax EIT inverse models (.rar 27.1 GB; fwd models removed)": 1,
+    "Thorax 3D ECG-gated stroke volume EIT (32.7 GB; out-of-scope cardiac/thorax & huge)": 1,
+    "LTspice schematic circuits (.asc) only; no measurement dataset": 1,
+    "Hardware BOM/Gerber/EasyEDA schematics only (useful for Phase 4 HW, not data)": 1,
+    "Geophysics karst limestone core percolation (non-biomedical ERT)": 1,
+    "Soft robotics hydrogel tactile skin (7.27 GB, non-biomedical)": 1,
+    "Cardiac catheter local impedance (ablation catheter in atria, non-belt, 2.32 GB)": 1,
+    "Cardiac myocardial scar 4-el Lasso patch simulation (14.6 kHz, 2.34 GB, non-belt)": 1,
+    "Planar skin graphene tattoo EIT (Sciospec EIT32; 3.24 GB; out-of-scope planar patch)": 1,
+    "Agricultural plant root rhizotron sEIT (0.79 Hz-1 kHz, non-biomedical)": 1,
+    "Veterinary equine asthma EIT (.eit files, 9.34 GB)": 1,
+    "Marine dolphin/human in-water EIT (.eit, 114 MB, non-cranial/limb)": 1,
+    "Agricultural sugar beet/maize field-scale sEIT (non-biomedical)": 1,
+    "Respiratory summary xlsx/txt + cc-by-nc-nd-4.0 (no-derivatives; no raw EIT frames)": 1,
+    "Image-only RGB YOLO bounding boxes (40 PNG/JPG images, no raw voltage arrays)": 1,
+    "Restricted access (0 files); superseded by zenodo.25623948; BIA clinical tabular": 1,
+    "Restricted access (0 files); wrist-worn hand-pose EIT": 1,
+    "Out-of-band microwave dielectric dataset (1-4 GHz only, femoral fracture)": 1,
+    "Non-scientific PDF book only (no numerical EIT/dielectric data)": 1,
+    "Veterinary equine two-plane thoracic EIT (3.56 GB)": 1,
+    "Microwave breast phantom characterization (hydrogel/SEM/FTIR, out of EIT/10-100 kHz scope)": 1,
+    "Chemical engineering bubble-column two-phase flow EIT (5.71 GB, non-biomedical)": 1,
+    "Generic PDE inverse problem suite (IGNO, Darcy/Burgers/EIT, 1.01 GB, anonymized)": 1
+  }
+}

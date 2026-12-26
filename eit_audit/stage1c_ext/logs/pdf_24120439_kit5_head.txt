@@ -1,0 +1,102 @@
+              Experimental                           Background      Current        Electrode
+                 Setup       ID     Target Details   Conductivity    Patterns        Details                                Filename                               Mesh Files                Jacobian File
+
+                                                                                                   3o10_HeadPhantom_Middle_NoInc_1.mat
+                             3o10
+                                                                                                   3o10_HeadPhantom_Middle_NoInc_2.mat
+
+
+                                      4.70 mS/cm
+                                                                                                   3o11_HeadPhantom_Middle_SmallInc_1.mat
+                             3o11   height = 5.4cm
+                                                                                                   3o11_HeadPhantom_Middle_SmallInc_2.mat
+                                    radius = 3.0cm
+
+                                      4.70 mS/cm
+                                                                                                   3o12_HeadPhantom_Middle_LargeInc_1.mat
+                             3o12   height = 5.4cm
+                                                                                                   3o12_HeadPhantom_Middle_LargeInc_2.mat
+                                    radius = 4.0cm
+
+
+                                                                                                   3o13_HeadPhantom_Middle_Skull_NoInc_1.mat
+                             3o13
+                                                                                                   3o13_HeadPhantom_Middle_Skull_NoInc_2.mat
+
+
+                                      4.70 mS/cm
+                                                                                                   3o14_HeadPhantom_Middle_Skull_SmallInc_1.mat
+                             3o14   height = 5.4cm
+                                                                                                   3o14_HeadPhantom_Middle_Skull_SmallInc_2.mat
+                                    radius = 3.0cm
+
+                                      4.70 mS/cm
+                                                                                                   3o15_HeadPhantom_Middle_Skull_LargeInc_1.mat
+                             3o15   height = 5.4cm
+                                                                                                   3o15_HeadPhantom_Middle_Skull_LargeInc_2.mat
+                                    radius = 4.0cm
+
+
+
+                             3o20                                                                  3o20_HeadPhantom_Back_NoInc.mat
+
+
+
+                                      4.70 mS/cm
+                             3o21   height = 5.4cm                                                 3o21_HeadPhantom_Back_SmallInc.mat
+                                    radius = 3.0cm
+
+                                      4.70 mS/cm
+                             3o22   height = 5.4cm                                                 3o22_HeadPhantom_Back_LargeInc.mat
+
+
+HeadPhantom
+                                    radius = 4.0cm                     skip-1
+                                                                                   32 electrodes                                                  mesh_HeadPhantom_3D_forward_41626.mat
+                                                     4.00 mS/cm        skip-3                                                                                                             J_HeadPhantom.mat
+                                                                                  radius = 0.5cm                                                  mesh_HeadPhantom_3D_inverse_8848.mat
+                                                                       skip-6
+                             3o23                                   non-uniform                    3o23_HeadPhantom_Back_Skull_NoInc.mat
+
+
+
+                                      4.70 mS/cm
+                             3o24   height = 5.4cm                                                 3o24_HeadPhantom_Back_Skull_SmallInc.mat
+                                    radius = 3.0cm
+
+                                      4.70 mS/cm
+                             3o25   height = 5.4cm                                                 3o25_HeadPhantom_Back_Skull_LargeInc.mat
+                                    radius = 4.0cm
+
+
+
+                             3o30                                                                  3o30_HeadPhantom_Front_NoInc.mat
+
+
+
+                                      4.70 mS/cm
+                             3o31   height = 5.4cm                                                 3o31_HeadPhantom_Front_SmallInc.mat
+                                    radius = 3.0cm
+
+                                      4.70 mS/cm
+                             3o32   height = 5.4cm                                                 3o32_HeadPhantom_Front_LargeInc.mat
+                                    radius = 4.0cm
+
+
+                                                                                                   3o33_HeadPhantom_Front_Skull_NoInc_1.mat
+                             3o33
+                                                                                                   3o33_HeadPhantom_Front_Skull_NoInc_2.mat
+
+
+                                      4.70 mS/cm
+                                                                                                   3o34_HeadPhantom_Front_Skull_SmallInc_1.mat
+                             3o34   height = 5.4cm
+                                                                                                   3o34_HeadPhantom_Front_Skull_SmallInc_2.mat
+                                    radius = 3.0cm
+
+                                      4.70 mS/cm
+                                                                                                   3o35_HeadPhantom_Front_Skull_LargeInc_1.mat
+                             3o35   height = 5.4cm
+                                                                                                   3o35_HeadPhantom_Front_Skull_LargeInc_2.mat
+                                    radius = 4.0cm
+

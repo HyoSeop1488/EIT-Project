@@ -1,0 +1,31 @@
+=== STAGE 1C-B STEP 0 ===
+2026-12-26T11:21:09+07:00
+--- git check-ignore ---
+.gitignore:21:eit_audit/stage1c_ext/downloads/	eit_audit/stage1c_ext/downloads/test.zip
+.gitignore:33:*.mat	test.mat
+.gitignore:37:*.msh	test.msh
+.gitignore:39:*.xls	test.xls
+--- CLI PDF tools ---
+/usr/bin/pdftotext
+/usr/bin/pdfinfo
+pdftotext version 26.08.0
+Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+--- Python tools (.venv_eit) ---
+  File "<string>", line 5
+    print(f"{p}: {getattr(m, \"__version__\", \"OK\")}")
+                                                       ^
+SyntaxError: f-string expression part cannot include a backslash
+pypdf: MISSING
+fitz: MISSING
+xlrd: MISSING
+openpyxl: MISSING
+h5py: MISSING
+scipy: 1.17.1
+numpy: 2.4.6
+pandas: 3.1.2
+--- Files already pulled by canceled task-909 ---
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 4.9M Dec 26 11:21 eit_audit/stage1c_b/downloads/zenodo_14833292/Dataset_Description.pdf
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488  12M Dec 26 11:20 eit_audit/stage1c_b/downloads/zenodo_24120439/AgarCylinderPhantom.zip
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 120K Dec 26 11:19 eit_audit/stage1c_b/downloads/zenodo_24120439/KIT4AgarCylinderTank_DataTracking.pdf
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 919K Dec 26 11:19 eit_audit/stage1c_b/downloads/zenodo_24120439/KIT4Agar_KIT5Head_DataTracking.pdf
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 3.5K Dec 26 11:19 eit_audit/stage1c_b/downloads/zenodo_24120439/README.md
