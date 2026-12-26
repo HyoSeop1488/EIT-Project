@@ -1,0 +1,83 @@
+=== STEP 1: 3D COMPLEX FVM-CEM SOLVER VERIFICATION ===
+Loaded dielectric config schema: 1.1
+eps0 = 8.8541878128e-12 F/m | f1 = 10000 Hz | f2 = 100000 Hz
+Yang 2017 areal z_l: 10kHz=(0.042-0.043j) Ohm*m^2 | 100kHz=(0.0096-0.0026j) Ohm*m^2 | A_elec=1.0 cm^2
+
+Loaded 10/100 kHz tissues (Setting D1 / D2 spongiosa):
+  label=1: f1=(0.340831 S/m, eps=25908.71) | f2=(0.361849 S/m, eps=8089.15)
+  label=2: f1=(0.020430 S/m, eps=521.63) | f2=(0.020791 S/m, eps=227.64)
+  label=3: f1=(0.020430 S/m, eps=521.63) | f2=(0.020791 S/m, eps=227.64)
+  label=4: f1=(2.000000 S/m, eps=109.00) | f2=(2.000000 S/m, eps=109.00)
+  label=5: f1=(0.114870 S/m, eps=22241.13) | f2=(0.133668 S/m, eps=3221.84)
+  label=6: f1=(0.069483 S/m, eps=12467.95) | f2=(0.081846 S/m, eps=2107.63)
+  label=3 (D2 bone_cancellous): f1=(0.082623, eps=1657.73) | f2=(0.083892, eps=471.70)
+Pathologies loaded:
+  glioblastoma_disp     : f1=(0.300000, eps=33361.69) | f2=(0.375000, eps=4832.77)
+  glioblastoma_flat_sig : f1=(0.375000, eps=33361.69) | f2=(0.375000, eps=4832.77)
+  glioblastoma_nondisp  : f1=(0.375000, eps=12467.95) | f2=(0.375000, eps=2107.63)
+  vasogenic_edema       : f1=(0.118000, eps=12467.95) | f2=(0.123000, eps=2107.63)
+  hemorrhage_fresh      : f1=(0.700038, eps=5248.17) | f2=(0.702922, eps=5120.01)
+  hemorrhage_clotted    : f1=(0.079420, eps=5000.00) | f2=(0.079420, eps=5000.00)
+Provenance tags:
+  schema_version: 1.1
+  scalp: VERIFIED_PRIMARY_LITERATURE_PROXY_COMPOSITE_TISSUE
+  compact_skull: VERIFIED_PRIMARY_LITERATURE
+  csf: VERIFIED_PRIMARY_LITERATURE
+  gray_matter: VERIFIED_PRIMARY_LITERATURE
+  white_matter: VERIFIED_PRIMARY_LITERATURE
+  glioblastoma: PARAMETRIC_PATHOLOGY_BRACKET / NEEDS_MANUAL_CITATION_CHECK
+  vasogenic_edema: PARAMETRIC_PATHOLOGY_BRACKET / NEEDS_MANUAL_CITATION_CHECK
+  hemorrhage: VERIFIED_PRIMARY_LITERATURE_FRESH_AND_CLOTTED_BRACKET
+  hemorrhage_clotted_eps_r: PARAMETRIC_PLACEHOLDER
+  yang2017_contact: VERIFIED_PRIMARY_LITERATURE_DECADES_INFERRED_FROM_TEXT
+
+Axial slice scan (4.0 mm) for G1/G2a/G2b ring viability:
+  z= 24.0 mm | holes= 0 | dx=200.0 dy=180.0 mm | scalp_vox=334 | brain_vox=748
+  z= 28.0 mm | holes= 0 | dx=204.0 dy=180.0 mm | scalp_vox=309 | brain_vox=867
+  z= 32.0 mm | holes= 0 | dx=204.0 dy=180.0 mm | scalp_vox=300 | brain_vox=905
+  z= 36.0 mm | holes= 0 | dx=200.0 dy=184.0 mm | scalp_vox=274 | brain_vox=914
+  z= 40.0 mm | holes= 0 | dx=200.0 dy=164.0 mm | scalp_vox=248 | brain_vox=985
+  z= 44.0 mm | holes= 0 | dx=200.0 dy=160.0 mm | scalp_vox=240 | brain_vox=1000
+  z= 48.0 mm | holes= 0 | dx=204.0 dy=160.0 mm | scalp_vox=239 | brain_vox=998
+  z= 52.0 mm | holes= 0 | dx=200.0 dy=160.0 mm | scalp_vox=233 | brain_vox=980
+  z= 56.0 mm | holes= 0 | dx=200.0 dy=164.0 mm | scalp_vox=236 | brain_vox=977
+  z= 60.0 mm | holes= 0 | dx=200.0 dy=164.0 mm | scalp_vox=232 | brain_vox=951
+  z= 64.0 mm | holes= 0 | dx=200.0 dy=164.0 mm | scalp_vox=232 | brain_vox=947
+  z= 68.0 mm | holes= 0 | dx=196.0 dy=164.0 mm | scalp_vox=227 | brain_vox=915
+  z= 72.0 mm | holes= 0 | dx=192.0 dy=164.0 mm | scalp_vox=231 | brain_vox=884
+  z= 76.0 mm | holes= 0 | dx=188.0 dy=160.0 mm | scalp_vox=221 | brain_vox=844
+  z= 80.0 mm | holes= 0 | dx=188.0 dy=156.0 mm | scalp_vox=212 | brain_vox=785
+  z= 84.0 mm | holes= 0 | dx=180.0 dy=156.0 mm | scalp_vox=219 | brain_vox=693
+  z= 88.0 mm | holes= 0 | dx=176.0 dy=156.0 mm | scalp_vox=218 | brain_vox=626
+
+FVM3DGrid built: n_act=60,222, interior_faces=174,559, bnd_faces=4,070, RSS=243.7 MB
+
+Smooth G1 electrodes: FWHM_t=11.77 mm, FWHM_z=11.77 mm, A=1.0 cm^2, faces/el=[106, 143], max_single_face_frac=0.6156, max_total_face_frac=0.6156
+
+Matrix A_cplx: shape=(60238, 60238), nnz=412,646, symmetry_err=5.647e-19
+
+Real baseline (ssor_cocg w=1.3): t=22.98s, max_it=158, res=9.93e-12, recip=1.86e-12, gauge=1.70e-09, cons=1.52e-12
+eps_r=0 checks: imag_leak=0.000e+00 (<1e-13), real_parity=8.460e-16 (<=1e-10)
+
+=== COMPLEX 100 kHz SOLVER BENCHMARK (16 currents, rtol=1e-10, COLD START) ===
+method               | time_s | tot_it | max_it |   rel_res |     recip |     gauge |      cons |    vs_ref | RSS_MB
+jacobi_cocg          |  59.45 |   8432 |    533 |  9.79e-11 |  1.52e-11 |  1.59e-08 |  2.46e-11 |  0.00e+00 |  335.1
+ssor_cocg(w=1.20)    |  37.92 |   2675 |    170 |  9.33e-11 |  1.31e-11 |  9.90e-09 |  1.35e-11 |  1.81e-11 |  350.7
+ssor_cocg(w=1.40)    |  29.16 |   2374 |    152 |  9.83e-11 |  1.05e-11 |  4.46e-09 |  4.36e-11 |  1.36e-11 |  350.7
+ssor_cocg(w=1.55)    |  35.07 |   2334 |    149 |  9.97e-11 |  1.07e-11 |  3.40e-09 |  1.81e-11 |  1.49e-11 |  350.7
+jacobi_bicgstab      |  86.77 |   6189 |    408 |  1.00e-10 |  5.38e-10 |  1.67e-06 |  1.00e-12 |  4.84e-10 |  351.6
+ssor_bicgstab(w=1.30) |  52.96 |   1774 |    118 |  9.31e-11 |  3.60e-10 |  1.25e-06 |  6.97e-12 |  2.94e-10 |  353.4
+jacobi_gmres         | FAILED: jacobi_gmres elec 0 exceeded 45.0s
+
+BEST VERIFIED SOLVER: ssor_cocg(w=1.40) (29.16s cold, 152 max iters)
+
+=== CROSS-CHECK: REAL tdEIT PARITY vs STAGE 3B-EXPLORE-3D (Setting A, discrete belt) ===
+  adj_d1        : ours=0.01334% vs prior_3d=0.01334% (rel_diff=2.674e-04)
+  skip5_d6      : ours=0.03116% vs prior_3d=0.03116% (rel_diff=4.212e-05)
+  opp_unique_d8 : ours=0.03525% vs prior_3d=0.03525% (rel_diff=3.931e-05)
+  t20_vox=54 (prior=54) | warm solve=10.07s (121 iters)
+
+=== SMOOTH-PATCH JITTER LINEARITY GUARD (zero noise, 100 kHz, Yang z_l) ===
+  Tangential: 0.25°=3.92659%, 0.50°=7.86638% (ratio=2.003), 1.00°=15.83584% (ratio=2.013)
+  Axial:      0.5mm=0.29466%, 1.0mm=0.61226% (ratio=2.078), 2.0mm=1.42622% (ratio=2.329)
+  LINEARITY GUARD: PASS (both tangential and axial within [1.7, 2.3]!)

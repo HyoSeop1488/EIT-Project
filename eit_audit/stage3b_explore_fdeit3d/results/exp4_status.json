@@ -1,0 +1,8 @@
+{
+  "statuses": {
+    "4.0mm": "OK_REUSED_EXP1",
+    "3.0mm": "OK",
+    "2.5mm": "SKIPPED_TIME_OR_RAM_GUARD"
+  },
+  "elapsed_s": 484.07
+}
