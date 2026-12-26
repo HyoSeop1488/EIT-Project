@@ -10,6 +10,12 @@ Portable frequency-difference Electrical Impedance Tomography (fdEIT) early tria
   2. `cranial` — 2-layer concentric skull + brain proxy (scalp and CSF omitted).
 - **Target band:** `10–100 kHz` fdEIT. Single-range conductivity values in `configs/dielectric_params.json` are carried verbatim from the project plan; all **12** dual-frequency (`10 kHz / 100 kHz`) tissue slots remain strictly `null` (`UNVERIFIED_NEEDS_LITERATURE`) pending peer-reviewed citations.
 
+## Current Status
+
+- **`src/`, `configs/`, and `notebooks/`** still reflect the **Stage 3A** baseline (`adj_d1` 208-channel PEM, `23.5 KiB` `MLP int8` bundle).
+- **`configs/dielectric_params.json`** still has all **12** dual-frequency (`10 kHz / 100 kHz`) tissue slots set to `null` (`UNVERIFIED_NEEDS_LITERATURE`).
+- **Seven read-only exploration studies** (Stage 1C-C + six Stage 3B explorations) are checkpointed at commit `0a5e530` inside `eit_audit/` and have **not yet been promoted** into `src/`/`configs/` (`Step 3B-1`).
+
 ## Repository Layout
 
 ```text
@@ -28,11 +34,41 @@ eit_audit/
   progress.md                # Portable stage handoff log (Stage 1A through Phase 3A)
   stage1a/, stage1a_broad/   # Read-only Kaggle discovery (218 unique slugs audited)
   stage1b/                   # File-level audit scripts, logs & report (raw downloads excluded)
+  stage1c_ext/               # Zenodo/HF triage + Stage 1C-C KIT4/KIT5 & Nolte real tank audit
   stage2a/                   # Synthetic dataset scripts, manifest, logs & plots (.npz excluded)
   stage2b/                   # Benchmarks, ablations, plots, metrics & int8 MLP bundles
   stage3a/                   # Stage 2B reconciliation & Phase 3A verification artifacts
+  stage3b_explore_physics/   # Excitation patterns, CSF shunting, belt slip & frontend probes
+  stage3b_explore_ml/        # Radial shrinkage/GN, F2 ablation, rel-order & CircCNN_tiny
+  stage3b_explore_cem/       # 2D CEM solver, z_l swings, scalp sweat & 4-layer head
+  stage3b_explore_tinygn/    # Unclipped λ/NOSER, <=24 KiB TinyGN+CircCNN & scalp thickness
+  stage3b_explore_3d/        # WWU DUNEuro 3888381 6-comp MRI head & 3D FVM attenuation
+  stage3b_explore_fdeit/     # 10/100 kHz primary-lit proposal & complex 2D CEM fdEIT
 requirements-colab.txt       # Verified package pins (Python 3.11.15, pyeit==1.2.4)
 ```
+
+## Exploration Checkpoint Summary (Commit `0a5e530`)
+
+All seven reports below are read-only exploration archives (`src/` and `configs/` unchanged):
+
+| Report | Focus | Key Verified Findings | Scope / Caveat |
+|---|---|---|---|
+| [`stage1c_c_report.md`](eit_audit/stage1c_ext/stage1c_c/stage1c_c_report.md) | Real tank/phantom data (Zenodo `24120439` KIT4/KIT5 & `14833292` Nolte) | KIT5 frontal `non-uniform` cuts skull attenuation (`6.94×`/`4.51×` vs `skip-1` `11.15×`/`7.00×`; `1.8–1.9×` larger skull-side shift). Nolte `14833292`: `pla` is real `|V|`, `potato` has `+155.7°` phase + `0.55–2.84×` gain + `+3.0%` run jump; zero-shot `int8` MLP hits `0.8910` AUROC (`PLA` vs `mean(\|noise\|)`) and `0.498` S8 after `flip+180°` fix. | KIT4/KIT5 excitation freq is `UNKNOWN`; Nolte has no `500 kHz` noise (no `fdEIT` binary AUROC). |
+| [`explore_physics_report.md`](eit_audit/stage3b_explore_physics/explore_physics_report.md) | 16-el patterns, 3-layer CSF proxy, elastic belt & frontend | `skip3_d4 (192 ch)` beats `adj_d1 (208 ch)` (`1.94×` shift, `8.95°` vs `17.73°`, S8 `0.695` vs `0.490`) and cuts belt distortion `20–32%`. Thin CSF still cuts signal `2.5–2.9×` (matched `n14`). Jitter aug (`±1.5°`) drops FPR `0.70 → 0.07` but collapses recall `0.71 → 0.17`. `α`-rescaling fixes `+3.0%` jump. | `pyeit` PEM only (no `z_l`), no scalp; `+155.7°` complex test is `PARAMETRIC_PLACEHOLDER`. |
+| [`explore_ml_report.md`](eit_audit/stage3b_explore_ml/explore_ml_report.md) | Radial error (`PE/R`), `F2` ablation, `rel-order` & `CircCNN_tiny` | Excitation-relative `(m - ex_a) % 16` makes rotations exact `np.roll` (`err=0`). One-step `GN_Tikhonov_abs` fixes radial shrinkage (`r_bias 0.93–0.99`, `PE/R 0.161` cranial `hybrid_full`). `F2` wins on linear `adj_d1` (`0.867`) but trails `F1_signed`/`F_abs` on `skip3_d4`. `CircCNN_tiny` uses `2.86 KiB` (`skip3_d4`, `max \|ΔAUROC\| = 0.0004`). | 2D PEM 2-layer; `ESTIMATED_INT8_BYTES`, `SIMULATED_INT8_EVAL`, `DESKTOP_CPU_TIMING_ONLY`. |
+| [`explore_cem_report.md`](eit_audit/stage3b_explore_cem/explore_cem_report.md) | 2D CEM solver, `z_l` swings, scalp sweat & 4-layer head | Verified saddle-point 2D CEM (`reciprocity 6.94e-15`, `adj J vs 4th-order FD 7.11e-8`). Loose-contact masking cuts error `2.2–3.3×` but leaves `0.08–0.14%` passive-shunt residual. `2×` sweat drifts `32.7–46.3%`. `skip5_d6` yields `5.5×` larger raw `‖ΔU‖` than `adj_d1` on 4-layer head. | 2D unit-depth slice (`h_z = 1 m`); single-range conductivities only. |
+| [`explore_tinygn_report.md`](eit_audit/stage3b_explore_tinygn/explore_tinygn_report.md) | Unclipped `λ`/NOSER, `<=24 KiB` `TinyGN+CircCNN`, thin scalp & joint stress | Combined `TinyGN + CircCNN_tiny` fits in **`5.65 KiB`** (`skip5_d6`, `grid96_svd_k12`) or **`5.83 KiB`** (`hybrid_full`, `grid48_svd_k8`). Thin physiological scalp (`6.5–7.6 mm`) lifts `10 mm` tumor `skip5_d6` to `0.338%` (`+0.58 dB` vs `50 dB`). Jitter (`±0.25°`: `1.05–1.47%`) + `1-el 5×` `z_k` combine in quadrature (`0.998–0.999`). | `ESTIMATED_INT8_BYTES`, `SIMULATED_INT8_EVAL`, `DESKTOP_CPU_TIMING_ONLY`; 2D slice only. |
+| [`stage3b_3d_report.md`](eit_audit/stage3b_explore_3d/stage3b_3d_report.md) | WWU DUNEuro `3888381` 6-comp MRI head & 3D FVM attenuation | `skip5_d6`/`opp_unique` lead `adj_d1` by `2.2–2.6×` in 3D center. 3D axial spread cuts `20 mm` tumor `14.1–19.9×` (`0.0312–0.0605%` → **`64.4–70.1 dB`** @ `0 dB`, **`74.4–80.1 dB`** @ `+10 dB`) and coarse `10 mm` tumor (`5–9` vox) `20.6–88.9×` (`79.2–87.9 dB` @ `0 dB`). Setting B (`GM=0.250`) cuts `10 mm` 2D shift `1.2–5.4×`. | Single 49 y male MRI (`odc-by`), `4.0 mm` FVM, `+Y/-Y` L/R chirality unverified; **`tdEIT` only**. |
+| [`explore_fdeit_report.md`](eit_audit/stage3b_explore_fdeit/explore_fdeit_report.md) | Primary-lit `10/100 kHz` proposal & complex 2D CEM `fdEIT` | Proposal JSON ([`proposed_dielectric_params_verified.json`](eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json)): 9 Gabriel (1996c)/IFAC App. C tissues verified. Simultaneous `10/100 kHz` `c_i`-calibrated `fdEIT` suppresses `±0.25°` jitter **`84.9×`** (`flat_z`) / **`41.8×`** (`yang_z`); async `±0.50°` worsens to `2.92%`. Clotted blood flips phase (`+110.4°`, `ΔΔU_fd,c 0.0944%`). `c_i` clears Nolte AFE mismatch (`159.8% → 1.19e-14%`). | **2D slice (`h_z = 1 m`) only; `fdEIT` 3D NOT tested.** `GBM*`/`edema*` remain parametric brackets. |
+
+### Key Open Items & Caveats
+
+- **Dielectric status:** `configs/dielectric_params.json` remains untouched (`12` dual-freq slots = `null`). `proposed_dielectric_params_verified.json` is a **proposal only**: `9` Gabriel (1996c)/IFAC App. C tissues are verified, `hemorrhage` is a fresh-blood vs clotted-blood bracket (parametric `ε_r`), and `glioblastoma`/`vasogenic_edema` remain `PARAMETRIC_PATHOLOGY_BRACKET` (`NEEDS_MANUAL_CITATION_CHECK`).
+- **3D & `fdEIT` SNR margins (`-20·log10(rel_shift)`):**
+  - `tdEIT` 3D `skip5_d6` (`3888381`, Setting A, `4.0 mm` FVM): `20 mm` tumor requires `64.4–70.1 dB` (`0 dB` margin) / `74.4–80.1 dB` (`+10 dB` margin); coarse `10 mm` tumor (`5–9` voxels) requires `79.2–87.9 dB` (`0 dB` margin).
+  - `fdEIT` 2D `skip5_d6` (`ΔΔU_fd,c`, `thin_fine`): `0.02–0.09%` (`60.9–74.0 dB` at `0 dB` / `70.9–84.0 dB` at `+10 dB`) spans dispersive `10–20 mm` cases (`0.0208%–0.0944%`, plus `20 mm` `hemorrhage_fresh` `0.0182%` ≈ `74.8 dB`, exact `60.5–74.8 dB` at `0 dB`). It does **not** cover weaker `10 mm` cases (`vasogenic_edema*` `0.0110%` ≈ `79.2 dB`, `flat_sig*` `0.0074%` ≈ `82.6 dB`, `hemorrhage_fresh` `0.0038%` ≈ `88.3 dB` at `0 dB`) or `20 mm` `flat_sig*` (`0.0072%` ≈ `82.8 dB` at `0 dB`). **`fdEIT` 3D is NOT yet tested.**
+- **MCU & hardware status:** `TinyGN + CircCNN_tiny` sizes (`5.65 KiB` / `5.83 KiB`), quantization, and desktop timings are `ESTIMATED_INT8_BYTES`, `SIMULATED_INT8_EVAL`, and `DESKTOP_CPU_TIMING_ONLY` — not measured on physical MCU Flash/SRAM. The **AFE reference audit (`#4B`) has NOT been performed** yet (no verified hardware SNR or safety specs are claimed).
+- **Dataset caveats:** KIT4/KIT5 (`24120439`) excitation frequency is `UNKNOWN`; WWU DUNEuro (`3888381`) `+Y/-Y` left/right chirality is unverified without an MRI header.
 
 ## Canonical TinyML `int8` Baseline
 
@@ -81,9 +117,14 @@ python3 -m src.train_eval \
 
 Open [`notebooks/colab_runner.ipynb`](notebooks/colab_runner.ipynb), switch runtime to **CPU Python 3**, sync `eit_audit/stage2a/data/` and `eit_audit/stage2b/models/` via Google Drive, and run Cells 1–5 (`pyeit==1.2.4` is installed with `--no-deps` to preserve Colab's native CUDA PyTorch).
 
-## Excluded Data & Third-Party Attribution
+## Collaborator Notes: Excluded Data, Licenses & Attribution
 
-Large archives, credentials, virtual environments, serialized pickles (`*.pkl`), generated `.npz` datasets (`eit_audit/stage2a/data/*.npz`), derived third-party plot caches (`eehernandez_plot_cache.npz`), and all raw Kaggle downloads (`eit_audit/stage1b/downloads/`) are excluded via `.gitignore` and **not redistributed** here.
+Intentionally excluded via `.gitignore` (not redistributed in this public repo):
+
+- **Raw downloads & heavy binaries:** `eit_audit/stage1b/downloads/`, `eit_audit/stage1c_ext/downloads/`, `*.pkl`, `*.pickle`, `*.joblib`, `*.zip`, `*.tar*`, `*.h5`, `*.hdf5`, `*.pt`, `*.pth`, `*.onnx`, `*.mat`, `*.eit`, `*.nii`, `*.nii.gz`, `*.msh`, `*.vtk`, `*.xls`, `*.xlsx`, and `eit_audit/stage3a/smoke_out/`.
+- **Generated / derived `.npz` arrays:** `eit_audit/stage2a/data/*.npz` (default to Google Drive), `eit_audit/stage2b/results/eehernandez_plot_cache.npz`, `eit_audit/stage1c_ext/stage1c_c/*.npz`, and `eit_audit/stage3b_explore_3d/results/duneuro_6c_vox2mm.npz` (`odc-by`).
+- **Literature cache & third-party dumps:** `**/lit_cache/`, `eit_audit/**/*.pdf`, extracted paper text logs (`eit_audit/stage3b_explore_fdeit/logs/{gabriel_1996c,yang_2016,yang_2017,yang_2017_contact}.txt`), `eit_audit/stage1c_ext/stage1c_c/doc_*.txt`, `eit_audit/stage1c_ext/stage1c_c/kit_static_scripts_dump.txt`, and `eit_audit/stage1c_ext/stage1c_c/kit4_kit5_inspect.json`.
+- **Secrets & environments:** `.kaggle/`, credential/key/env files, `.venv_eit/`, caches, `*.bak`, and `*.swp`.
 
 Datasets audited or referenced in reports:
 
@@ -95,11 +136,16 @@ Datasets audited or referenced in reports:
 | `tarktunataalt/breast-tissue-impedance-measurements` | Biological impedance summary proxy CV (`105` deduped rows) | `CC-BY-SA-4.0` | No |
 | `yutingpei/cole-dataset` | Complex Cole-Cole denoising benchmark (`120` spectra) | `CC-BY-NC-SA-4.0` | No |
 
+External Zenodo records referenced in Stage 1C-C / Stage 3B-Explore-3D (raw files excluded via `.gitignore`): `24120439` (`cc-by-4.0`, KIT4/KIT5), `14833292` (`cc-by-4.0`, Nolte tank), `3888381` (`odc-by`, WWU DUNEuro 6-compartment MRI head), plus Stage 1C-B records `10986692`, `1203914`, `25520786` (`cc-by-4.0`) and `16838` (`cc-by-sa-4.0`).
+
 Forward modeling uses `pyeit==1.2.4` (BSD license; NumPy 2.x compatibility handled cleanly via `CompatibleMeshCircle` in `src/sim_pyeit.py`).
 
-**Repository license:** TBD (not yet assigned).
+**Repository license:** No `LICENSE` file currently exists at the repo root (TBD).
 
 ## Next Steps
 
-- **Phase 3B (Colab):** Populate the 12 dual-frequency slots in `configs/dielectric_params.json` from peer-reviewed literature (e.g., Gabriel et al. 1996 / IT'IS Foundation), add CEM contact impedance and multi-layer/anatomical cranial meshes, and run larger fdEIT sweeps.
-- **Phase 3C (Colab):** Train PyTorch `1D-CNN` / `ResNet1D` / `ComplexCNN` baselines against the `23.5 KiB` `int8` MLPs, followed by QAT and C-header export for MCU benchmarking.
+- **`Step 3B-1` (`feat/step3b-1` branch):** Promote the 9 verified Gabriel (1996c)/IFAC App. C tissues and dual-state `hemorrhage` bracket from `proposed_dielectric_params_verified.json` into `configs/dielectric_params.json` (keeping `glioblastoma`/`vasogenic_edema` flagged `NEEDS_MANUAL_CITATION_CHECK`), and integrate canonical `rel-order`, `skip5_d6`/`hybrid_full`, `c_i` calibration, and CEM helpers into `src/`.
+- **`#4B` AFE Reference Audit:** Audit commercial AFE/MUX datasheets, SNR budgets (`lock-in` + `K`-frame averaging), simultaneous `10/100 kHz` excitation, `z_l` pre-scan, and patient safety limits.
+- **Optional `fdEIT` 3D Check:** Run a non-Hermitian complex 3D solver on `3888381` to measure realistic 3D `fdEIT` attenuation/SNR margins.
+- **Phase 3C (Colab T4):** Train PyTorch `CircCNN` / `ResNet1D` / `ComplexCNN` models with `c_i`-calibrated simultaneous `fdEIT` inputs, QAT, and `TinyGN` SVD compression.
+- **Phase 4 (Bench & Hardware):** AFE bench testing, dispersive phantom acquisition with empty-tank references, sim-to-real fine-tuning, and C-header deployment to MCU.
