@@ -77,9 +77,9 @@ python3 -m src.train_eval \
   --mode both --device auto --smoke
 ```
 
-### Google Colab (T4 GPU)
+### Google Colab
 
-Open [`notebooks/colab_runner.ipynb`](notebooks/colab_runner.ipynb), switch runtime to **T4 GPU**, sync `eit_audit/stage2a/data/` and `eit_audit/stage2b/models/` via Google Drive, and run Cells 1–5 (`pyeit==1.2.4` is installed with `--no-deps` to preserve Colab's native CUDA PyTorch).
+Open [`notebooks/colab_runner.ipynb`](notebooks/colab_runner.ipynb), switch runtime to **CPU Python 3**, sync `eit_audit/stage2a/data/` and `eit_audit/stage2b/models/` via Google Drive, and run Cells 1–5 (`pyeit==1.2.4` is installed with `--no-deps` to preserve Colab's native CUDA PyTorch).
 
 ## Excluded Data & Third-Party Attribution
 
@@ -102,4 +102,4 @@ Forward modeling uses `pyeit==1.2.4` (BSD license; NumPy 2.x compatibility handl
 ## Next Steps
 
 - **Phase 3B (Colab):** Populate the 12 dual-frequency slots in `configs/dielectric_params.json` from peer-reviewed literature (e.g., Gabriel et al. 1996 / IT'IS Foundation), add CEM contact impedance and multi-layer/anatomical cranial meshes, and run larger fdEIT sweeps.
-- **Phase 3C (Colab GPU):** Train PyTorch `1D-CNN` / `ResNet1D` / `ComplexCNN` baselines against the `23.5 KiB` `int8` MLPs, followed by QAT and C-header export for MCU benchmarking.
+- **Phase 3C (Colab):** Train PyTorch `1D-CNN` / `ResNet1D` / `ComplexCNN` baselines against the `23.5 KiB` `int8` MLPs, followed by QAT and C-header export for MCU benchmarking.
