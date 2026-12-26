@@ -1,0 +1,99 @@
+=== EXP B.1: z_l(omega) OBSERVABILITY (cond of z_nom * dU/dz_l) ===
+  G1  10k : skip5 4w cond=    3.27 | +drv cond=4968.75 | opp8 4w cond=    3.15 | +drv cond=7786.08 | full120 cond= 1.46
+  G1  100k: skip5 4w cond=    3.30 | +drv cond=413.97 | opp8 4w cond=    3.18 | +drv cond=644.94 | full120 cond= 1.49
+  G2a 10k : skip5 4w cond=    9.31 | +drv cond=9472.28 | opp8 4w cond=    9.19 | +drv cond=18110.69 | full120 cond= 1.46
+  G2a 100k: skip5 4w cond=    6.26 | +drv cond=904.85 | opp8 4w cond=    6.12 | +drv cond=1665.68 | full120 cond= 1.49
+  G2b 10k : skip5 4w cond=   16.79 | +drv cond=11375.69 | opp8 4w cond=   16.90 | +drv cond=35557.35 | full120 cond= 1.46
+  G2b 100k: skip5 4w cond=   13.01 | +drv cond=1045.46 | opp8 4w cond=   13.18 | +drv cond=2917.10 | full120 cond= 1.48
+
+--- G1: Computing fault-point exact Jacobians for model-update z_hat sweeps ---
+
+=== NONLINEAR VERIFICATION OF model_ci_zhat (G1, skip5_d6, err=10%, draw #0) ===
+  unif_0.5x_sweat    err=10% d0: nonlinear=0.05780% vs lin_Jtrue=0.05859% (rel_diff=1.36%)
+  1el_5x_100k_only   err=10% d0: nonlinear=0.04832% vs lin_Jtrue=0.04859% (rel_diff=0.57%)
+
+--- G2a: Computing fault-point exact Jacobians for model-update z_hat sweeps ---
+
+--- G2b: Computing fault-point exact Jacobians for model-update z_hat sweeps ---
+
+=== EXP B SUMMARY (skip5_d6) ===
+
+  Geometry G1:
+    unif_0.5x_sweat   uncompensated          err=   0% -> fdC=0.26690% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   blind_ls_4wire         err= nan% -> fdC=0.00772% (supp=  34.6x, ret_h30= 96.2%, fl_z=nan%)
+    unif_0.5x_sweat   blind_ls_4w_plus_drive err= nan% -> fdC=0.06762% (supp=   3.9x, ret_h30= 99.7%, fl_z=nan%)
+    unif_0.5x_sweat   linear_Jz_1step        err=   0% -> fdC=0.06863% (supp=   3.9x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=   0% -> fdC=0.00000% (supp=26281634154488.4x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=   5% -> fdC=0.02795% (supp=   9.6x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   linear_Jz_1step        err=  10% -> fdC=0.07203% (supp=   3.7x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=  10% -> fdC=0.05589% (supp=   4.8x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=  20% -> fdC=0.11180% (supp=   2.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  uncompensated          err=   0% -> fdC=0.18097% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  blind_ls_4wire         err= nan% -> fdC=0.00642% (supp=  28.2x, ret_h30= 96.2%, fl_z=nan%)
+    1el_5x_100k_only  blind_ls_4w_plus_drive err= nan% -> fdC=0.37710% (supp=   0.5x, ret_h30= 99.7%, fl_z=nan%)
+    1el_5x_100k_only  linear_Jz_1step        err=   0% -> fdC=0.40559% (supp=   0.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=   0% -> fdC=0.00000% (supp=18138440665530.3x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=   5% -> fdC=0.02444% (supp=   7.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  linear_Jz_1step        err=  10% -> fdC=0.39338% (supp=   0.5x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=  10% -> fdC=0.04889% (supp=   3.7x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=  20% -> fdC=0.09778% (supp=   1.9x, ret_h30=100.0%, fl_z=nan%)
+    jit_tang_0.25_d0  uncompensated          err=   0% -> fdC=0.05901% (supp=   1.0x, ret_h30=100.0%, fl_z=0.01674%)
+    jit_tang_0.25_d0  blind_ls_4wire         err= nan% -> fdC=0.30729% (supp=   0.2x, ret_h30= 96.2%, fl_z=0.01674%)
+    jit_tang_0.25_d0  blind_ls_4w_plus_drive err= nan% -> fdC=0.10247% (supp=   0.6x, ret_h30= 99.7%, fl_z=0.01674%)
+    jit_axial_0.5_d0  uncompensated          err=   0% -> fdC=0.02891% (supp=   1.0x, ret_h30=100.0%, fl_z=0.00646%)
+    jit_axial_0.5_d0  blind_ls_4wire         err= nan% -> fdC=0.02749% (supp=   1.1x, ret_h30= 96.2%, fl_z=0.00646%)
+    jit_axial_0.5_d0  blind_ls_4w_plus_drive err= nan% -> fdC=0.02926% (supp=   1.0x, ret_h30= 99.7%, fl_z=0.00646%)
+
+  Geometry G2a:
+    unif_0.5x_sweat   uncompensated          err=   0% -> fdC=0.22286% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   blind_ls_4wire         err= nan% -> fdC=0.00610% (supp=  36.5x, ret_h30= 91.2%, fl_z=nan%)
+    unif_0.5x_sweat   blind_ls_4w_plus_drive err= nan% -> fdC=0.06840% (supp=   3.3x, ret_h30= 99.5%, fl_z=nan%)
+    unif_0.5x_sweat   linear_Jz_1step        err=   0% -> fdC=0.06802% (supp=   3.3x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=   0% -> fdC=0.00000% (supp=21029271351653.5x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=   5% -> fdC=0.02088% (supp=  10.7x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   linear_Jz_1step        err=  10% -> fdC=0.06819% (supp=   3.3x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=  10% -> fdC=0.04175% (supp=   5.3x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=  20% -> fdC=0.08351% (supp=   2.7x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  uncompensated          err=   0% -> fdC=0.05609% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  blind_ls_4wire         err= nan% -> fdC=0.00031% (supp= 182.7x, ret_h30= 91.2%, fl_z=nan%)
+    1el_5x_100k_only  blind_ls_4w_plus_drive err= nan% -> fdC=0.12040% (supp=   0.5x, ret_h30= 99.5%, fl_z=nan%)
+    1el_5x_100k_only  linear_Jz_1step        err=   0% -> fdC=0.12513% (supp=   0.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=   0% -> fdC=0.00000% (supp=5263072701549.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=   5% -> fdC=0.01884% (supp=   3.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  linear_Jz_1step        err=  10% -> fdC=0.12620% (supp=   0.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=  10% -> fdC=0.03769% (supp=   1.5x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=  20% -> fdC=0.07537% (supp=   0.7x, ret_h30=100.0%, fl_z=nan%)
+    jit_tang_0.25_d0  uncompensated          err=   0% -> fdC=0.03653% (supp=   1.0x, ret_h30=100.0%, fl_z=0.01411%)
+    jit_tang_0.25_d0  blind_ls_4wire         err= nan% -> fdC=0.13435% (supp=   0.3x, ret_h30= 91.2%, fl_z=0.01411%)
+    jit_tang_0.25_d0  blind_ls_4w_plus_drive err= nan% -> fdC=0.08266% (supp=   0.4x, ret_h30= 99.5%, fl_z=0.01411%)
+    jit_axial_0.5_d0  uncompensated          err=   0% -> fdC=0.01520% (supp=   1.0x, ret_h30=100.0%, fl_z=0.01005%)
+    jit_axial_0.5_d0  blind_ls_4wire         err= nan% -> fdC=0.05057% (supp=   0.3x, ret_h30= 91.2%, fl_z=0.01005%)
+    jit_axial_0.5_d0  blind_ls_4w_plus_drive err= nan% -> fdC=0.05060% (supp=   0.3x, ret_h30= 99.5%, fl_z=0.01005%)
+
+  Geometry G2b:
+    unif_0.5x_sweat   uncompensated          err=   0% -> fdC=0.25655% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   blind_ls_4wire         err= nan% -> fdC=0.00894% (supp=  28.7x, ret_h30= 89.2%, fl_z=nan%)
+    unif_0.5x_sweat   blind_ls_4w_plus_drive err= nan% -> fdC=0.06025% (supp=   4.3x, ret_h30= 98.4%, fl_z=nan%)
+    unif_0.5x_sweat   linear_Jz_1step        err=   0% -> fdC=0.07829% (supp=   3.3x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=   0% -> fdC=0.00000% (supp=25955324845982.4x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=   5% -> fdC=0.02485% (supp=  10.3x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   linear_Jz_1step        err=  10% -> fdC=0.08022% (supp=   3.2x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=  10% -> fdC=0.04967% (supp=   5.2x, ret_h30=100.0%, fl_z=nan%)
+    unif_0.5x_sweat   model_ci_zhat          err=  20% -> fdC=0.09926% (supp=   2.6x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  uncompensated          err=   0% -> fdC=0.04648% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  blind_ls_4wire         err= nan% -> fdC=0.00412% (supp=  11.3x, ret_h30= 89.2%, fl_z=nan%)
+    1el_5x_100k_only  blind_ls_4w_plus_drive err= nan% -> fdC=0.10326% (supp=   0.5x, ret_h30= 98.4%, fl_z=nan%)
+    1el_5x_100k_only  linear_Jz_1step        err=   0% -> fdC=0.10818% (supp=   0.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=   0% -> fdC=0.00000% (supp=4238800785516.1x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=   5% -> fdC=0.02275% (supp=   2.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  linear_Jz_1step        err=  10% -> fdC=0.11377% (supp=   0.4x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=  10% -> fdC=0.04551% (supp=   1.0x, ret_h30=100.0%, fl_z=nan%)
+    1el_5x_100k_only  model_ci_zhat          err=  20% -> fdC=0.09107% (supp=   0.5x, ret_h30=100.0%, fl_z=nan%)
+    jit_tang_0.25_d0  uncompensated          err=   0% -> fdC=0.11372% (supp=   1.0x, ret_h30=100.0%, fl_z=0.06291%)
+    jit_tang_0.25_d0  blind_ls_4wire         err= nan% -> fdC=0.23484% (supp=   0.5x, ret_h30= 89.2%, fl_z=0.06291%)
+    jit_tang_0.25_d0  blind_ls_4w_plus_drive err= nan% -> fdC=0.17599% (supp=   0.6x, ret_h30= 98.4%, fl_z=0.06291%)
+    jit_axial_0.5_d0  uncompensated          err=   0% -> fdC=0.09740% (supp=   1.0x, ret_h30=100.0%, fl_z=0.05120%)
+    jit_axial_0.5_d0  blind_ls_4wire         err= nan% -> fdC=0.07198% (supp=   1.4x, ret_h30= 89.2%, fl_z=0.05120%)
+    jit_axial_0.5_d0  blind_ls_4w_plus_drive err= nan% -> fdC=0.04335% (supp=   2.2x, ret_h30= 98.4%, fl_z=0.05120%)
+
+EXP B DONE in 234.5s

@@ -1,0 +1,71 @@
+{
+  "G1": {
+    "adj_d1": {
+      "hem30_ctr_ret_real_stacked_pct": 97.16312177702379,
+      "hem30_ctr_ret_complex_herm_pct": 89.59676566710114,
+      "real_dim": 416,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    },
+    "skip5_d6": {
+      "hem30_ctr_ret_real_stacked_pct": 93.92864978266435,
+      "hem30_ctr_ret_complex_herm_pct": 78.23833358321289,
+      "real_dim": 384,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    },
+    "opp_unique_d8": {
+      "hem30_ctr_ret_real_stacked_pct": 93.46105251765732,
+      "hem30_ctr_ret_complex_herm_pct": 75.65393670639338,
+      "real_dim": 192,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    }
+  },
+  "G2a": {
+    "adj_d1": {
+      "hem30_ctr_ret_real_stacked_pct": 94.40517036781694,
+      "hem30_ctr_ret_complex_herm_pct": 78.14893615160027,
+      "real_dim": 416,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    },
+    "skip5_d6": {
+      "hem30_ctr_ret_real_stacked_pct": 87.90342399584961,
+      "hem30_ctr_ret_complex_herm_pct": 71.19287012774839,
+      "real_dim": 384,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    },
+    "opp_unique_d8": {
+      "hem30_ctr_ret_real_stacked_pct": 86.83227500098516,
+      "hem30_ctr_ret_complex_herm_pct": 65.23707203223539,
+      "real_dim": 192,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    }
+  },
+  "G2b": {
+    "adj_d1": {
+      "hem30_ctr_ret_real_stacked_pct": 86.91497908964378,
+      "hem30_ctr_ret_complex_herm_pct": 52.214697815611345,
+      "real_dim": 416,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    },
+    "skip5_d6": {
+      "hem30_ctr_ret_real_stacked_pct": 93.8713520536418,
+      "hem30_ctr_ret_complex_herm_pct": 72.15386377866623,
+      "real_dim": 384,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    },
+    "opp_unique_d8": {
+      "hem30_ctr_ret_real_stacked_pct": 92.81150335768429,
+      "hem30_ctr_ret_complex_herm_pct": 65.55947961875552,
+      "real_dim": 192,
+      "rank_real_proj": 32,
+      "rank_cplx_proj_equiv_real_dims": 64
+    }
+  }
+}
