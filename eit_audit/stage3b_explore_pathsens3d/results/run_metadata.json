@@ -1,0 +1,198 @@
+{
+  "seed": 42,
+  "total_wall_s": 1720.59,
+  "sweep_wall_s": 1589.93,
+  "extra_20leftY_wall_s": 250.89,
+  "vox_wall_s": 30.9,
+  "vox_cached": true,
+  "probe_cold_100k_s": 17.44,
+  "probe_warm_30mm_100k_s": 11.74,
+  "n_cases": 15,
+  "n_configs_per_geom": 34,
+  "n_total_lesion_pairs": 68,
+  "n_total_linear_solves": 140,
+  "fallback_tol_count": 0,
+  "max_rel_res_all_lesions": 9.999194456648188e-11,
+  "max_recip_err_all_lesions": 1.871655759042979e-11,
+  "max_gauge_err_all_lesions": 3.4732614583065553e-09,
+  "rss_mb_end": 543.8,
+  "baselines": {
+    "G2a": {
+      "desc": "2-ring 8+8 z=44/68mm (dz=24mm)",
+      "f1": {
+        "method": "ssor_cocg_fast(w=1.55)",
+        "solve_time_s": 14.666,
+        "tot_iters": 2535,
+        "max_iters": 162,
+        "max_rel_res": 9.824746672318785e-11,
+        "recip_err": 6.502165821602783e-12,
+        "gauge_err": 6.102880316415106e-09,
+        "conservation_err": 7.235775110158609e-11
+      },
+      "f2": {
+        "method": "ssor_cocg_fast(w=1.55)",
+        "solve_time_s": 15.225,
+        "tot_iters": 2347,
+        "max_iters": 153,
+        "max_rel_res": 9.768193281888187e-11,
+        "recip_err": 2.191998018622705e-11,
+        "gauge_err": 3.6342515087757634e-09,
+        "conservation_err": 2.0627432791926347e-10
+      },
+      "proj_build_s": 0.116,
+      "adc_dr_100k_dB": 17.106916281125926,
+      "adc_dr_10k_dB": 16.790279856020717,
+      "min_abs_U2": 3.5551822717283845,
+      "max_abs_U2": 25.480484735432974,
+      "norm_v2": 124.193651282672
+    },
+    "G2b": {
+      "desc": "2-ring 8+8 z=36/76mm (dz=40mm)",
+      "f1": {
+        "method": "ssor_cocg_fast(w=1.55)",
+        "solve_time_s": 14.353,
+        "tot_iters": 2526,
+        "max_iters": 165,
+        "max_rel_res": 9.918723973770844e-11,
+        "recip_err": 6.641606959266396e-12,
+        "gauge_err": 7.017110183887417e-09,
+        "conservation_err": 9.087179190857436e-11
+      },
+      "f2": {
+        "method": "ssor_cocg_fast(w=1.55)",
+        "solve_time_s": 15.177,
+        "tot_iters": 2333,
+        "max_iters": 149,
+        "max_rel_res": 9.810718127391015e-11,
+        "recip_err": 1.9344333813839254e-11,
+        "gauge_err": 1.8613520988040472e-09,
+        "conservation_err": 1.4215281493162571e-10
+      },
+      "proj_build_s": 0.147,
+      "adc_dr_100k_dB": 31.91181917184814,
+      "adc_dr_10k_dB": 30.137480255120895,
+      "min_abs_U2": 0.4249727914387554,
+      "max_abs_U2": 16.74758089262116,
+      "norm_v2": 91.54449730334338
+    }
+  },
+  "parity": {
+    "all_pass": true,
+    "max_rel_diff_pct": 1.1688904634817746e-05,
+    "checks": [
+      {
+        "check": "G2a 30center hem_clot_cur_5000 fdC_sub_pct",
+        "got": 0.044428697790184,
+        "ref": 0.0444286982531976,
+        "rel_diff_pct": 1.0421498218208854e-06,
+        "pass": true
+      },
+      {
+        "check": "G2a 30center hem_clot_cur_5000 snr0_dB",
+        "got": 67.04672831579268,
+        "ref": 67.04672822527269,
+        "rel_diff_pct": 1.3501030120656844e-07,
+        "pass": true
+      },
+      {
+        "check": "G2a 30center hem_clot_cur_5000 phase_deg",
+        "got": -43.28952990607515,
+        "ref": -43.289530384378736,
+        "rel_diff_pct": 1.1048943685912852e-06,
+        "pass": true
+      },
+      {
+        "check": "G2a 30center gbm_cur_disp_p25_er15 fdC_sub_pct",
+        "got": 0.0179837381086999,
+        "ref": 0.0179837386537966,
+        "rel_diff_pct": 3.0310532804649034e-06,
+        "pass": true
+      },
+      {
+        "check": "G2a 30center gbm_cur_disp_p25_er15 snr0_dB",
+        "got": 74.90240061107146,
+        "ref": 74.90240034779748,
+        "rel_diff_pct": 3.5148936995708065e-07,
+        "pass": true
+      },
+      {
+        "check": "G2a 30center edema_cur_140hz_anchor fdC_sub_pct",
+        "got": 0.0189298275665077,
+        "ref": 0.0189298295430745,
+        "rel_diff_pct": 1.0441545681246825e-05,
+        "pass": true
+      },
+      {
+        "check": "G2a 30center edema_cur_140hz_anchor snr0_dB",
+        "got": 74.45706684090923,
+        "ref": 74.45706593396804,
+        "rel_diff_pct": 1.2180727034369513e-06,
+        "pass": true
+      },
+      {
+        "check": "G2a 20left_Y+ edema_cur_140hz_anchor ret_fdC_pct",
+        "got": 50.679711710217184,
+        "ref": 50.67971763412105,
+        "rel_diff_pct": 1.1688904634817746e-05,
+        "pass": true
+      },
+      {
+        "check": "G2b 30center hem_clot_cur_5000 fdC_sub_pct",
+        "got": 0.059781851381894,
+        "ref": 0.0597818522452125,
+        "rel_diff_pct": 1.444114672928832e-06,
+        "pass": true
+      },
+      {
+        "check": "G2b 30center hem_clot_cur_5000 snr0_dB",
+        "got": 64.46861278878183,
+        "ref": 64.46861266334761,
+        "rel_diff_pct": 1.945663279668209e-07,
+        "pass": true
+      },
+      {
+        "check": "G2b 30center gbm_cur_disp_p25_er15 fdC_sub_pct",
+        "got": 0.0254887339714506,
+        "ref": 0.0254887336891449,
+        "rel_diff_pct": 1.1075705175993259e-06,
+        "pass": true
+      },
+      {
+        "check": "G2b 30center gbm_cur_disp_p25_er15 snr0_dB",
+        "got": 71.8730347091064,
+        "ref": 71.87303480530873,
+        "rel_diff_pct": 1.3385037676821488e-07,
+        "pass": true
+      },
+      {
+        "check": "G2b 30front edema_cur_140hz_anchor ret_fdC_pct",
+        "got": 50.39554478305937,
+        "ref": 50.39554039661133,
+        "rel_diff_pct": 8.704040091303167e-06,
+        "pass": true
+      },
+      {
+        "check": "G2a adc_dr_100k_dB",
+        "got": 17.106916281125926,
+        "ref": 17.106916285512764,
+        "rel_diff_pct": 2.5643648958478463e-08,
+        "pass": true
+      },
+      {
+        "check": "G2b adc_dr_100k_dB",
+        "got": 31.91181917184814,
+        "ref": 31.91181913211328,
+        "rel_diff_pct": 1.2451455860460983e-07,
+        "pass": true
+      }
+    ]
+  },
+  "derived_params": {
+    "wm_sig_ratio_100k_10k": 1.177928414144467,
+    "clot_over_wm_50k_yang2017": 0.6713440405748098,
+    "er_mult_218": 2.1804901712016953,
+    "er_mult_145": 1.4512465732296471
+  },
+  "mesh_file": "eit_audit/stage1c_ext/downloads/3888381/realistic_tet_mesh_6c.msh",
+  "mesh_md5_expected": "247d5f512295fb4fd8fe66031ba059fc"
+}
