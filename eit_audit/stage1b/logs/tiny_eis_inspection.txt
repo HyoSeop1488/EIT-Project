@@ -1,0 +1,118 @@
+=== TINY EIS PROXY BENCHMARKS INSPECTION ===
+
+--- 1. TARKTUNATAALT / BREAST TISSUE IMPEDANCE MEASUREMENTS ---
+  file: data.csv | size=16,361 bytes
+  shape: (106, 10)
+  verbatim columns (10): ['Class', 'I0', 'PA500', 'HFS', 'DA', 'Area', 'A.DA', 'Max.IP', 'DR', 'P']
+  dtypes:
+Class         str
+I0        float64
+PA500     float64
+HFS       float64
+DA        float64
+Area      float64
+A.DA      float64
+Max.IP    float64
+DR        float64
+P         float64
+  head(5):
+  Class          I0     PA500       HFS          DA          Area       A.DA     Max.IP          DR           P
+0   car  524.794072  0.187448  0.032114  228.800228   6843.598481  29.910803  60.204880  220.737212  556.828334
+1   car  330.000000  0.226893  0.265290  121.154201   3163.239472  26.109202  69.717361   99.084964  400.225776
+2   car  551.879287  0.232478  0.063530  264.804935  11888.391827  44.894903  77.793297  253.785300  656.769449
+3   car  380.000000  0.240855  0.286234  137.640111   5402.171180  39.248524  88.758446  105.198568  493.701814
+4   car  362.831266  0.200713  0.244346  124.912559   3290.462446  26.342127  69.389389  103.866552  424.796503
+  null counts per col: {'Class': 0, 'I0': 0, 'PA500': 0, 'HFS': 0, 'DA': 0, 'Area': 0, 'A.DA': 0, 'Max.IP': 0, 'DR': 0, 'P': 0}
+  total duplicate rows: 1
+  numeric feature stats (min / median / mean / std / max):
+    I0          : min=103 | med=384.936 | mean=784.252 | std=753.95 | max=2800
+    PA500       : min=0.0123918 | med=0.105418 | mean=0.120133 | std=0.0685962 | max=0.358316
+    HFS         : min=-0.0663225 | med=0.0865683 | mean=0.114691 | std=0.101347 | max=0.467748
+    DA          : min=19.6477 | med=120.777 | mean=190.569 | std=190.801 | max=1063.44
+    Area        : min=70.4262 | med=2219.58 | mean=7335.16 | std=18580.3 | max=174480
+    A.DA        : min=1.59574 | med=16.1337 | mean=23.4738 | std=23.3547 | max=164.072
+    Max.IP      : min=7.96878 | med=44.216 | mean=75.3813 | std=81.3458 | max=436.1
+    DR          : min=-9.2577 | med=97.8326 | mean=166.711 | std=181.31 | max=977.552
+    P           : min=124.979 | med=454.108 | mean=810.638 | std=763.019 | max=2896.58
+  duplicate rows excluding case/id (Class..): 1
+  Exact unique classes: ['adi', 'car', 'con', 'fad', 'gla', 'mas']
+  Candidate binary split A (car vs rest): pos=21, neg=85
+  Candidate binary split B (car+fad+mas vs gla+con+adi): pos=54, neg=52
+  Candidate binary split C (car+fad+mas+gla vs con+adi [note: breast parenchymal vs connective/adipose]): 70 vs 36
+  Feature-type verdict: 9 derived Cole/spectral summary features (I0, PA500, HFS, DA, Area, A/DA, Max IP, DR, P) — NOT raw per-frequency (R, Xc) sweeps across 10-100 kHz.
+
+--- 2. YUTINGPEI / COLE DATASET ---
+  file: data/example/metadata.csv | size=2,070 bytes
+  file: data/example/responses_preview.csv | size=10,034 bytes
+  file: data/example/test.npz | size=7,236 bytes
+  file: data/example/train.npz | size=40,237 bytes
+  file: data/example/val.npz | size=7,164 bytes
+
+  [data/example/metadata.csv] shape=(120, 3)
+    columns (3): ['sample', 'n_layers', 'noise_fraction']
+    dtypes: {'sample': 'int64', 'n_layers': 'int64', 'noise_fraction': 'float64'}
+    nulls: 0 | duplicates: 0
+    head(5):
+   sample  n_layers  noise_fraction
+0       0         4        0.018448
+1       1         6        0.024029
+2       2         6        0.018887
+3       3         4        0.024466
+4       4         6        0.010547
+
+  [data/example/responses_preview.csv] shape=(200, 6)
+    columns (6): ['sample', 'frequency_hz', 'z_real', 'z_imag', 'n_layers', 'noise_fraction']
+    dtypes: {'sample': 'int64', 'frequency_hz': 'float64', 'z_real': 'float64', 'z_imag': 'float64', 'n_layers': 'int64', 'noise_fraction': 'float64'}
+    nulls: 0 | duplicates: 0
+    head(5):
+   sample  frequency_hz    z_real    z_imag  n_layers  noise_fraction
+0       0      0.001000  0.000257  0.000254         4        0.018448
+1       0      0.002311  0.000397  0.000393         4        0.018448
+2       0      0.005342  0.000599  0.000602         4        0.018448
+3       0      0.012348  0.000920  0.000836         4        0.018448
+4       0      0.028540  0.001383  0.001360         4        0.018448
+
+  [data/example/test.npz] keys=['frequencies', 'z', 'z_clean', 'rho', 'm', 'tau', 'c', 'h', 'layer_mask', 'n_layers', 'noise_fraction']
+    frequencies: shape=(20,), dtype=float32, NaN=0, Inf=0, min=0.001, med=3.117, max=8192, vals=[0.0010000000474974513, 0.0023109999019652605, 0.005342000164091587, 0.012347999960184097, 0.028540000319480896, 0.06596499681472778, 0.15246699750423431, 0.352402001619339, 0.8145189881324768, 1.8826240301132202, 4.351371765136719, 10.057474136352539, 23.246177673339844, 53.729671478271484, 124.18718719482422, 287.03802490234375, 663.4406127929688, 1533.4326171875, 3544.274169921875, 8192.0]
+    z: shape=(12, 20), dtype=complex64, NaN=0, Inf=0, |z|=[0.000106608, 13.2773], Re=[7.4523e-05, 8.21532], Im=[7.62331e-05, 10.4305]
+    z_clean: shape=(12, 20), dtype=complex64, NaN=0, Inf=0, |z|=[0.000109758, 13.139], Re=[7.63777e-05, 8.35923], Im=[7.88248e-05, 10.1369]
+    rho: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=1.061, med=100, max=7644.49
+    m: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=0.01, med=0.21365, max=0.48301
+    tau: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=0.000106312, med=0.0106127, max=9.55719
+    c: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=0.104121, med=0.3, max=0.486595
+    h: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=5.15873, med=100, max=199.139
+    layer_mask: shape=(12, 6), dtype=bool, sample=[[ True  True  True  True False False]
+ [ True  True  True  True  True False]
+ [ True  True  True  True False False]]
+    n_layers: shape=(12,), dtype=int64, NaN=0, Inf=0, min=4, med=4.5, max=6, vals=[4, 5, 4, 6, 6, 4, 6, 4, 6, 6, 4, 4]
+    noise_fraction: shape=(12,), dtype=float32, NaN=0, Inf=0, min=0.0120937, med=0.019697, max=0.0273309, vals=[0.020163999870419502, 0.019084999337792397, 0.027331000193953514, 0.022346999496221542, 0.012094000354409218, 0.01522899977862835, 0.016937000676989555, 0.01923000067472458, 0.021707000210881233, 0.019186999648809433, 0.020287999883294106, 0.025445999577641487]
+
+  [data/example/train.npz] keys=['frequencies', 'z', 'z_clean', 'rho', 'm', 'tau', 'c', 'h', 'layer_mask', 'n_layers', 'noise_fraction']
+    frequencies: shape=(20,), dtype=float32, NaN=0, Inf=0, min=0.001, med=3.117, max=8192, vals=[0.0010000000474974513, 0.0023109999019652605, 0.005342000164091587, 0.012347999960184097, 0.028540000319480896, 0.06596499681472778, 0.15246699750423431, 0.352402001619339, 0.8145189881324768, 1.8826240301132202, 4.351371765136719, 10.057474136352539, 23.246177673339844, 53.729671478271484, 124.18718719482422, 287.03802490234375, 663.4406127929688, 1533.4326171875, 3544.274169921875, 8192.0]
+    z: shape=(96, 20), dtype=complex64, NaN=0, Inf=0, |z|=[9.43034e-05, 16.5446], Re=[6.83356e-05, 7.74145], Im=[6.49874e-05, 14.9187]
+    z_clean: shape=(96, 20), dtype=complex64, NaN=0, Inf=0, |z|=[9.6068e-05, 16.7393], Re=[6.68717e-05, 7.76822], Im=[2.17313e-05, 15.1057]
+    rho: shape=(96, 6), dtype=float32, NaN=0, Inf=0, min=1.00652, med=100, max=9649.86
+    m: shape=(96, 6), dtype=float32, NaN=0, Inf=0, min=0.01, med=0.176698, max=0.499134
+    tau: shape=(96, 6), dtype=float32, NaN=0, Inf=0, min=0.000100973, med=0.01, max=9.76035
+    c: shape=(96, 6), dtype=float32, NaN=0, Inf=0, min=0.100125, med=0.3, max=0.499506
+    h: shape=(96, 6), dtype=float32, NaN=0, Inf=0, min=5.62684, med=100, max=199.76
+    layer_mask: shape=(96, 6), dtype=bool, sample=[[ True  True  True False False False]
+ [ True  True  True  True  True  True]
+ [ True  True  True  True  True  True]]
+    n_layers: shape=(96,), dtype=int64, NaN=0, Inf=0, min=3, med=4, max=6
+    noise_fraction: shape=(96,), dtype=float32, NaN=0, Inf=0, min=0.0102026, med=0.0186657, max=0.0299201
+
+  [data/example/val.npz] keys=['frequencies', 'z', 'z_clean', 'rho', 'm', 'tau', 'c', 'h', 'layer_mask', 'n_layers', 'noise_fraction']
+    frequencies: shape=(20,), dtype=float32, NaN=0, Inf=0, min=0.001, med=3.117, max=8192, vals=[0.0010000000474974513, 0.0023109999019652605, 0.005342000164091587, 0.012347999960184097, 0.028540000319480896, 0.06596499681472778, 0.15246699750423431, 0.352402001619339, 0.8145189881324768, 1.8826240301132202, 4.351371765136719, 10.057474136352539, 23.246177673339844, 53.729671478271484, 124.18718719482422, 287.03802490234375, 663.4406127929688, 1533.4326171875, 3544.274169921875, 8192.0]
+    z: shape=(12, 20), dtype=complex64, NaN=0, Inf=0, |z|=[0.000108473, 12.3555], Re=[7.58122e-05, 8.16489], Im=[7.75819e-05, 9.27325]
+    z_clean: shape=(12, 20), dtype=complex64, NaN=0, Inf=0, |z|=[0.000108993, 12.2438], Re=[7.67441e-05, 7.89527], Im=[7.73933e-05, 9.35815]
+    rho: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=1.51076, med=100, max=9700.28
+    m: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=0.01, med=0.167091, max=0.481145
+    tau: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=0.000113325, med=0.01, max=8.74914
+    c: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=0.108457, med=0.3, max=0.497747
+    h: shape=(12, 6), dtype=float32, NaN=0, Inf=0, min=8.25097, med=100, max=197.613
+    layer_mask: shape=(12, 6), dtype=bool, sample=[[ True  True  True  True False False]
+ [ True  True  True  True  True False]
+ [ True  True  True  True  True  True]]
+    n_layers: shape=(12,), dtype=int64, NaN=0, Inf=0, min=3, med=4.5, max=6, vals=[4, 5, 6, 3, 4, 6, 5, 4, 5, 3, 6, 3]
+    noise_fraction: shape=(12,), dtype=float32, NaN=0, Inf=0, min=0.0102044, med=0.0200628, max=0.028142, vals=[0.010204000398516655, 0.0136329997330904, 0.018887000158429146, 0.026413999497890472, 0.021223999559879303, 0.02814199961721897, 0.019007999449968338, 0.021118000149726868, 0.02195500023663044, 0.01676199957728386, 0.024991000071167946, 0.016479000449180603]

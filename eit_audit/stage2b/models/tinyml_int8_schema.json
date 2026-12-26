@@ -1,0 +1,178 @@
+{
+  "extremity_binary_LogReg_int8": {
+    "mode": "extremity",
+    "task": "binary",
+    "model": "LogReg",
+    "layer_shapes": [
+      [
+        208,
+        1
+      ]
+    ],
+    "n_params": 209,
+    "n_weights": 208,
+    "n_biases": 1,
+    "macs": 208,
+    "flash_fp32_bytes": 836,
+    "flash_int8_bytes": 216,
+    "scale_overhead_bytes": 4
+  },
+  "extremity_binary_MLP32_16_int8": {
+    "mode": "extremity",
+    "task": "binary",
+    "model": "MLP(32,16)",
+    "layer_shapes": [
+      [
+        208,
+        32
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "n_params": 7233,
+    "n_weights": 7184,
+    "n_biases": 49,
+    "macs": 7184,
+    "flash_fp32_bytes": 28932,
+    "flash_int8_bytes": 7576,
+    "scale_overhead_bytes": 196
+  },
+  "extremity_sector8_LogReg_int8": {
+    "mode": "extremity",
+    "task": "sector8",
+    "model": "LogReg",
+    "layer_shapes": [
+      [
+        208,
+        8
+      ]
+    ],
+    "n_params": 1672,
+    "n_weights": 1664,
+    "n_biases": 8,
+    "macs": 1664,
+    "flash_fp32_bytes": 6688,
+    "flash_int8_bytes": 1728,
+    "scale_overhead_bytes": 32
+  },
+  "extremity_sector8_MLP64_32_int8": {
+    "mode": "extremity",
+    "task": "sector8",
+    "model": "MLP(64,32)",
+    "layer_shapes": [
+      [
+        208,
+        64
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        32,
+        8
+      ]
+    ],
+    "n_params": 15720,
+    "n_weights": 15616,
+    "n_biases": 104,
+    "macs": 15616,
+    "flash_fp32_bytes": 62880,
+    "flash_int8_bytes": 16448,
+    "scale_overhead_bytes": 416
+  },
+  "cranial_binary_LogReg_int8": {
+    "mode": "cranial",
+    "task": "binary",
+    "model": "LogReg",
+    "layer_shapes": [
+      [
+        208,
+        1
+      ]
+    ],
+    "n_params": 209,
+    "n_weights": 208,
+    "n_biases": 1,
+    "macs": 208,
+    "flash_fp32_bytes": 836,
+    "flash_int8_bytes": 216,
+    "scale_overhead_bytes": 4
+  },
+  "cranial_binary_MLP32_16_int8": {
+    "mode": "cranial",
+    "task": "binary",
+    "model": "MLP(32,16)",
+    "layer_shapes": [
+      [
+        208,
+        32
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    "n_params": 7233,
+    "n_weights": 7184,
+    "n_biases": 49,
+    "macs": 7184,
+    "flash_fp32_bytes": 28932,
+    "flash_int8_bytes": 7576,
+    "scale_overhead_bytes": 196
+  },
+  "cranial_sector8_LogReg_int8": {
+    "mode": "cranial",
+    "task": "sector8",
+    "model": "LogReg",
+    "layer_shapes": [
+      [
+        208,
+        8
+      ]
+    ],
+    "n_params": 1672,
+    "n_weights": 1664,
+    "n_biases": 8,
+    "macs": 1664,
+    "flash_fp32_bytes": 6688,
+    "flash_int8_bytes": 1728,
+    "scale_overhead_bytes": 32
+  },
+  "cranial_sector8_MLP64_32_int8": {
+    "mode": "cranial",
+    "task": "sector8",
+    "model": "MLP(64,32)",
+    "layer_shapes": [
+      [
+        208,
+        64
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        32,
+        8
+      ]
+    ],
+    "n_params": 15720,
+    "n_weights": 15616,
+    "n_biases": 104,
+    "macs": 15616,
+    "flash_fp32_bytes": 62880,
+    "flash_int8_bytes": 16448,
+    "scale_overhead_bytes": 416
+  }
+}

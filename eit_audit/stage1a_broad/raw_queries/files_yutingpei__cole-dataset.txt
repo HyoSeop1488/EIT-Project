@@ -1,0 +1,6 @@
+name,size,creationDate
+data/example/metadata.csv,2070,2026-09-09 12:04:40.451000
+data/example/responses_preview.csv,10034,2026-09-09 12:04:40.744000
+data/example/test.npz,7236,2026-09-09 12:04:40.145000
+data/example/train.npz,40237,2026-09-09 12:04:40.378000
+data/example/val.npz,7164,2026-09-09 12:04:40.306000

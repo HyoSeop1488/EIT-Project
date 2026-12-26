@@ -1,0 +1,309 @@
+[
+  {
+    "sid": "S01",
+    "type": "dataset",
+    "query": "impedance tomography",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 4,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s01_dataset_impedance_tomography.csv",
+    "rows": [
+      {
+        "type": "dataset",
+        "ref": "scaomath/eletrical-impedance-tomography-dataset",
+        "title": "Eletrical Impedance Tomography dataset",
+        "owner": "scaomath",
+        "votes": "14"
+      },
+      {
+        "type": "dataset",
+        "ref": "eehernandez/eit-signal-reconstruction",
+        "title": "ITL-6K",
+        "owner": "eehernandez",
+        "votes": "1"
+      },
+      {
+        "type": "dataset",
+        "ref": "yashanathaniel/asthma-respiratory-dataset",
+        "title": " Asthma vs Healthy (Binary Classification)",
+        "owner": "yashanathaniel",
+        "votes": "7"
+      },
+      {
+        "type": "dataset",
+        "ref": "soumyajitpodder124/review-of-applications-of-artificial-intelligence",
+        "title": "Review of applications of artificial intelligence",
+        "owner": "soumyajitpodder124",
+        "votes": "1"
+      }
+    ],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S02",
+    "type": "dataset",
+    "query": "impedance spectroscopy",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 12,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s02_dataset_impedance_spectroscopy.csv",
+    "rows": [
+      {
+        "type": "dataset",
+        "ref": "patrickfleith/nasa-battery-dataset",
+        "title": "NASA Battery Dataset ",
+        "owner": "patrickfleith",
+        "votes": "155"
+      },
+      {
+        "type": "dataset",
+        "ref": "orvile/eis-of-lithium-ion-batteries",
+        "title": "EIS of Lithium-Ion Batteries",
+        "owner": "orvile",
+        "votes": "21"
+      },
+      {
+        "type": "dataset",
+        "ref": "ranitsarkar01/hydrogen-fuel-cell-anomoly-detection",
+        "title": "Hydrogen Fuel Cell -  Anomoly_detection",
+        "owner": "ranitsarkar01",
+        "votes": "17"
+      },
+      {
+        "type": "dataset",
+        "ref": "ckskaggle/li-ion-battery-dataset-from-nasa-pcoe",
+        "title": "Li-ion Battery Dataset from NASA PCoE",
+        "owner": "ckskaggle",
+        "votes": "9"
+      },
+      {
+        "type": "dataset",
+        "ref": "luthfimuthathohirin/solid-state-ev-battery-telemetry-2026",
+        "title": "Solid-State EV Battery Telemetry 2026",
+        "owner": "luthfimuthathohirin",
+        "votes": "7"
+      },
+      {
+        "type": "dataset",
+        "ref": "freederiaresearch/adaptive-electrochemical-impedance-spectroscopy-e",
+        "title": "Adaptive Electrochemical Impedance Spectroscopy (E",
+        "owner": "freederiaresearch",
+        "votes": "0"
+      },
+      {
+        "type": "dataset",
+        "ref": "wawawawawawa/eis-capacity",
+        "title": "EIS-Capacity",
+        "owner": "wawawawawawa",
+        "votes": "0"
+      },
+      {
+        "type": "dataset",
+        "ref": "baruch100/bat-data",
+        "title": "bat_data",
+        "owner": "baruch100",
+        "votes": "0"
+      },
+      {
+        "type": "dataset",
+        "ref": "evanyeunglab26/electrochemical-cell-configuration-matrix",
+        "title": "Electrochemical Cell Configuration Matrix",
+        "owner": "evanyeunglab26",
+        "votes": "0"
+      },
+      {
+        "type": "dataset",
+        "ref": "muhammadwaseemashraf/zno-go-composite-dataset-for-ml",
+        "title": "ZnO-GO Composite Dataset for ML",
+        "owner": "muhammadwaseemashraf",
+        "votes": "8"
+      },
+      {
+        "type": "dataset",
+        "ref": "muhammadwaseemashraf/anodic-aluminum-oxide-for-ml",
+        "title": "Anodic Aluminum Oxide for ML",
+        "owner": "muhammadwaseemashraf",
+        "votes": "5"
+      },
+      {
+        "type": "dataset",
+        "ref": "muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites",
+        "title": "Nickle Oxide and Graphene Oxide nanocomposites",
+        "owner": "muhammadwaseemashraf",
+        "votes": "5"
+      }
+    ],
+    "new_dataset_slugs": [
+      "patrickfleith/nasa-battery-dataset",
+      "orvile/eis-of-lithium-ion-batteries",
+      "ranitsarkar01/hydrogen-fuel-cell-anomoly-detection",
+      "ckskaggle/li-ion-battery-dataset-from-nasa-pcoe",
+      "luthfimuthathohirin/solid-state-ev-battery-telemetry-2026",
+      "freederiaresearch/adaptive-electrochemical-impedance-spectroscopy-e",
+      "wawawawawawa/eis-capacity",
+      "baruch100/bat-data",
+      "evanyeunglab26/electrochemical-cell-configuration-matrix"
+    ]
+  },
+  {
+    "sid": "S03",
+    "type": "dataset",
+    "query": "electrical resistance tomography",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 2,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s03_dataset_electrical_resistance_tomography.csv",
+    "rows": [
+      {
+        "type": "dataset",
+        "ref": "paulopinheiro/fem-simulation",
+        "title": "FEM ERT forward Simulation",
+        "owner": "paulopinheiro",
+        "votes": "1"
+      },
+      {
+        "type": "dataset",
+        "ref": "arnoldodiazramirez/damage-in-composite-laminates-using-ert",
+        "title": "Damage in Composite Laminates using ERT",
+        "owner": "arnoldodiazramirez",
+        "votes": "0"
+      }
+    ],
+    "new_dataset_slugs": [
+      "paulopinheiro/fem-simulation",
+      "arnoldodiazramirez/damage-in-composite-laminates-using-ert"
+    ]
+  },
+  {
+    "sid": "S04",
+    "type": "dataset",
+    "query": "dielectric spectroscopy",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 3,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s04_dataset_dielectric_spectroscopy.csv",
+    "rows": [
+      {
+        "type": "dataset",
+        "ref": "muhammadwaseemashraf/zno-go-composite-dataset-for-ml",
+        "title": "ZnO-GO Composite Dataset for ML",
+        "owner": "muhammadwaseemashraf",
+        "votes": "8"
+      },
+      {
+        "type": "dataset",
+        "ref": "muhammadwaseemashraf/anodic-aluminum-oxide-for-ml",
+        "title": "Anodic Aluminum Oxide for ML",
+        "owner": "muhammadwaseemashraf",
+        "votes": "5"
+      },
+      {
+        "type": "dataset",
+        "ref": "muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites",
+        "title": "Nickle Oxide and Graphene Oxide nanocomposites",
+        "owner": "muhammadwaseemashraf",
+        "votes": "5"
+      }
+    ],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S05",
+    "type": "notebook",
+    "query": "electrical impedance tomography",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 1,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s05_notebook_electrical_impedance_tomography.csv",
+    "rows": [
+      {
+        "type": "notebook",
+        "ref": "mpwolke/eletrical-impedance-tomography",
+        "title": "Eletrical Impedance Tomography",
+        "owner": "mpwolke",
+        "votes": "22"
+      }
+    ],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S06",
+    "type": "notebook",
+    "query": "bioimpedance spectroscopy",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 0,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s06_notebook_bioimpedance_spectroscopy.csv",
+    "rows": [],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S07",
+    "type": "notebook",
+    "query": "EIDORS",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 0,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s07_notebook_eidors.csv",
+    "rows": [],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S08",
+    "type": "notebook",
+    "query": "pyEIT",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 2,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s08_notebook_pyeit.csv",
+    "rows": [
+      {
+        "type": "notebook",
+        "ref": "tina1472/transfertomesh",
+        "title": "TransferToMesh",
+        "owner": "tina1472",
+        "votes": "0"
+      },
+      {
+        "type": "notebook",
+        "ref": "swapnonilsarkar/fork-of-fork-of-fork-of-notebook53c53f31cd-7f9efc",
+        "title": "Fork of Fork of Fork of notebook53c53f31cd  7f9efc",
+        "owner": "swapnonilsarkar",
+        "votes": "0"
+      }
+    ],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S09",
+    "type": "competition",
+    "query": "impedance",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 0,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s09_competition_impedance.csv",
+    "rows": [],
+    "new_dataset_slugs": []
+  },
+  {
+    "sid": "S10",
+    "type": "competition",
+    "query": "tomography",
+    "rc": 0,
+    "stderr": "",
+    "raw_hits": 0,
+    "cap_status": "NO",
+    "raw_file": "eit_audit/stage1a_broad/raw_queries/s10_competition_tomography.csv",
+    "rows": [],
+    "new_dataset_slugs": []
+  }
+]

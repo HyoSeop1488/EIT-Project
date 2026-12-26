@@ -1,0 +1,23 @@
+type,ref,title,owner,votes
+dataset,tarktunataalt/breast-tissue-impedance-measurements,Breast Tissue Impedance Measurements,tarktunataalt,72
+dataset,scaomath/eletrical-impedance-tomography-dataset,Eletrical Impedance Tomography dataset,scaomath,14
+dataset,ziya07/biosensing-multi-omics-dataset,Biosensing Multi-Omics Dataset,ziya07,4
+dataset,yashanathaniel/asthma-respiratory-dataset, Asthma vs Healthy (Binary Classification),yashanathaniel,7
+dataset,eehernandez/eit-signal-reconstruction,ITL-6K,eehernandez,1
+dataset,soumyajitpodder124/measurement-of-bioimpedance-and-cole-model,Measurement of Bioimpedance and Cole Model,soumyajitpodder124,4
+dataset,lucasalex13/fault-in-electrical-power-systems,Fault in electrical power systems,lucasalex13,8
+dataset,yuanchunhong/grid-stability-assessment-dataset,Grid Stability Assessment Dataset,yuanchunhong,4
+dataset,muhammadwaseemashraf/zno-go-composite-dataset-for-ml,ZnO-GO Composite Dataset for ML,muhammadwaseemashraf,8
+dataset,yutingpei/cole-dataset,Cole Dataset,yutingpei,1
+dataset,raditya0/mimic-perform-iii-af-and-non-af-dataset,MIMIC Perform III AF and Non-AF Dataset,raditya0,1
+dataset,colabsss/smart-relay-fault-detection-dataset,Smart Relay Fault Detection Dataset,colabsss,0
+dataset,muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites,Nickle Oxide and Graphene Oxide nanocomposites,muhammadwaseemashraf,5
+dataset,colabsss/electrochemical-heavy-metal-sensor-data,Electrochemical Heavy Metal Sensor Data,colabsss,0
+dataset,soumyajitpodder124/review-of-applications-of-artificial-intelligence,Review of applications of artificial intelligence,soumyajitpodder124,1
+dataset,colabsss/transmission-line-fault-diagnosis-data,Transmission Line Fault Diagnosis Data,colabsss,0
+dataset,muhammadwaseemashraf/anodic-aluminum-oxide-for-ml,Anodic Aluminum Oxide for ML,muhammadwaseemashraf,5
+dataset,colabsss/ev-battery-rul-health-dataset,EV Battery RUL Health Dataset,colabsss,2
+dataset,hariganeshk/smart-device-threat-detection-dataset,Smart Device Threat Detection Dataset,hariganeshk,2
+dataset,ukveteran/breast-tissue-data-set,Breast Tissue Data Set,ukveteran,2
+dataset,sinointel/chinese-materials-science-open-intelligence,Chinese Materials Science Open Intelligence,sinointel,2
+dataset,santhiyaaa15/pybamm-based-battery-ageing-dataset,PyBaMM based battery ageing dataset,santhiyaaa15,0

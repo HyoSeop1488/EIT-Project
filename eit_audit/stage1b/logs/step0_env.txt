@@ -1,0 +1,32 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5  142G   99G   41G  71% /home/hyo_seop1488/Documents/Programming/AI-ML_Engineer/EIT-Project
+--- PYTHON LIBS ---
+numpy: YES
+pandas: YES
+scipy: YES
+matplotlib: YES
+sklearn: YES
+h5py: NO
+torch: YES
+openpyxl: NO
+--- KAGGLE DATASETS DOWNLOAD --HELP ---
+usage: kaggle datasets download [-h] [-f FILE_NAME] [-p PATH] [-w] [--unzip]
+                                [-o] [-q]
+                                [dataset]
+
+options:
+  -h, --help            show this help message and exit
+  dataset               Dataset URL suffix in format <owner>/<dataset-name> or <owner>/<dataset-name>/<version-number> (use "kaggle datasets list" to show options)
+  -f, --file FILE_NAME  File name, all files downloaded if not provided
+                        (use "kaggle datasets files -d <dataset>" to show options)
+  -p, --path PATH       Folder where file(s) will be downloaded, defaults to current working directory
+  -w, --wp              Download files to current working path
+  --unzip               Unzip the downloaded file. Will delete the zip file when completed.
+  -o, --force           Skip check whether local version of file is up to date, force file download
+  -q, --quiet           Suppress printing information about the upload/download progress
+--- STEP 0.3 LIBRARY VERSIONS ---
+numpy: 2.5.5
+pandas: 3.1.1
+scipy: 1.18.1
+matplotlib: 3.11.2
+h5py: MISSING

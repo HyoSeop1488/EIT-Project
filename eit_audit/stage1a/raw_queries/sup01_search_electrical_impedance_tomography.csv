@@ -1,0 +1,5 @@
+type,ref,title,owner,votes
+dataset,scaomath/eletrical-impedance-tomography-dataset,Eletrical Impedance Tomography dataset,scaomath,14
+dataset,eehernandez/eit-signal-reconstruction,ITL-6K,eehernandez,1
+dataset,yashanathaniel/asthma-respiratory-dataset, Asthma vs Healthy (Binary Classification),yashanathaniel,7
+dataset,soumyajitpodder124/review-of-applications-of-artificial-intelligence,Review of applications of artificial intelligence,soumyajitpodder124,1

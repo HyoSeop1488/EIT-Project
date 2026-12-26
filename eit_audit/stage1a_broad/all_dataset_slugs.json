@@ -1,0 +1,3312 @@
+{
+  "gpreda/birds-arent-real-on-twitter-either": {
+    "slug": "gpreda/birds-arent-real-on-twitter-either",
+    "title": "Birds Aren't Real on Twitter Either",
+    "size": "270534",
+    "lastUpdated": "2022-03-08 19:53:41.230000",
+    "downloadCount": "475",
+    "voteCount": "40",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "birdy654/eeg-brainwave-dataset-feeling-emotions": {
+    "slug": "birdy654/eeg-brainwave-dataset-feeling-emotions",
+    "title": "EEG Brainwave Dataset: Feeling Emotions ",
+    "size": "12498935",
+    "lastUpdated": "2018-12-19 11:12:48.380000",
+    "downloadCount": "26023",
+    "voteCount": "305",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT",
+      "Q22:brain EIT"
+    ]
+  },
+  "scaomath/eletrical-impedance-tomography-dataset": {
+    "slug": "scaomath/eletrical-impedance-tomography-dataset",
+    "title": "Eletrical Impedance Tomography dataset",
+    "size": "43382006866",
+    "lastUpdated": "2023-01-26 22:17:58.843000",
+    "downloadCount": "519",
+    "voteCount": "14",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT",
+      "Q02:impedance tomography",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "S01:impedance tomography"
+    ]
+  },
+  "new-york-state/nys-earned-income-tax-credit-eitc-claims": {
+    "slug": "new-york-state/nys-earned-income-tax-credit-eitc-claims",
+    "title": "NYS Earned Income Tax Credit (EITC) Claims",
+    "size": "1097652",
+    "lastUpdated": "2021-01-01 01:20:19.177000",
+    "downloadCount": "185",
+    "voteCount": "8",
+    "usabilityRating": "0.8235294",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "marcodena/mobile-phone-activity": {
+    "slug": "marcodena/mobile-phone-activity",
+    "title": "Mobile phone activity in a city",
+    "size": "253564402",
+    "lastUpdated": "2019-11-14 06:11:32.747000",
+    "downloadCount": "17545",
+    "voteCount": "288",
+    "usabilityRating": "0.7058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "sphiaguo/eitlnet-train-datasets": {
+    "slug": "sphiaguo/eitlnet-train-datasets",
+    "title": "EITLNet_train_datasets",
+    "size": "67716959537",
+    "lastUpdated": "2024-05-18 01:46:45.737000",
+    "downloadCount": "438",
+    "voteCount": "4",
+    "usabilityRating": "0.4375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "eehernandez/eit-signal-reconstruction": {
+    "slug": "eehernandez/eit-signal-reconstruction",
+    "title": "ITL-6K",
+    "size": "3233656972",
+    "lastUpdated": "2025-06-20 09:08:57.343000",
+    "downloadCount": "55",
+    "voteCount": "1",
+    "usabilityRating": "0.88235295",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT",
+      "Q02:impedance tomography",
+      "Q03:tomography phantom",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q31:medical impedance",
+      "S01:impedance tomography"
+    ]
+  },
+  "hungquangdang/eitl-data": {
+    "slug": "hungquangdang/eitl-data",
+    "title": "EITL_data",
+    "size": "2173232804",
+    "lastUpdated": "2024-10-07 05:19:47.490000",
+    "downloadCount": "8",
+    "voteCount": "0",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "yashanathaniel/asthma-respiratory-dataset": {
+    "slug": "yashanathaniel/asthma-respiratory-dataset",
+    "title": " Asthma vs Healthy (Binary Classification)",
+    "size": "6021324209",
+    "lastUpdated": "2026-04-10 18:23:50.497000",
+    "downloadCount": "628",
+    "voteCount": "7",
+    "usabilityRating": "0.7647059",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT",
+      "Q02:impedance tomography",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement",
+      "Q25:lung EIT",
+      "Q26:thoracic EIT",
+      "Q36:BRACETS",
+      "S01:impedance tomography"
+    ]
+  },
+  "aktaruzzaman/week3data": {
+    "slug": "aktaruzzaman/week3data",
+    "title": "Week3Data",
+    "size": "115411",
+    "lastUpdated": "2018-08-12 15:54:07.287000",
+    "downloadCount": "24",
+    "voteCount": "1",
+    "usabilityRating": "0.11764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/pdftocsv": {
+    "slug": "aktaruzzaman/pdftocsv",
+    "title": "pdfTOcsv",
+    "size": "20160692",
+    "lastUpdated": "2019-06-26 22:47:08.950000",
+    "downloadCount": "30",
+    "voteCount": "1",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/energy-indicators": {
+    "slug": "aktaruzzaman/energy-indicators",
+    "title": "Energy Indicators",
+    "size": "20319",
+    "lastUpdated": "2018-08-11 15:37:36.780000",
+    "downloadCount": "85",
+    "voteCount": "1",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "ocanaydin/italian-telecom-data-2013-1week": {
+    "slug": "ocanaydin/italian-telecom-data-2013-1week",
+    "title": "italian_telecom_data_2013_1week",
+    "size": "649765041",
+    "lastUpdated": "2023-07-27 22:10:49.820000",
+    "downloadCount": "734",
+    "voteCount": "4",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/newtest": {
+    "slug": "aktaruzzaman/newtest",
+    "title": "newTest",
+    "size": "535358",
+    "lastUpdated": "2019-06-26 23:04:04.153000",
+    "downloadCount": "15",
+    "voteCount": "1",
+    "usabilityRating": "0.125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/scis-model": {
+    "slug": "aktaruzzaman/scis-model",
+    "title": "SCIS_model",
+    "size": "327673700",
+    "lastUpdated": "2021-11-25 22:24:43.067000",
+    "downloadCount": "7",
+    "voteCount": "1",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/modelfinal": {
+    "slug": "aktaruzzaman/modelfinal",
+    "title": "model-final",
+    "size": "327640233",
+    "lastUpdated": "2021-11-26 13:56:20.043000",
+    "downloadCount": "10",
+    "voteCount": "1",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/week3ass": {
+    "slug": "aktaruzzaman/week3ass",
+    "title": "Week3Ass",
+    "size": "20317",
+    "lastUpdated": "2018-08-11 15:40:43.783000",
+    "downloadCount": "25",
+    "voteCount": "1",
+    "usabilityRating": "0.11764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "aktaruzzaman/world-bank": {
+    "slug": "aktaruzzaman/world-bank",
+    "title": "world_bank",
+    "size": "95116",
+    "lastUpdated": "2018-08-12 15:37:10.877000",
+    "downloadCount": "110",
+    "voteCount": "1",
+    "usabilityRating": "0.11764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "jiraphataoksaetae/thai-construction-knowledge-starter-pack": {
+    "slug": "jiraphataoksaetae/thai-construction-knowledge-starter-pack",
+    "title": "Thai Construction Knowledge Starter Pack",
+    "size": "225818",
+    "lastUpdated": "2026-12-19 04:30:00.737000",
+    "downloadCount": "2",
+    "voteCount": "0",
+    "usabilityRating": "0.3529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "worklets/us-local-income-tax-rates": {
+    "slug": "worklets/us-local-income-tax-rates",
+    "title": "US Local Income Tax Rates by City and County",
+    "size": "162113",
+    "lastUpdated": "2026-09-14 12:45:47.477000",
+    "downloadCount": "73",
+    "voteCount": "2",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01:EIT",
+      "Q01_votes:EIT",
+      "Q01_search:EIT"
+    ]
+  },
+  "abdulhadsuyuf/bracets": {
+    "slug": "abdulhadsuyuf/bracets",
+    "title": "BRACETS",
+    "size": "4826689400",
+    "lastUpdated": "2026-11-08 18:36:56.893000",
+    "downloadCount": "0",
+    "voteCount": "0",
+    "usabilityRating": "0.11764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q01_votes:EIT",
+      "Q01_p2:EIT",
+      "Q01_search:EIT",
+      "Q36:BRACETS"
+    ]
+  },
+  "soumyajitpodder124/review-of-applications-of-artificial-intelligence": {
+    "slug": "soumyajitpodder124/review-of-applications-of-artificial-intelligence",
+    "title": "Review of applications of artificial intelligence",
+    "size": "21415031",
+    "lastUpdated": "2026-11-15 04:00:27.533000",
+    "downloadCount": "6",
+    "voteCount": "1",
+    "usabilityRating": "0.5625",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q02:impedance tomography",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S01:impedance tomography"
+    ]
+  },
+  "salikhussaini49/tcia-chest-ct": {
+    "slug": "salikhussaini49/tcia-chest-ct",
+    "title": "TCIA Chest CT",
+    "size": "1141845",
+    "lastUpdated": "2021-06-12 16:46:09.043000",
+    "downloadCount": "717",
+    "voteCount": "4",
+    "usabilityRating": "0.6875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q03:tomography phantom"
+    ]
+  },
+  "florenciaagustina/coleta-dados-tomografia-computadorizada-peditrica": {
+    "slug": "florenciaagustina/coleta-dados-tomografia-computadorizada-peditrica",
+    "title": "Coleta_dados_Tomografia Computadorizada Pedi\u00e1trica",
+    "size": "6970",
+    "lastUpdated": "2026-04-07 18:25:28.097000",
+    "downloadCount": "9",
+    "voteCount": "1",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q03:tomography phantom",
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "alingold/continuous-wave-diffusive-tomography": {
+    "slug": "alingold/continuous-wave-diffusive-tomography",
+    "title": "Continuous Wave Diffusive Tomography",
+    "size": "1486959159",
+    "lastUpdated": "2026-06-19 22:07:04.023000",
+    "downloadCount": "12",
+    "voteCount": "0",
+    "usabilityRating": "0.7058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q03:tomography phantom"
+    ]
+  },
+  "luthfimuthathohirin/solid-state-ev-battery-telemetry-2026": {
+    "slug": "luthfimuthathohirin/solid-state-ev-battery-telemetry-2026",
+    "title": "Solid-State EV Battery Telemetry 2026",
+    "size": "1408098",
+    "lastUpdated": "2026-10-23 13:30:28.150000",
+    "downloadCount": "222",
+    "voteCount": "7",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage",
+      "Q13:impedance spectroscopy",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "luthfimuthathohirin/global-power-plants-clean-energy-database": {
+    "slug": "luthfimuthathohirin/global-power-plants-clean-energy-database",
+    "title": "Global Power Plants Clean Energy Database",
+    "size": "2754645",
+    "lastUpdated": "2026-10-17 03:37:43.473000",
+    "downloadCount": "647",
+    "voteCount": "4",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage"
+    ]
+  },
+  "luthfimuthathohirin/ai-datacenter-power-grid-smr-telemetry-2026": {
+    "slug": "luthfimuthathohirin/ai-datacenter-power-grid-smr-telemetry-2026",
+    "title": "AI Datacenter Power Grid & SMR Energy Telemetry",
+    "size": "1295640",
+    "lastUpdated": "2026-10-23 17:28:11.847000",
+    "downloadCount": "127",
+    "voteCount": "1",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage"
+    ]
+  },
+  "colabsss/multiscale-thermal-transport-dataset": {
+    "slug": "colabsss/multiscale-thermal-transport-dataset",
+    "title": "Multiscale Thermal Transport Dataset",
+    "size": "1856744",
+    "lastUpdated": "2026-04-28 04:41:27.583000",
+    "downloadCount": "25",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage"
+    ]
+  },
+  "stealthtechnologies/animal-venom-toxin-proteins-uniprot-2026": {
+    "slug": "stealthtechnologies/animal-venom-toxin-proteins-uniprot-2026",
+    "title": "Animal Venom and Toxin Proteins (UniProt 2026)",
+    "size": "1863869",
+    "lastUpdated": "2026-12-08 10:47:08.920000",
+    "downloadCount": "26",
+    "voteCount": "3",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage"
+    ]
+  },
+  "patricklford/what-about-the-wind": {
+    "slug": "patricklford/what-about-the-wind",
+    "title": "What about the Wind ?",
+    "size": "17228",
+    "lastUpdated": "2024-04-10 09:19:00.967000",
+    "downloadCount": "9570",
+    "voteCount": "57",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage"
+    ]
+  },
+  "malaklahmidi1/moroccan-feeder-load-time-series-30-min-cleaned": {
+    "slug": "malaklahmidi1/moroccan-feeder-load-time-series-30-min-cleaned",
+    "title": "Moroccan Feeder Load Time Series (30-min, cleaned)",
+    "size": "20263714",
+    "lastUpdated": "2026-12-04 20:14:13.387000",
+    "downloadCount": "50",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q04:boundary voltage"
+    ]
+  },
+  "colabsss/microtex-motion-sensor-dataset": {
+    "slug": "colabsss/microtex-motion-sensor-dataset",
+    "title": "MicroTex Motion Sensor Dataset",
+    "size": "1020009",
+    "lastUpdated": "2026-05-15 03:53:24.200000",
+    "downloadCount": "25",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q05:conductivity reconstruction"
+    ]
+  },
+  "colabsss/quantum-spectral-pollutant-analysis-dataset": {
+    "slug": "colabsss/quantum-spectral-pollutant-analysis-dataset",
+    "title": "Quantum Spectral Pollutant Analysis Dataset",
+    "size": "7892070",
+    "lastUpdated": "2026-08-18 05:09:59.083000",
+    "downloadCount": "23",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q05:conductivity reconstruction"
+    ]
+  },
+  "paulopinheiro/fem-simulation": {
+    "slug": "paulopinheiro/fem-simulation",
+    "title": "FEM ERT forward Simulation",
+    "size": "21610064",
+    "lastUpdated": "2022-04-10 22:14:33.410000",
+    "downloadCount": "160",
+    "voteCount": "1",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q07:electrical resistance tomography",
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT",
+      "S03:electrical resistance tomography"
+    ]
+  },
+  "arnoldodiazramirez/damage-in-composite-laminates-using-ert": {
+    "slug": "arnoldodiazramirez/damage-in-composite-laminates-using-ert",
+    "title": "Damage in Composite Laminates using ERT",
+    "size": "3011054",
+    "lastUpdated": "2022-11-30 04:42:28.370000",
+    "downloadCount": "77",
+    "voteCount": "0",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q07:electrical resistance tomography",
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT",
+      "S03:electrical resistance tomography"
+    ]
+  },
+  "robustus/4d-ert-monitoring": {
+    "slug": "robustus/4d-ert-monitoring",
+    "title": "4D Temperature Monitoring with BEL",
+    "size": "797357807",
+    "lastUpdated": "2022-10-10 09:25:37.700000",
+    "downloadCount": "69",
+    "voteCount": "2",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT",
+      "Q09:electrical resistivity tomography"
+    ]
+  },
+  "ertizaabbas/animal-crossing-ertiza": {
+    "slug": "ertizaabbas/animal-crossing-ertiza",
+    "title": " Animal Crossing- ertiza",
+    "size": "590770",
+    "lastUpdated": "2021-07-02 14:05:56.490000",
+    "downloadCount": "25",
+    "voteCount": "3",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "rashedurzaman2h6wkq/ertytryy": {
+    "slug": "rashedurzaman2h6wkq/ertytryy",
+    "title": "ertytryy",
+    "size": "291898246",
+    "lastUpdated": "2026-09-20 01:22:16.927000",
+    "downloadCount": "17",
+    "voteCount": "1",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "rmarbun/world-happiness-report-2025": {
+    "slug": "rmarbun/world-happiness-report-2025",
+    "title": "World Happiness Report 2025",
+    "size": "144877",
+    "lastUpdated": "2025-04-29 14:55:11.170000",
+    "downloadCount": "1010",
+    "voteCount": "1",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "ahmedhassan97/ertert": {
+    "slug": "ahmedhassan97/ertert",
+    "title": "ertert",
+    "size": "218157",
+    "lastUpdated": "2021-06-15 16:46:23.200000",
+    "downloadCount": "9",
+    "voteCount": "1",
+    "usabilityRating": "0.125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "ertaberkyarma/roje-8-hangi-yuk-calisiyor-12v-dc": {
+    "slug": "ertaberkyarma/roje-8-hangi-yuk-calisiyor-12v-dc",
+    "title": "Proje 8 - Erta\u00e7 Berk Yarma 232811009",
+    "size": "1339116",
+    "lastUpdated": "2026-12-19 11:03:52.897000",
+    "downloadCount": "0",
+    "voteCount": "1",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "yaswanthkasakani/ertyoisuxiushi": {
+    "slug": "yaswanthkasakani/ertyoisuxiushi",
+    "title": "ertyoisuxiushi",
+    "size": "89617446",
+    "lastUpdated": "2026-03-31 04:39:53.010000",
+    "downloadCount": "3",
+    "voteCount": "0",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "shrivvert/last-mile-delivery-markov-synthetic-dataset": {
+    "slug": "shrivvert/last-mile-delivery-markov-synthetic-dataset",
+    "title": "Last-Mile Delivery Markov Synthetic Dataset",
+    "size": "14334",
+    "lastUpdated": "2026-11-11 03:23:00.020000",
+    "downloadCount": "15",
+    "voteCount": "0",
+    "usabilityRating": "0.47058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "balint46/hianyzo-ertekek-dataset": {
+    "slug": "balint46/hianyzo-ertekek-dataset",
+    "title": "Hianyzo ertekek dataset",
+    "size": "32814",
+    "lastUpdated": "2026-12-17 15:49:11.897000",
+    "downloadCount": "4",
+    "voteCount": "0",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "renad01/erth-saudi-culture-dataset": {
+    "slug": "renad01/erth-saudi-culture-dataset",
+    "title": "\ud83c\udf34 ERTH | \u0625\u0631\u062b : Saudi Culture Dataset",
+    "size": "1993774",
+    "lastUpdated": "2026-04-30 12:30:22.897000",
+    "downloadCount": "26",
+    "voteCount": "0",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "tushartalukder3/ertgrwegh": {
+    "slug": "tushartalukder3/ertgrwegh",
+    "title": "ertgrwegh",
+    "size": "2433011",
+    "lastUpdated": "2025-08-02 04:45:48.257000",
+    "downloadCount": "5",
+    "voteCount": "0",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "rajarathour/ertghjk": {
+    "slug": "rajarathour/ertghjk",
+    "title": "ertghjk",
+    "size": "2451790705",
+    "lastUpdated": "2025-12-08 10:30:59.020000",
+    "downloadCount": "3",
+    "voteCount": "0",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "yaswanthkasakani/ertyuidc": {
+    "slug": "yaswanthkasakani/ertyuidc",
+    "title": "ERTYUIDC",
+    "size": "82641526",
+    "lastUpdated": "2026-03-30 10:45:34.547000",
+    "downloadCount": "2",
+    "voteCount": "0",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "tazprince/ertoiofof": {
+    "slug": "tazprince/ertoiofof",
+    "title": "ertoiofof",
+    "size": "366043",
+    "lastUpdated": "2026-11-28 03:59:04",
+    "downloadCount": "5",
+    "voteCount": "0",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "sarojbhagat/ertrytyt": {
+    "slug": "sarojbhagat/ertrytyt",
+    "title": "ertrytyt",
+    "size": "8177",
+    "lastUpdated": "2024-10-07 19:20:48.457000",
+    "downloadCount": "5",
+    "voteCount": "0",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "jaxmax/ertkkkkkkkkkkkkkkkk": {
+    "slug": "jaxmax/ertkkkkkkkkkkkkkkkk",
+    "title": "ertkkkkkkkkkkkkkkkk",
+    "size": "71194",
+    "lastUpdated": "2026-08-08 04:46:27.923000",
+    "downloadCount": "5",
+    "voteCount": "0",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "bulbulyator227/erthquakes": {
+    "slug": "bulbulyator227/erthquakes",
+    "title": "Erthquakes",
+    "size": "50526",
+    "lastUpdated": "2024-06-07 17:39:31.537000",
+    "downloadCount": "44",
+    "voteCount": "0",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "akashkathole/ertghyjkl": {
+    "slug": "akashkathole/ertghyjkl",
+    "title": "ertghyjkl",
+    "size": "7577",
+    "lastUpdated": "2024-04-23 15:53:05.217000",
+    "downloadCount": "12",
+    "voteCount": "0",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08:ERT",
+      "Q08_votes:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "wujun123/ertttrr": {
+    "slug": "wujun123/ertttrr",
+    "title": "Ertttrr",
+    "size": "314598",
+    "lastUpdated": "2022-09-10 15:14:29.767000",
+    "downloadCount": "9",
+    "voteCount": "0",
+    "usabilityRating": "0.0",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08_votes:ERT",
+      "Q08_p2:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "renad01/erth-saudi-culture-benchmark-dataset": {
+    "slug": "renad01/erth-saudi-culture-benchmark-dataset",
+    "title": "ERTH: Saudi Culture Benchmark Dataset",
+    "size": "4800399",
+    "lastUpdated": "2026-05-09 20:07:15.190000",
+    "downloadCount": "10",
+    "voteCount": "0",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08_votes:ERT",
+      "Q08_p2:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "ayeswayam/dataset-erth": {
+    "slug": "ayeswayam/dataset-erth",
+    "title": "dataset erth",
+    "size": "9814",
+    "lastUpdated": "2024-04-18 10:00:17.790000",
+    "downloadCount": "13",
+    "voteCount": "0",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q08_votes:ERT",
+      "Q08_p2:ERT",
+      "Q08_search:ERT"
+    ]
+  },
+  "liuxx012/sport-activity-datasets-imu-and-bio-impedance": {
+    "slug": "liuxx012/sport-activity-datasets-imu-and-bio-impedance",
+    "title": "Sport Activity Datasets (IMU and bio-impedance",
+    "size": "47410570",
+    "lastUpdated": "2024-12-16 13:12:08.490000",
+    "downloadCount": "233",
+    "voteCount": "0",
+    "usabilityRating": "0.4375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q12:bio-impedance"
+    ]
+  },
+  "sayanroy058/body-mass-index-detection": {
+    "slug": "sayanroy058/body-mass-index-detection",
+    "title": "Body Mass Index Detection",
+    "size": "11822",
+    "lastUpdated": "2024-07-01 07:01:59.793000",
+    "downloadCount": "78",
+    "voteCount": "0",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q12:bio-impedance"
+    ]
+  },
+  "patrickfleith/nasa-battery-dataset": {
+    "slug": "patrickfleith/nasa-battery-dataset",
+    "title": "NASA Battery Dataset ",
+    "size": "239496734",
+    "lastUpdated": "2022-10-29 21:02:57.760000",
+    "downloadCount": "43957",
+    "voteCount": "155",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "orvile/eis-of-lithium-ion-batteries": {
+    "slug": "orvile/eis-of-lithium-ion-batteries",
+    "title": "EIS of Lithium-Ion Batteries",
+    "size": "67477",
+    "lastUpdated": "2025-04-10 17:38:19.973000",
+    "downloadCount": "505",
+    "voteCount": "21",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q16:complex impedance",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "ranitsarkar01/hydrogen-fuel-cell-anomoly-detection": {
+    "slug": "ranitsarkar01/hydrogen-fuel-cell-anomoly-detection",
+    "title": "Hydrogen Fuel Cell -  Anomoly_detection",
+    "size": "56521456",
+    "lastUpdated": "2023-07-08 19:14:30.420000",
+    "downloadCount": "897",
+    "voteCount": "17",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "ckskaggle/li-ion-battery-dataset-from-nasa-pcoe": {
+    "slug": "ckskaggle/li-ion-battery-dataset-from-nasa-pcoe",
+    "title": "Li-ion Battery Dataset from NASA PCoE",
+    "size": "198551008",
+    "lastUpdated": "2026-04-26 08:55:10.150000",
+    "downloadCount": "1616",
+    "voteCount": "9",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "freederiaresearch/adaptive-electrochemical-impedance-spectroscopy-e": {
+    "slug": "freederiaresearch/adaptive-electrochemical-impedance-spectroscopy-e",
+    "title": "Adaptive Electrochemical Impedance Spectroscopy (E",
+    "size": "6629",
+    "lastUpdated": "2025-11-05 18:53:26.040000",
+    "downloadCount": "12",
+    "voteCount": "0",
+    "usabilityRating": "0.4375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "wawawawawawa/eis-capacity": {
+    "slug": "wawawawawawa/eis-capacity",
+    "title": "EIS-Capacity",
+    "size": "118395376",
+    "lastUpdated": "2025-09-16 08:47:30.557000",
+    "downloadCount": "42",
+    "voteCount": "0",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "baruch100/bat-data": {
+    "slug": "baruch100/bat-data",
+    "title": "bat_data",
+    "size": "56520250",
+    "lastUpdated": "2023-06-18 19:49:37.843000",
+    "downloadCount": "135",
+    "voteCount": "0",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q21:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "evanyeunglab26/electrochemical-cell-configuration-matrix": {
+    "slug": "evanyeunglab26/electrochemical-cell-configuration-matrix",
+    "title": "Electrochemical Cell Configuration Matrix",
+    "size": "6926",
+    "lastUpdated": "2026-10-07 08:18:38.873000",
+    "downloadCount": "24",
+    "voteCount": "0",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "S02:impedance spectroscopy"
+    ]
+  },
+  "muhammadwaseemashraf/zno-go-composite-dataset-for-ml": {
+    "slug": "muhammadwaseemashraf/zno-go-composite-dataset-for-ml",
+    "title": "ZnO-GO Composite Dataset for ML",
+    "size": "153713",
+    "lastUpdated": "2026-09-11 16:28:45.733000",
+    "downloadCount": "110",
+    "voteCount": "8",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q14:dielectric spectroscopy",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21_votes:impedance measurement",
+      "Q21_p2:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy",
+      "S04:dielectric spectroscopy"
+    ]
+  },
+  "muhammadwaseemashraf/anodic-aluminum-oxide-for-ml": {
+    "slug": "muhammadwaseemashraf/anodic-aluminum-oxide-for-ml",
+    "title": "Anodic Aluminum Oxide for ML",
+    "size": "63382",
+    "lastUpdated": "2026-08-20 18:40:01.673000",
+    "downloadCount": "80",
+    "voteCount": "5",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q14:dielectric spectroscopy",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21_votes:impedance measurement",
+      "Q21_p2:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy",
+      "S04:dielectric spectroscopy"
+    ]
+  },
+  "muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites": {
+    "slug": "muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites",
+    "title": "Nickle Oxide and Graphene Oxide nanocomposites",
+    "size": "32625",
+    "lastUpdated": "2026-08-19 04:38:51.180000",
+    "downloadCount": "58",
+    "voteCount": "5",
+    "usabilityRating": "0.88235295",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q13:impedance spectroscopy",
+      "Q14:dielectric spectroscopy",
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21_votes:impedance measurement",
+      "Q21_p2:impedance measurement",
+      "Q21_search:impedance measurement",
+      "S02:impedance spectroscopy",
+      "S04:dielectric spectroscopy"
+    ]
+  },
+  "tarktunataalt/breast-tissue-impedance-measurements": {
+    "slug": "tarktunataalt/breast-tissue-impedance-measurements",
+    "title": "Breast Tissue Impedance Measurements",
+    "size": "8480",
+    "lastUpdated": "2024-07-01 20:41:08.327000",
+    "downloadCount": "2498",
+    "voteCount": "72",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "ziya07/biosensing-multi-omics-dataset": {
+    "slug": "ziya07/biosensing-multi-omics-dataset",
+    "title": "Biosensing Multi-Omics Dataset",
+    "size": "13491565",
+    "lastUpdated": "2026-09-02 10:10:33.133000",
+    "downloadCount": "20",
+    "voteCount": "4",
+    "usabilityRating": "0.88235295",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "soumyajitpodder124/measurement-of-bioimpedance-and-cole-model": {
+    "slug": "soumyajitpodder124/measurement-of-bioimpedance-and-cole-model",
+    "title": "Measurement of Bioimpedance and Cole Model",
+    "size": "1192317",
+    "lastUpdated": "2021-07-19 06:18:33.510000",
+    "downloadCount": "153",
+    "voteCount": "4",
+    "usabilityRating": "0.6875",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement",
+      "Q30:skin impedance"
+    ]
+  },
+  "lucasalex13/fault-in-electrical-power-systems": {
+    "slug": "lucasalex13/fault-in-electrical-power-systems",
+    "title": "Fault in electrical power systems",
+    "size": "5451504249",
+    "lastUpdated": "2022-07-27 00:05:06.933000",
+    "downloadCount": "791",
+    "voteCount": "8",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "yuanchunhong/grid-stability-assessment-dataset": {
+    "slug": "yuanchunhong/grid-stability-assessment-dataset",
+    "title": "Grid Stability Assessment Dataset",
+    "size": "59829",
+    "lastUpdated": "2025-11-23 11:44:49.613000",
+    "downloadCount": "254",
+    "voteCount": "4",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "yutingpei/cole-dataset": {
+    "slug": "yutingpei/cole-dataset",
+    "title": "Cole Dataset",
+    "size": "56303",
+    "lastUpdated": "2026-09-09 12:04:36.330000",
+    "downloadCount": "13",
+    "voteCount": "1",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q16:complex impedance",
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "raditya0/mimic-perform-iii-af-and-non-af-dataset": {
+    "slug": "raditya0/mimic-perform-iii-af-and-non-af-dataset",
+    "title": "MIMIC Perform III AF and Non-AF Dataset",
+    "size": "104576644",
+    "lastUpdated": "2025-12-09 18:27:19.557000",
+    "downloadCount": "304",
+    "voteCount": "1",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "colabsss/smart-relay-fault-detection-dataset": {
+    "slug": "colabsss/smart-relay-fault-detection-dataset",
+    "title": "Smart Relay Fault Detection Dataset",
+    "size": "1094432",
+    "lastUpdated": "2026-03-17 04:48:18.817000",
+    "downloadCount": "71",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "colabsss/electrochemical-heavy-metal-sensor-data": {
+    "slug": "colabsss/electrochemical-heavy-metal-sensor-data",
+    "title": "Electrochemical Heavy Metal Sensor Data",
+    "size": "192888",
+    "lastUpdated": "2025-12-17 07:00:10.113000",
+    "downloadCount": "57",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "colabsss/transmission-line-fault-diagnosis-data": {
+    "slug": "colabsss/transmission-line-fault-diagnosis-data",
+    "title": "Transmission Line Fault Diagnosis Data",
+    "size": "1438870",
+    "lastUpdated": "2026-07-15 04:13:02.680000",
+    "downloadCount": "92",
+    "voteCount": "0",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21_p2:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "colabsss/ev-battery-rul-health-dataset": {
+    "slug": "colabsss/ev-battery-rul-health-dataset",
+    "title": "EV Battery RUL Health Dataset",
+    "size": "873607",
+    "lastUpdated": "2026-05-09 07:59:06.963000",
+    "downloadCount": "164",
+    "voteCount": "2",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "hariganeshk/smart-device-threat-detection-dataset": {
+    "slug": "hariganeshk/smart-device-threat-detection-dataset",
+    "title": "Smart Device Threat Detection Dataset",
+    "size": "229979",
+    "lastUpdated": "2026-11-24 14:12:58.003000",
+    "downloadCount": "31",
+    "voteCount": "2",
+    "usabilityRating": "0.47058824",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "ukveteran/breast-tissue-data-set": {
+    "slug": "ukveteran/breast-tissue-data-set",
+    "title": "Breast Tissue Data Set",
+    "size": "29622",
+    "lastUpdated": "2020-06-06 10:49:49.350000",
+    "downloadCount": "122",
+    "voteCount": "2",
+    "usabilityRating": "0.11764706",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q15:electrical impedance",
+      "Q15_votes:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "sinointel/chinese-materials-science-open-intelligence": {
+    "slug": "sinointel/chinese-materials-science-open-intelligence",
+    "title": "Chinese Materials Science Open Intelligence",
+    "size": "10367594",
+    "lastUpdated": "2026-12-07 11:50:29.523000",
+    "downloadCount": "1334",
+    "voteCount": "2",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15_votes:electrical impedance",
+      "Q15_p2:electrical impedance",
+      "Q15_search:electrical impedance",
+      "Q21_votes:impedance measurement",
+      "Q21_p2:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "santhiyaaa15/pybamm-based-battery-ageing-dataset": {
+    "slug": "santhiyaaa15/pybamm-based-battery-ageing-dataset",
+    "title": "PyBaMM based battery ageing dataset",
+    "size": "264359",
+    "lastUpdated": "2026-11-02 11:28:18.710000",
+    "downloadCount": "29",
+    "voteCount": "0",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q15_p2:electrical impedance",
+      "Q15_search:electrical impedance"
+    ]
+  },
+  "yashxss/nasa-battery-cycle-level-dataset": {
+    "slug": "yashxss/nasa-battery-cycle-level-dataset",
+    "title": "NASA Battery Degradation Dataset (Cycle-Level CSV)",
+    "size": "56781",
+    "lastUpdated": "2025-12-23 19:45:54.947000",
+    "downloadCount": "1912",
+    "voteCount": "15",
+    "usabilityRating": "0.7647059",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q16:complex impedance"
+    ]
+  },
+  "bertnardomariouskono/electric-vehicle-ev-battery-degradation-and-charge": {
+    "slug": "bertnardomariouskono/electric-vehicle-ev-battery-degradation-and-charge",
+    "title": "Electric Vehicle (EV) Battery Degradation & Charge",
+    "size": "230255",
+    "lastUpdated": "2026-01-04 03:57:14.120000",
+    "downloadCount": "1580",
+    "voteCount": "22",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q16:complex impedance"
+    ]
+  },
+  "thirdparadigm/pyramidal-horn-antenna-full-wave-simulations": {
+    "slug": "thirdparadigm/pyramidal-horn-antenna-full-wave-simulations",
+    "title": "Pyramidal Horn Antenna | Full-Wave Simulations",
+    "size": "2800227",
+    "lastUpdated": "2026-12-21 06:15:00.010000",
+    "downloadCount": "2",
+    "voteCount": "0",
+    "usabilityRating": "0.7647059",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q16:complex impedance"
+    ]
+  },
+  "willianoliveiragibin/research-progress-microwave": {
+    "slug": "willianoliveiragibin/research-progress-microwave",
+    "title": "Research-Progress-Microwave",
+    "size": "1181",
+    "lastUpdated": "2026-10-29 21:29:07.837000",
+    "downloadCount": "6",
+    "voteCount": "1",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q16:complex impedance"
+    ]
+  },
+  "devdope/smart-greenhouse-climate-dataset": {
+    "slug": "devdope/smart-greenhouse-climate-dataset",
+    "title": "Smart Greenhouse Climate Dataset",
+    "size": "135510",
+    "lastUpdated": "2026-06-10 16:23:13.733000",
+    "downloadCount": "149",
+    "voteCount": "0",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q17:tissue conductivity"
+    ]
+  },
+  "gowtha69/bovine-mastitis-and-severity-dataset": {
+    "slug": "gowtha69/bovine-mastitis-and-severity-dataset",
+    "title": "Bovine Mastitis & Severity Dataset",
+    "size": "7788742",
+    "lastUpdated": "2026-11-13 11:02:31.777000",
+    "downloadCount": "43",
+    "voteCount": "1",
+    "usabilityRating": "0.7647059",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q17:tissue conductivity"
+    ]
+  },
+  "chienhsianghung/coleridge-additional-gov-datasets-22000popular": {
+    "slug": "chienhsianghung/coleridge-additional-gov-datasets-22000popular",
+    "title": "Coleridge additional_gov_datasets_22000popular",
+    "size": "3644269",
+    "lastUpdated": "2021-05-24 16:04:20.567000",
+    "downloadCount": "363",
+    "voteCount": "27",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "danielcalvoglez/us-tariffs-2025": {
+    "slug": "danielcalvoglez/us-tariffs-2025",
+    "title": "US Tariffs 2025",
+    "size": "9108",
+    "lastUpdated": "2025-04-07 14:14:04.080000",
+    "downloadCount": "3117",
+    "voteCount": "35",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "srcole/burritos-in-san-diego": {
+    "slug": "srcole/burritos-in-san-diego",
+    "title": "Burritos in San Diego",
+    "size": "17654",
+    "lastUpdated": "2018-01-02 16:05:38.473000",
+    "downloadCount": "3498",
+    "voteCount": "64",
+    "usabilityRating": "0.7058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "coledie/qr-codes": {
+    "slug": "coledie/qr-codes",
+    "title": "QR Codes",
+    "size": "22053737",
+    "lastUpdated": "2020-02-17 21:28:32.900000",
+    "downloadCount": "4579",
+    "voteCount": "30",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-bert-mlmv4": {
+    "slug": "chienhsianghung/coleridge-bert-mlmv4",
+    "title": "[Coleridge] BERT - MLMv4",
+    "size": "6382636093",
+    "lastUpdated": "2021-06-02 06:10:08.783000",
+    "downloadCount": "162",
+    "voteCount": "18",
+    "usabilityRating": "0.625",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "census/population-time-series-data": {
+    "slug": "census/population-time-series-data",
+    "title": "Population Time Series Data",
+    "size": "8234",
+    "lastUpdated": "2019-12-06 09:17:36.910000",
+    "downloadCount": "12153",
+    "voteCount": "90",
+    "usabilityRating": "0.7058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jlcole/google-zero-days-in-the-wild-apr-2024": {
+    "slug": "jlcole/google-zero-days-in-the-wild-apr-2024",
+    "title": "[Archived] Google Zero Days in the Wild",
+    "size": "22595",
+    "lastUpdated": "2026-05-13 00:12:47.140000",
+    "downloadCount": "496",
+    "voteCount": "16",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "batuhanyil/electron-microscopy-particle-segmentation": {
+    "slug": "batuhanyil/electron-microscopy-particle-segmentation",
+    "title": "Electron Microscopy Particle Segmentation",
+    "size": "118475337",
+    "lastUpdated": "2022-07-31 19:08:19.710000",
+    "downloadCount": "3777",
+    "voteCount": "19",
+    "usabilityRating": "0.9375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset": {
+    "slug": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+    "title": "RoCoLe: A Robusta Coffee Leaf Images Dataset",
+    "size": "406401184",
+    "lastUpdated": "2025-01-25 09:45:17.610000",
+    "downloadCount": "2747",
+    "voteCount": "10",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tungmphung/coleridge-packages": {
+    "slug": "tungmphung/coleridge-packages",
+    "title": "Coleridge packages",
+    "size": "143682539",
+    "lastUpdated": "2021-04-09 08:38:25.607000",
+    "downloadCount": "680",
+    "voteCount": "11",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jlcole/google-zero-days-in-the-wild": {
+    "slug": "jlcole/google-zero-days-in-the-wild",
+    "title": "Google Zero Days in the Wild",
+    "size": "23226",
+    "lastUpdated": "2026-12-20 17:48:19.657000",
+    "downloadCount": "113",
+    "voteCount": "13",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tungmphung/coleridge-mlm-model": {
+    "slug": "tungmphung/coleridge-mlm-model",
+    "title": "Coleridge MLM model",
+    "size": "6382795582",
+    "lastUpdated": "2021-04-10 14:11:38.203000",
+    "downloadCount": "221",
+    "voteCount": "5",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "ammarali32/coleridge-external-data": {
+    "slug": "ammarali32/coleridge-external-data",
+    "title": "coleridge_external_data",
+    "size": "2634",
+    "lastUpdated": "2021-03-24 06:08:59.660000",
+    "downloadCount": "62",
+    "voteCount": "8",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jlcole/cic-malmem-2022": {
+    "slug": "jlcole/cic-malmem-2022",
+    "title": "[Cybersecurity] Memory-based Malware Artifacts",
+    "size": "4025038",
+    "lastUpdated": "2023-12-08 20:50:38.380000",
+    "downloadCount": "819",
+    "voteCount": "7",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "sukanto/isolet-spoken-letters-of-alphabet": {
+    "slug": "sukanto/isolet-spoken-letters-of-alphabet",
+    "title": "Isolet - Spoken Letters of Alphabet",
+    "size": "10669993",
+    "lastUpdated": "2024-07-11 05:36:03.483000",
+    "downloadCount": "160",
+    "voteCount": "7",
+    "usabilityRating": "0.9375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "cascadenite/training-set-found-labels": {
+    "slug": "cascadenite/training-set-found-labels",
+    "title": "Coleridge Show US  the data: extra dataset labels",
+    "size": "741097",
+    "lastUpdated": "2021-05-07 09:10:48.260000",
+    "downloadCount": "78",
+    "voteCount": "6",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "ankitab18/coles-supermarket-sales": {
+    "slug": "ankitab18/coles-supermarket-sales",
+    "title": "Coles Supermarket Sales",
+    "size": "13254",
+    "lastUpdated": "2023-10-12 07:05:16.550000",
+    "downloadCount": "1447",
+    "voteCount": "8",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "joebeachcapital/pet-cats-uk": {
+    "slug": "joebeachcapital/pet-cats-uk",
+    "title": "Pet Cats UK",
+    "size": "352672",
+    "lastUpdated": "2024-01-19 02:13:33.540000",
+    "downloadCount": "234",
+    "voteCount": "12",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "kaushiksuresh147/data-visualization-cheat-cheats-and-resources": {
+    "slug": "kaushiksuresh147/data-visualization-cheat-cheats-and-resources",
+    "title": "Data Visualization Cheat sheets and Resources",
+    "size": "133638507",
+    "lastUpdated": "2022-05-31 11:31:11.510000",
+    "downloadCount": "5638",
+    "voteCount": "252",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18:Cole-Cole",
+      "Q18_votes:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "succinctlyai/midjourney-texttoimage": {
+    "slug": "succinctlyai/midjourney-texttoimage",
+    "title": "Midjourney User Prompts & Generated Images (250k)",
+    "size": "54280097",
+    "lastUpdated": "2022-07-21 00:21:01.633000",
+    "downloadCount": "5622",
+    "voteCount": "104",
+    "usabilityRating": "0.9375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "raylo168/dash-yrbss-hs-2017": {
+    "slug": "raylo168/dash-yrbss-hs-2017",
+    "title": "Youth Risk Behavior Surveillance System (YRBSS)",
+    "size": "194612679",
+    "lastUpdated": "2019-02-01 08:58:55.637000",
+    "downloadCount": "2518",
+    "voteCount": "60",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "samhiatt/xenocanto-avian-vocalizations-canv-usa": {
+    "slug": "samhiatt/xenocanto-avian-vocalizations-canv-usa",
+    "title": "Avian Vocalizations from CA & NV, USA",
+    "size": "1416661872",
+    "lastUpdated": "2019-08-10 00:16:10.167000",
+    "downloadCount": "1447",
+    "voteCount": "44",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "sujaykapadnis/ecological-impacts-of-pet-cats": {
+    "slug": "sujaykapadnis/ecological-impacts-of-pet-cats",
+    "title": "Ecological impacts of pet cats",
+    "size": "25104204",
+    "lastUpdated": "2023-01-25 17:30:16.827000",
+    "downloadCount": "551",
+    "voteCount": "28",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "farzammanafzadeh/ballon-dor-2024-nominees-league-stats": {
+    "slug": "farzammanafzadeh/ballon-dor-2024-nominees-league-stats",
+    "title": "Ballon d'Or 2024 Nominees League Stats",
+    "size": "10973",
+    "lastUpdated": "2024-09-15 10:13:10.217000",
+    "downloadCount": "1421",
+    "voteCount": "20",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "joebeachcapital/pet-cats-usa": {
+    "slug": "joebeachcapital/pet-cats-usa",
+    "title": "Pet Cats USA",
+    "size": "6985705",
+    "lastUpdated": "2024-01-19 02:26:40.030000",
+    "downloadCount": "501",
+    "voteCount": "17",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole"
+    ]
+  },
+  "shivanirana63/indian-cole-mine-production": {
+    "slug": "shivanirana63/indian-cole-mine-production",
+    "title": "Indian Coal Mine Production",
+    "size": "90150",
+    "lastUpdated": "2021-08-23 13:24:03.723000",
+    "downloadCount": "375",
+    "voteCount": "16",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole"
+    ]
+  },
+  "ceebloop/rap-lyrics-for-nlp": {
+    "slug": "ceebloop/rap-lyrics-for-nlp",
+    "title": "Rap Lyrics Dataset",
+    "size": "907275",
+    "lastUpdated": "2024-04-04 02:16:11.083000",
+    "downloadCount": "759",
+    "voteCount": "14",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "joebeachcapital/pet-cats-australia": {
+    "slug": "joebeachcapital/pet-cats-australia",
+    "title": "Pet Cats Australia",
+    "size": "12773089",
+    "lastUpdated": "2024-01-19 02:36:26.663000",
+    "downloadCount": "428",
+    "voteCount": "14",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole"
+    ]
+  },
+  "henrikpe/251-he-cd3-wsis-annotated-epithelium-ibdcolepi": {
+    "slug": "henrikpe/251-he-cd3-wsis-annotated-epithelium-ibdcolepi",
+    "title": "The IBDColEpi dataset",
+    "size": "36159",
+    "lastUpdated": "2022-10-25 08:22:40.253000",
+    "downloadCount": "232",
+    "voteCount": "13",
+    "usabilityRating": "0.9375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_votes:Cole-Cole",
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "hyeiin/coleaf-dataset": {
+    "slug": "hyeiin/coleaf-dataset",
+    "title": "CoLeaf DATASET",
+    "size": "1826713514",
+    "lastUpdated": "2025-03-04 07:35:31.540000",
+    "downloadCount": "229",
+    "voteCount": "1",
+    "usabilityRating": "0.75",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "theoviel/coleridge-bert-qa": {
+    "slug": "theoviel/coleridge-bert-qa",
+    "title": "Coleridge BERT QA",
+    "size": "408175044",
+    "lastUpdated": "2021-04-05 15:56:43.917000",
+    "downloadCount": "36",
+    "voteCount": "2",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "diegopgonzlez/rocoleoriginal": {
+    "slug": "diegopgonzlez/rocoleoriginal",
+    "title": "RoCoLe.Original",
+    "size": "2245876456",
+    "lastUpdated": "2021-04-24 19:06:22.023000",
+    "downloadCount": "353",
+    "voteCount": "7",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tungmphung/coleridge-bert-models": {
+    "slug": "tungmphung/coleridge-bert-models",
+    "title": "Coleridge BERT models",
+    "size": "4989599521",
+    "lastUpdated": "2021-03-31 18:39:27.987000",
+    "downloadCount": "156",
+    "voteCount": "1",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "ademirguimaraes/coleta-seletiva-deeplearning": {
+    "slug": "ademirguimaraes/coleta-seletiva-deeplearning",
+    "title": "Coleta_Seletiva_DeepLearning",
+    "size": "745007659",
+    "lastUpdated": "2026-02-21 00:16:45.713000",
+    "downloadCount": "12",
+    "voteCount": "1",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-additional-datasets": {
+    "slug": "chienhsianghung/coleridge-additional-datasets",
+    "title": "Coleridge additional_datasets",
+    "size": "12261",
+    "lastUpdated": "2021-06-08 08:02:32.007000",
+    "downloadCount": "35",
+    "voteCount": "2",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "colewerry/cost-of-living-121-countries": {
+    "slug": "colewerry/cost-of-living-121-countries",
+    "title": "Cost_of_Living_121_Countries",
+    "size": "4547",
+    "lastUpdated": "2024-08-21 22:52:54.707000",
+    "downloadCount": "190",
+    "voteCount": "2",
+    "usabilityRating": "0.88235295",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-bert-mlm-external-pseudo-labels-v1": {
+    "slug": "chienhsianghung/coleridge-bert-mlm-external-pseudo-labels-v1",
+    "title": "[Coleridge] BERT - MLM external + Pseudo Labels v1",
+    "size": "8772304435",
+    "lastUpdated": "2021-05-29 03:38:25.067000",
+    "downloadCount": "50",
+    "voteCount": "2",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "saraivaufc/california-crop-mapping-2014": {
+    "slug": "saraivaufc/california-crop-mapping-2014",
+    "title": "California Crop Mapping - 2014",
+    "size": "135051158",
+    "lastUpdated": "2020-06-22 07:32:36.790000",
+    "downloadCount": "196",
+    "voteCount": "10",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "theoviel/coleridge-cp": {
+    "slug": "theoviel/coleridge-cp",
+    "title": "Coleridge Checkoints",
+    "size": "7135393443",
+    "lastUpdated": "2021-06-12 13:07:18.403000",
+    "downloadCount": "17",
+    "voteCount": "2",
+    "usabilityRating": "0.4375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "coledie/planet-images": {
+    "slug": "coledie/planet-images",
+    "title": "Planet Images",
+    "size": "101626",
+    "lastUpdated": "2019-08-28 22:35:36.357000",
+    "downloadCount": "87",
+    "voteCount": "5",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "coletek/2004-lego-dataset-100000-images-90-classes": {
+    "slug": "coletek/2004-lego-dataset-100000-images-90-classes",
+    "title": "LEGO Database 2004 (100000 images 90 classes)",
+    "size": "955628092",
+    "lastUpdated": "2023-08-07 00:37:28.950000",
+    "downloadCount": "55",
+    "voteCount": "4",
+    "usabilityRating": "0.8125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "slashie/coleridgeextradsets": {
+    "slug": "slashie/coleridgeextradsets",
+    "title": "coleridge-extra-dsets",
+    "size": "47827",
+    "lastUpdated": "2021-06-16 12:39:48.533000",
+    "downloadCount": "54",
+    "voteCount": "1",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "danieldorosz/coleridgemodelcheckpoint": {
+    "slug": "danieldorosz/coleridgemodelcheckpoint",
+    "title": "coleridge-model-checkpoint",
+    "size": "1364237019",
+    "lastUpdated": "2021-07-04 17:08:07.833000",
+    "downloadCount": "18",
+    "voteCount": "1",
+    "usabilityRating": "0.5",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p2:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tez6c32/coleridgebertsequenceclassification": {
+    "slug": "tez6c32/coleridgebertsequenceclassification",
+    "title": "coleridge-bert-sequence-classification",
+    "size": "1519502544",
+    "lastUpdated": "2021-05-17 13:57:45.590000",
+    "downloadCount": "19",
+    "voteCount": "1",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "ivkireev/amex-coles-embeddings": {
+    "slug": "ivkireev/amex-coles-embeddings",
+    "title": "AMEX CoLES Embeddings",
+    "size": "1598088307",
+    "lastUpdated": "2022-08-11 12:26:59.083000",
+    "downloadCount": "23",
+    "voteCount": "2",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "maxigaarp/asistencia-colegios-2018-y-2019-chile": {
+    "slug": "maxigaarp/asistencia-colegios-2018-y-2019-chile",
+    "title": "Asistencia colegios 2018 y 2019 Chile",
+    "size": "772611483",
+    "lastUpdated": "2023-08-02 23:19:13.607000",
+    "downloadCount": "348",
+    "voteCount": "1",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tidianecisse/rendement-agricole-afrique-de-louest": {
+    "slug": "tidianecisse/rendement-agricole-afrique-de-louest",
+    "title": "Rendement agricole Afrique de l'Ouest",
+    "size": "2274",
+    "lastUpdated": "2026-01-26 00:53:17.237000",
+    "downloadCount": "73",
+    "voteCount": "3",
+    "usabilityRating": "0.7647059",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "vlomme/07-model": {
+    "slug": "vlomme/07-model",
+    "title": "Coleridge_Initiative_data",
+    "size": "198657310",
+    "lastUpdated": "2021-06-23 03:48:51.567000",
+    "downloadCount": "20",
+    "voteCount": "2",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "theoviel/coleridge-resources": {
+    "slug": "theoviel/coleridge-resources",
+    "title": "Coleridge Resources",
+    "size": "2493598",
+    "lastUpdated": "2021-06-14 20:04:10.043000",
+    "downloadCount": "41",
+    "voteCount": "2",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jlcole/cisa-kev-revision-history": {
+    "slug": "jlcole/cisa-kev-revision-history",
+    "title": "CISA KEV Catalog Revision History",
+    "size": "108881",
+    "lastUpdated": "2026-12-21 16:00:28.377000",
+    "downloadCount": "35",
+    "voteCount": "1",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jlcole/zero-day-initiative-published-advisories": {
+    "slug": "jlcole/zero-day-initiative-published-advisories",
+    "title": "Zero Day Initiative Published Advisories",
+    "size": "463001",
+    "lastUpdated": "2026-12-20 18:27:32.777000",
+    "downloadCount": "30",
+    "voteCount": "1",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-pseudolabels": {
+    "slug": "chienhsianghung/coleridge-pseudolabels",
+    "title": "Coleridge Pseudo-labels",
+    "size": "460745",
+    "lastUpdated": "2021-05-27 06:12:54.093000",
+    "downloadCount": "28",
+    "voteCount": "1",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tanez94/coleridgemlmdeberta": {
+    "slug": "tanez94/coleridgemlmdeberta",
+    "title": "coleridgemlmdeberta",
+    "size": "2067976514",
+    "lastUpdated": "2021-05-20 06:08:54.103000",
+    "downloadCount": "14",
+    "voteCount": "1",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "coledie/usgs-fluoride-in-united-states-groundwater": {
+    "slug": "coledie/usgs-fluoride-in-united-states-groundwater",
+    "title": "USGS Fluoride in United States Groundwater",
+    "size": "7473954",
+    "lastUpdated": "2024-11-21 07:04:13.103000",
+    "downloadCount": "85",
+    "voteCount": "1",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "anthonyylee/rest-eyes-open-parkinsons-disease-64-channel-eeg": {
+    "slug": "anthonyylee/rest-eyes-open-parkinsons-disease-64-channel-eeg",
+    "title": "Rest eyes open - Parkinsons Disease 64-Channel EEG",
+    "size": "2813490527",
+    "lastUpdated": "2024-05-22 19:23:46.317000",
+    "downloadCount": "590",
+    "voteCount": "1",
+    "usabilityRating": "0.75",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "rdengraficos/lidom-tabla-de-lanzamiento-colectivo-2013-2022": {
+    "slug": "rdengraficos/lidom-tabla-de-lanzamiento-colectivo-2013-2022",
+    "title": "LIDOM Tabla de Lanzamiento Colectivo 2013-2022",
+    "size": "3304",
+    "lastUpdated": "2023-08-20 19:31:47.553000",
+    "downloadCount": "36",
+    "voteCount": "3",
+    "usabilityRating": "0.47058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jeongyoonlee/coleridge-government-datasets": {
+    "slug": "jeongyoonlee/coleridge-government-datasets",
+    "title": "Coleridge - Government Datasets",
+    "size": "1611467",
+    "lastUpdated": "2021-06-03 06:00:08.863000",
+    "downloadCount": "29",
+    "voteCount": "3",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "kouki007/prix-des-produits-agricoles": {
+    "slug": "kouki007/prix-des-produits-agricoles",
+    "title": "prix des produits agricoles",
+    "size": "31406",
+    "lastUpdated": "2018-10-08 20:11:37.043000",
+    "downloadCount": "239",
+    "voteCount": "4",
+    "usabilityRating": "0.3529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-bert-mlm-w-external-data-v1": {
+    "slug": "chienhsianghung/coleridge-bert-mlm-w-external-data-v1",
+    "title": "[Coleridge] BERT - MLM w/ external data v1",
+    "size": "6383061851",
+    "lastUpdated": "2021-05-27 07:25:28.907000",
+    "downloadCount": "17",
+    "voteCount": "2",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-ner-robertabase": {
+    "slug": "chienhsianghung/coleridge-ner-robertabase",
+    "title": "[Coleridge] NER RoBERTa-base",
+    "size": "54708796",
+    "lastUpdated": "2021-06-21 04:40:59.477000",
+    "downloadCount": "23",
+    "voteCount": "2",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "rdengraficos/lidom-tabla-bateo-colectivo-2013-2022": {
+    "slug": "rdengraficos/lidom-tabla-bateo-colectivo-2013-2022",
+    "title": "LIDOM Tabla Bateo Colectivo 2013-2022",
+    "size": "4255",
+    "lastUpdated": "2023-08-20 19:25:12.093000",
+    "downloadCount": "31",
+    "voteCount": "2",
+    "usabilityRating": "0.47058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p3:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "chienhsianghung/coleridge-pseudolabelsv2-0585": {
+    "slug": "chienhsianghung/coleridge-pseudolabelsv2-0585",
+    "title": "Coleridge Pseudo-labelsv2 (0.585)",
+    "size": "453499",
+    "lastUpdated": "2021-06-04 23:13:24.967000",
+    "downloadCount": "29",
+    "voteCount": "1",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "syborg/coleridge-initiative-combined-train-dataset": {
+    "slug": "syborg/coleridge-initiative-combined-train-dataset",
+    "title": "Coleridge Initiative - Combined train dataset",
+    "size": "420718337",
+    "lastUpdated": "2021-04-01 07:20:56.257000",
+    "downloadCount": "51",
+    "voteCount": "2",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "christosmavrikis/coleridgescibert": {
+    "slug": "christosmavrikis/coleridgescibert",
+    "title": "coleridge-scibert",
+    "size": "5038733003",
+    "lastUpdated": "2021-05-28 09:23:24.467000",
+    "downloadCount": "6",
+    "voteCount": "1",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "christosmavrikis/coleridgexlnet": {
+    "slug": "christosmavrikis/coleridgexlnet",
+    "title": "coleridge-XLNet",
+    "size": "5417940944",
+    "lastUpdated": "2021-05-30 15:32:37.017000",
+    "downloadCount": "7",
+    "voteCount": "1",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "ebooksfree/epub-free-pdf-download-tremor-ebook-by-teju-cole": {
+    "slug": "ebooksfree/epub-free-pdf-download-tremor-ebook-by-teju-cole",
+    "title": "[EPUB] Free PDF Download Tremor eBook by Teju Cole",
+    "size": "417002",
+    "lastUpdated": "2023-12-01 19:46:14.167000",
+    "downloadCount": "29",
+    "voteCount": "1",
+    "usabilityRating": "0.5625",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "colewerry/country-flags-pictures": {
+    "slug": "colewerry/country-flags-pictures",
+    "title": "Country_Flags_Pictures",
+    "size": "3215528",
+    "lastUpdated": "2024-08-21 22:49:05.917000",
+    "downloadCount": "50",
+    "voteCount": "2",
+    "usabilityRating": "0.5",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "davidemariani/coleridge-show-us-the-data-extended": {
+    "slug": "davidemariani/coleridge-show-us-the-data-extended",
+    "title": "coleridge_show_us_the_data_extended",
+    "size": "414823812",
+    "lastUpdated": "2021-04-07 21:17:20.747000",
+    "downloadCount": "24",
+    "voteCount": "1",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "peaceduck/colerigde-processed-text": {
+    "slug": "peaceduck/colerigde-processed-text",
+    "title": "Colerigde processed text",
+    "size": "103845878",
+    "lastUpdated": "2021-06-13 16:00:06.150000",
+    "downloadCount": "31",
+    "voteCount": "1",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "coledie/cat-images": {
+    "slug": "coledie/cat-images",
+    "title": "cat_images",
+    "size": "134570",
+    "lastUpdated": "2019-08-27 21:10:10.787000",
+    "downloadCount": "59",
+    "voteCount": "2",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jiagengchang/dcpb1500": {
+    "slug": "jiagengchang/dcpb1500",
+    "title": "Protein secondary structure prediction Jpred4 data",
+    "size": "20099527",
+    "lastUpdated": "2021-10-01 18:44:40.767000",
+    "downloadCount": "279",
+    "voteCount": "5",
+    "usabilityRating": "0.9375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "emphymachine/coleridge-train-df": {
+    "slug": "emphymachine/coleridge-train-df",
+    "title": "coleridge_train_df",
+    "size": "269168817",
+    "lastUpdated": "2021-05-12 23:46:35.977000",
+    "downloadCount": "16",
+    "voteCount": "2",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "davidrenald/comprehensive-dataset-for-narcolepsy-detections": {
+    "slug": "davidrenald/comprehensive-dataset-for-narcolepsy-detections",
+    "title": "Comprehensive Dataset for Narcolepsy Detections",
+    "size": "9870",
+    "lastUpdated": "2024-12-27 15:14:05.730000",
+    "downloadCount": "200",
+    "voteCount": "5",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "gafariradouane/au-grocery-prices-coles-vs-woolworths-2026": {
+    "slug": "gafariradouane/au-grocery-prices-coles-vs-woolworths-2026",
+    "title": "AU Grocery Prices: Coles vs Woolworths 2026",
+    "size": "127847",
+    "lastUpdated": "2026-10-20 09:36:38.147000",
+    "downloadCount": "17",
+    "voteCount": "1",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "anaidashaginian/coleridge-initiative-preprocessed-to-csv-data": {
+    "slug": "anaidashaginian/coleridge-initiative-preprocessed-to-csv-data",
+    "title": "Coleridge Initiative preprocessed to csv data",
+    "size": "205680781",
+    "lastUpdated": "2021-03-29 10:31:09.010000",
+    "downloadCount": "40",
+    "voteCount": "1",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "sujith1212/coleaf": {
+    "slug": "sujith1212/coleaf",
+    "title": "coleaf",
+    "size": "7117",
+    "lastUpdated": "2025-09-05 16:02:46.490000",
+    "downloadCount": "4",
+    "voteCount": "1",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "aniarya/coleridge-models": {
+    "slug": "aniarya/coleridge-models",
+    "title": "coleridge models",
+    "size": "2016583016",
+    "lastUpdated": "2026-04-19 08:09:02.340000",
+    "downloadCount": "2",
+    "voteCount": "1",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "osciiart/coleridge-ext": {
+    "slug": "osciiart/coleridge-ext",
+    "title": "coleridge_ext",
+    "size": "359189774",
+    "lastUpdated": "2021-06-20 15:41:14.390000",
+    "downloadCount": "20",
+    "voteCount": "1",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tez6c32/coleridgemlmwithrep1": {
+    "slug": "tez6c32/coleridgemlmwithrep1",
+    "title": "ColeridgeMLMWithRep1",
+    "size": "1609148833",
+    "lastUpdated": "2021-05-19 02:40:04.053000",
+    "downloadCount": "16",
+    "voteCount": "1",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "aglaros/coleridge-sentence-binary-labels": {
+    "slug": "aglaros/coleridge-sentence-binary-labels",
+    "title": "Coleridge sentence binary labels",
+    "size": "447949764",
+    "lastUpdated": "2021-05-11 21:29:48.503000",
+    "downloadCount": "24",
+    "voteCount": "2",
+    "usabilityRating": "0.23529412",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p4:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jlcole/cisa-known-exploited-vulnerabilities-kev-catalog": {
+    "slug": "jlcole/cisa-known-exploited-vulnerabilities-kev-catalog",
+    "title": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+    "size": "189062",
+    "lastUpdated": "2026-12-21 15:17:34.460000",
+    "downloadCount": "300",
+    "voteCount": "0",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "osamir/coleridgepreprocessv0": {
+    "slug": "osamir/coleridgepreprocessv0",
+    "title": "coleridge-preprocess-v0",
+    "size": "483194099",
+    "lastUpdated": "2021-05-21 12:41:36.673000",
+    "downloadCount": "11",
+    "voteCount": "2",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "dathudeptrai/coleridgeinitiativescibertbasecasedv10": {
+    "slug": "dathudeptrai/coleridgeinitiativescibertbasecasedv10",
+    "title": "coleridgeinitiative-scibert-base-cased-v10",
+    "size": "973879109",
+    "lastUpdated": "2021-06-25 23:40:27.960000",
+    "downloadCount": "18",
+    "voteCount": "1",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "dathudeptrai/coleridgeinitiativebiomedrobertabasev2": {
+    "slug": "dathudeptrai/coleridgeinitiativebiomedrobertabasev2",
+    "title": "coleridgeinitiative-biomed-roberta-base-v2",
+    "size": "1025866667",
+    "lastUpdated": "2021-06-25 23:41:09.297000",
+    "downloadCount": "24",
+    "voteCount": "1",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "rdengraficos/lidom-tabla-fildeo-colectivo-2013-2022": {
+    "slug": "rdengraficos/lidom-tabla-fildeo-colectivo-2013-2022",
+    "title": "LIDOM Tabla Fildeo Colectivo 2013-2022",
+    "size": "2597",
+    "lastUpdated": "2023-08-20 19:45:05.033000",
+    "downloadCount": "22",
+    "voteCount": "1",
+    "usabilityRating": "0.47058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "peaceduck/coledridge-challenge-models": {
+    "slug": "peaceduck/coledridge-challenge-models",
+    "title": "Coledridge challenge models",
+    "size": "409464536",
+    "lastUpdated": "2021-06-13 19:58:31.923000",
+    "downloadCount": "14",
+    "voteCount": "1",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jvtrudel/dfavorisation-coles-du-qubec-20192020": {
+    "slug": "jvtrudel/dfavorisation-coles-du-qubec-20192020",
+    "title": "D\u00e9favorisation | \u00c9coles du Qu\u00e9bec | 2019-2020",
+    "size": "150595",
+    "lastUpdated": "2020-12-21 23:19:48.223000",
+    "downloadCount": "22",
+    "voteCount": "1",
+    "usabilityRating": "0.5625",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "daigohirooka/coleridge-initiative-assets": {
+    "slug": "daigohirooka/coleridge-initiative-assets",
+    "title": "coleridge initiative assets",
+    "size": "3988277",
+    "lastUpdated": "2021-03-27 09:55:46.480000",
+    "downloadCount": "28",
+    "voteCount": "1",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tungmphung/coleridge-cv-data": {
+    "slug": "tungmphung/coleridge-cv-data",
+    "title": "Coleridge CV data",
+    "size": "5459269",
+    "lastUpdated": "2021-03-28 10:34:27.850000",
+    "downloadCount": "30",
+    "voteCount": "1",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "danieldorosz/coleridge-packages": {
+    "slug": "danieldorosz/coleridge-packages",
+    "title": "coleridge-packages",
+    "size": "80729960",
+    "lastUpdated": "2021-07-01 11:23:33.620000",
+    "downloadCount": "23",
+    "voteCount": "0",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "tanez94/coleridge-seq-class": {
+    "slug": "tanez94/coleridge-seq-class",
+    "title": "Coleridge seq class ",
+    "size": "1519502544",
+    "lastUpdated": "2021-05-17 13:51:04.737000",
+    "downloadCount": "11",
+    "voteCount": "1",
+    "usabilityRating": "0.3125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "jcole75/codet5-large": {
+    "slug": "jcole75/codet5-large",
+    "title": "ARC Code T5 Large",
+    "size": "2400957554",
+    "lastUpdated": "2025-07-10 02:36:57.400000",
+    "downloadCount": "243",
+    "voteCount": "1",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "rahimanshu/coleaf-dataset": {
+    "slug": "rahimanshu/coleaf-dataset",
+    "title": "CoLeaf Dataset",
+    "size": "7393147684",
+    "lastUpdated": "2025-01-31 14:11:40.757000",
+    "downloadCount": "88",
+    "voteCount": "0",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "maxigaarp/localizacion-geografica-de-colegios-de-chile": {
+    "slug": "maxigaarp/localizacion-geografica-de-colegios-de-chile",
+    "title": "Localizacion geografica de colegios de Chile",
+    "size": "292832",
+    "lastUpdated": "2023-07-30 04:39:47.327000",
+    "downloadCount": "106",
+    "voteCount": "0",
+    "usabilityRating": "0.1764706",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "zyrkzys/beaverdata": {
+    "slug": "zyrkzys/beaverdata",
+    "title": "Chequamegon-Nicolet National Forest, WI Beavers",
+    "size": "6961",
+    "lastUpdated": "2022-07-31 10:18:53.580000",
+    "downloadCount": "84",
+    "voteCount": "1",
+    "usabilityRating": "0.88235295",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "colewerry/world-countries-geojson": {
+    "slug": "colewerry/world-countries-geojson",
+    "title": "World_Countries_geojson",
+    "size": "4568910",
+    "lastUpdated": "2024-08-21 22:46:46.527000",
+    "downloadCount": "49",
+    "voteCount": "1",
+    "usabilityRating": "0.4375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "pranavkarnani/english-premier-league-match-commentary": {
+    "slug": "pranavkarnani/english-premier-league-match-commentary",
+    "title": "English Premier League - Match Commentary",
+    "size": "2114552",
+    "lastUpdated": "2024-04-23 23:32:13.477000",
+    "downloadCount": "632",
+    "voteCount": "7",
+    "usabilityRating": "0.9411765",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "gorangsolanki/isolet-dataset": {
+    "slug": "gorangsolanki/isolet-dataset",
+    "title": "ISOLET Dataset",
+    "size": "10669754",
+    "lastUpdated": "2021-04-04 13:32:14.910000",
+    "downloadCount": "462",
+    "voteCount": "5",
+    "usabilityRating": "0.5",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "alexander1980/colerige-masked-model": {
+    "slug": "alexander1980/colerige-masked-model",
+    "title": "Colerige masked model",
+    "size": "402373336",
+    "lastUpdated": "2021-06-06 16:25:30.913000",
+    "downloadCount": "11",
+    "voteCount": "1",
+    "usabilityRating": "0.25",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "slashie/coleridgecuratednerlabels002": {
+    "slug": "slashie/coleridgecuratednerlabels002",
+    "title": "coleridge-curated-ner-labels-002",
+    "size": "29601029",
+    "lastUpdated": "2021-05-31 12:29:05.983000",
+    "downloadCount": "18",
+    "voteCount": "1",
+    "usabilityRating": "0.1875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q18_p5:Cole-Cole",
+      "Q18_search:Cole-Cole"
+    ]
+  },
+  "anieetorudofia/gnu-octave-microwave-imaging-lung-cancer-dataset": {
+    "slug": "anieetorudofia/gnu-octave-microwave-imaging-lung-cancer-dataset",
+    "title": "GNU Octave Microwave Imaging Lung Cancer Dataset",
+    "size": "161454747",
+    "lastUpdated": "2025-10-27 22:38:11.273000",
+    "downloadCount": "19",
+    "voteCount": "1",
+    "usabilityRating": "0.6875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q19:tissue dielectric"
+    ]
+  },
+  "shasandeep27/respiratory-bioz-asthma-dataset": {
+    "slug": "shasandeep27/respiratory-bioz-asthma-dataset",
+    "title": "Respiratory BioZ Asthma Dataset \u2b50",
+    "size": "67040",
+    "lastUpdated": "2026-09-14 02:00:14.580000",
+    "downloadCount": "15",
+    "voteCount": "0",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": true,
+    "matched_queries": [
+      "Q20:bioZ"
+    ]
+  },
+  "qbread/biozip": {
+    "slug": "qbread/biozip",
+    "title": "biozip",
+    "size": "224401473",
+    "lastUpdated": "2026-04-29 03:27:27.853000",
+    "downloadCount": "3",
+    "voteCount": "0",
+    "usabilityRating": "0.125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q20:bioZ"
+    ]
+  },
+  "matthiasluh/battery-aging-dataset-capacity-and-impedance-v01": {
+    "slug": "matthiasluh/battery-aging-dataset-capacity-and-impedance-v01",
+    "title": "Battery aging dataset (capacity & impedance, v1)",
+    "size": "69391986445",
+    "lastUpdated": "2024-12-26 17:56:23.853000",
+    "downloadCount": "236",
+    "voteCount": "10",
+    "usabilityRating": "0.8125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "matthiasluh/battery-aging-dataset-impedance-v1-1": {
+    "slug": "matthiasluh/battery-aging-dataset-impedance-v1-1",
+    "title": "Battery aging dataset (impedance, v1.1)",
+    "size": "17051312",
+    "lastUpdated": "2024-12-25 18:33:18.773000",
+    "downloadCount": "200",
+    "voteCount": "4",
+    "usabilityRating": "0.8125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "matthiasluh/battery-aging-dataset-result-data-v2": {
+    "slug": "matthiasluh/battery-aging-dataset-result-data-v2",
+    "title": "Battery aging dataset (result data, v2)",
+    "size": "327699302",
+    "lastUpdated": "2024-12-25 18:40:49.430000",
+    "downloadCount": "647",
+    "voteCount": "3",
+    "usabilityRating": "0.875",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "utkarshx27/impact-of-bmi-on-ios-measures": {
+    "slug": "utkarshx27/impact-of-bmi-on-ios-measures",
+    "title": "Impact of BMI on IOS measures on children",
+    "size": "41027",
+    "lastUpdated": "2023-05-17 16:32:01.340000",
+    "downloadCount": "405",
+    "voteCount": "12",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "javi2270784/gas-sensor-array-temperature-modulation": {
+    "slug": "javi2270784/gas-sensor-array-temperature-modulation",
+    "title": "Gas sensor array temperature modulation",
+    "size": "382968146",
+    "lastUpdated": "2019-04-15 16:38:11.157000",
+    "downloadCount": "1708",
+    "voteCount": "29",
+    "usabilityRating": "0.7058824",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "matthiasluh/battery-aging-dataset-measurement-data-v2": {
+    "slug": "matthiasluh/battery-aging-dataset-measurement-data-v2",
+    "title": "Battery aging dataset (log data, v2)",
+    "size": "81934726889",
+    "lastUpdated": "2024-12-25 18:40:37.917000",
+    "downloadCount": "415",
+    "voteCount": "1",
+    "usabilityRating": "0.8125",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "temirowski/headphone-and-headphone-amplifier-specifications": {
+    "slug": "temirowski/headphone-and-headphone-amplifier-specifications",
+    "title": "Headphone and Headphone Amplifier Specifications",
+    "size": "40102",
+    "lastUpdated": "2026-10-11 11:07:37.620000",
+    "downloadCount": "19",
+    "voteCount": "1",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_votes:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "danilamakeev/lithium-carbon-hybrid-cells-chargedischarge-data": {
+    "slug": "danilamakeev/lithium-carbon-hybrid-cells-chargedischarge-data",
+    "title": "Lithium Carbon Hybrid Cells: Charge/Discharge Data",
+    "size": "46066581",
+    "lastUpdated": "2025-01-21 13:48:03.507000",
+    "downloadCount": "71",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q21:impedance measurement",
+      "Q21_search:impedance measurement"
+    ]
+  },
+  "yuankunchen0001/driving-eeg-dataset-for-follow-and-against-dataset": {
+    "slug": "yuankunchen0001/driving-eeg-dataset-for-follow-and-against-dataset",
+    "title": "Driving EEG Dataset for Follow and Against Dataset",
+    "size": "259770147",
+    "lastUpdated": "2026-07-20 10:59:51.707000",
+    "downloadCount": "226",
+    "voteCount": "0",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q27:limb impedance"
+    ]
+  },
+  "shivansamala/skin-hydration-detection-dataset": {
+    "slug": "shivansamala/skin-hydration-detection-dataset",
+    "title": "Skin Hydration Detection dataset",
+    "size": "25199",
+    "lastUpdated": "2024-11-21 09:56:01.870000",
+    "downloadCount": "205",
+    "voteCount": "4",
+    "usabilityRating": "0.5294118",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "yosftag/open-nuro-dataset": {
+    "slug": "yosftag/open-nuro-dataset",
+    "title": "EEG of Alzheimer's and Frontotemporal dementia",
+    "size": "4479288286",
+    "lastUpdated": "2024-01-28 15:08:53.307000",
+    "downloadCount": "3324",
+    "voteCount": "24",
+    "usabilityRating": "0.625",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "thngdngvn/openneuro-ds004504": {
+    "slug": "thngdngvn/openneuro-ds004504",
+    "title": "OpenNeuro-ds004504",
+    "size": "2545672256",
+    "lastUpdated": "2025-02-11 09:16:37.327000",
+    "downloadCount": "1885",
+    "voteCount": "4",
+    "usabilityRating": "0.64705884",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "saideepaak/impedence": {
+    "slug": "saideepaak/impedence",
+    "title": "Impedence",
+    "size": "14489677",
+    "lastUpdated": "2026-03-15 06:34:38.853000",
+    "downloadCount": "3",
+    "voteCount": "0",
+    "usabilityRating": "0.4117647",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "saideepaak/infected-impedance": {
+    "slug": "saideepaak/infected-impedance",
+    "title": "Infected Impedance",
+    "size": "14489677",
+    "lastUpdated": "2026-03-15 06:36:07.337000",
+    "downloadCount": "4",
+    "voteCount": "0",
+    "usabilityRating": "0.29411766",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "cyberdeeplearning/open-eyes-eeg": {
+    "slug": "cyberdeeplearning/open-eyes-eeg",
+    "title": "open-eyes_eeg_Alzheimer's disease, Frontotemporal ",
+    "size": "397223",
+    "lastUpdated": "2025-03-28 11:56:58.080000",
+    "downloadCount": "52",
+    "voteCount": "0",
+    "usabilityRating": "0.5882353",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "sepehrrezaei/eeg-rest-alz": {
+    "slug": "sepehrrezaei/eeg-rest-alz",
+    "title": "EEG_rest_alz",
+    "size": "4479293204",
+    "lastUpdated": "2025-04-17 16:27:28.040000",
+    "downloadCount": "76",
+    "voteCount": "0",
+    "usabilityRating": "0.375",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q30:skin impedance"
+    ]
+  },
+  "kavyadhyani/heartcycle-cardiac-physiology-dataset": {
+    "slug": "kavyadhyani/heartcycle-cardiac-physiology-dataset",
+    "title": "HeartCycle Cardiac Physiology Dataset",
+    "size": "28357",
+    "lastUpdated": "2026-03-04 09:29:40.980000",
+    "downloadCount": "160",
+    "voteCount": "1",
+    "usabilityRating": "1",
+    "owner": "",
+    "in_stage1a": false,
+    "matched_queries": [
+      "Q31:medical impedance"
+    ]
+  }
+}

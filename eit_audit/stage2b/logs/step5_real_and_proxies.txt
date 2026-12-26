@@ -1,0 +1,35 @@
+=== 1. EEHERNANDEZ 1022.1 REAL 16-ELECTRODE PHANTOM (LOCALIZATION ONLY) ===
+  Clean blocks: 722 (dropped Block 0 & 1 footer row)
+  Rail saturation (==4095): mean=0.311%, max_block=0.516%
+  Circle fit: center=(555.01, 346.72) vs bbox=(538.00, 356.00) | R=136.89 +/- 49.08 px
+  Sequential fold angle ranges (deg):
+    fold 0 (n=144): min=42.4, med=86.3, max=139.4, n_sec8=4
+    fold 1 (n=144): min=11.3, med=66.1, max=166.0, n_sec8=4
+    fold 2 (n=145): min=0.5, med=179.4, max=352.9, n_sec8=8
+    fold 3 (n=144): min=41.8, med=278.2, max=345.6, n_sec8=7
+    fold 4 (n=145): min=13.0, med=258.1, max=319.4, n_sec8=7
+  Strided-20 fold sector8 coverage: [8, 8, 8, 8, 8]
+
+  Results:
+                                cv         features      task          model  metric_primary    std  adj1_acc  ang_err_med_deg  ang_err_p90_deg
+              contiguous_seq_5fold RMS+DFT10_norm32   sector8         LogReg          0.6926 0.0888    0.9045              NaN              NaN
+              contiguous_seq_5fold RMS+DFT10_norm32 quadrant4         LogReg          0.7411 0.1447    0.9544              NaN              NaN
+              contiguous_seq_5fold RMS+DFT10_norm32 angle_reg Ridge(cos,sin)          0.5914    NaN    0.9252          15.3933          43.9804
+               strided_blk20_5fold RMS+DFT10_norm32   sector8         LogReg          0.7698 0.0443    0.9324              NaN              NaN
+               strided_blk20_5fold RMS+DFT10_norm32 quadrant4         LogReg          0.8456 0.0422    0.9681              NaN              NaN
+               strided_blk20_5fold RMS+DFT10_norm32 angle_reg Ridge(cos,sin)          0.7202    NaN    0.9598           9.7598          28.7477
+random_5fold_LEAKY_COMPARISON_ONLY RMS+DFT10_norm32   sector8         LogReg          0.7936 0.0363    0.9391              NaN              NaN
+random_5fold_LEAKY_COMPARISON_ONLY RMS+DFT10_norm32 quadrant4         LogReg          0.8574 0.0108    0.9723              NaN              NaN
+random_5fold_LEAKY_COMPARISON_ONLY RMS+DFT10_norm32 angle_reg Ridge(cos,sin)          0.7244    NaN    0.9584           9.5462          28.6862
+
+=== 2. TARKTUNATAALT BREAST EIS PROXY (105 DEDUPED ROWS, 5-FOLD STRATIFIED CV) ===
+  Raw rows: 106 -> Deduplicated: 105 | Counts: {'adi': 22, 'car': 21, 'mas': 18, 'fad': 15, 'gla': 15, 'con': 14}
+  car_vs_rest                      (21/84) | LogReg: AUROC=0.9560+/-0.0435, F1=0.7683+/-0.1260
+  car_vs_rest                      (21/84) | MLP   : AUROC=0.9732+/-0.0275, F1=0.8052+/-0.0636
+  path_car_fad_mas_vs_gla_con_adi  (54/51) | LogReg: AUROC=0.8800+/-0.0516, F1=0.8126+/-0.1077
+  path_car_fad_mas_vs_gla_con_adi  (54/51) | MLP   : AUROC=0.9309+/-0.0466, F1=0.8280+/-0.0358
+
+=== 3. YUTINGPEI COMPLEX SPECTRA PROXY (120 SPECTRA, HANKEL-SVD ROBUSTNESS) ===
+  120 complex spectra (10x11 Hankel, s0..s4): rel_err med=0.738%, p90=1.449%, Pearson r med=0.999992, min=0.999936
+
+Done in 46.85s.

@@ -1,0 +1,5 @@
+bundle_file,mode,task,model,feature,metric,canonical_eval_seed_40dB,canonical_eval_seed_30dB,fp32_40dB,int8_40dB,delta_40dB,fp32_30dB,int8_30dB,delta_30dB,n_params,macs,flash_fp32_bytes,flash_int8_bytes
+eit_audit/stage2b/models/extremity_binary_MLP32_16_int8.npz,extremity,binary,"MLP(32,16)","F1_dv_norm (208d, StandardScaler folded)",AUROC,7142,7242,0.91696,0.91696,-1e-05,0.76549,0.76531,-0.00018,7233,7184,28932,7576
+eit_audit/stage2b/models/extremity_sector8_MLP64_32_int8.npz,extremity,sector8,"MLP(64,32)","F1_dv_norm (208d, StandardScaler folded)",Acc,7142,7242,0.7525,0.75,-0.0025,0.475,0.475,0.0,15720,15616,62880,16448
+eit_audit/stage2b/models/cranial_binary_MLP32_16_int8.npz,cranial,binary,"MLP(32,16)","F1_dv_norm (208d, StandardScaler folded)",AUROC,7242,7342,0.76939,0.76919,-0.0002,0.61684,0.61692,8e-05,7233,7184,28932,7576
+eit_audit/stage2b/models/cranial_sector8_MLP64_32_int8.npz,cranial,sector8,"MLP(64,32)","F1_dv_norm (208d, StandardScaler folded)",Acc,7242,7342,0.5575,0.56,0.0025,0.33,0.3225,-0.0075,15720,15616,62880,16448

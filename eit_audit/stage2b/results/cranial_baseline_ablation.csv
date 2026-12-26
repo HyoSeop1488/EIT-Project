@@ -1,0 +1,3 @@
+baseline_ref,detector,normal_rel_shift_med_pct,anom_rel_shift_med_pct,auroc,f1,fpr,tpr
+global_nominal_Vref,F1_dv_norm_LogReg,24.484564716386007,23.622827516264813,0.51463125,0.5061728395061729,0.5125,0.5125
+subject_Vref_subj,F1_dv_norm_LogReg,0.9973272952519346,1.0532237893334657,0.7296187499999999,0.5145797598627787,0.0825,0.375

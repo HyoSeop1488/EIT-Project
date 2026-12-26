@@ -1,0 +1,6 @@
+name,size,creationDate
+README.md,2314,2026-09-02 03:44:35.134000
+SHA256SUMS.txt,256,2026-09-02 03:44:34.978000
+data_manifest.json,884,2026-09-02 03:44:35.099000
+gallstone.xlsx,78709,2026-09-02 03:44:35.143000
+gallstone_canonical.csv,48301,2026-09-02 03:44:35.159000

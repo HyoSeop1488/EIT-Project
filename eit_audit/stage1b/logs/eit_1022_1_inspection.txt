@@ -1,0 +1,97 @@
+=== EEHERNANDEZ/EIT-SIGNAL-RECONSTRUCTION (1022.1) BLOCK-AWARE STREAMING INSPECTION ===
+
+--- 0. FILES PRESENT ON DISK ---
+  data/1022.1/labels.csv: 6,527 bytes (0.006 MB)
+  data/1022.1/voltage.csv: 592,291,616 bytes (564.853 MB)
+
+--- 1. labels.csv INSPECTION ---
+  path: ./eit_audit/stage1b/downloads/eehernandez/data/1022.1/labels.csv | size=6,527 B
+  raw shape (header=None): (724, 2) (incl. footer)
+  raw first 3 lines: [['688', '528'], ['684', '524'], ['674', '522']]
+  raw last 3 lines: [['658', '200'], ['674', '198'], ['Unknown Circles:', '0']]
+  raw null counts: {0: 0, 1: 0}
+  numeric (x,y) rows: 723 | non-numeric rows: 1
+  non-numeric row(s): [['Unknown Circles:', '0']]
+  duplicate numeric (x,y) pairs: 20
+  [x_px] min=364, med=562, mean=559.718, max=712, std=91.4645, zeros=0, neg=0
+  [y_px] min=170, med=352, mean=350.141, max=542, std=113.211, zeros=0, neg=0
+  (x,y) bbox center=(538.0, 356.0) | radius from bbox center: min=0.0, med=146.5, max=248.0, std=50.2
+  Raw rows containing empty/baseline/normal/unknown keywords: 1
+
+--- 2. voltage.csv BLOCK-AWARE STREAMING INSPECTION ---
+  path: ./eit_audit/stage1b/downloads/eehernandez/data/1022.1/voltage.csv | size=592,291,616 B (564.853 MB)
+  raw L0 (len=11): # Counter:2
+  raw L1 (len=51199): 8.278000000000000000e+03,2.494000000000000000e+04,3.005300000000000000e+04,2.945000000000000000e+04,2.924200000000000000e+04,8.274000000000000000e+03,2.595300000000000000e+04,2.563200000000000000e+04,
+  raw L2 (len=51199): 2.494000000000000000e+04,3.005300000000000000e+04,2.945000000000000000e+04,2.924200000000000000e+04,8.274000000000000000e+03,2.595300000000000000e+04,2.563200000000000000e+04,1.803400000000000000e+04,
+
+  --- BLOCK & FORMAT SUMMARY ---
+  comment header lines (# ...): 723 | first 5: ['# Counter:2', '# Counter:3', '# Counter:4', '# Counter:5', '# Counter:6'] | last 5: ['# Counter:720', '# Counter:721', '# Counter:722', '# Counter:723', '# Counter:724']
+  unique comment texts: 723 / 723 (e.g. duplicated Counter IDs? [('# Counter:2', 1), ('# Counter:3', 1), ('# Counter:4', 1)])
+  rows per block distribution: {16: 723}
+  total numeric data rows: 11,568 | row-width distribution: {2048: 11568}
+  total finite values: 23,691,264 | NaN=0 | Inf=0 | non-numeric=0 | non-integer floats=0
+  polarity: neg=0 | zero=0 | pos=23,691,264
+  global stats: min=314 | mean=2045.06 | std=508.12 | max=30053
+  constant cols (of 2048): 0 | all-zero cols: 0
+  per-block mean voltage: min=2042.52, med=2044.14, max=2255.52, std=7.93
+
+  --- ALIGNMENT VS LABELS & METADATA ---
+  labels.csv numeric (x,y) rows = 723
+  voltage.csv # Counter blocks  = 723 | block_rows_per_block = {16}
+  voltage.csv total data rows   = 11568 (723 * 16 = 11568)
+  values per data row           = [2048] (metadata claims: '16 electrodes', '2048 values per electrode', '128 Hz')
+  exact match blocks == labels? True
+  exact match rows == labels*16? True
+
+  --- ROW-TO-ROW SHIFT / OVERLAP CHECK (BLOCK 0, 16 ROWS x 2048 VALUES) ---
+  Block 0 shape: (16, 2048)
+    row  1 != small shift of row  0 (max|diff|=21278.00)
+    row  2 != small shift of row  1 (max|diff|=21779.00)
+    row  3 != small shift of row  2 (max|diff|=21278.00)
+    row  4 != small shift of row  3 (max|diff|=29139.00)
+    row  5 != small shift of row  4 (max|diff|=21278.00)
+    row  6 != small shift of row  5 (max|diff|=21779.00)
+    row  7 != small shift of row  6 (max|diff|=21278.00)
+    row  8 != small shift of row  7 (max|diff|=21779.00)
+    row  9 != small shift of row  8 (max|diff|=21278.00)
+    row 10 != small shift of row  9 (max|diff|=21779.00)
+    row 11 != small shift of row 10 (max|diff|=21278.00)
+    row 12 != small shift of row 11 (max|diff|=21779.00)
+    row 13 != small shift of row 12 (max|diff|=21278.00)
+    row 14 != small shift of row 13 (max|diff|=21779.00)
+    row 15 != small shift of row 14 (max|diff|=21278.00)
+  Adjacent row pairs in Block 0 with exact LEFT shift by 1: 0 / 15
+  Block 1 row 0 vs Block 0 row 15: exact_equal=False, left_shift_by_1=False, max|diff|=29639.00
+  Corr(Block0_row0, Block1_row0) = -0.044134 | max|diff|=29170.00
+  Block 0 row 0 first 20 values: [8278, 24940, 30053, 29450, 29242, 8274, 25953, 25632, 18034, 24941, 25900, 8308, 14880, 21605, 29556, 8278, 24940, 30053, 29450, 29242]
+  Block 0 row 0 unique count: 849 / 2048
+  Block 0 row 0 top autocorrelation lags (1..511): [(1, 0.8483), (2, 0.7439), (3, 0.6748), (4, 0.5935), (5, 0.5411), (6, 0.5086), (7, 0.465), (10, 0.4478)]
+  Block 0 row 0 min=382.0, med=2038.5, max=30053.0, std=2207.3
+  Block 0 row 15 min=379.0, med=2044.5, max=30053.0, std=2298.0
+
+--- 3. FFT TOP-5 PEAKS (fs=128 Hz CONDITIONAL ON METADATA; excitation/carrier freq = UNVERIFIED) ---
+  [block0_row0] N=2048, mean=2237.56, std=2207.26
+    Top-5 non-DC peaks (assuming fs=128 Hz): 0.062 Hz (bin 1, amp=4.187e+05), 0.375 Hz (bin 6, amp=4.176e+05), 0.188 Hz (bin 3, amp=4.138e+05), 0.250 Hz (bin 4, amp=4.13e+05), 0.500 Hz (bin 8, amp=4.097e+05)
+  [block0_row1] N=2048, mean=2258.03, std=2260.40
+    Top-5 non-DC peaks (assuming fs=128 Hz): 0.125 Hz (bin 2, amp=4.421e+05), 0.562 Hz (bin 9, amp=4.327e+05), 0.188 Hz (bin 3, amp=4.31e+05), 0.438 Hz (bin 7, amp=4.295e+05), 0.375 Hz (bin 6, amp=4.274e+05)
+  [block_last_row0] N=2048, mean=2055.30, std=497.09
+    Top-5 non-DC peaks (assuming fs=128 Hz): 10.750 Hz (bin 172, amp=2.155e+05), 9.750 Hz (bin 156, amp=2.121e+05), 10.188 Hz (bin 163, amp=2e+05), 10.000 Hz (bin 160, amp=1.92e+05), 9.938 Hz (bin 159, amp=1.841e+05)
+
+--- 4. ADDENDUM: BLOCK-LEVEL RAIL & CLEAN BLOCK 10 FFT ---
+Blocks with ANY value > 4095: [(0, '# Counter:2', 348, 32768)]
+Total cells == 4095 (12-bit ADC upper rail saturation): 73,779 / 23,691,264 (0.311%)
+Block 0 (# Counter:2): min=321, med=2043, mean=2255.5, std=2236.0, max=30053 (>4095: 348/32768)
+Block 1 (# Counter:3): min=320, med=2040, mean=2046.5, std=532.4, max=4095 (>4095: 0/32768)
+Block 2 (# Counter:4): min=317, med=2040, mean=2046.7, std=532.7, max=4095 (>4095: 0/32768)
+Block 10 (# Counter:12): min=315, med=2040, mean=2046.3, std=530.9, max=4095 (>4095: 0/32768)
+Block 100 (# Counter:102): min=329, med=2041, mean=2046.3, std=526.1, max=4095 (>4095: 0/32768)
+Block 722 (# Counter:724): min=332, med=2039, mean=2043.3, std=480.1, max=4095 (>4095: 0/32768)
+Clean Block 10 FFT dominant peak (conditional on metadata fs=128 Hz):
+  el 0: mean=2057.61, std=539.30, peak=9.750 Hz (bin 156, amp=2.412e+05)
+  el 1: mean=2042.12, std=494.19, peak=10.000 Hz (bin 160, amp=2.106e+05)
+  el 2: mean=2044.62, std=468.40, peak=9.938 Hz (bin 159, amp=2.031e+05)
+  el 3: mean=2039.84, std=448.15, peak=10.000 Hz (bin 160, amp=1.858e+05)
+  el 7: mean=2075.37, std=699.40, peak=10.250 Hz (bin 164, amp=7.302e+05)
+  el 8: mean=2022.01, std=693.39, peak=10.250 Hz (bin 164, amp=7.830e+05)
+  el15: mean=2041.80, std=507.89, peak=10.000 Hz (bin 160, amp=2.462e+05)
+Corr(el0, el1) in Block 10: -0.3055 | Corr(el0, el8) in Block 10: -0.1694

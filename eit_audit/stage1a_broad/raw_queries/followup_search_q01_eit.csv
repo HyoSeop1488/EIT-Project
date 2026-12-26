@@ -1,0 +1,22 @@
+type,ref,title,owner,votes
+dataset,gpreda/birds-arent-real-on-twitter-either,Birds Aren't Real on Twitter Either,gpreda,40
+dataset,birdy654/eeg-brainwave-dataset-feeling-emotions,EEG Brainwave Dataset: Feeling Emotions ,birdy654,305
+dataset,scaomath/eletrical-impedance-tomography-dataset,Eletrical Impedance Tomography dataset,scaomath,14
+dataset,new-york-state/nys-earned-income-tax-credit-eitc-claims,NYS Earned Income Tax Credit (EITC) Claims,new-york-state,8
+dataset,marcodena/mobile-phone-activity,Mobile phone activity in a city,marcodena,288
+dataset,sphiaguo/eitlnet-train-datasets,EITLNet_train_datasets,sphiaguo,4
+dataset,eehernandez/eit-signal-reconstruction,ITL-6K,eehernandez,1
+dataset,hungquangdang/eitl-data,EITL_data,hungquangdang,0
+dataset,yashanathaniel/asthma-respiratory-dataset, Asthma vs Healthy (Binary Classification),yashanathaniel,7
+dataset,aktaruzzaman/week3data,Week3Data,aktaruzzaman,1
+dataset,aktaruzzaman/pdftocsv,pdfTOcsv,aktaruzzaman,1
+dataset,aktaruzzaman/energy-indicators,Energy Indicators,aktaruzzaman,1
+dataset,ocanaydin/italian-telecom-data-2013-1week,italian_telecom_data_2013_1week,ocanaydin,4
+dataset,aktaruzzaman/newtest,newTest,aktaruzzaman,1
+dataset,aktaruzzaman/scis-model,SCIS_model,aktaruzzaman,1
+dataset,aktaruzzaman/modelfinal,model-final,aktaruzzaman,1
+dataset,aktaruzzaman/week3ass,Week3Ass,aktaruzzaman,1
+dataset,aktaruzzaman/world-bank,world_bank,aktaruzzaman,1
+dataset,jiraphataoksaetae/thai-construction-knowledge-starter-pack,Thai Construction Knowledge Starter Pack,jiraphataoksaetae,0
+dataset,worklets/us-local-income-tax-rates,US Local Income Tax Rates by City and County,worklets,2
+dataset,abdulhadsuyuf/bracets,BRACETS,abdulhadsuyuf,0

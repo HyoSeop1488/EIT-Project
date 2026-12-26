@@ -1,0 +1,18 @@
+# Core verified versions from local isolated venv (./.venv_eit, Python 3.11.15)
+# NOTE: On Google Colab, numpy/scipy/pandas/matplotlib/scikit-learn/torch are often preinstalled.
+#       Install pyeit==1.2.4 FIRST (with --no-deps if needed) or check installed versions before
+#       overriding Colab's prebuilt wheels — especially DO NOT accidentally downgrade CUDA torch!
+# NOTE: src/sim_pyeit.py includes CompatibleMeshCircle, which fixes pyeit==1.2.4's removed
+#       `np.int` alias on NumPy 2.x without editing site-packages.
+
+pyeit==1.2.4
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.9.1
+
+# Optional Phase 3C GPU / QAT packages (keep commented; let Colab keep its native CUDA torch!)
+# torch>=2.2.0
+# onnx>=1.16.0
+# pyyaml>=6.0.1

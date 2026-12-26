@@ -1,0 +1,187 @@
+/home/hyo_seop1488/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-cnpscwpb because there was an issue with the default path (/home/hyo_seop1488/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+==============================================================================
+1. PACKAGE METADATA, LOCATION & LICENSE
+==============================================================================
+pyeit.__version__: MISSING
+metadata Version: 1.2.4
+metadata License: BSD
+metadata License-Expression: MISSING
+metadata License classifiers: ['License :: OSI Approved :: BSD License']
+package path: /home/hyo_seop1488/Documents/Programming/AI-ML_Engineer/EIT-Project/.venv_eit/lib/python3.11/site-packages/pyeit
+--- First 8 lines of pyeit-1.2.4.dist-info/licenses/LICENSE.txt ---
+pyEIT licensing terms
+---------------------
+
+pyEIT is licensed under the terms of the (new) BSD license:
+
+Copyright (c) 2015-2017, Benyuan Liu. All Rights Reserved.
+
+Redistribution and use in source and binary forms, with or without
+
+==============================================================================
+2. API SIGNATURES, CEM vs PEM & NUMPY 2.x COMPATIBILITY
+==============================================================================
+layer_circle: (n_el: 'int' = 16, n_fan: 'int' = 8, n_layer: 'int' = 8) -> 'PyEITMesh'
+eit_scan_lines: (n_el: int = 16, dist: int = 1) -> numpy.ndarray
+protocol.create: (n_el: 'int' = 16, dist_exc: 'Union[int, List[int]]' = 1, step_meas: 'int' = 1, parser_meas: 'Union[str, List[str]]' = 'std') -> 'PyEITProtocol'
+Forward.__init__: (self, mesh: 'PyEITMesh') -> 'None'
+Forward.solve: (self, ex_line: 'np.ndarray' = array([0, 1]))
+EITForward.__init__: (self, mesh: 'PyEITMesh', protocol: 'PyEITProtocol') -> 'None'
+EITForward.solve_eit: (self, perm: 'Optional[Union[int, float, complex, np.ndarray]]' = None) -> 'np.ndarray'
+PyEITMesh.__init__: (self, node: 'np.ndarray', element: 'np.ndarray', perm: 'Union[int, float, complex, np.ndarray]' = <factory>, el_pos: 'np.ndarray' = <factory>, ref_node: 'int' = <factory>) -> None
+
+--- Direct call to pyeit.mesh.layer_circle() under NumPy 2.x ---
+layer_circle() FAILED directly: AttributeError: module 'numpy' has no attribute 'int'.
+`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+Workaround: CompatibleMeshCircle subclass overriding _get_electrodes with dtype=int (zero site-packages edits).
+
+--- Electrode model evidence in fem.py ---
+  L85: Currently, only simple electrode model is supported,
+  L86: CEM (complete electrode model) is under development.
+ELECTRODE MODEL VERDICT: PEM (simple point-electrode Neumann BC [1, -1]); CEM NOT implemented in pyeit 1.2.4.
+
+--- Check PyEITMesh.dtype & Forward.assemble_pde ---
+    def assemble_pde(
+        self, perm: Optional[Union[int, float, complex, np.ndarray]] = None
+    ) -> None:
+        """
+        assemble PDE
+
+        Parameters
+        ----------
+        perm : Union[int, float, np.ndarray]
+            permittivity on elements ; shape (n_tri,).
+            if `None`, assemble_pde is aborded
+
+        """
+        if perm is None:
+            return
+        perm_array = self.mesh.get_valid_perm_array(perm)
+        self.kg = assemble(
+            self.se,
+            self.mesh.element,
+            perm_array,
+            self.mesh.n_nodes,
+            ref=self.mesh.ref_node,
+        )
+
+PyEITMesh.perm setter / dtype logic:
+    @property
+    def dtype(self):
+        """
+        Returns
+        -------
+        Type
+            data type of permmitivity
+        """
+        if isinstance(self.perm, (int, float)):
+            return float
+        elif isinstance(self.perm, complex):
+            return complex
+        elif isinstance(self.perm, np.ndarray):
+            return self.perm.dtype
+
+
+==============================================================================
+3. REAL-CONDUCTIVITY REFERENCE, ELECTRODE ORDER & LINEARITY CHECK
+==============================================================================
+mesh4: nodes=81, elements=128, dtype=<class 'float'>
+mesh4.el_pos: [49, 79, 77, 75, 73, 71, 69, 67, 65, 63, 61, 59, 57, 55, 53, 51]
+el angles (deg, e0..e15): [0.0, -22.5, -45.0, -67.5, -90.0, -112.5, -135.0, -157.5, 180.0, 157.5, 135.0, 112.5, 90.0, 67.5, 45.0, 22.5]
+protocol: n_exc=16, n_meas=13, ex_mat[:3]=[[0, 1], [1, 2], [2, 3]]
+protocol meas_mat[0][:4]=[[3, 2], [4, 3], [5, 4], [6, 5]]
+v0 shape=(208,), dtype=float64, all_finite=True
+v0 min=0.012361, median=0.018270, mean=0.034746, max=0.105389, std=0.031769
+Stage 1B paulopinheiro ref CSV: min=0.012361, max=0.105389, pearson_r=1.00000000, max|diff|=4.718448e-16
+  v0[:5]=[0.105389, 0.043824, 0.025502, 0.01827, 0.014566] | ref1b[:5]=[0.105389, 0.043824, 0.025502, 0.01827, 0.014566]
+  abs pearson_r=1.00000000, mean(|v0|)/mean(|ref1b|)=1.000000
+Linearity check max|V(2*perm) - 0.5*V(perm)| = 0.000000e+00
+n_layer=8 v0 min=0.012357, max=0.097732 | Stage 1B test ref min=0.012357, max=0.097732, pearson_r=1.00000000
+
+==============================================================================
+4. COMPLEX-CONDUCTIVITY UNIT TEST (BOTH REAL-INIT AND COMPLEX-INIT MESH)
+==============================================================================
+Complex test inclusion hits: 6 elements
+
+[Case A] Real-initialized PyEITMesh, passing complex perm to solve_eit():
+  v_a dtype=float64, iscomplexobj=False, warnings=['ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning', 'ComplexWarning']
+  -> TRAP: real-initialized mesh drops imaginary part in solve_eit()!
+
+[Case B] Complex-initialized PyEITMesh (perm=complex128 array):
+  mesh4_c.dtype=complex128, v_c_bg.dtype=complex128, shape=(208,)
+  v_c_bg max|Re|=0.104346, max|Im|=0.010435
+  dv_c   max|Re|=0.007121, max|Im|=0.000812
+  Homogeneous complex scaling err max|V(1+0.1j) - V(1)/(1+0.1j)| = 1.256687e-16
+  Phase bg range (deg):  [-5.7106, -5.7106] (analytical: -5.7106)
+  Phase inc range (deg): [-8.3071, -5.3896]
+  Max |phase_inc - phase_bg| (deg): 2.596512
+VERDICT: COMPLEX_SUPPORTED (requires complex-initialized PyEITMesh!)
+
+==============================================================================
+5. ELECTRODE-POSITION JITTER FEASIBILITY
+==============================================================================
+n_layer= 4: bnd_nodes= 32, min_dtheta=11.250 deg, max_dtheta=11.250 deg, el_step=22.5 deg, min_discrete_jitter=50.0% of spacing
+n_layer= 6: bnd_nodes= 48, min_dtheta=7.500 deg, max_dtheta=7.500 deg, el_step=22.5 deg, min_discrete_jitter=33.3% of spacing
+n_layer= 8: bnd_nodes= 64, min_dtheta=5.625 deg, max_dtheta=5.625 deg, el_step=22.5 deg, min_discrete_jitter=25.0% of spacing
+n_layer=10: bnd_nodes= 80, min_dtheta=4.500 deg, max_dtheta=4.500 deg, el_step=22.5 deg, min_discrete_jitter=20.0% of spacing
+Non-integer el_pos: rejected at solve/init (IndexError: arrays used as indices must be of integer (or boolean) type)
+Continuous node jitter (+/-1.5 deg = +/-6.7% spacing): OK, finite=True, ||dV||/||V||=13.607%
+JITTER VERDICT: FIXED_INDICES_ONLY on el_pos (discrete steps), BUT continuous electrode-angle perturbation works by rotating mesh.node[el_pos] directly on a copy.
+
+==============================================================================
+6. MESH RING-RESOLUTION & RUNTIME BENCHMARK
+==============================================================================
+
+n_layer= 4: nodes=  81, elements= 128
+  r hist [0.0..1.0 step 0.1]: [0, 8, 0, 8, 16, 16, 24, 0, 24, 32]
+  scalp [0.85,1.00] : total=  32 | sector8 min=  4 max=  4 [CONT] [4, 4, 4, 4, 4, 4, 4, 4]
+  skull [0.75,0.85) : total=  24 | sector8 min=  3 max=  3 [CONT] [3, 3, 3, 3, 3, 3, 3, 3]
+  skull [0.78,0.90) : total=  24 | sector8 min=  3 max=  3 [CONT] [3, 3, 3, 3, 3, 3, 3, 3]
+  skull [0.70,0.85) : total=  24 | sector8 min=  3 max=  3 [CONT] [3, 3, 3, 3, 3, 3, 3, 3]
+  brain [0.00,0.75) : total=  72 | sector8 min=  9 max=  9 [CONT] [9, 9, 9, 9, 9, 9, 9, 9]
+  brain [0.00,0.70) : total=  72 | sector8 min=  9 max=  9 [CONT] [9, 9, 9, 9, 9, 9, 9, 9]
+  solve_eit avg: 7.64 ms/frame (n=20) | est 2600 frames: 19.9s | est 1000 frames: 7.6s
+
+n_layer= 6: nodes= 169, elements= 288
+  r hist [0.0..1.0 step 0.1]: [0, 8, 24, 16, 24, 24, 32, 72, 40, 48]
+  scalp [0.85,1.00] : total=  88 | sector8 min= 11 max= 11 [CONT] [11, 11, 11, 11, 11, 11, 11, 11]
+  skull [0.75,0.85) : total=  40 | sector8 min=  5 max=  5 [CONT] [5, 5, 5, 5, 5, 5, 5, 5]
+  skull [0.78,0.90) : total=  40 | sector8 min=  5 max=  5 [CONT] [5, 5, 5, 5, 5, 5, 5, 5]
+  skull [0.70,0.85) : total=  72 | sector8 min=  9 max=  9 [CONT] [9, 9, 9, 9, 9, 9, 9, 9]
+  brain [0.00,0.75) : total= 160 | sector8 min= 20 max= 20 [CONT] [20, 20, 20, 20, 20, 20, 20, 20]
+  brain [0.00,0.70) : total= 128 | sector8 min= 16 max= 16 [CONT] [16, 16, 16, 16, 16, 16, 16, 16]
+  solve_eit avg: 11.88 ms/frame (n=20) | est 2600 frames: 30.9s | est 1000 frames: 11.9s
+
+n_layer= 8: nodes= 289, elements= 512
+  r hist [0.0..1.0 step 0.1]: [8, 8, 32, 24, 56, 72, 40, 96, 56, 120]
+  scalp [0.85,1.00] : total= 120 | sector8 min= 15 max= 15 [CONT] [15, 15, 15, 15, 15, 15, 15, 15]
+  skull [0.75,0.85) : total= 104 | sector8 min= 13 max= 13 [CONT] [13, 13, 13, 13, 13, 13, 13, 13]
+  skull [0.78,0.90) : total= 104 | sector8 min= 13 max= 13 [CONT] [13, 13, 13, 13, 13, 13, 13, 13]
+  skull [0.70,0.85) : total= 152 | sector8 min= 19 max= 19 [CONT] [19, 19, 19, 19, 19, 19, 19, 19]
+  brain [0.00,0.75) : total= 288 | sector8 min= 36 max= 36 [CONT] [36, 36, 36, 36, 36, 36, 36, 36]
+  brain [0.00,0.70) : total= 240 | sector8 min= 30 max= 30 [CONT] [30, 30, 30, 30, 30, 30, 30, 30]
+  solve_eit avg: 21.61 ms/frame (n=20) | est 2600 frames: 56.2s | est 1000 frames: 21.6s
+
+n_layer=10: nodes= 441, elements= 800
+  r hist [0.0..1.0 step 0.1]: [8, 24, 40, 56, 72, 88, 104, 120, 136, 152]
+  scalp [0.85,1.00] : total= 224 | sector8 min= 28 max= 28 [CONT] [28, 28, 28, 28, 28, 28, 28, 28]
+  skull [0.75,0.85) : total= 128 | sector8 min= 16 max= 16 [CONT] [16, 16, 16, 16, 16, 16, 16, 16]
+  skull [0.78,0.90) : total= 136 | sector8 min= 17 max= 17 [CONT] [17, 17, 17, 17, 17, 17, 17, 17]
+  skull [0.70,0.85) : total= 184 | sector8 min= 23 max= 23 [CONT] [23, 23, 23, 23, 23, 23, 23, 23]
+  brain [0.00,0.75) : total= 448 | sector8 min= 56 max= 56 [CONT] [56, 56, 56, 56, 56, 56, 56, 56]
+  brain [0.00,0.70) : total= 392 | sector8 min= 49 max= 49 [CONT] [49, 49, 49, 49, 49, 49, 49, 49]
+  solve_eit avg: 35.58 ms/frame (n=10) | est 2600 frames: 92.5s | est 1000 frames: 35.6s
+
+n_layer=12: nodes= 625, elements=1152
+  r hist [0.0..1.0 step 0.1]: [8, 40, 48, 104, 88, 104, 184, 144, 248, 184]
+  scalp [0.85,1.00] : total= 352 | sector8 min= 44 max= 44 [CONT] [44, 44, 44, 44, 44, 44, 44, 44]
+  skull [0.75,0.85) : total= 152 | sector8 min= 19 max= 19 [CONT] [19, 19, 19, 19, 19, 19, 19, 19]
+  skull [0.78,0.90) : total= 248 | sector8 min= 31 max= 31 [CONT] [31, 31, 31, 31, 31, 31, 31, 31]
+  skull [0.70,0.85) : total= 224 | sector8 min= 28 max= 28 [CONT] [28, 28, 28, 28, 28, 28, 28, 28]
+  brain [0.00,0.75) : total= 648 | sector8 min= 81 max= 81 [CONT] [81, 81, 81, 81, 81, 81, 81, 81]
+  brain [0.00,0.70) : total= 576 | sector8 min= 72 max= 72 [CONT] [72, 72, 72, 72, 72, 72, 72, 72]
+  solve_eit avg: 60.74 ms/frame (n=10) | est 2600 frames: 157.9s | est 1000 frames: 60.7s

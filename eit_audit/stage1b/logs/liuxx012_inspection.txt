@@ -1,0 +1,99 @@
+=== LIUXX012 / SPORT ACTIVITY (IMU + BIO-IMPEDANCE) INSPECTION ===
+
+--- FILE: FitnessActivityDataset/P0/day0/eis_imu_raw_data_arm_0.csv (856,014 bytes) ---
+  first 3 raw lines (<=200 chars):
+    L0: ,timestamp,series,frequency,magnitude,phase,ax,ay,az,gx,gy,gz,label
+    L1: 0,2023-08-24 11:10:03.500,series_a,100000.0,949.7675170898438,-0.1802623569965362,1.5349957942962646,-9.347561836242676,3.129812240600586,0.058643065392971,-0.1966986060142517,-0.0561996027827262,0.0
+    L2: 1,2023-08-24 11:10:03.550,series_a,100000.0,949.7846069335938,-0.1807302832603454,1.57806658744812,-9.33559799194336,3.0699915885925293,0.0745255574584007,-0.2260201275348663,-0.058643065392971,0.0
+  shape: (4246, 13)
+  verbatim columns (13): ['Unnamed: 0', 'timestamp', 'series', 'frequency', 'magnitude', 'phase', 'ax', 'ay', 'az', 'gx', 'gy', 'gz', 'label']
+  dtypes:
+Unnamed: 0      int64
+timestamp         str
+series            str
+frequency     float64
+magnitude     float64
+phase         float64
+ax            float64
+ay            float64
+az            float64
+gx            float64
+gy            float64
+gz            float64
+label         float64
+  head(5):
+   Unnamed: 0                timestamp    series  frequency   magnitude     phase        ax        ay        az        gx        gy        gz  label
+0           0  2023-08-24 11:10:03.500  series_a   100000.0  949.767517 -0.180262  1.534996 -9.347562  3.129812  0.058643 -0.196699 -0.056200    0.0
+1           1  2023-08-24 11:10:03.550  series_a   100000.0  949.784607 -0.180730  1.578067 -9.335598  3.069992  0.074526 -0.226020 -0.058643    0.0
+2           2  2023-08-24 11:10:03.600  series_a   100000.0  950.212097 -0.180244  1.599602 -9.375080  3.029314  0.068417 -0.227242 -0.059865    0.0
+3           3  2023-08-24 11:10:03.650  series_a   100000.0  950.212097 -0.180244  1.554138 -9.333205  3.060421  0.056200 -0.208916 -0.065973    0.0
+4           4  2023-08-24 11:10:03.700  series_a   100000.0  950.212097 -0.180244  1.648655 -9.339187  3.022135  0.030543 -0.193033 -0.064752    0.0
+  null counts: {'Unnamed: 0': 0, 'timestamp': 0, 'series': 0, 'frequency': 0, 'magnitude': 0, 'phase': 0, 'ax': 0, 'ay': 0, 'az': 0, 'gx': 0, 'gy': 0, 'gz': 0, 'label': 0}
+  duplicate rows: 0
+  timestamp candidate cols: ['timestamp']
+    [timestamp] datetime parsed 4246/4246: median_dt=0.050000 s -> fs≈20.000 Hz, duration=212.25 s
+  numeric column stats (min / med / mean / std / max / neg_cnt / zero_cnt):
+    Unnamed: 0            : min=0 | med=2122.5 | mean=2122.5 | std=1225.86 | max=4245 | neg=0 | zero=1
+    frequency             : min=100000 | med=100000 | mean=100000 | std=0 | max=100000 | neg=0 | zero=0
+    magnitude             : min=846.131 | med=915.772 | mean=916.813 | std=26.6177 | max=977.659 | neg=0 | zero=0
+    phase                 : min=-0.319375 | med=-0.175025 | mean=-0.174726 | std=0.00806571 | max=-0.159017 | neg=4246 | zero=0
+    ax                    : min=-7.82812 | med=2.24327 | mean=3.45434 | std=4.72851 | max=16.5655 | neg=1290 | zero=1
+    ay                    : min=-15.661 | med=3.08315 | mean=1.79916 | std=7.14611 | max=23.1841 | neg=1307 | zero=0
+    az                    : min=-7.20718 | med=2.802 | mean=2.57145 | std=3.21097 | max=14.0351 | neg=655 | zero=0
+    gx                    : min=-3.44895 | med=0.031765 | mean=0.0182474 | std=1.12381 | max=3.16062 | neg=1816 | zero=6
+    gy                    : min=-5.09217 | med=-0.168599 | mean=-0.187765 | std=1.22865 | max=5.14471 | neg=2782 | zero=2
+    gz                    : min=-5.85209 | med=-0.0427606 | mean=-0.0215121 | std=1.37918 | max=5.24245 | neg=2359 | zero=1
+    label                 : min=0 | med=3 | mean=2.74541 | std=2.07173 | max=6 | neg=0 | zero=935
+  unique[timestamp]: 4246 (top 5: {'2023-08-24 11:10:03.500': 1, '2023-08-24 11:10:03.550': 1, '2023-08-24 11:10:03.600': 1, '2023-08-24 11:10:03.650': 1, '2023-08-24 11:10:03.700': 1})
+  value_counts[series]: {'series_a': 4246}
+  frequency-indicator columns: ['frequency']
+  low-card numeric [label] (7 unique): {0.0: 935, 1.0: 482, 2.0: 587, 3.0: 583, 4.0: 572, 5.0: 558, 6.0: 529}
+
+--- FILE: FitnessActivityDataset/P0/day0/eis_imu_raw_data_leg_0_mo.csv (965,118 bytes) ---
+  first 3 raw lines (<=200 chars):
+    L0: Unnamed: 0,timestamp,series,frequency,magnitude,phase,ax,ay,az,gx,gy,gz,label
+    L1: 0,2023-08-24 11:22:57.800,series_a,100000.0,621.5206909179688,-0.2021212726831436,1.73360013961792,-9.808180809020996,0.4701896607875824,0.051312681287527,-0.1759291887283325,-0.0390953756868839,0
+    L2: 1,2023-08-24 11:22:57.850,series_a,100000.0,621.3239135742188,-0.2015137672424316,1.7276180982589722,-9.81057357788086,0.4881358444690704,0.0525344088673591,-0.1759291887283325,-0.0415388382971286,0
+  shape: (4780, 13)
+  verbatim columns (13): ['Unnamed: 0', 'timestamp', 'series', 'frequency', 'magnitude', 'phase', 'ax', 'ay', 'az', 'gx', 'gy', 'gz', 'label']
+  dtypes:
+Unnamed: 0      int64
+timestamp         str
+series            str
+frequency     float64
+magnitude     float64
+phase         float64
+ax            float64
+ay            float64
+az            float64
+gx            float64
+gy            float64
+gz            float64
+label           int64
+  head(5):
+   Unnamed: 0                timestamp    series  frequency   magnitude     phase        ax        ay        az        gx        gy        gz  label
+0           0  2023-08-24 11:22:57.800  series_a   100000.0  621.520691 -0.202121  1.733600 -9.808181  0.470190  0.051313 -0.175929 -0.039095      0
+1           1  2023-08-24 11:22:57.850  series_a   100000.0  621.323914 -0.201514  1.727618 -9.810574  0.488136  0.052534 -0.175929 -0.041539      0
+2           2  2023-08-24 11:22:57.900  series_a   100000.0  621.323914 -0.201514  1.752743 -9.820145  0.506082  0.048869 -0.177151 -0.040317      0
+3           3  2023-08-24 11:22:57.950  series_a   100000.0  622.189453 -0.206623  1.719243 -9.811769  0.483350  0.048869 -0.167377 -0.042761      0
+4           4  2023-08-24 11:22:58.000  series_a   100000.0  622.189453 -0.206623  1.704886 -9.814162  0.509671  0.047647 -0.172264 -0.041539      0
+  null counts: {'Unnamed: 0': 0, 'timestamp': 0, 'series': 0, 'frequency': 0, 'magnitude': 0, 'phase': 0, 'ax': 0, 'ay': 0, 'az': 0, 'gx': 0, 'gy': 0, 'gz': 0, 'label': 0}
+  duplicate rows: 0
+  timestamp candidate cols: ['timestamp']
+    [timestamp] datetime parsed 4780/4780: median_dt=0.050000 s -> fs≈20.000 Hz, duration=238.95 s
+  numeric column stats (min / med / mean / std / max / neg_cnt / zero_cnt):
+    Unnamed: 0            : min=0 | med=2389.5 | mean=2389.5 | std=1380.01 | max=4779 | neg=0 | zero=1
+    frequency             : min=100000 | med=100000 | mean=100000 | std=0 | max=100000 | neg=0 | zero=0
+    magnitude             : min=599.846 | med=618.636 | mean=617.589 | std=5.62939 | max=628.5 | neg=0 | zero=0
+    phase                 : min=-0.210323 | med=-0.198818 | mean=-0.199032 | std=0.00361308 | max=-0.191035 | neg=4780 | zero=0
+    ax                    : min=-13.6546 | med=0.802792 | mean=1.59092 | std=4.91046 | max=19.4453 | neg=1883 | zero=0
+    ay                    : min=-22.0798 | med=-9.35953 | mean=-7.51707 | std=4.1829 | max=12.816 | neg=4425 | zero=0
+    az                    : min=-8.39522 | med=0.956531 | mean=0.835384 | std=2.02984 | max=20.0877 | neg=1609 | zero=0
+    gx                    : min=-2.32373 | med=0.0329867 | mean=0.0268471 | std=0.360801 | max=2.40925 | neg=1876 | zero=17
+    gy                    : min=-6.95775 | med=-0.177151 | mean=-0.147243 | std=0.870443 | max=7.57717 | neg=3587 | zero=5
+    gz                    : min=-6.061 | med=-0.031765 | mean=-0.0751362 | std=1.14997 | max=2.96636 | neg=2584 | zero=4
+    label                 : min=0 | med=1 | mean=1.64833 | std=1.50049 | max=4 | neg=0 | zero=1627
+  unique[timestamp]: 4780 (top 5: {'2023-08-24 11:22:57.800': 1, '2023-08-24 11:22:57.850': 1, '2023-08-24 11:22:57.900': 1, '2023-08-24 11:22:57.950': 1, '2023-08-24 11:22:58.000': 1})
+  value_counts[series]: {'series_a': 4780}
+  frequency-indicator columns: ['frequency']
+  low-card numeric [label] (5 unique): {0: 1627, 1: 791, 2: 842, 3: 676, 4: 844}

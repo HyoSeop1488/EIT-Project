@@ -1,0 +1,13 @@
+type,ref,title,owner,votes
+dataset,patrickfleith/nasa-battery-dataset,NASA Battery Dataset ,patrickfleith,155
+dataset,orvile/eis-of-lithium-ion-batteries,EIS of Lithium-Ion Batteries,orvile,21
+dataset,ranitsarkar01/hydrogen-fuel-cell-anomoly-detection,Hydrogen Fuel Cell -  Anomoly_detection,ranitsarkar01,17
+dataset,ckskaggle/li-ion-battery-dataset-from-nasa-pcoe,Li-ion Battery Dataset from NASA PCoE,ckskaggle,9
+dataset,luthfimuthathohirin/solid-state-ev-battery-telemetry-2026,Solid-State EV Battery Telemetry 2026,luthfimuthathohirin,7
+dataset,freederiaresearch/adaptive-electrochemical-impedance-spectroscopy-e,Adaptive Electrochemical Impedance Spectroscopy (E,freederiaresearch,0
+dataset,wawawawawawa/eis-capacity,EIS-Capacity,wawawawawawa,0
+dataset,baruch100/bat-data,bat_data,baruch100,0
+dataset,evanyeunglab26/electrochemical-cell-configuration-matrix,Electrochemical Cell Configuration Matrix,evanyeunglab26,0
+dataset,muhammadwaseemashraf/zno-go-composite-dataset-for-ml,ZnO-GO Composite Dataset for ML,muhammadwaseemashraf,8
+dataset,muhammadwaseemashraf/anodic-aluminum-oxide-for-ml,Anodic Aluminum Oxide for ML,muhammadwaseemashraf,5
+dataset,muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites,Nickle Oxide and Graphene Oxide nanocomposites,muhammadwaseemashraf,5

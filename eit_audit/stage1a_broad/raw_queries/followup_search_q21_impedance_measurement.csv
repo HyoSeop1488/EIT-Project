@@ -1,0 +1,26 @@
+type,ref,title,owner,votes
+dataset,patrickfleith/nasa-battery-dataset,NASA Battery Dataset ,patrickfleith,155
+dataset,orvile/eis-of-lithium-ion-batteries,EIS of Lithium-Ion Batteries,orvile,21
+dataset,ranitsarkar01/hydrogen-fuel-cell-anomoly-detection,Hydrogen Fuel Cell -  Anomoly_detection,ranitsarkar01,17
+dataset,ckskaggle/li-ion-battery-dataset-from-nasa-pcoe,Li-ion Battery Dataset from NASA PCoE,ckskaggle,9
+dataset,matthiasluh/battery-aging-dataset-capacity-and-impedance-v01,"Battery aging dataset (capacity & impedance, v1)",matthiasluh,10
+dataset,matthiasluh/battery-aging-dataset-impedance-v1-1,"Battery aging dataset (impedance, v1.1)",matthiasluh,4
+dataset,matthiasluh/battery-aging-dataset-result-data-v2,"Battery aging dataset (result data, v2)",matthiasluh,3
+dataset,utkarshx27/impact-of-bmi-on-ios-measures,Impact of BMI on IOS measures on children,utkarshx27,12
+dataset,ziya07/biosensing-multi-omics-dataset,Biosensing Multi-Omics Dataset,ziya07,4
+dataset,soumyajitpodder124/measurement-of-bioimpedance-and-cole-model,Measurement of Bioimpedance and Cole Model,soumyajitpodder124,4
+dataset,javi2270784/gas-sensor-array-temperature-modulation,Gas sensor array temperature modulation,javi2270784,29
+dataset,yashanathaniel/asthma-respiratory-dataset, Asthma vs Healthy (Binary Classification),yashanathaniel,7
+dataset,matthiasluh/battery-aging-dataset-measurement-data-v2,"Battery aging dataset (log data, v2)",matthiasluh,1
+dataset,colabsss/electrochemical-heavy-metal-sensor-data,Electrochemical Heavy Metal Sensor Data,colabsss,0
+dataset,temirowski/headphone-and-headphone-amplifier-specifications,Headphone and Headphone Amplifier Specifications,temirowski,1
+dataset,soumyajitpodder124/review-of-applications-of-artificial-intelligence,Review of applications of artificial intelligence,soumyajitpodder124,1
+dataset,baruch100/bat-data,bat_data,baruch100,0
+dataset,danilamakeev/lithium-carbon-hybrid-cells-chargedischarge-data,Lithium Carbon Hybrid Cells: Charge/Discharge Data,danilamakeev,0
+dataset,colabsss/ev-battery-rul-health-dataset,EV Battery RUL Health Dataset,colabsss,2
+dataset,hariganeshk/smart-device-threat-detection-dataset,Smart Device Threat Detection Dataset,hariganeshk,2
+dataset,muhammadwaseemashraf/zno-go-composite-dataset-for-ml,ZnO-GO Composite Dataset for ML,muhammadwaseemashraf,8
+dataset,muhammadwaseemashraf/anodic-aluminum-oxide-for-ml,Anodic Aluminum Oxide for ML,muhammadwaseemashraf,5
+dataset,colabsss/transmission-line-fault-diagnosis-data,Transmission Line Fault Diagnosis Data,colabsss,0
+dataset,muhammadwaseemashraf/nickle-oxide-and-graphene-oxide-nanocomposites,Nickle Oxide and Graphene Oxide nanocomposites,muhammadwaseemashraf,5
+dataset,sinointel/chinese-materials-science-open-intelligence,Chinese Materials Science Open Intelligence,sinointel,2

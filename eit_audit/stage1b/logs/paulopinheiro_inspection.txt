@@ -1,0 +1,203 @@
+=== PAULOPINHEIRO/FEM-SIMULATION STATIC INSPECTION ===
+Directory: /home/hyo_seop1488/Documents/Programming/AI-ML_Engineer/EIT-Project/eit_audit/stage1b/downloads/paulopinheiro
+
+--- 1. EXTRACTED FILES & BYTE SIZES ---
+  ERTForward.py: 8,847 bytes (8.64 KB / 0.008 MB)
+  Maps.csv: 36,056,064 bytes (35211.00 KB / 34.386 MB)
+  MeshElements.csv: 1,218 bytes (1.19 KB / 0.001 MB)
+  MeshNodes.csv: 4,207 bytes (4.11 KB / 0.004 MB)
+  ReferenceMaps.csv: 3,328 bytes (3.25 KB / 0.003 MB)
+  ReferenceTestMaps.csv: 13,312 bytes (13.00 KB / 0.013 MB)
+  ReferenceTestVoltages.csv: 5,408 bytes (5.28 KB / 0.005 MB)
+  ReferenceVoltages.csv: 5,408 bytes (5.28 KB / 0.005 MB)
+  TestMaps.csv: 51,204 bytes (50.00 KB / 0.049 MB)
+  TestMeshElements.csv: 5,992 bytes (5.85 KB / 0.006 MB)
+  TestMeshNodes.csv: 15,019 bytes (14.67 KB / 0.014 MB)
+  TestVoltages.csv: 20,804 bytes (20.32 KB / 0.020 MB)
+  Voltages.csv: 58,584,064 bytes (57211.00 KB / 55.870 MB)
+
+--- 2. CSV FILE SUMMARY (ALL 12 EXPECTED CSVs) ---
+
+[MeshNodes.csv] size=4,207 B | header_detected=False
+  line1 preview: 0.000000000000000000e+00,0.000000000000000000e+00
+  line2 preview: 2.500000000000000000e-01,0.000000000000000000e+00
+  shape=(81, 2) | pandas_dtypes={'float64': 2}
+  NaN=0 | Inf=0 | min=-1 | med=0 | mean=-2.46716e-17 | max=1 | std=0.555556
+
+[MeshElements.csv] size=1,218 B | header_detected=False
+  line1 preview: 1,2,0
+  line2 preview: 2,3,0
+  shape=(128, 3) | pandas_dtypes={'int64': 3}
+  NaN=0 | Inf=0 | min=0 | med=31 | mean=33.1875 | max=80 | std=21.6715
+
+[TestMeshNodes.csv] size=15,019 B | header_detected=False
+  line1 preview: 0.000000000000000000e+00,0.000000000000000000e+00
+  line2 preview: 1.250000000000000000e-01,0.000000000000000000e+00
+  shape=(289, 2) | pandas_dtypes={'float64': 2}
+  NaN=0 | Inf=0 | min=-1 | med=0 | mean=-2.45863e-17 | max=1 | std=0.529412
+
+[TestMeshElements.csv] size=5,992 B | header_detected=False
+  line1 preview: 1,2,0
+  line2 preview: 2,3,0
+  shape=(512, 3) | pandas_dtypes={'int64': 3}
+  NaN=0 | Inf=0 | min=0 | med=127 | mean=129.182 | max=288 | std=77.3066
+
+[ReferenceVoltages.csv] size=5,408 B | header_detected=False
+  line1 preview: 1.053891756450867079e-01
+  line2 preview: 4.382377291295164179e-02
+  shape=(208, 1) | pandas_dtypes={'float64': 1}
+  NaN=0 | Inf=0 | min=0.0123614 | med=0.0182703 | mean=0.0347465 | max=0.105389 | std=0.0317688
+
+[ReferenceMaps.csv] size=3,328 B | header_detected=False
+  line1 preview: 1.000000000000000000e+00
+  line2 preview: 1.000000000000000000e+00
+  shape=(128, 1) | pandas_dtypes={'float64': 1}
+  NaN=0 | Inf=0 | min=1 | med=1 | mean=1 | max=1 | std=0
+
+[Voltages.csv] size=58,584,064 B | header_detected=False
+  line1 preview: 1.213400278784449171e-01,4.260784035798346331e-02,1.631004265055000652e-02,6.619881481853140924e-03,2.854307556804156105e-03,1.5765693757998
+  line2 preview: 6.235515156514723906e-02,1.021920868174908299e-02,3.111087047113921932e-03,1.557269779817571642e-03,1.008078973175564799e-03,8.3708129233754
+  shape=(11264, 208) | pandas_dtypes={'float64': 208}
+  NaN=0 | Inf=0 | min=1.85539e-06 | med=0.0122198 | mean=0.0225857 | max=0.183254 | std=0.029694
+
+[Maps.csv] size=36,056,064 B | header_detected=False
+  line1 preview: 1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.7385686324842
+  line2 preview: 1.963174682082062645e+02,1.963174682082062645e+02,1.963174682082062645e+02,1.000000000000000000e+00,1.000000000000000000e+00,1.7512155013620
+  shape=(11264, 128) | pandas_dtypes={'float64': 128}
+  NaN=0 | Inf=0 | min=1 | med=1 | mean=40.2883 | max=201 | std=73.2338
+
+[TestVoltages.csv] size=20,804 B | header_detected=False
+  line1 preview: 1.016631511655152753e-01,4.102827581315227068e-02,1.995246932422317654e-02,1.499586557482995852e-02,1.244475670740963213e-02,1.0134417967006
+  line2 preview: 9.904651938588338034e-02,4.225522048371188610e-02,2.474389912097990640e-02,1.731235584727508492e-02,1.315821672722744529e-02,1.0279094248630
+  shape=(4, 208) | pandas_dtypes={'float64': 208}
+  NaN=0 | Inf=0 | min=0.00848704 | med=0.0170674 | mean=0.0318646 | max=0.101671 | std=0.0301058
+
+[TestMaps.csv] size=51,204 B | header_detected=False
+  line1 preview: 1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.0000000000000
+  line2 preview: 1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.000000000000000000e+00,1.0000000000000
+  shape=(4, 512) | pandas_dtypes={'float64': 512}
+  NaN=0 | Inf=0 | min=1 | med=1 | mean=5.95117 | max=200 | std=28.7428
+
+[ReferenceTestVoltages.csv] size=5,408 B | header_detected=False
+  line1 preview: 9.773229803348049138e-02
+  line2 preview: 4.232792755075354130e-02
+  shape=(208, 1) | pandas_dtypes={'float64': 1}
+  NaN=0 | Inf=0 | min=0.012357 | med=0.0180848 | mean=0.0333438 | max=0.0977323 | std=0.0291305
+
+[ReferenceTestMaps.csv] size=13,312 B | header_detected=False
+  line1 preview: 1.000000000000000000e+00
+  line2 preview: 1.000000000000000000e+00
+  shape=(512, 1) | pandas_dtypes={'float64': 1}
+  NaN=0 | Inf=0 | min=1 | med=1 | mean=1 | max=1 | std=0
+
+--- EXTRA NON-CSV/UNLISTED FILES: ['ERTForward.py'] ---
+
+--- 3. MESH GEOMETRY: TRAIN MESH ---
+  nodes shape: (81, 2) | elems shape: (128, 3) | elems dtype: int64
+  first 3 nodes:
+[[0.        0.       ]
+ [0.25      0.       ]
+ [0.1767767 0.1767767]]
+  first 3 elems:
+[[1 2 0]
+ [2 3 0]
+ [3 4 0]]
+  tri index range: [0, 80] vs n_nodes=81
+  Interpreted element indices as 0-based.
+  Bounding box: x=[-1, 1], y=[-1, 1] | center=(0, 0)
+  Radius from origin: min=0, med=0.75, mean=0.740741, max=1, std=0.261891
+  Boundary nodes (from unique edges): count=32 (out of 81 total nodes)
+  Boundary radius: min=1, p05=1, med=1, max=1, std=3.39935e-17
+  Element areas: min=0.0220971, med=0.0243253, max=0.0257383, sum=3.12145 (pi*rmax^2=3.14159)
+  Circular disk check (std/mean < 0.01): True (ratio=3.39935e-17)
+
+--- 3. MESH GEOMETRY: TEST MESH ---
+  nodes shape: (289, 2) | elems shape: (512, 3) | elems dtype: int64
+  first 3 nodes:
+[[0.         0.        ]
+ [0.125      0.        ]
+ [0.08838835 0.08838835]]
+  first 3 elems:
+[[1 2 0]
+ [2 3 0]
+ [3 4 0]]
+  tri index range: [0, 288] vs n_nodes=289
+  Interpreted element indices as 0-based.
+  Bounding box: x=[-1, 1], y=[-1, 1] | center=(0, 0)
+  Radius from origin: min=0, med=0.75, mean=0.705882, max=1, std=0.249567
+  Boundary nodes (from unique edges): count=64 (out of 289 total nodes)
+  Boundary radius: min=1, p05=1, med=1, max=1, std=4.16334e-17
+  Element areas: min=0.00552427, med=0.00612074, max=0.00643459, sum=3.13655 (pi*rmax^2=3.14159)
+  Circular disk check (std/mean < 0.01): True (ratio=4.16334e-17)
+
+--- 4. VOLTAGE DIFFERENCE ANALYSIS: TRAIN (Voltages - ReferenceVoltages) ---
+  Voltages.csv shape=(11264, 208) | ReferenceVoltages.csv shape=(208, 1)
+  Reference vector stats: min=0.0123614, med=0.0182703, mean=0.0347465, max=0.105389, std=0.0317688
+  dV = V - ref stats: min=-0.105382, p01=-0.104797, med=-0.00675639, mean=-0.0121607, p99=0.0139701, max=0.0972163, std=0.0209778
+  dV polarity counts: neg=1,801,548, zero=56,160, pos=485,204
+  Row L2 ||dV||_2: min=0, p01=0, med=0.266391, mean=0.295977, p99=0.675208, max=0.675871
+  Row max|dV|: min=0, med=0.0873086, max=0.105382
+  Constant V cols=0 | All-zero V cols=0 | Near-zero dV cols (<1e-12)=0
+  Normal/ref-equal rows: exact(0)=270, <1e-12=270, <1e-6=270, <1e-3=270
+  Unique rows (rounded 1e-10): 10995 / 11264
+
+--- 4. VOLTAGE DIFFERENCE ANALYSIS: TEST (TestVoltages - ReferenceTestVoltages) ---
+  TestVoltages.csv shape=(4, 208) | ReferenceTestVoltages.csv shape=(208, 1)
+  Reference vector stats: min=0.012357, med=0.0180848, mean=0.0333438, max=0.0977323, std=0.0291305
+  dV = V - ref stats: min=-0.00672108, p01=-0.00593709, med=-0.00155461, mean=-0.00147919, p99=0.00362012, max=0.00393875, std=0.00204835
+  dV polarity counts: neg=622, zero=0, pos=210
+  Row L2 ||dV||_2: min=0.0201856, p01=0.0204398, med=0.0347484, mean=0.0347055, p99=0.0488907, max=0.0491397
+  Row max|dV|: min=0.0040654, med=0.00540106, max=0.00672108
+  Constant V cols=0 | All-zero V cols=0 | Near-zero dV cols (<1e-12)=0
+  Normal/ref-equal rows: exact(0)=0, <1e-12=0, <1e-6=0, <1e-3=0
+  Unique rows (rounded 1e-10): 4 / 4
+
+--- 5. CONDUCTIVITY MAPS ANALYSIS: TRAIN (Maps.csv) ---
+  Maps.csv shape=(11264, 128) | ReferenceMaps.csv shape=(128, 1)
+  Reference map unique values (1): [1.]
+  Unique conductivity values (rounded 1e-6): count=265296
+  Top 10 most frequent values:
+    sigma=1: 1,117,363 cells (77.50%)
+    sigma=200: 768 cells (0.05%)
+    sigma=153.439: 96 cells (0.01%)
+    sigma=151.917: 96 cells (0.01%)
+    sigma=154.563: 96 cells (0.01%)
+    sigma=154.691: 96 cells (0.01%)
+    sigma=155.247: 96 cells (0.01%)
+    sigma=153.815: 96 cells (0.01%)
+    sigma=196.536: 96 cells (0.01%)
+    sigma=192.081: 96 cells (0.01%)
+  Percentiles [0,1,5,25,50,75,95,99,100]: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 189.518214, 198.428683, 200.999912]
+  Background value=1, tol=0.001
+  Anomalous elements per map: min=0, p05=1.0, med=11.0, max=128
+  Zero-anomaly (Normal) maps: 270 / 11264
+  Anomalous elem count distribution (top 15): [(8, 2812), (128, 1536), (12, 1033), (1, 786), (16, 770), (15, 672), (7, 635), (11, 624), (14, 375), (0, 270), (72, 256), (10, 196), (13, 167), (32, 128), (48, 128)]
+  Maps with sigma > bg: 10994 | sigma < bg: 0 | both: 0
+  Connected-component inclusion count distribution (edge-adjacent): Counter({1: 3846, 8: 1414, 7: 1224, 2: 767, 11: 645, 10: 581, 12: 533, 6: 462, 13: 422, 14: 313, 9: 291, 0: 270, 3: 234, 15: 156, 5: 73, 16: 25, 4: 8})
+  Connected-component count (vertex-adjacent, first 2000 maps): Counter({1: 1158, 2: 618, 3: 116, 0: 108})
+  Anomaly area fraction: min=0.0000, med=0.0865, max=1.0000
+  Centroid x range: [-0.9103, 0.9103], y range: [-0.9103, 0.9103]
+  Centroid radius: min=0.0000, p25=0.0365, med=0.1582, p75=0.2695, max=0.9134
+  4-quadrant counts (0=0..90,1=90..180,2=180..270,3=270..360 deg): {0: 2113, 1: 4321, 2: 2399, 3: 2153, 4: 8}
+  8-sector counts (45-deg bins): {0: 1069, 1: 1044, 2: 1734, 3: 2587, 4: 1014, 5: 1385, 6: 1118, 7: 1035, 8: 8}
+
+--- 5. CONDUCTIVITY MAPS ANALYSIS: TEST (TestMaps.csv) ---
+  TestMaps.csv shape=(4, 512) | ReferenceTestMaps.csv shape=(512, 1)
+  Reference map unique values (1): [1.]
+  Unique conductivity values (rounded 1e-6): count=4
+    sigma=1: 1,988 cells (97.07%)
+    sigma=150: 30 cells (1.46%)
+    sigma=175: 12 cells (0.59%)
+    sigma=200: 18 cells (0.88%)
+  Background value=1, tol=0.001
+  Anomalous elements per map: min=6, p05=6.9, med=15.0, max=24
+  Zero-anomaly (Normal) maps: 0 / 4
+  Anomalous elem count distribution (top 15): [(24, 1), (18, 1), (12, 1), (6, 1)]
+  Maps with sigma > bg: 4 | sigma < bg: 0 | both: 0
+  Connected-component inclusion count distribution (edge-adjacent): Counter({4: 1, 3: 1, 2: 1, 1: 1})
+  Connected-component count (vertex-adjacent, first 4 maps): Counter({4: 1, 3: 1, 2: 1, 1: 1})
+  Anomaly area fraction: min=0.0117, med=0.0293, max=0.0469
+  Centroid x range: [0.0000, 0.3980], y range: [-0.0000, 0.1748]
+  Centroid radius: min=0.0000, p25=0.0000, med=0.0874, p75=0.2306, max=0.3980
+  4-quadrant counts (0=0..90,1=90..180,2=180..270,3=270..360 deg): {0: 1, 3: 2, 4: 1}
+  8-sector counts (45-deg bins): {1: 1, 7: 2, 8: 1}

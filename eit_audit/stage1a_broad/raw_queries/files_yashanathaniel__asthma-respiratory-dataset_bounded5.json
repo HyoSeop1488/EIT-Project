@@ -1,0 +1,71 @@
+[
+  {
+    "page": 1,
+    "source": "eit_audit/stage1a/raw_queries/files_yashanathaniel__asthma-respiratory-dataset.txt",
+    "count": 200,
+    "exts": {
+      ".wav": 200
+    },
+    "has_next": true
+  },
+  {
+    "page": 2,
+    "rc": 0,
+    "count": 200,
+    "exts": {
+      ".wav": 200
+    },
+    "first_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/asthma/P28WheezingIU_138.wav",
+    "last_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/copd/P10COPDPr_79.wav",
+    "non_wav_sample": [],
+    "has_next": true
+  },
+  {
+    "page": 3,
+    "rc": 0,
+    "count": 200,
+    "exts": {
+      ".wav": 200
+    },
+    "first_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/copd/P11COPDMc_82.wav",
+    "last_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/copd/P33COPDPr_263.wav",
+    "non_wav_sample": [],
+    "has_next": true
+  },
+  {
+    "page": 4,
+    "rc": 0,
+    "count": 200,
+    "exts": {
+      ".wav": 200
+    },
+    "first_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/copd/P34COPDMc_266.wav",
+    "last_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/healthy/P11Healthy30S.wav",
+    "non_wav_sample": [],
+    "has_next": true
+  },
+  {
+    "page": 5,
+    "rc": 0,
+    "count": 200,
+    "exts": {
+      ".wav": 200
+    },
+    "first_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/healthy/P11Healthy38S.wav",
+    "last_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/pneumonia/P21Pneumonia24G.wav",
+    "non_wav_sample": [],
+    "has_next": true
+  },
+  {
+    "page": 6,
+    "rc": 0,
+    "count": 200,
+    "exts": {
+      ".wav": 200
+    },
+    "first_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/pneumonia/P21Pneumonia56M.wav",
+    "last_file": "Asthma Detection Dataset Version 2/Asthma Detection Dataset Version 2/pneumonia/P8Pneumonia11O.wav",
+    "non_wav_sample": [],
+    "has_next": true
+  }
+]

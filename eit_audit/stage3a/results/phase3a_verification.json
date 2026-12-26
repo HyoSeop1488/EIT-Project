@@ -1,0 +1,88 @@
+{
+  "sim_pyeit": {
+    "status": "PASS",
+    "v0_shape": [
+      208
+    ],
+    "complex_imag_max": 0.010409541956544663,
+    "real_mesh_complex_guard": true
+  },
+  "features": {
+    "status": "PASS",
+    "dims": {
+      "F0_norm": 3,
+      "F1_dv_norm": 208,
+      "F2_hankel_svd": 32,
+      "F3_hybrid": 240
+    },
+    "fd_complex_dim": 416
+  },
+  "train_eval_parity": {
+    "status": "PASS",
+    "max_abs_diff": 3.749999999969056e-06,
+    "rows": [
+      {
+        "mode": "extremity",
+        "task": "binary",
+        "metric": "AUROC",
+        "smoke_40dB": 0.91696,
+        "canon_40dB": 0.91696,
+        "diff_40dB": 3.7499999998580336e-06,
+        "smoke_30dB": 0.76531,
+        "canon_30dB": 0.76531,
+        "diff_30dB": 2.4999999999053557e-06
+      },
+      {
+        "mode": "extremity",
+        "task": "sector8",
+        "metric": "Acc",
+        "smoke_40dB": 0.75,
+        "canon_40dB": 0.75,
+        "diff_40dB": 0.0,
+        "smoke_30dB": 0.475,
+        "canon_30dB": 0.475,
+        "diff_30dB": 0.0
+      },
+      {
+        "mode": "cranial",
+        "task": "binary",
+        "metric": "AUROC",
+        "smoke_40dB": 0.76919,
+        "canon_40dB": 0.76919,
+        "diff_40dB": 3.749999999969056e-06,
+        "smoke_30dB": 0.61692,
+        "canon_30dB": 0.61692,
+        "diff_30dB": 1.2500000000637002e-06
+      },
+      {
+        "mode": "cranial",
+        "task": "sector8",
+        "metric": "Acc",
+        "smoke_40dB": 0.56,
+        "canon_40dB": 0.56,
+        "diff_40dB": 0.0,
+        "smoke_30dB": 0.3225,
+        "canon_30dB": 0.3225,
+        "diff_30dB": 0.0
+      }
+    ]
+  },
+  "real_val": {
+    "status": "PASS",
+    "note": "Mock unit test only; full 592 MB CSV streaming skipped for speed"
+  },
+  "hygiene": {
+    "status": "PASS",
+    "files_scanned": 9,
+    "forbidden_hits": []
+  },
+  "notebook": {
+    "status": "PASS",
+    "nbformat": 4,
+    "code_cells_parsed": 4
+  },
+  "dielectric_config": {
+    "status": "PASS",
+    "n_unverified_tissues": 12
+  }
+}

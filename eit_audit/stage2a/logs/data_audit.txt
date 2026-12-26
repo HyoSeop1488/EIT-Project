@@ -1,0 +1,91 @@
+==============================================================================
+STAGE 2A DATA INTEGRITY AUDIT & NOISE-FLOOR PHYSICS CHECK
+==============================================================================
+Manifest rows: 7200 | cols: ['sample_idx', 'mode', 'split', 'label', 'anomaly_type', 'cx', 'cy', 'radius', 'cx2', 'cy2', 'radius2', 'sector8', 'quadrant4', 'sigma_inc', 'sigma_inc2', 'sigma_bg', 'sigma_skull', 'contrast_ratio', 'mesh_layer', 'n_el_inc', 'n_el_inc2', 'resamples']
+Total generation time recorded: 204.91s
+
+--- 1. FILE-LEVEL ARRAY INTEGRITY ---
+extremity/train     : shape=(2000, 208) float32 | size=1,051,488 B | nan/inf=0 | dV_err=0.00e+00 | N=1000/A=1000 | min_hit1=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'neg_contrast': 334, 'low_pos_edema': 333, 'high_pos_tumor': 333} | sector8={0: 125, 1: 125, 2: 125, 3: 125, 4: 125, 5: 125, 6: 125, 7: 125}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): min=0.0000%, p10=0.0000%, p25=0.0000%, med=0.0000%, p75=0.0000%, p90=0.0000%, max=0.0000%
+extremity/val       : shape=(600, 208) float32 | size=318,025 B | nan/inf=0 | dV_err=0.00e+00 | N=300/A=300 | min_hit1=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'high_pos_tumor': 100, 'neg_contrast': 100, 'low_pos_edema': 100} | sector8={0: 38, 1: 37, 2: 37, 3: 38, 4: 37, 5: 37, 6: 38, 7: 38}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): min=0.0000%, p10=0.0000%, p25=0.0000%, med=0.0000%, p75=0.0000%, p90=0.0000%, max=0.0000%
+extremity/test_mesh : shape=(800, 208) float32 | size=431,710 B | nan/inf=0 | dV_err=0.00e+00 | N=400/A=400 | min_hit1=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'neg_contrast': 134, 'low_pos_edema': 133, 'high_pos_tumor': 133} | sector8={0: 50, 1: 50, 2: 50, 3: 50, 4: 50, 5: 50, 6: 50, 7: 50}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): min=0.0000%, p10=0.0000%, p25=0.0000%, med=0.0000%, p75=0.0000%, p90=0.0000%, max=0.0000%
+extremity/test_multi: shape=(200, 208) float32 | size=218,372 B | nan/inf=0 | dV_err=0.00e+00 | N=0/A=200 | min_hit1=1, min_hit2=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'multi2': 200}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): EMPTY
+cranial  /train     : shape=(2000, 208) float32 | size=1,375,519 B | nan/inf=0 | dV_err=0.00e+00 | N=1000/A=1000 | min_hit1=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'low_pos_edema': 500, 'high_pos_tumor': 500} | sector8={0: 125, 1: 125, 2: 125, 3: 125, 4: 125, 5: 125, 6: 125, 7: 125}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): min=0.0866%, p10=6.8683%, p25=15.7160%, med=27.4755%, p75=38.2298%, p90=65.4578%, max=116.8075%
+cranial  /val       : shape=(600, 208) float32 | size=416,837 B | nan/inf=0 | dV_err=0.00e+00 | N=300/A=300 | min_hit1=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'low_pos_edema': 150, 'high_pos_tumor': 150} | sector8={0: 38, 1: 38, 2: 37, 3: 37, 4: 37, 5: 38, 6: 38, 7: 37}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): min=0.1598%, p10=7.8277%, p25=16.7663%, med=29.0352%, p75=37.9581%, p90=63.7671%, max=109.7018%
+cranial  /test_mesh : shape=(800, 208) float32 | size=557,656 B | nan/inf=0 | dV_err=0.00e+00 | N=400/A=400 | min_hit1=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'low_pos_edema': 200, 'high_pos_tumor': 200} | sector8={0: 50, 1: 50, 2: 50, 3: 50, 4: 50, 5: 50, 6: 50, 7: 50}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): min=0.2567%, p10=5.4903%, p25=13.9870%, med=24.4462%, p75=33.2807%, p90=57.0470%, max=99.5146%
+cranial  /test_multi: shape=(200, 208) float32 | size=241,238 B | nan/inf=0 | dV_err=0.00e+00 | N=0/A=200 | min_hit1=1, min_hit2=1 | zero_dV_anom=0 | dup_params=0 | dup_dV=0
+  subtypes={'multi2': 200}
+  global_ref ||V-Vref_nom||/||Vref_nom|| (Normal): EMPTY
+
+--- 2. COMPLEX 2-FREQ PLACEHOLDER AUDIT (PARAMETRIC_PLACEHOLDER) ---
+fd_sensitivity_placeholder.npz [PARAMETRIC_PLACEHOLDER]: size=283,396 B | V_f1=(200, 208) complex64 | finite=True | N=100/A=100 | min_hit_anom=1
+  max|Im(V_f1)|=0.005526, max|Im(dV_fd)|=0.008438, anom ||dV_fd-dV_ref_fd||/||Vref_f1||: min=0.0187%, p10=0.0600%, p25=0.1345%, med=0.2810%, p75=0.5257%, p90=0.9323%, max=1.6763%
+
+--- 3. EMPIRICAL SKULL-RING ATTENUATION FACTOR ---
+[train] V_ref max: ext=0.39093, cran=6.66199
+  Raw V_ref peak ratio (cran/ext): 17.04x | Same-bg (0.107 S/m) skull-only ratio: 7.29x (PDF ref: 8-11x)
+  Tumor mean ||dV||_2: ext=0.09302, cran=0.19510 (ratio 2.10x)
+  Tumor mean rel ||dV||/||Vref||: ext=3.642%, cran=0.560% (attenuation factor: 6.51x)
+  Edema mean rel ||dV||/||Vref||: ext=0.782%, cran=0.123% (attenuation factor: 6.35x)
+[test_mesh] V_ref max: ext=0.38755, cran=5.26608
+  Raw V_ref peak ratio (cran/ext): 13.59x | Same-bg (0.107 S/m) skull-only ratio: 5.82x (PDF ref: 8-11x)
+  Tumor mean ||dV||_2: ext=0.09915, cran=0.21251 (ratio 2.14x)
+  Tumor mean rel ||dV||/||Vref||: ext=3.908%, cran=0.697% (attenuation factor: 5.61x)
+  Edema mean rel ||dV||/||Vref||: ext=0.944%, cran=0.187% (attenuation factor: 5.05x)
+
+--- 4. EXACT PDF CONDUCTIVITY POINT CHECK (sigma_brain=0.107, sigma_skull=0.010) ---
+[n_layer=8]
+  deep (0.25,0), r=0.10    (n_el= 6): edema_0.118=0.0251% | tumor_0.250=0.2186% | tumor_0.500=0.3719%
+  shallow (0.52,0), r=0.10 (n_el= 6): edema_0.118=0.0670% | tumor_0.250=0.5718% | tumor_0.500=0.9599%
+  shallow (0.52,0), r=0.15 (n_el=10): edema_0.118=0.1026% | tumor_0.250=0.8485% | tumor_0.500=1.4245%
+[n_layer=10]
+  deep (0.25,0), r=0.10    (n_el= 8): edema_0.118=0.0266% | tumor_0.250=0.2392% | tumor_0.500=0.4352%
+  shallow (0.52,0), r=0.10 (n_el= 6): edema_0.118=0.0578% | tumor_0.250=0.5021% | tumor_0.500=0.8552%
+  shallow (0.52,0), r=0.15 (n_el=18): edema_0.118=0.1940% | tumor_0.250=1.5813% | tumor_0.500=2.5756%
+
+--- 5. NOISE-FLOOR SIGNAL-TO-NOISE TABLE (ALL SPLITS, rel ||dV||/||Vref_subj|| %) ---
+
+[EXTREMITY]
+  normal          (n=1700): min=0.0000%, p10=0.0000%, p25=0.0000%, med=0.0000%, p75=0.0000%, p90=0.0000%, max=0.0000%
+  neg_contrast    (n= 568): min=0.0315%, p10=0.2135%, p25=0.4535%, med=0.8864%, p75=1.9204%, p90=3.0861%, max=7.6045%
+    detectable fraction: >0.91%:48.6% | >1.00%:45.4% | >2.90%:12.3% | >3.16%:9.2% | >10.00%:0.0%
+  low_pos_edema   (n= 566): min=0.0187%, p10=0.1346%, p25=0.2431%, med=0.5089%, p75=1.0642%, p90=1.9291%, max=4.5803%
+    detectable fraction: >0.91%:30.6% | >1.00%:27.9% | >2.90%:3.4% | >3.16%:2.3% | >10.00%:0.0%
+  high_pos_tumor  (n= 566): min=0.1233%, p10=0.7147%, p25=1.2739%, med=2.6924%, p75=5.0857%, p90=8.3928%, max=14.2458%
+    detectable fraction: >0.91%:84.6% | >1.00%:82.7% | >2.90%:46.1% | >3.16%:43.3% | >10.00%:5.3%
+  multi2          (n= 200): min=0.1037%, p10=0.6567%, p25=1.2429%, med=2.0751%, p75=4.0911%, p90=6.1858%, max=11.4382%
+    detectable fraction: >0.91%:82.0% | >1.00%:80.0% | >2.90%:38.0% | >3.16%:34.0% | >10.00%:1.0%
+
+[CRANIAL]
+  normal          (n=1700): min=0.0000%, p10=0.0000%, p25=0.0000%, med=0.0000%, p75=0.0000%, p90=0.0000%, max=0.0000%
+  low_pos_edema   (n= 850): min=0.0041%, p10=0.0229%, p25=0.0445%, med=0.0990%, p75=0.1841%, p90=0.3266%, max=0.9241%
+    detectable fraction: >0.91%:0.1% | >1.00%:0.0% | >2.90%:0.0% | >3.16%:0.0% | >10.00%:0.0%
+  high_pos_tumor  (n= 850): min=0.0215%, p10=0.1350%, p25=0.2323%, med=0.4513%, p75=0.7970%, p90=1.2450%, max=2.9047%
+    detectable fraction: >0.91%:19.6% | >1.00%:16.8% | >2.90%:0.1% | >3.16%:0.0% | >10.00%:0.0%
+  multi2          (n= 200): min=0.0250%, p10=0.1131%, p25=0.2324%, med=0.5714%, p75=1.0956%, p90=1.7591%, max=3.9446%
+    detectable fraction: >0.91%:29.0% | >1.00%:27.5% | >2.90%:3.5% | >3.16%:2.0% | >10.00%:0.0%
+
+--- 6. TEST_MESH ONLY (n_layer=10) DETECTABLE FRACTION ---
+  extremity/neg_contrast   (n=134): med=1.000% | >0.91%:54.5% | >1.00%:50.0% | >2.90%:14.2% | >3.16%:10.4% | >10.00%:0.0%
+  extremity/low_pos_edema  (n=133): med=0.686% | >0.91%:39.8% | >1.00%:35.3% | >2.90%:4.5% | >3.16%:1.5% | >10.00%:0.0%
+  extremity/high_pos_tumor (n=133): med=3.054% | >0.91%:85.7% | >1.00%:82.0% | >2.90%:51.1% | >3.16%:48.9% | >10.00%:7.5%
+  cranial  /low_pos_edema  (n=200): med=0.127% | >0.91%:0.5% | >1.00%:0.0% | >2.90%:0.0% | >3.16%:0.0% | >10.00%:0.0%
+  cranial  /high_pos_tumor (n=200): med=0.519% | >0.91%:26.5% | >1.00%:24.0% | >2.90%:0.5% | >3.16%:0.0% | >10.00%:0.0%
+
+--- 7. GENERATING DIAGNOSTIC PLOTS ---
+  Saved eit_audit/stage2a/plots/mesh_and_skull_ring.png
+  Saved eit_audit/stage2a/plots/sample_dv_profiles.png
+  Saved eit_audit/stage2a/plots/signal_vs_noise_floor.png

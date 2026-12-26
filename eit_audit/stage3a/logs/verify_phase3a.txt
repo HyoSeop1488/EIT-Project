@@ -1,0 +1,26 @@
+=== 1. UNIT TEST: src.sim_pyeit ===
+  PASS: v0=(208,), complex max|Im|=0.010410, guard=True
+
+=== 2. UNIT TEST: src.features ===
+  PASS: dims={'F0_norm': 3, 'F1_dv_norm': 208, 'F2_hankel_svd': 32, 'F3_hybrid': 240}, fd_complex_dim=416, zero-norm finite=True
+
+=== 3. PARITY TEST: src.train_eval --smoke vs Stage 2B Canonical ===
+Summary saved to: /home/hyo_seop1488/Documents/Programming/AI-ML_Engineer/EIT-Project/eit_audit/stage3a/smoke_out/smoke_summary.json
+Device: cpu | Elapsed: 0.692s
+  extremity binary  | AUROC 40dB=0.91696 | 30dB=0.76531 | int8=7576 B | MACs=7184
+  extremity sector8 | Acc   40dB=0.75000 | 30dB=0.47500 | int8=16448 B | MACs=15616
+  cranial   binary  | AUROC 40dB=0.76919 | 30dB=0.61692 | int8=7576 B | MACs=7184
+  cranial   sector8 | Acc   40dB=0.56000 | 30dB=0.32250 | int8=16448 B | MACs=15616
+  PASS: max |diff| vs Stage 2B canonical = 3.75e-06 (< 1e-4)
+
+=== 4. UNIT TEST: src.real_val (mock snippet; full 592 MB CSV skipped for speed) ===
+  PASS: labels footer skip, block feature extraction, LS circle fit, CV splitters verified.
+
+=== 5. STATIC PATH & SECRET HYGIENE CHECK ===
+  PASS: 9 files scanned, 0 hardcoded /home/hyo_seop1488 paths, 0 secret leaks.
+
+=== 6. NOTEBOOK VALIDATION: notebooks/colab_runner.ipynb ===
+  PASS: valid nbformat=4 JSON, 4 code cells parsed cleanly via ast.parse.
+
+=== 7. DIELECTRIC CONFIG HONESTY CHECK ===
+  PASS: all 12 dual-frequency tissue slots strictly null / UNVERIFIED_NEEDS_LITERATURE.

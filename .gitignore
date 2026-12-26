@@ -1,0 +1,42 @@
+# Secrets & credentials (NEVER commit)
+.kaggle/
+**/credentials.json
+**/kaggle.json
+**/access_token
+*.key
+*.pem
+.env
+
+# Virtual environments, OS files & caches
+.venv_eit/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Large raw downloads, serialized Python objects & heavy artifacts
+eit_audit/stage1b/downloads/
+eit_audit/stage2b/results/eehernandez_plot_cache.npz
+*.pkl
+*.pickle
+*.joblib
+*.zip
+*.tar*
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+eit_audit/stage3a/smoke_out/
+
+# Stage 2A generated .npz datasets (5.85 MB total): default to Google Drive.
+# Comment out the line below ONLY if you explicitly decide to track Stage 2A .npz in Git.
+eit_audit/stage2a/data/*.npz
+
+# Explicitly keep lightweight code, configs, notebooks, and audit reports tracked:
+!configs/*.json
+!src/*.py
+!notebooks/colab_runner.ipynb
+!requirements-colab.txt
+!eit_audit/progress.md
+!eit_audit/**/stage*_report.md

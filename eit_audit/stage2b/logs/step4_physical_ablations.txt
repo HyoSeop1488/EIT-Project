@@ -1,0 +1,44 @@
+=== 1. ELECTRODE-SLIP (+/-1.5 deg = +/-6.7% spacing) ABLATION ===
+
+  [extremity] Slip Ablation (40 dB AWGN added, locked Spec>=0.95 thresholds):
+              scenario             detector  normal_shift_med_pct  auroc     f1  fpr  tpr
+        unslipped_0deg      F0_norm_NormThr                0.0000 0.9260 0.8743 0.03 0.80
+        unslipped_0deg    F1_dv_norm_LogReg                0.0000 0.5660 0.3906 0.03 0.25
+        unslipped_0deg F2_hankel_svd_LogReg                0.0000 0.8787 0.8380 0.04 0.75
+  slip_+1.5deg_uniform      F0_norm_NormThr                0.1910 0.9144 0.8617 0.07 0.81
+  slip_+1.5deg_uniform    F1_dv_norm_LogReg                0.1910 0.5643 0.4154 0.03 0.27
+  slip_+1.5deg_uniform F2_hankel_svd_LogReg                0.1910 0.8939 0.8172 0.10 0.76
+  slip_-1.5deg_uniform      F0_norm_NormThr                0.1910 0.9241 0.8663 0.06 0.81
+  slip_-1.5deg_uniform    F1_dv_norm_LogReg                0.1910 0.5681 0.4154 0.03 0.27
+  slip_-1.5deg_uniform F2_hankel_svd_LogReg                0.1910 0.8884 0.8235 0.10 0.77
+slip_rand_U[-1.5,+1.5]      F0_norm_NormThr                9.2974 0.5760 0.6667 1.00 1.00
+slip_rand_U[-1.5,+1.5]    F1_dv_norm_LogReg                9.2974 0.5143 0.4260 0.33 0.36
+slip_rand_U[-1.5,+1.5] F2_hankel_svd_LogReg                9.2974 0.5541 0.6689 0.99 1.00
+
+  [cranial] Slip Ablation (40 dB AWGN added, locked Spec>=0.95 thresholds):
+              scenario             detector  normal_shift_med_pct  auroc     f1  fpr  tpr
+        unslipped_0deg      F0_norm_NormThr                0.0000 0.7048 0.5676 0.06 0.42
+        unslipped_0deg    F1_dv_norm_LogReg                0.0000 0.7205 0.5352 0.04 0.38
+        unslipped_0deg F2_hankel_svd_LogReg                0.0000 0.6434 0.4714 0.07 0.33
+  slip_+1.5deg_uniform      F0_norm_NormThr                0.7716 0.6797 0.6667 1.00 1.00
+  slip_+1.5deg_uniform    F1_dv_norm_LogReg                0.7716 0.7178 0.5876 0.25 0.52
+  slip_+1.5deg_uniform F2_hankel_svd_LogReg                0.7716 0.7460 0.6964 0.61 0.86
+  slip_-1.5deg_uniform      F0_norm_NormThr                0.7716 0.6800 0.6667 1.00 1.00
+  slip_-1.5deg_uniform    F1_dv_norm_LogReg                0.7716 0.7176 0.5967 0.27 0.54
+  slip_-1.5deg_uniform F2_hankel_svd_LogReg                0.7716 0.7147 0.7073 0.59 0.87
+slip_rand_U[-1.5,+1.5]      F0_norm_NormThr               13.2709 0.5587 0.6667 1.00 1.00
+slip_rand_U[-1.5,+1.5]    F1_dv_norm_LogReg               13.2709 0.5567 0.5000 0.41 0.47
+slip_rand_U[-1.5,+1.5] F2_hankel_svd_LogReg               13.2709 0.5039 0.5388 0.60 0.59
+
+  [Mitigation Check] Re-baseline / slip-direction note: global uniform +1.5 deg shift dwarfs anomaly norm by >5x,
+  confirming that mechanical belt indexing or post-donning self-baseline re-recording is essential before inference.
+
+=== 2. CRANIAL GLOBAL NOMINAL V_ref vs SUBJECT-REFERENCED V_ref_subj (40 dB) ===
+       baseline_ref          detector  normal_rel_shift_med_pct  anom_rel_shift_med_pct  auroc     f1    fpr    tpr
+global_nominal_Vref F1_dv_norm_LogReg                   24.4846                 23.6228 0.5146 0.5062 0.5125 0.5125
+  subject_Vref_subj F1_dv_norm_LogReg                    0.9973                  1.0532 0.7296 0.5146 0.0825 0.3750
+
+=== 3. COMPLEX 2-FREQ fd_sensitivity_placeholder.npz (PARAMETRIC_PLACEHOLDER ONLY) ===
+  tag=PARAMETRIC_PLACEHOLDER | max|Im(dV_fd)|=0.013582 | 50/50 smoke AUROC=0.9800, F1=0.9583, Acc=0.9600
+
+Done in 105.93s.

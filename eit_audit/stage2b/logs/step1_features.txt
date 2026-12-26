@@ -1,0 +1,14 @@
+=== FEATURE EXTRACTOR SELF-TEST & ZERO-NAN CHECK ===
+  F0_norm       : dim=  3 | zero-input finite=True
+  F1_dv_norm    : dim=208 | zero-input finite=True
+  F2_hankel_svd : dim= 32 | zero-input finite=True
+  F3_hybrid     : dim=240 | zero-input finite=True
+  All 8 Stage 2A splits passed zero-NaN/Inf checks across all 4 feature families.
+
+=== SINGLE-FRAME FEATURE EXTRACTION LATENCY (CPU, median over 500 frames) ===
+  F0_norm        (dim=  3): median=0.0478 ms/frame | p95=0.0590 ms/frame
+  F1_dv_norm     (dim=208): median=0.0031 ms/frame | p95=0.0037 ms/frame
+  F2_hankel_svd  (dim= 32): median=0.6107 ms/frame | p95=0.9057 ms/frame
+  F3_hybrid      (dim=240): median=0.6427 ms/frame | p95=0.9707 ms/frame
+
+Saved eit_audit/stage2b/results/feature_latency.csv

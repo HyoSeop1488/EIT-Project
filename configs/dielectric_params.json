@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Single-source-of-truth dielectric parameters separating PDF-verified single-range constants from UNVERIFIED dual-frequency slots pending literature lock.",
+  "verified_pdf_single_range_10_100kHz": {
+    "source_note": "Verbatim single-range values from project PDF (10-100 kHz). Do not split into separate f1/f2 values without literature citations.",
+    "compact_skull": {
+      "sigma_S_m": [0.0043, 0.018],
+      "nominal_S_m": 0.010,
+      "resistivity_ohm_m": [55, 230],
+      "status": "VERIFIED_PROJECT_PDF_SINGLE_RANGE"
+    },
+    "csf": {
+      "sigma_S_m": [1.79, 1.81],
+      "nominal_S_m": null,
+      "resistivity_ohm_m": 0.55,
+      "status": "VERIFIED_PROJECT_PDF_SINGLE_RANGE"
+    },
+    "healthy_brain_white_matter": {
+      "sigma_S_m": [0.07, 0.15],
+      "nominal_S_m": 0.107,
+      "resistivity_ohm_m": 9.3,
+      "status": "VERIFIED_PROJECT_PDF_SINGLE_RANGE"
+    },
+    "vasogenic_edema": {
+      "sigma_S_m": 0.118,
+      "resistivity_ohm_m": 8.5,
+      "status": "VERIFIED_PROJECT_PDF_SINGLE_RANGE"
+    },
+    "glioblastoma": {
+      "sigma_S_m": [0.250, 0.500],
+      "resistivity_ohm_m": [2.0, 4.0],
+      "status": "VERIFIED_PROJECT_PDF_SINGLE_RANGE"
+    }
+  },
+  "assumptions_currently_used_in_stage2a": {
+    "extremity_soft_tissue_proxy_S_m": 0.25,
+    "extremity_status": "ASSUMED_SOFT_TISSUE_HOMOGENEOUS_PROXY",
+    "extremity_contrast_multipliers": {
+      "low_pos_edema": [1.10, 1.50],
+      "high_pos_tumor": [2.30, 4.70],
+      "neg_contrast": [0.50, 0.80]
+    },
+    "cranial_stage2a_ranges_S_m": {
+      "sigma_skull_range": [0.0043, 0.018],
+      "sigma_skull_nominal": 0.010,
+      "sigma_brain_range": [0.090, 0.120],
+      "sigma_brain_nominal": 0.107,
+      "vasogenic_edema_range": [0.118, 0.160],
+      "glioblastoma_range": [0.250, 0.500],
+      "layer_note": "2-layer skull+brain proxy; scalp and CSF omitted."
+    },
+    "fd_sensitivity_placeholder": {
+      "bg_f1_complex": "1.0+0.05j",
+      "bg_f2_complex": "1.05+0.15j",
+      "inc_f1_real_range": [1.5, 2.5],
+      "inc_f1_imag_range": [0.08, 0.20],
+      "inc_f2_real_mult_range": [1.10, 1.30],
+      "inc_f2_imag_mult_range": [1.50, 2.50],
+      "status": "PARAMETRIC_PLACEHOLDER",
+      "note": "Abstract complex sensitivity smoke test ONLY; NOT clinical dual-frequency dielectric values."
+    }
+  },
+  "dual_frequency_slots_for_phase3b": {
+    "f1_hz": 10000,
+    "f2_hz": 100000,
+    "policy": "Every numeric field remains null until populated from peer-reviewed sources (e.g., Gabriel et al. 1996 / IT'IS Foundation database) with DOI/URL citations.",
+    "tissues": {
+      "scalp": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "compact_skull": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "csf": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "white_matter": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "gray_matter": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "vasogenic_edema": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "glioblastoma": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "hemorrhage": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "muscle": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "fat": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "cortical_bone": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      },
+      "blood": {
+        "sigma_f1": null, "eps_r_f1": null, "sigma_f2": null, "eps_r_f2": null,
+        "source_citation": null, "doi_or_db": null, "status": "UNVERIFIED_NEEDS_LITERATURE"
+      }
+    }
+  }
+}

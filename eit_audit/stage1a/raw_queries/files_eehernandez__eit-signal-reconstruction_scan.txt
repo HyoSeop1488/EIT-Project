@@ -1,0 +1,7 @@
+pages_scanned=11
+ext_counts={'.jpg': 2198, '.csv': 2}
+folders={'data/1022.1/label_image': 723, 'data/1022.1/label_vector': 723, 'data/1022.1/labels.csv': 1, 'data/1022.1/recording': 723, 'data/1022.1/voltage.csv': 1, 'data/1022.2/label_image': 29}
+has_more_pages=True
+non_img_files:
+data/1022.1/labels.csv,6527,2025-06-20 09:09:33.395000
+data/1022.1/voltage.csv,592291616,2025-06-20 09:09:51.153000

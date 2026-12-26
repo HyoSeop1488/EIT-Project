@@ -1,0 +1,72 @@
+=== TIMESTAMP ===
+2026-12-25T21:04:53+07:00
+=== PWD ===
+/home/hyo_seop1488/Documents/Programming/AI-ML_Engineer/EIT-Project
+=== TOP LEVEL ===
+total 0
+drwxr-xr-x. 1 hyo_seop1488 hyo_seop1488  36 Dec 25 19:20 .
+dr-xr-xr-x. 3 hyo_seop1488 hyo_seop1488  60 Dec 25 21:04 ..
+drwxr-xr-x. 1 hyo_seop1488 hyo_seop1488 118 Dec 25 21:04 eit_audit
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488  66 Dec 25 19:24 .venv_eit
+=== STAGE2B TREE ===
+./eit_audit/stage2b/models:
+total 460
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488    610 Dec 25 20:22 .
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488     92 Dec 25 20:24 ..
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488 382572 Dec 25 20:20 binary_regB_models.pkl
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488    821 Dec 25 20:22 cranial_binary_LogReg_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   9162 Dec 25 20:22 cranial_binary_MLP32_16_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   2279 Dec 25 20:22 cranial_sector8_LogReg_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  17886 Dec 25 20:22 cranial_sector8_MLP64_32_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488    817 Dec 25 20:22 extremity_binary_LogReg_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   9106 Dec 25 20:22 extremity_binary_MLP32_16_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   2292 Dec 25 20:22 extremity_sector8_LogReg_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  17671 Dec 25 20:22 extremity_sector8_MLP64_32_int8.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   3164 Dec 25 20:22 tinyml_int8_schema.json
+
+./eit_audit/stage2b/results:
+total 224
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488   794 Dec 25 20:22 .
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488    92 Dec 25 20:24 ..
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488 52738 Dec 25 20:20 binary_benchmark.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488 84177 Dec 25 20:20 binary_subtype_breakdown.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   332 Dec 25 20:22 cranial_baseline_ablation.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   754 Dec 25 20:20 cranial_kframe_averaging.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  3427 Dec 25 20:20 eehernandez_1022_1_validation.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488 20056 Dec 25 20:20 eehernandez_plot_cache.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  2505 Dec 25 20:22 electrode_slip_ablation.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   200 Dec 25 20:22 fd_placeholder_smoke.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   243 Dec 25 20:17 feature_latency.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  5116 Dec 25 20:22 localization_classification.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488 15271 Dec 25 20:22 localization_plot_cache.npz
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  6256 Dec 25 20:22 localization_regression.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   498 Dec 25 20:20 tarktunataalt_proxy_cv.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488  2878 Dec 25 20:22 tinyml_int8_audit.csv
+-rw-rw-rw-. 1 hyo_seop1488 hyo_seop1488   195 Dec 25 20:20 yutingpei_hankel_robustness.csv
+
+./eit_audit/stage2b/scripts:
+total 84
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488   280 Dec 25 20:21 .
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488    92 Dec 25 20:24 ..
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488  7501 Dec 25 20:16 features.py
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 14825 Dec 25 20:35 generate_plots.py
+drwxrwxrwx. 1 hyo_seop1488 hyo_seop1488    48 Dec 25 20:18 __pycache__
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 15968 Dec 25 20:17 run_binary_benchmark.py
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 16011 Dec 25 20:18 run_localization_and_tinyml.py
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 11207 Dec 25 20:19 run_physical_ablations.py
+-rw-r--r--. 1 hyo_seop1488 hyo_seop1488 13557 Dec 25 20:19 run_real_and_proxies.py
+=== GIT / FILES CHECK ===
+/usr/bin/git
+.git exists: NO
+.gitignore exists: NO
+notebooks/ exists: NO
+=== PYTHON & PACKAGES ===
+python: 3.11.15 (main, Jun 23 2026, 15:19:43) [Clang 22.1.3 ]
+pyeit: 1.2.4
+numpy: 2.4.6
+scipy: 1.17.1
+pandas: 3.1.2
+matplotlib: 3.11.2
+scikit-learn: 1.9.1
+torch: MISSING
+yaml: MISSING

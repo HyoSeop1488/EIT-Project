@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "stage_reference": "Stage 2A / Stage 2B canonical baseline",
+  "seed": 42,
+  "protocol": {
+    "n_el": 16,
+    "dist_exc": 1,
+    "step_meas": 1,
+    "parser_meas": "std",
+    "n_meas": 208,
+    "electrode_model": "PEM",
+    "electrode_spacing_deg": 22.5,
+    "order": "row_major_16_exc_x_13_meas"
+  },
+  "mesh": {
+    "n_fan": 8,
+    "train_n_layer": 8,
+    "test_n_layer": 10,
+    "r_brain": 0.75,
+    "r_min_center": 0.12,
+    "r_bound_margin_ext": 0.05,
+    "r_bound_margin_cran": 0.04,
+    "r_inc_range": [0.04, 0.15],
+    "geometric_scaling_note_mm": {
+      "forearm_radius_mm": 50.0,
+      "head_radius_mm": 90.0
+    }
+  },
+  "splits": {
+    "train": { "n_layer": 8, "n_normal": 1000, "n_single": 1000, "n_multi2": 0, "seed_offset": 100 },
+    "val": { "n_layer": 8, "n_normal": 300, "n_single": 300, "n_multi2": 0, "seed_offset": 200 },
+    "test_mesh": { "n_layer": 10, "n_normal": 400, "n_single": 400, "n_multi2": 0, "seed_offset": 300 },
+    "test_multi": { "n_layer": 10, "n_normal": 0, "n_single": 0, "n_multi2": 200, "seed_offset": 400 }
+  },
+  "noise": {
+    "awgn_convention": "sigma_ch = (||v_ref||_2 * rel_std) / sqrt(208); on normalized x=dV/||v_ref||_2, sigma_ch = rel_std / sqrt(208)",
+    "training_regime_b": {
+      "clean_fraction": 0.2,
+      "noisy_fraction": 0.8,
+      "snr_db_uniform_range": [20.0, 60.0]
+    },
+    "liuxx012_calibrated_motion_cv": {
+      "leg_100khz_rel_std": 0.0091,
+      "arm_100khz_rel_std": 0.029,
+      "caveat": "Real human motion drift is temporally correlated, not purely white Gaussian."
+    },
+    "canonical_eval_seeds": {
+      "extremity_40dB": 7142,
+      "extremity_30dB": 7242,
+      "cranial_40dB": 7242,
+      "cranial_30dB": 7342
+    }
+  },
+  "features": {
+    "families": {
+      "F0_norm": { "dim": 3, "description": "[||x||_2, max|x|, std(x)]" },
+      "F1_dv_norm": { "dim": 208, "description": "Dimensionless relative boundary vector dV / ||v_ref||_2" },
+      "F2_hankel_svd": {
+        "dim": 32,
+        "description": "Discrete Hilbert-Hankel (8x9) + matrix-pencil (r=2) + 16x13 protocol-matrix SVD proxy (NOT full 3D D-bar CGO)"
+      },
+      "F3_hybrid": { "dim": 240, "description": "Concatenation [F1_dv_norm, F2_hankel_svd]" }
+    }
+  },
+  "threshold_rule": {
+    "calibration_split": "val",
+    "primary": "spec_ge_0.95 (0.95 quantile of validation negatives)",
+    "secondary": "youden_j (argmax TPR + TNR - 1)"
+  },
+  "canonical_models": {
+    "binary_mlp": { "hidden_layer_sizes": [32, 16], "activation": "relu", "alpha": 0.001, "batch_size": 64 },
+    "sector8_mlp": { "hidden_layer_sizes": [64, 32], "activation": "relu", "alpha": 0.001, "batch_size": 64 }
+  },
+  "canonical_int8_bundles": {
+    "models_dir": "eit_audit/stage2b/models",
+    "bundles": {
+      "extremity_binary": "extremity_binary_MLP32_16_int8.npz",
+      "extremity_sector8": "extremity_sector8_MLP64_32_int8.npz",
+      "cranial_binary": "cranial_binary_MLP32_16_int8.npz",
+      "cranial_sector8": "cranial_sector8_MLP64_32_int8.npz"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+name,size,creationDate
+skin_impedance_infected_region_8nodes.csv,62447228,2026-03-15 06:36:10.439000

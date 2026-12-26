@@ -1,0 +1,58 @@
+=== 1. STAGE 2B DISCREPANCY ROOT-CAUSE DIAGNOSIS ===
+
+[Discrepancy 1] extremity Binary MLP(32,16) @ 40 dB (F1_dv_norm):
+  CSV binary_benchmark.csv = 0.929475 | CSV tinyml_int8_audit.csv fp32=0.916962, int8=0.916956
+  Repro on bin seed (344):  sklearn=0.929475, folded_fp32=0.929475, |diff|=1.11e-16
+  Repro on qtz seed (7142): sklearn=0.916963, folded_fp32=0.916962, saved_int8=0.916956, |diff_fp32|=1.11e-16
+  ROOT CAUSE: IDENTICAL weights (binary_regB_models.pkl); ONLY difference is test AWGN RNG seed (344 vs 7142).
+
+[Discrepancy 2] extremity Sector8 MLP(64,32) @ 40 dB (F1_dv_norm):
+  CSV loc=0.7625 (expected 0.7625) | CSV qtz fp32=0.7525, int8=0.7500 (expected 0.7525)
+  Repro on loc seed (3342, 400 rows): sk_fp32=0.7625, saved_int8=0.7675
+  Repro on qtz seed (7142, 800->400):    folded_fp32=0.7525, saved_int8=0.7500
+  ROOT CAUSE: IDENTICAL trained weights & architecture MLP(64,32); ONLY difference is test AWGN RNG seed & array length (400 vs 800 rows drawn before slicing).
+
+[Discrepancy 3] cranial Sector8 MLP(64,32) @ 40 dB (F1_dv_norm):
+  CSV loc=0.5425 (expected 0.5425) | CSV qtz fp32=0.5575, int8=0.5600 (expected 0.5575)
+  Repro on loc seed (13342, 400 rows): sk_fp32=0.5425, saved_int8=0.5375
+  Repro on qtz seed (7242, 800->400):    folded_fp32=0.5575, saved_int8=0.5600
+  ROOT CAUSE: IDENTICAL trained weights & architecture MLP(64,32); ONLY difference is test AWGN RNG seed & array length (400 vs 800 rows drawn before slicing).
+
+=== 2. CRANIAL K-FRAME AVERAGING VERIFICATION ===
+Confirmed from stage2b/scripts/run_binary_benchmark.py L151-165:
+  - AUROC (0.5915 -> 0.8478 at base=30 dB, K=1 -> 64) is OVERALL cranial AUROC
+    (800 test_mesh rows: 400 Normal + 200 Edema + 200 Tumor), NOT tumor-only AUROC.
+  - Threshold `thr_c` used in Stage 2B CSV was `bundle['thr_spec95']`, calibrated on
+    `val @ 40 dB` (NOT `val @ 30 dB`!), which explains why Spec was 0.705 at K=1 (30 dB)
+    and rose to 1.000 at K=64 (48.1 dB) while Edema recall dropped 0.435 -> 0.060.
+
+Cranial K-frame averaging diagnostic (base=30 dB, RegimeB F1_dv_norm LogReg):
+ base_snr_db  K  eff_snr_db  eff_rel_pct                  thr_mode  thr_value  auroc_overall  auroc_tumor_only  auroc_edema_only   spec  edema_recall  tumor_recall
+        30.0  1       30.00        3.162    locked_val40dB_stage2b    0.77175         0.5915            0.6415            0.5414 0.7050         0.435         0.515
+        30.0  1       30.00        3.162            locked_val30dB    3.73272         0.5915            0.6415            0.5414 0.9500         0.085         0.135
+        30.0  1       30.00        3.162 recal_val_matching_effSNR    3.29041         0.5915            0.6415            0.5414 0.9375         0.095         0.170
+        30.0  4       36.02        1.581    locked_val40dB_stage2b    0.77175         0.6645            0.7582            0.5709 0.7975         0.245         0.570
+        30.0  4       36.02        1.581            locked_val30dB    3.73272         0.6645            0.7582            0.5709 1.0000         0.000         0.060
+        30.0  4       36.02        1.581 recal_val_matching_effSNR    1.86578         0.6645            0.7582            0.5709 0.9625         0.055         0.305
+        30.0 16       42.04        0.791    locked_val40dB_stage2b    0.77175         0.7255            0.8221            0.6288 0.9700         0.110         0.460
+        30.0 16       42.04        0.791            locked_val30dB    3.73272         0.7255            0.8221            0.6288 1.0000         0.000         0.030
+        30.0 16       42.04        0.791 recal_val_matching_effSNR    0.68261         0.7255            0.8221            0.6288 0.9650         0.155         0.480
+        30.0 64       48.06        0.395    locked_val40dB_stage2b    0.77175         0.8478            0.9436            0.7520 1.0000         0.060         0.530
+        30.0 64       48.06        0.395            locked_val30dB    3.73272         0.8478            0.9436            0.7520 1.0000         0.000         0.025
+        30.0 64       48.06        0.395 recal_val_matching_effSNR    0.16175         0.8478            0.9436            0.7520 0.9550         0.300         0.770
+
+=== 3. EXTREMITY BINARY LOGREG IDENTITY & COMPARISON @ 40 dB ===
+Confirmed from run_localization_and_tinyml.py L242: tinyml_int8_audit.csv `extremity binary LogReg` (0.5825 -> 0.5819)
+  uses `bin_models['extremity']['bin_LogReg_RegB_F1']` = **F1_dv_norm (208d)** (collapses under mixed +/- contrast!).
+      feature         model  bin_csv_auroc_40dB  bin_csv_f1_spec95  bin_csv_spec  bin_csv_sens
+      F0_norm NormThreshold              0.9347             0.8821        0.9450        0.8325
+   F1_dv_norm        LogReg              0.6031             0.4175        0.9575        0.2750
+F2_hankel_svd        LogReg              0.8977             0.8354        0.9650        0.7425
+   F1_dv_norm           MLP              0.9295             0.8813        0.9750        0.8075
+
+=== 4. CANONICAL BASELINE REFERENCE TABLE (SAVED *_int8.npz BUNDLES) ===
+     mode    task      model metric  fp32_40dB  int8_40dB  delta_40dB  fp32_30dB  int8_30dB  flash_int8_bytes  macs
+extremity  binary MLP(32,16)  AUROC    0.91696    0.91696    -0.00001    0.76549    0.76531              7576  7184
+extremity sector8 MLP(64,32)    Acc    0.75250    0.75000    -0.00250    0.47500    0.47500             16448 15616
+  cranial  binary MLP(32,16)  AUROC    0.76939    0.76919    -0.00020    0.61684    0.61692              7576  7184
+  cranial sector8 MLP(64,32)    Acc    0.55750    0.56000     0.00250    0.33000    0.32250             16448 15616

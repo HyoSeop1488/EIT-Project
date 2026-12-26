@@ -1,0 +1,2 @@
+n_spectra,hankel_shape,sv_compared,rel_err_med_pct,rel_err_p90_pct,pearson_r_med,pearson_r_min
+120,10x11_complex,s0..s4,0.7384984664495007,1.4489034391734017,0.999991724381198,0.9999359739443524

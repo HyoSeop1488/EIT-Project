@@ -1,0 +1,12 @@
+name,size,creationDate
+dairy_research_outputs/Dairy_Health_55K.csv,15260357,2026-11-13 11:02:33.312000
+dairy_research_outputs/data_dictionary.csv,1733,2026-11-13 11:02:32.932000
+dairy_research_outputs/data_validation_report.txt,46,2026-11-13 11:02:32.965000
+dairy_research_outputs/dataset_summary.csv,3889,2026-11-13 11:02:32.815000
+dairy_research_outputs/figures/Figure_1_Target_Class_Distribution.png,729646,2026-11-13 11:02:32.982000
+dairy_research_outputs/figures/Figure_2_Clinical_Severity_Distribution.png,721333,2026-11-13 11:02:33.003000
+dairy_research_outputs/figures/Figure_3_Clinical_Feature_Correlation_Matrix.png,2334715,2026-11-13 11:02:33.014000
+dairy_research_outputs/figures/Figure_4_Lactation_and_Clinical_Measurements.png,643282,2026-11-13 11:02:32.956000
+dairy_research_outputs/figures/Figure_5_Clinical_Feature_Distribution_by_Severity.png,1005358,2026-11-13 11:02:33.022000
+dairy_research_outputs/generation_metadata.json,93,2026-11-13 11:02:32.953000
+dairy_research_outputs/split_manifest.csv,1286922,2026-11-13 11:02:32.854000
