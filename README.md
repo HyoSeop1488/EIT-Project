@@ -45,14 +45,15 @@ Evaluated on mesh-independent `test_mesh` (`n_layer=10`, trained on `n_layer=8`)
 | `cranial_binary_MLP32_16_int8.npz` | `cranial` | Binary | AUROC | `0.76939` | `0.76919` | `0.61692` | `7,576` | `7,184` |
 | `cranial_sector8_MLP64_32_int8.npz` | `cranial` | Sector8 | Acc | `0.55750` | `0.56000` | `0.32250` | `16,448` | `15,616` |
 
-Combined Binary + Sector8 footprint per mode: **`24,024 B` (`23.5 KiB`)**, **`22,800` MACs/frame**.
+Combined Binary + Sector8 footprint per mode: **`24,024 B` (`23.5 KiB`)**, **`22,800` MACs/frame** (`|ΔAUROC| <= 0.0002`, `|ΔAcc| <= 0.0025` vs `fp32` at `40 dB`).
 
 ### Key Verified Findings & Limitations
 
 - **Feature ablation:** `F1_dv_norm` (`208d`) MLP outperforms the discrete Hilbert-Hankel + matrix-pencil proxy `F2_hankel_svd` (`32d`, *not* full 3D D-bar CGO) under noise; `F2` gives a strong linear baseline under mixed `+/−` extremity contrast where linear `F1` collapses.
 - **Physical constraints:** Rigid fixed-spacing electrode indexing and subject-specific baseline referencing are mandatory (`±1.5°` independent jitter yields `FPR = 1.00`; global nominal cranial ref drops AUROC to `0.5146`).
 - **Frame averaging (`cranial`, `base=30 dB`, `K=64` → eff. `48.06 dB`):** Overall AUROC rises `0.5915 → 0.8478`; recalibrated at `Spec = 0.955`, tumor-only AUROC is `0.9436` (`77.0%` recall) while subtle edema behind skull remains `0.7520` (`30.0%` recall).
-- **Unverified / deferred:** All 12 dual-frequency dielectric slots (`UNVERIFIED_NEEDS_LITERATURE`), `fd_sensitivity_placeholder` (`PARAMETRIC_PLACEHOLDER`), scalp/CSF layers, CEM contact impedance, 3D geometry, and on-MCU measured latency.
+- **Geometry & physics limitations:** 2D circular PEM forward model (no contact impedance, no 3D geometry); 2-layer cranial proxy omits scalp and CSF.
+- **Unverified parameters & latency:** All 12 dual-frequency (`10 kHz / 100 kHz`) dielectric slots remain `null` (`UNVERIFIED_NEEDS_LITERATURE`), `fd_sensitivity_placeholder` is tagged `PARAMETRIC_PLACEHOLDER`, and MCU latency (`< 1.5 ms/frame`) is analytical only (unmeasured on hardware).
 
 ## Quickstart
 
@@ -95,6 +96,8 @@ Datasets audited or referenced in reports:
 | `yutingpei/cole-dataset` | Complex Cole-Cole denoising benchmark (`120` spectra) | `CC-BY-NC-SA-4.0` | No |
 
 Forward modeling uses `pyeit==1.2.4` (BSD license; NumPy 2.x compatibility handled cleanly via `CompatibleMeshCircle` in `src/sim_pyeit.py`).
+
+**Repository license:** TBD (not yet assigned).
 
 ## Next Steps
 

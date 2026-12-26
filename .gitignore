@@ -13,6 +13,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+*.bak
+*.swp
 
 # Large raw downloads, serialized Python objects & heavy artifacts
 eit_audit/stage1b/downloads/
