@@ -60,7 +60,7 @@ After completing any code, config, experiment, audit, report, docs, or commit ch
 - **Verified dataset traps:**
   - `eehernandez/eit-signal-reconstruction` (`1022.1`): Block 0 (`# Counter:2`) corrupted (up to `30,053`), `0.311%` clipping at `4095`, trailing footer `['Unknown Circles:', '0']`, NO empty-tank ref, `128 Hz` metadata sampling rate conditional / carrier freq `UNVERIFIED`.
   - `tarktunataalt/breast-tissue-impedance-measurements`: duplicate row `60` (`105` unique of `106`); derived summary features, not raw sweeps.
-  - `paulopinheiro/fem-simulation`: `unknown` license, `11,264` rows (not `11,520`), `150–200×` contrast, `B8` full-mesh noise, `270` identical noiseless Normal rows — static `ERTForward.py` template only.
+  - `paulopinheiro/fem-simulation`: `unknown` license, `11,264` rows (not `11,520`), `150–201×` contrast (`B1–B7` `150–200×`, `B8` `151–201×`), `B8` full-mesh noise, `270` identical noiseless Normal rows — static `ERTForward.py` template only.
   - Zenodo `24120439` (KIT4/KIT5): excitation frequency `UNKNOWN` in all docs/files.
   - Zenodo `14833292` (Nolte): `pla_target.pkl` is real `float64` (`|V|`, `64×64`, `13,718` rows with dup at `7482`) — never compare to complex noise; `voltage_diff` is unreliable (`rel_err ≈ 1.0`); `potato_target.pkl` (`64×64`, `13,717` rows) has `+155.7°` phase rotation, `0.55–2.84×` gain (`p10–p90`), and `+3.0%` run 5→6 jump; handedness reversed vs `pyeit` (`flip_b=True, flip_i=True, shift=0, +180°`).
   - Zenodo `25520786`: European comma decimals and 215-line config header (no column names).
