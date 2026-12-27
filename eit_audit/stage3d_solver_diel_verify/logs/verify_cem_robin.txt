@@ -1,0 +1,33 @@
+=== STAGE 3D STEP 1: CEM ROBIN-BC CROSS-CHECK & INVARIANTS ===
+[T1 circle16] U_rel=1.842e-15 u_rel=3.806e-15 gnd_rel=2.293e-15 M_null=6.382e-15 energy=2.053e-15 recip=5.882e-16
+[T2 10kHz  adj_d1       ] V_rel=1.972e-14 Im_rel=1.946e-13 recip=1.395e-14 gauge=3.55e-15
+[T2 10kHz  skip5_d6     ] V_rel=1.429e-14 Im_rel=7.439e-14 recip=4.240e-15 gauge=3.55e-15
+[T2 10kHz  opp_unique_d8] V_rel=1.468e-14 Im_rel=7.587e-14 recip=4.078e-15 gauge=3.55e-15
+  [T2 10kHz  Hermitian C^H bug demo] V_rel=8.600e-01 Im_rel=3.368e-01
+[T2 100kHz adj_d1       ] V_rel=1.940e-14 Im_rel=3.363e-14 recip=1.179e-14 gauge=3.56e-15
+[T2 100kHz skip5_d6     ] V_rel=1.256e-14 Im_rel=3.082e-14 recip=3.526e-15 gauge=3.56e-15
+[T2 100kHz opp_unique_d8] V_rel=1.301e-14 Im_rel=3.251e-14 recip=3.100e-15 gauge=3.56e-15
+  [T2 100kHz Hermitian C^H bug demo] V_rel=9.570e-01 Im_rel=1.092e+00
+[T2 real-vs-complex] real_par=3.311e-15 imag_leak=0.000e+00
+[T3a z_l=  1e-05] U_rel=4.789e-13 diag_U=4.1202e+00 (ratio_to_z/|e|=2588.5640) opp_norm=6.8680
+[T3a z_l=  1e-03] U_rel=5.623e-15 diag_U=4.3887e+00 (ratio_to_z/|e|=27.5723) opp_norm=6.9041
+[T3a z_l=  1e-02] U_rel=3.138e-15 diag_U=5.9259e+00 (ratio_to_z/|e|=3.7230) opp_norm=6.9788
+[T3a z_l=  1e-01] U_rel=2.527e-15 diag_U=2.0276e+01 (ratio_to_z/|e|=1.2738) opp_norm=7.0048
+[T3a z_l=  1e+00] U_rel=2.897e-15 diag_U=1.6353e+02 (ratio_to_z/|e|=1.0274) opp_norm=7.0080
+[T3a z_l=  1e+01] U_rel=2.817e-14 diag_U=1.5961e+03 (ratio_to_z/|e|=1.0027) opp_norm=7.0083
+[T3a z_l=  1e+03] U_rel=2.643e-12 diag_U=1.5918e+05 (ratio_to_z/|e|=1.0000) opp_norm=7.0084
+[T3a checks] zl_monotone=True scale_inv_err=4.880e-15 hz_scale_err=9.392e-15
+[T3b coarse N= 305 tri= 544] robin_err=1.227e-15 vs_fine=1.127e-01 vs_rich=1.457e-01
+[T3b medium N=1169 tri=2208] robin_err=3.138e-15 vs_fine=3.772e-02 vs_rich=7.332e-02
+[T3b fine   N=4577 tri=8896] robin_err=6.080e-15 vs_fine=0.000e+00 vs_rich=3.687e-02
+[T3b convergence] obs_order=0.992 (monotonic=True, d_cm=2.0733e+00, d_mf=1.0426e+00)
+[T4 gbm_disp adj_d1       ] fdC=0.053445% rel_diff=6.904e-12 phase=-2.616deg diff=4.079e-12deg
+[T4 gbm_disp skip5_d6     ] fdC=0.070736% rel_diff=9.530e-12 phase=-2.614deg diff=7.077e-12deg
+[T4 gbm_disp opp_unique_d8] fdC=0.076640% rel_diff=9.398e-12 phase=-2.614deg diff=6.908e-12deg
+[T4 hem_clot adj_d1       ] fdC=0.105044% rel_diff=2.330e-12 phase=110.639deg diff=2.432e-10deg
+[T4 hem_clot skip5_d6     ] fdC=0.154673% rel_diff=1.606e-12 phase=110.664deg diff=3.851e-10deg
+[T4 hem_clot opp_unique_d8] fdC=0.169830% rel_diff=1.567e-12 phase=110.664deg diff=3.771e-10deg
+[T5 3D FVM box] sym=0.00e+00 robin_vs_aug=1.065e-15 recip=1.086e-15 gauge=2.84e-13 real_par=3.993e-16 imag_leak=0.00e+00 numba=False
+
+DONE in 2.08s — ALL_PASS (25/25 rows PASS)
+Saved: eit_audit/stage3d_solver_diel_verify/results/cem_robin_vs_src_check.csv
