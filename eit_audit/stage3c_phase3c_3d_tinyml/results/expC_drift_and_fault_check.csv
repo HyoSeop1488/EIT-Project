@@ -1,0 +1,43 @@
+protocol,test_type,split,snr_db,alpha_x_sigma,mitigation,model,auroc,sec8,pe_mm_med,pe_r_med,note
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,0.0,raw,MLP_qat_int8sim,0.9912986111111112,0.7822916666666667,7.721328073960625,0.09342976559575365,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,0.0,raw,CircCNN_tiny_qat_int8sim,0.9859375,0.728125,7.859713399286985,0.09510425842694634,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,0.0,raw,TinyGN_grid96_k12_int8sim,0.9538680555555555,0.55,11.423421674157108,0.13822591128037504,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,2.0,raw,MLP_qat_int8sim,0.9514305555555557,0.6333333333333333,10.86626441043877,0.13148418601620368,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,2.0,raw,CircCNN_tiny_qat_int8sim,0.9565555555555556,0.5833333333333334,11.009921949252684,0.13322247378857677,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,2.0,raw,TinyGN_grid96_k12_int8sim,0.6782083333333333,0.5083333333333333,13.457733133970141,0.16284152675720762,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,2.0,rank1_detrend,MLP_qat_int8sim,0.9864618055555556,0.778125,7.986210088562349,0.09663489615071992,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,2.0,rank1_detrend,CircCNN_tiny_qat_int8sim,0.9818645833333334,0.7010416666666667,8.188388385333429,0.09908129794778557,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_ID,75.0,2.0,rank1_detrend,TinyGN_grid96_k12_int8sim,0.9419861111111111,0.55,12.68223884338817,0.15345787551277165,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,0.0,raw,MLP_qat_int8sim,0.9699670781893005,0.7666666666666667,8.95633383877718,0.10837360660483387,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,0.0,raw,CircCNN_tiny_qat_int8sim,0.9607325102880658,0.687037037037037,8.550944037040884,0.10346830096462123,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,0.0,raw,TinyGN_grid96_k12_int8sim,0.8318106995884773,0.5740740740740741,14.008768472316595,0.16950917537976873,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,2.0,raw,MLP_qat_int8sim,0.9175699588477366,0.6,11.72213133746802,0.14184036381457613,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,2.0,raw,CircCNN_tiny_qat_int8sim,0.9122469135802469,0.5592592592592592,11.193794631397717,0.13544737362804973,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,2.0,raw,TinyGN_grid96_k12_int8sim,0.6646790123456789,0.5092592592592593,14.171634742920954,0.17147989302578304,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,2.0,rank1_detrend,MLP_qat_int8sim,0.9696213991769547,0.75,9.02611008354772,0.10921791449210637,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,2.0,rank1_detrend,CircCNN_tiny_qat_int8sim,0.9586213991769547,0.6907407407407408,8.674306185237683,0.10496101005287832,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,smooth_dipole_drift,test_OOD,75.0,2.0,rank1_detrend,TinyGN_grid96_k12_int8sim,0.8127942386831275,0.562962962962963,13.120316498240093,0.15875871135519404,drift axis fit on pure-drift val calibration frames
+opp_unique_d8,injected_e0_detached_1000x,test_ID_1les,inf,,Tikhonov_192_unmasked,Tikhonov_192_unmasked,,0.0,39.27865515953303,0.475280354534813,1000x detached e0 unmasked
+opp_unique_d8,injected_e0_detached_1000x,test_ID_1les,inf,,Huber_IRLS_GN_192,Huber_IRLS_GN_192,,0.0,57.955779579369846,0.7012776622302221,1000x detached e0 Huber IRLS
+opp_unique_d8,injected_e0_detached_1000x,test_ID_1les,inf,,Tikhonov_192_masked_e0_72ch,Tikhonov_192_masked_e0_72ch,,1.0,22.659521875222218,0.2741851915933316,rebuilt masked_e0_pperp
+skip5_d6,smooth_dipole_drift,test_ID,75.0,0.0,raw,MLP_qat_int8sim,0.9949722222222221,0.8302083333333333,8.102117130904976,0.09803739682071333,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,0.0,raw,CircCNN_tiny_qat_int8sim,0.9947430555555556,0.7114583333333333,7.42832964967709,0.08988442030819173,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,0.0,raw,TinyGN_grid96_k12_int8sim,0.9615277777777778,0.5833333333333334,10.803887049714342,0.13072940625096885,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,2.0,raw,MLP_qat_int8sim,0.9762777777777777,0.6958333333333333,10.438204960810125,0.12630457265736642,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,2.0,raw,CircCNN_tiny_qat_int8sim,0.9475624999999999,0.6364583333333333,10.714322972809338,0.1296456612486998,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,2.0,raw,TinyGN_grid96_k12_int8sim,0.6674930555555556,0.5364583333333334,12.447316561356374,0.1506152643022119,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,2.0,rank1_detrend,MLP_qat_int8sim,0.994625,0.8145833333333333,8.351236847645387,0.10105180010955044,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,2.0,rank1_detrend,CircCNN_tiny_qat_int8sim,0.9909826388888889,0.6958333333333333,7.464264774566146,0.09031924321208584,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_ID,75.0,2.0,rank1_detrend,TinyGN_grid96_k12_int8sim,0.9591041666666668,0.5541666666666667,11.598054974144404,0.14033901256641543,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,0.0,raw,MLP_qat_int8sim,0.9842304526748971,0.7851851851851852,8.788813426011536,0.10634657281643928,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,0.0,raw,CircCNN_tiny_qat_int8sim,0.9775781893004115,0.674074074074074,8.591799934926456,0.10396266630256433,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,0.0,raw,TinyGN_grid96_k12_int8sim,0.8314814814814815,0.6,11.971537023851749,0.1448582273989073,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,2.0,raw,MLP_qat_int8sim,0.9612572016460905,0.6925925925925925,9.842243998660027,0.1190933141193851,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,2.0,raw,CircCNN_tiny_qat_int8sim,0.9238539094650204,0.6462962962962963,10.149144137499263,0.12280687320642257,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,2.0,raw,TinyGN_grid96_k12_int8sim,0.6636913580246913,0.5685185185185185,12.853275137054823,0.15552745223229125,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,2.0,rank1_detrend,MLP_qat_int8sim,0.985925925925926,0.7814814814814814,9.117527221732038,0.1103240819428587,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,2.0,rank1_detrend,CircCNN_tiny_qat_int8sim,0.9781625514403293,0.65,8.644319903143716,0.10459816945339963,drift axis fit on pure-drift val calibration frames
+skip5_d6,smooth_dipole_drift,test_OOD,75.0,2.0,rank1_detrend,TinyGN_grid96_k12_int8sim,0.8261234567901234,0.5944444444444444,13.073173912499323,0.15818827571340444,drift axis fit on pure-drift val calibration frames
+skip5_d6,injected_e0_detached_1000x,test_ID_1les,inf,,Tikhonov_192_unmasked,Tikhonov_192_unmasked,,0.0,37.57066984208967,0.45461335705443423,1000x detached e0 unmasked
+skip5_d6,injected_e0_detached_1000x,test_ID_1les,inf,,Huber_IRLS_GN_192,Huber_IRLS_GN_192,,0.0,46.757757190750034,0.5657791318112069,1000x detached e0 Huber IRLS
+skip5_d6,injected_e0_detached_1000x,test_ID_1les,inf,,Tikhonov_192_masked_e0_144ch,Tikhonov_192_masked_e0_144ch,,1.0,19.00333250922137,0.22994449722481403,rebuilt masked_e0_pperp

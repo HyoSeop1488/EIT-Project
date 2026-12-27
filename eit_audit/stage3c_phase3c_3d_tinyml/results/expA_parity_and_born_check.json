@@ -1,0 +1,100 @@
+{
+  "stage": "STAGE3C_PHASE3C_3D_TINYML_EXP_A",
+  "counts": {
+    "train_total": 4000,
+    "train_null": 1000,
+    "train_lesion": 3000,
+    "val_total": 800,
+    "val_null": 200,
+    "val_lesion": 600,
+    "test_id_lesion": 64,
+    "test_id_null_nl": 10,
+    "test_ood_lesion": 36,
+    "test_ood_null_nl": 30,
+    "test_id_cached": 36,
+    "test_id_fresh": 28,
+    "test_ood_cached": 18,
+    "test_ood_fresh": 18
+  },
+  "disjointness_mm": {
+    "min_dist_train_to_test": 2.014,
+    "min_dist_val_to_test": 2.042
+  },
+  "solver_stats_fresh_nl": {
+    "n_solves": 92,
+    "n_fallbacks": 0,
+    "max_rel_res": 9.997743895088768e-11,
+    "max_recip_err": 2.4890353896151582e-11,
+    "max_gauge_err": 5.836757493324434e-09
+  },
+  "mw_born_vs_nl_30ctr": {
+    "hem_clot_yang16_cd_wmscaled": {
+      "opp_unique_d8": {
+        "cos_raw": 0.9980776785172396,
+        "rel_raw": 0.11525281575895581,
+        "cos_ens_r32": 0.9979992388435422,
+        "rel_ens_r32": 0.11690708705548275
+      },
+      "skip5_d6": {
+        "cos_raw": 0.9978285186329178,
+        "rel_raw": 0.1181518075775549,
+        "cos_ens_r32": 0.9977310531341854,
+        "rel_ens_r32": 0.11952954436928807
+      }
+    },
+    "gbm_rasool_solid_flat_er15": {
+      "opp_unique_d8": {
+        "cos_raw": 0.9897322244018049,
+        "rel_raw": 0.1865458019497874,
+        "cos_ens_r32": 0.9907228227335383,
+        "rel_ens_r32": 0.1879924345649011
+      },
+      "skip5_d6": {
+        "cos_raw": 0.9887986542411417,
+        "rel_raw": 0.1893790357405776,
+        "cos_ens_r32": 0.9895087177425623,
+        "rel_ens_r32": 0.1926087209427996
+      }
+    },
+    "edema_moderate_030_flat": {
+      "opp_unique_d8": {
+        "cos_raw": 0.9938218934043344,
+        "rel_raw": 0.13343336306250583,
+        "cos_ens_r32": 0.9947647084889426,
+        "rel_ens_r32": 0.13053108390984644
+      },
+      "skip5_d6": {
+        "cos_raw": 0.9932844411009805,
+        "rel_raw": 0.13620565490231565,
+        "cos_ens_r32": 0.9940585510993264,
+        "rel_ens_r32": 0.13499155765865892
+      }
+    }
+  },
+  "mw_born_vs_nl_test_id": {
+    "opp_unique_d8": {
+      "n": 64,
+      "cos_ens_r32_med": 0.9987679788245577,
+      "cos_ens_r32_min": 0.9561661516781145,
+      "rel_ens_r32_med": 0.07461467501533857,
+      "rel_ens_r32_p90": 0.2597039824353867
+    },
+    "skip5_d6": {
+      "n": 64,
+      "cos_ens_r32_med": 0.9987659121452195,
+      "cos_ens_r32_min": 0.9575432923283319,
+      "rel_ens_r32_med": 0.0753618890481336,
+      "rel_ens_r32_p90": 0.25611609794699114
+    }
+  },
+  "caveats": [
+    "single 49 y male MRI (3888381)",
+    "+Y/-Y chirality UNVERIFIED",
+    "APPROX_DIGITIZED",
+    "CROSS_SPECIES_RATIO_SENSITIVITY_BRACKET",
+    "PARAMETRIC_MIXING_BRACKET",
+    "NEEDS_MANUAL_CITATION_CHECK",
+    "single-anatomy parametric cross-subject proxies"
+  ],
+  "wall_s": 1331.98
+}
