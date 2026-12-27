@@ -1,0 +1,36 @@
+=== STAGE 3C-CROSSSUBJ-LOC3D — STEP 0 PLAN & PARITY GATE ===
+SEED=42 | OMEGA=1.55 | RTOL=1e-10 (fallback 1e-09)
+Mesh: realistic_tet_mesh_6c.msh (250,949,058 B, odc-by, Zenodo 3888381)
+MD5 verified: 247d5f512295fb4fd8fe66031ba059fc (MD5_OK)
+Voxelization: 4.0 mm in 11.5s, shape=(55,48,57), active=60,222, iz_belt=33 (z=56.0 mm)
+Parsed mesh: 885,214 nodes, 5,335,615 tets, tags=[0..5] -> shifted +1
+
+PARITY GATE vs comp3d / pathsens3d (tolerance <= 0.5% rel diff):
+  [PASS] G2a_opp8_30ctr_hem_wmscaled_fdC_pct               : got=0.03332097 ref=0.03332100 (rel=0.00008%)
+  [PASS] G2a_opp8_30ctr_hem_wmscaled_ret_fdC_pct           : got=85.84910070 ref=85.84910100 (rel=0.00000%)
+  [PASS] G2a_opp8_D1_nl_tang_025_J_pos_plus_zprop_fdC_pct  : got=0.00052446 ref=0.00052446 (rel=0.00001%)
+  [PASS] G2a_opp8_adc_dr_100k_dB                           : got=17.10691628 ref=17.10691629 (rel=0.00000%)
+
+SPEEDUP & TIMING PROBE (2 vCPU, 12 GiB RAM):
+  16-RHS single call (f2=100kHz, 30mm ctr): 14.75s (max_it=125)
+  Exact 8-dipole RHS (I_k = e_k - e_{k+8}): 5.35s (max_it=125, rel_res=9.98e-11, rel_diff=2.457e-10, 2.76x faster!)
+  G2a uses 2 cache-friendly 8-RHS batches (extracts BOTH opp_unique_d8 & skip5_d6 simultaneously).
+  G2b uses 16-RHS D1 baseline (for adjoint Jacobian) + exact 8-dipole RHS for ALL other solves.
+  SSOR omega sweep (G2a 30mm ctr f2): w=1.55 (125 it), 1.65 (130), 1.72 (138), 1.78 (151), 1.84 (174), 1.88 (200) -> keep w=1.55.
+
+8-SECTOR PLACEMENT VERIFICATION (30 mm sphere, z=56.0 mm, r=50.0 mm uniform):
+  brain_vox=188..212 (85.1%..96.0% of nominal 221 vox), skull=0.0% on all 8 sectors, CSF=4.1%..17.5% (skipped by GM/WM mask).
+  +Y/-Y left/right chirality UNVERIFIED without MRI header.
+
+EXECUTED SCOPE (respecting < 25 min CPU target):
+  Exp A: ALL 7 conditions (D1_matched, D2_spongiosa, skull_0.5x, skull_2.0x, ring_z_plus4mm, scalp_0.7x, scalp_1.4x)
+         n_jitter=3 on D1_matched (exact parity anchor); n_jitter=1 (SEED=42 draw #0) on 6 mismatched conds + unif_0.5x_sweat on ALL 7.
+         Both G2a (opp8 + skip5 simultaneously) and G2b (exact 8-dipole opp8).
+  Exp B: ALL 8 sectors x 3 pathologies x 30 mm (20 mm dropped cleanly per Rule 3 timing discipline).
+         All 3 configs: G2a opp_unique_d8, G2a skip5_d6, G2b opp_unique_d8.
+  Planned new pairs:
+    Exp A baselines: 6 G2a + 1 G2b D1 (16-RHS) + 6 G2b (dip8) = 13 pairs
+    Exp A ctr30:     3 G2a + 3 G2b (dip8) = 6 pairs
+    Exp A perts:     25 G2a + 25 G2b (dip8) = 50 pairs
+    Exp B sectors:   24 G2a + 24 G2b (dip8) = 48 pairs
+    Total: 117 pairs (234 solves) -> est ~26-29 min (~13-15 min Exp A, ~12-13 min Exp B)
