@@ -1,0 +1,146 @@
+{
+  "slug": "B4_head_phantom",
+  "group": "B",
+  "query": "\"head phantom\" AND \"electrical impedance tomography\"",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 1,
+  "fetched_count": 1,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22head+phantom%22+AND+%22electrical+impedance+tomography%22&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22head+phantom%22+AND+%22electrical+impedance+tomography%22&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "24120439",
+      "conceptrecid": "24120438",
+      "doi": "10.5281/zenodo.24120439",
+      "conceptdoi": "10.5281/zenodo.24120438",
+      "title": "Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)",
+      "pub_date": "2026-11-10",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Hamilton, Sarah",
+        "Hauptmann, Andreas",
+        "Hänninen, Asko",
+        "Kolehmainen, Ville",
+        "Niskanen, Jukka"
+      ],
+      "n_files": 10,
+      "total_bytes": 210628345,
+      "total_mb_si": 210.6283,
+      "filenames": [
+        "KIT4Agar_KIT5Head_DataTracking.xlsx",
+        "HeadPhantom.zip",
+        "KIT5HeadTank_DataTracking.pdf",
+        "GettingStarted.pdf",
+        "README.md",
+        "KIT4Agar_KIT5Head_DataTracking.pdf",
+        "KIT4AgarCylinderTank_DataTracking.pdf",
+        "AgarCylinderPhantom.zip",
+        "AgarChestPhantom.zip",
+        "KIT4AgarChestTank_DataTracking.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "KIT4Agar_KIT5Head_DataTracking.xlsx",
+          "size": 11182668,
+          "checksum": "md5:95d6e9336980f5a5603c344f4ae9f8cb",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.xlsx/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.xlsx?download=1"
+        },
+        {
+          "key": "HeadPhantom.zip",
+          "size": 151384895,
+          "checksum": "md5:a3b7c24dfd85a2248cfe5e3292e9ef92",
+          "self_url": "https://zenodo.org/api/records/24120439/files/HeadPhantom.zip/content",
+          "download_url": "https://zenodo.org/records/24120439/files/HeadPhantom.zip?download=1"
+        },
+        {
+          "key": "KIT5HeadTank_DataTracking.pdf",
+          "size": 602985,
+          "checksum": "md5:260cc02dbb66102ff350c176a882ec50",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT5HeadTank_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT5HeadTank_DataTracking.pdf?download=1"
+        },
+        {
+          "key": "GettingStarted.pdf",
+          "size": 9115625,
+          "checksum": "md5:876f7385ab6322e76c8dff978581746e",
+          "self_url": "https://zenodo.org/api/records/24120439/files/GettingStarted.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/GettingStarted.pdf?download=1"
+        },
+        {
+          "key": "README.md",
+          "size": 3507,
+          "checksum": "md5:a0059e5940ba71f45a689e93f3254f55",
+          "self_url": "https://zenodo.org/api/records/24120439/files/README.md/content",
+          "download_url": "https://zenodo.org/records/24120439/files/README.md?download=1"
+        },
+        {
+          "key": "KIT4Agar_KIT5Head_DataTracking.pdf",
+          "size": 940310,
+          "checksum": "md5:4a2c9de54b19ae49f7d6e4fcbbe84700",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.pdf?download=1"
+        },
+        {
+          "key": "KIT4AgarCylinderTank_DataTracking.pdf",
+          "size": 122671,
+          "checksum": "md5:a277413fa36f07876fd91278f7871454",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4AgarCylinderTank_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4AgarCylinderTank_DataTracking.pdf?download=1"
+        },
+        {
+          "key": "AgarCylinderPhantom.zip",
+          "size": 12482688,
+          "checksum": "md5:658694f69f64075b6fefec2e2c597131",
+          "self_url": "https://zenodo.org/api/records/24120439/files/AgarCylinderPhantom.zip/content",
+          "download_url": "https://zenodo.org/records/24120439/files/AgarCylinderPhantom.zip?download=1"
+        },
+        {
+          "key": "AgarChestPhantom.zip",
+          "size": 24539080,
+          "checksum": "md5:8514af69c0277f339d5576dd4eb9a598",
+          "self_url": "https://zenodo.org/api/records/24120439/files/AgarChestPhantom.zip/content",
+          "download_url": "https://zenodo.org/records/24120439/files/AgarChestPhantom.zip?download=1"
+        },
+        {
+          "key": "KIT4AgarChestTank_DataTracking.pdf",
+          "size": 253916,
+          "checksum": "md5:bc092051e120de8437f5f51822139509",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4AgarChestTank_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4AgarChestTank_DataTracking.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "electrical impedance tomography",
+        "EIT",
+        "experimental data",
+        "phantom data",
+        "image reconstruction",
+        "conductivity",
+        "inverse problems",
+        "agar phantom",
+        "head phantom",
+        "thoracic imaging",
+        "stroke imaging",
+        "KIT4",
+        "KIT5",
+        "intracerebral hemorrhage",
+        "medical imaging"
+      ],
+      "description_snippet": "This dataset contains open Electrical Impedance Tomography (EIT) measurement data collected from biomedical imaging inspired phantoms with moderate conductivity contrasts. The measurements were made with the KIT4 and KIT5 EIT devices at the University of Eastern Finland. The data are intended for developing and testing EIT image reconstruction algorithms. The dataset includes: Agar cylinder and chest-shaped phantoms (KIT4): thoracic imaging inspired measurements with agar targets. The setups are vertically uniform, with electrodes covering the full depth of the saline, so the data are also suitable for 2D reconstruction algorithms. Head-shaped phantom (KIT5): intracerebral hemorrhage imaging inspired measurements with conductive targets, with and without a resistive skull, for 3D reconstru",
+      "description_full_len": 1482,
+      "html_url": "https://zenodo.org/records/24120439"
+    }
+  ]
+}

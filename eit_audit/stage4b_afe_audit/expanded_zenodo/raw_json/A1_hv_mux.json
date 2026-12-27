@@ -1,0 +1,20 @@
+{
+  "slug": "A1_hv_mux",
+  "group": "A",
+  "query": "(\"ADG1406\" OR \"ADG5406\" OR \"TMUX6208\" OR \"ADG1206\") AND (EIT OR impedance)",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 0,
+  "fetched_count": 0,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%28%22ADG1406%22+OR+%22ADG5406%22+OR+%22TMUX6208%22+OR+%22ADG1206%22%29+AND+%28EIT+OR+impedance%29&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%28%22ADG1406%22+OR+%22ADG5406%22+OR+%22TMUX6208%22+OR+%22ADG1206%22%29+AND+%28EIT+OR+impedance%29&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": []
+}

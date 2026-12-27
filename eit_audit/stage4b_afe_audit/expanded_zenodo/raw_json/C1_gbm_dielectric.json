@@ -1,0 +1,1429 @@
+{
+  "slug": "C1_gbm_dielectric",
+  "group": "C",
+  "query": "(\"glioblastoma\" OR \"glioma\" OR \"brain tumor\") AND (\"dielectric\" OR \"conductivity\" OR \"permittivity\" OR \"bioimpedance\")",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 19,
+  "fetched_count": 19,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%28%22glioblastoma%22+OR+%22glioma%22+OR+%22brain+tumor%22%29+AND+%28%22dielectric%22+OR+%22conductivity%22+OR+%22permittivity%22+OR+%22bioimpedance%22%29&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%28%22glioblastoma%22+OR+%22glioma%22+OR+%22brain+tumor%22%29+AND+%28%22dielectric%22+OR+%22conductivity%22+OR+%22permittivity%22+OR+%22bioimpedance%22%29&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "4705003",
+      "conceptrecid": "4705002",
+      "doi": "10.5281/zenodo.4705003",
+      "conceptdoi": "10.5281/zenodo.4705002",
+      "title": "SUMCASTEC_191026_NA_2019_AACR-NCI-EORTC_Conference_Presentation_pdf_Boston_L.Persano_Public_NA",
+      "pub_date": "2019-10-26",
+      "resource_type": "publication/conferencepaper",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Roberta Bortolozzi",
+        "Elena Mariotto",
+        "Elena Rampazzo",
+        "Elena Porcù",
+        "Sofiane Saada"
+      ],
+      "n_files": 1,
+      "total_bytes": 319406,
+      "total_mb_si": 0.3194,
+      "filenames": [
+        "Dielectric Characterization of Glioblastoma Cancer Stem Cells.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Dielectric Characterization of Glioblastoma Cancer Stem Cells.pdf",
+          "size": 319406,
+          "checksum": "md5:9010814783eb6d26095a153ea9a1745a",
+          "self_url": "https://zenodo.org/api/records/4705003/files/Dielectric%20Characterization%20of%20Glioblastoma%20Cancer%20Stem%20Cells.pdf/content",
+          "download_url": "https://zenodo.org/records/4705003/files/Dielectric%20Characterization%20of%20Glioblastoma%20Cancer%20Stem%20Cells.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Paper&nbsp; entitled Dielectric Characterization of Glioblastoma Cancer Stem Cells.presented during the International Conference on Molecular Targets and Cancer Therapeutics; 2019 Oct 26-30; Boston, MA. &nbsp;",
+      "description_full_len": 209,
+      "html_url": "https://zenodo.org/records/4705003"
+    },
+    {
+      "id": "3408559",
+      "conceptrecid": "3408558",
+      "doi": "10.5281/zenodo.3408559",
+      "conceptdoi": "10.5281/zenodo.3408558",
+      "title": "SUMCASTEC_190915_NA_Anal. Chem. 2019_Journal paper_.pdf_Limoges_A. Lacroix_Public_NA",
+      "pub_date": "2019-09-15",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Aurélie Lacroix",
+        "Elise Deluche",
+        "Ling Yan Zhang",
+        "Claire Dalmay",
+        "Carole Mélin"
+      ],
+      "n_files": 2,
+      "total_bytes": 3355327,
+      "total_mb_si": 3.3553,
+      "filenames": [
+        "SUMCASTEC_190915_NA_Anal. Chem. 2019_Journal paper_.pdf_Limoges_A. Lacroix_Public_NA.pdf",
+        "SUMCASTEC_190915_NA_Anal. Chem. 2019_Journal paper_.pdf_Limoges_A. Lacroix_Public_Supplementary Info.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "SUMCASTEC_190915_NA_Anal. Chem. 2019_Journal paper_.pdf_Limoges_A. Lacroix_Public_NA.pdf",
+          "size": 2373570,
+          "checksum": "md5:9ed420b357b27018bf56d8a5903f862a",
+          "self_url": "https://zenodo.org/api/records/3408559/files/SUMCASTEC_190915_NA_Anal.%20Chem.%202019_Journal%20paper_.pdf_Limoges_A.%20Lacroix_Public_NA.pdf/content",
+          "download_url": "https://zenodo.org/records/3408559/files/SUMCASTEC_190915_NA_Anal.%20Chem.%202019_Journal%20paper_.pdf_Limoges_A.%20Lacroix_Public_NA.pdf?download=1"
+        },
+        {
+          "key": "SUMCASTEC_190915_NA_Anal. Chem. 2019_Journal paper_.pdf_Limoges_A. Lacroix_Public_Supplementary Info.pdf",
+          "size": 981757,
+          "checksum": "md5:70800e07ba8d3e03db5b058ad6840cb4",
+          "self_url": "https://zenodo.org/api/records/3408559/files/SUMCASTEC_190915_NA_Anal.%20Chem.%202019_Journal%20paper_.pdf_Limoges_A.%20Lacroix_Public_Supplementary%20Info.pdf/content",
+          "download_url": "https://zenodo.org/records/3408559/files/SUMCASTEC_190915_NA_Anal.%20Chem.%202019_Journal%20paper_.pdf_Limoges_A.%20Lacroix_Public_Supplementary%20Info.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Cancer Stem Cells, SdFFF, biosensor, dielectric spectroscopy, electromagnetic signatures"
+      ],
+      "description_snippet": "Anal. Chem. Journal paper entitled &quot;A new label-free approach to glioblastoma cancer stem cell sorting and detection.&quot;",
+      "description_full_len": 128,
+      "html_url": "https://zenodo.org/records/3408559"
+    },
+    {
+      "id": "10699724",
+      "conceptrecid": "10699723",
+      "doi": "10.35940/ijeat.C4369.13030224",
+      "conceptdoi": "",
+      "title": "A Low-Cost Patch-Antenna for Non-Invasive Brain Cell Detection",
+      "pub_date": "2024-02-28",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Abdullah Alzahrani"
+      ],
+      "n_files": 1,
+      "total_bytes": 851598,
+      "total_mb_si": 0.8516,
+      "filenames": [
+        "C436913030224.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "C436913030224.pdf",
+          "size": 851598,
+          "checksum": "md5:4016b202d41618fee1a195aada7c8b37",
+          "self_url": "https://zenodo.org/api/records/10699724/files/C436913030224.pdf/content",
+          "download_url": "https://zenodo.org/records/10699724/files/C436913030224.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Antenna",
+        "Specific Absorption Rate",
+        "Brain Tumor",
+        "Phase Shift",
+        "Return Loss"
+      ],
+      "description_snippet": "Abstract: Cancer is one of the most and frequent causes of death around the world. Brain tumor is a critical and dangerous type and has a few difficulties of the techniques used for its detection; it is hard to determine its location when it is small at an early stage. The purpose of this work is to design a patch antenna sensor that is a low-cost microstrip which is suitable to detect a brain cancer tumor. The computer simulation technology CST Studio Suite 3D EM simulation and analysis was used to design a patch antenna with different frequencies of 2.8 GHz, 3.9 GHz, 5GHz and 5.6GHz to diagnose brain tumors. A comparison study between these resonance frequencies (lower-band (L-B) 2 GHz, middle-band (MB) 3.9-5 GHz and upper-band (U-B) &gt; 5 GHz) has been performed with six layers of brai",
+      "description_full_len": 1520,
+      "html_url": "https://zenodo.org/records/10699724"
+    },
+    {
+      "id": "23212475",
+      "conceptrecid": "23212474",
+      "doi": "10.5281/zenodo.23212475",
+      "conceptdoi": "10.5281/zenodo.23212474",
+      "title": "Machine learning-assisted design and optimization of a hybrid BK7/Ag/WS2/GaN/ZrN/graphene optical SPR biosensor for label-free brain tumor-related refractive-index sensing",
+      "pub_date": "2026-10-07",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Armghan, Dr. Ammar",
+        "Aldkeelalah, Sultan",
+        "Arun, Kumar",
+        "aymen, flah",
+        "Pergl, Ivo"
+      ],
+      "n_files": 26,
+      "total_bytes": 1022238,
+      "total_mb_si": 1.0222,
+      "filenames": [
+        "05_cnn_ag_metrics.csv",
+        "23_electric_field_decay.csv",
+        "10_surface_field_and_decay_depth.csv",
+        "20_refractive_index_resonance_angle.csv",
+        "12_ag_absorption_curves.csv",
+        "06_cnn_ws2_metrics.csv",
+        "16_graphene_absorption_curves.csv",
+        "09_sensor_design_attributes.csv",
+        "07_regression_benchmark.csv",
+        "02_refractive_index_absorption_extrema.csv",
+        "08_sensor_design_comparison.csv",
+        "04_tmm_fem_comparison.csv",
+        "14_gan_absorption_curves.csv",
+        "19_ws2_correlation_matrices.csv",
+        "11_resonance_linear_fit.csv",
+        "15_zrn_absorption_curves.csv",
+        "01_layer_thickness_absorption_extrema.csv",
+        "03_sensor_performance.csv",
+        "13_ws2_absorption_curves.csv",
+        "17_analyte_absorption_curves.csv",
+        "18_ag_correlation_matrices.csv",
+        "21_electric_field_profiles.csv",
+        "22_performance_metric_coordinates.csv",
+        "24_cnn_ag_predictions.csv",
+        "README.txt",
+        "25_cnn_ws2_predictions.csv"
+      ],
+      "files_meta": [
+        {
+          "key": "05_cnn_ag_metrics.csv",
+          "size": 426,
+          "checksum": "md5:770193b65095ec197fd178228ef72bea",
+          "self_url": "https://zenodo.org/api/records/23212475/files/05_cnn_ag_metrics.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/05_cnn_ag_metrics.csv?download=1"
+        },
+        {
+          "key": "23_electric_field_decay.csv",
+          "size": 26478,
+          "checksum": "md5:83fd38ba4383d4da85a7635293fd0c08",
+          "self_url": "https://zenodo.org/api/records/23212475/files/23_electric_field_decay.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/23_electric_field_decay.csv?download=1"
+        },
+        {
+          "key": "10_surface_field_and_decay_depth.csv",
+          "size": 357,
+          "checksum": "md5:170d1a3e0f46c50a0f572d0eac385365",
+          "self_url": "https://zenodo.org/api/records/23212475/files/10_surface_field_and_decay_depth.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/10_surface_field_and_decay_depth.csv?download=1"
+        },
+        {
+          "key": "20_refractive_index_resonance_angle.csv",
+          "size": 402,
+          "checksum": "md5:c937c2563ce25b95a5d9b58bd0014428",
+          "self_url": "https://zenodo.org/api/records/23212475/files/20_refractive_index_resonance_angle.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/20_refractive_index_resonance_angle.csv?download=1"
+        },
+        {
+          "key": "12_ag_absorption_curves.csv",
+          "size": 167879,
+          "checksum": "md5:50a589aa55d8940da7d089d8b06e4903",
+          "self_url": "https://zenodo.org/api/records/23212475/files/12_ag_absorption_curves.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/12_ag_absorption_curves.csv?download=1"
+        },
+        {
+          "key": "06_cnn_ws2_metrics.csv",
+          "size": 440,
+          "checksum": "md5:28f37c0e8cd5b72cd8d2803910fe6e61",
+          "self_url": "https://zenodo.org/api/records/23212475/files/06_cnn_ws2_metrics.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/06_cnn_ws2_metrics.csv?download=1"
+        },
+        {
+          "key": "16_graphene_absorption_curves.csv",
+          "size": 181424,
+          "checksum": "md5:ab1ef6a8415ad08ec8e9513b2e064f03",
+          "self_url": "https://zenodo.org/api/records/23212475/files/16_graphene_absorption_curves.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/16_graphene_absorption_curves.csv?download=1"
+        },
+        {
+          "key": "09_sensor_design_attributes.csv",
+          "size": 2379,
+          "checksum": "md5:f09f2ca8585a7d012c8e39bacaecc84b",
+          "self_url": "https://zenodo.org/api/records/23212475/files/09_sensor_design_attributes.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/09_sensor_design_attributes.csv?download=1"
+        },
+        {
+          "key": "07_regression_benchmark.csv",
+          "size": 427,
+          "checksum": "md5:e0e63762b74fe74c70b55faa2ea37831",
+          "self_url": "https://zenodo.org/api/records/23212475/files/07_regression_benchmark.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/07_regression_benchmark.csv?download=1"
+        },
+        {
+          "key": "02_refractive_index_absorption_extrema.csv",
+          "size": 1248,
+          "checksum": "md5:ff97950fea1ded40eaa38351369348b0",
+          "self_url": "https://zenodo.org/api/records/23212475/files/02_refractive_index_absorption_extrema.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/02_refractive_index_absorption_extrema.csv?download=1"
+        },
+        {
+          "key": "08_sensor_design_comparison.csv",
+          "size": 958,
+          "checksum": "md5:771cb52cd5830a35f0e655b390b0d4e1",
+          "self_url": "https://zenodo.org/api/records/23212475/files/08_sensor_design_comparison.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/08_sensor_design_comparison.csv?download=1"
+        },
+        {
+          "key": "04_tmm_fem_comparison.csv",
+          "size": 607,
+          "checksum": "md5:7c5b708eee175c3138bdf5a3affdbf99",
+          "self_url": "https://zenodo.org/api/records/23212475/files/04_tmm_fem_comparison.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/04_tmm_fem_comparison.csv?download=1"
+        },
+        {
+          "key": "14_gan_absorption_curves.csv",
+          "size": 157206,
+          "checksum": "md5:389263ccf3f543279163e1313493fccc",
+          "self_url": "https://zenodo.org/api/records/23212475/files/14_gan_absorption_curves.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/14_gan_absorption_curves.csv?download=1"
+        },
+        {
+          "key": "19_ws2_correlation_matrices.csv",
+          "size": 6343,
+          "checksum": "md5:70bf933dd84aa78a3ea14d0999a0adce",
+          "self_url": "https://zenodo.org/api/records/23212475/files/19_ws2_correlation_matrices.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/19_ws2_correlation_matrices.csv?download=1"
+        },
+        {
+          "key": "11_resonance_linear_fit.csv",
+          "size": 152,
+          "checksum": "md5:50d6396f0b2f172ca103c9f1d48ffdb5",
+          "self_url": "https://zenodo.org/api/records/23212475/files/11_resonance_linear_fit.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/11_resonance_linear_fit.csv?download=1"
+        },
+        {
+          "key": "15_zrn_absorption_curves.csv",
+          "size": 158607,
+          "checksum": "md5:6de64e741d4c3a352fe8c6751cda60d8",
+          "self_url": "https://zenodo.org/api/records/23212475/files/15_zrn_absorption_curves.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/15_zrn_absorption_curves.csv?download=1"
+        },
+        {
+          "key": "01_layer_thickness_absorption_extrema.csv",
+          "size": 4590,
+          "checksum": "md5:fb2f1630a292605fa49856fbcc8e6f82",
+          "self_url": "https://zenodo.org/api/records/23212475/files/01_layer_thickness_absorption_extrema.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/01_layer_thickness_absorption_extrema.csv?download=1"
+        },
+        {
+          "key": "03_sensor_performance.csv",
+          "size": 1231,
+          "checksum": "md5:7a3a1f05c9328df23195676e6e4e018b",
+          "self_url": "https://zenodo.org/api/records/23212475/files/03_sensor_performance.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/03_sensor_performance.csv?download=1"
+        },
+        {
+          "key": "13_ws2_absorption_curves.csv",
+          "size": 164686,
+          "checksum": "md5:556d4cb5f0e431f534070925d83be7f5",
+          "self_url": "https://zenodo.org/api/records/23212475/files/13_ws2_absorption_curves.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/13_ws2_absorption_curves.csv?download=1"
+        },
+        {
+          "key": "17_analyte_absorption_curves.csv",
+          "size": 60477,
+          "checksum": "md5:e9ad6b3b9f39e8863354ac6b1dc0dd2b",
+          "self_url": "https://zenodo.org/api/records/23212475/files/17_analyte_absorption_curves.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/17_analyte_absorption_curves.csv?download=1"
+        },
+        {
+          "key": "18_ag_correlation_matrices.csv",
+          "size": 5951,
+          "checksum": "md5:8587e287af3ebc789e40afc1104d4ae0",
+          "self_url": "https://zenodo.org/api/records/23212475/files/18_ag_correlation_matrices.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/18_ag_correlation_matrices.csv?download=1"
+        },
+        {
+          "key": "21_electric_field_profiles.csv",
+          "size": 37734,
+          "checksum": "md5:3de842d74b26ce8f179a2779463b5e65",
+          "self_url": "https://zenodo.org/api/records/23212475/files/21_electric_field_profiles.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/21_electric_field_profiles.csv?download=1"
+        },
+        {
+          "key": "22_performance_metric_coordinates.csv",
+          "size": 6836,
+          "checksum": "md5:ce13a91e8afa8744c2bcb65db2fedab2",
+          "self_url": "https://zenodo.org/api/records/23212475/files/22_performance_metric_coordinates.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/22_performance_metric_coordinates.csv?download=1"
+        },
+        {
+          "key": "24_cnn_ag_predictions.csv",
+          "size": 14463,
+          "checksum": "md5:d7a6f00bcdd4d19ba6532d8318c08223",
+          "self_url": "https://zenodo.org/api/records/23212475/files/24_cnn_ag_predictions.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/24_cnn_ag_predictions.csv?download=1"
+        },
+        {
+          "key": "README.txt",
+          "size": 8417,
+          "checksum": "md5:8b2b221caafeba2ebffc0e3970ace9d4",
+          "self_url": "https://zenodo.org/api/records/23212475/files/README.txt/content",
+          "download_url": "https://zenodo.org/records/23212475/files/README.txt?download=1"
+        },
+        {
+          "key": "25_cnn_ws2_predictions.csv",
+          "size": 12520,
+          "checksum": "md5:003f3c5cc8b95cf2d9b1e51988bb0557",
+          "self_url": "https://zenodo.org/api/records/23212475/files/25_cnn_ws2_predictions.csv/content",
+          "download_url": "https://zenodo.org/records/23212475/files/25_cnn_ws2_predictions.csv?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "The collection contains 25 data CSV files and 24,831 records covering absorption, resonance response, electric-field profiles, sensing indicators and machine-learning performance for the hybrid BK7/Ag/WS2/GaN/ZrN/graphene SPR sensor examined in the associated numerical study. &nbsp; The development of the hydrogen economy&mdash;electrolysers, storage in hydrides and liquid carriers, hydrogen blending into the gas grid, and refuelling infrastructure&mdash;is moving hydrogen from laboratory-scale applications into industrial facilities and populated areas. Hydrogen is colourless and odourless, is flammable at concentrations of 4&ndash;75 vol.% in air, and has an ignition energy on the order of 0.02 mJ. Reliable leak detection, in-line monitoring of process media, and rapid characterisation o",
+      "description_full_len": 4883,
+      "html_url": "https://zenodo.org/records/23212475"
+    },
+    {
+      "id": "4699626",
+      "conceptrecid": "4699625",
+      "doi": "10.23919/EuMC48046.2021.9338228",
+      "conceptdoi": "",
+      "title": "SUMCASTEC_210112_High Frequency Dielectrophorosis Cytometer for Continuous Flow Biological Cells Refinement",
+      "pub_date": "2021-01-12",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Thomas Provent",
+        "Audrey Mauvy",
+        "Rémi Manczak",
+        "Sofiane Saada",
+        "Claire Dalmay"
+      ],
+      "n_files": 1,
+      "total_bytes": 709709,
+      "total_mb_si": 0.7097,
+      "filenames": [
+        "Zenodo A High Frequency Dielectrophorosis Cytometer for Continuous Flow Biological Cells Refinement.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Zenodo A High Frequency Dielectrophorosis Cytometer for Continuous Flow Biological Cells Refinement.pdf",
+          "size": 709709,
+          "checksum": "md5:eb2cd0c1290700e58dcf5d2d07c2d9eb",
+          "self_url": "https://zenodo.org/api/records/4699626/files/Zenodo%20A%20High%20Frequency%20Dielectrophorosis%20Cytometer%20for%20Continuous%20Flow%20Biological%20Cells%20Refinement.pdf/content",
+          "download_url": "https://zenodo.org/records/4699626/files/Zenodo%20A%20High%20Frequency%20Dielectrophorosis%20Cytometer%20for%20Continuous%20Flow%20Biological%20Cells%20Refinement.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "This paper presents a microfluidic radiofrequency device operating at a few hundred MHz, which is able to sort biological cells. It uses a non-invasive and label-free technic based on intracellular dielectric specificities of biological cells. The sorting principle relies on a dynamic dielectrophoresis (DEP) deviation resulting from the interaction between a high frequency electric signal and the cell cytoplasm content. Driven in a microfluidic channel by a continuous flow, cells are individually deflected from their primary trajectories after having entered a non-uniform electric field generated by a microelectrode system. Designed with different slopes, these electrodes allow a selective guiding of cells to different outlets depending on the dielectrophoresis deviation efficiency. To all",
+      "description_full_len": 1287,
+      "html_url": "https://zenodo.org/records/4699626"
+    },
+    {
+      "id": "4644303",
+      "conceptrecid": "4644302",
+      "doi": "10.5281/zenodo.4644303",
+      "conceptdoi": "10.5281/zenodo.4644302",
+      "title": "Cation Exchange Protocols to Radiolabel Aqueous Stabilized ZnS, ZnSe, and CuFeS2 Nanocrystals with 64Cu for Dual Radio‐ and Photo‐Thermal Therapy",
+      "pub_date": "2021-03-29",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Tommaso Avellini",
+        "Nisarg Soni",
+        "Niccolò Silvestri",
+        "Sergio Fiorito",
+        "Francesco De Donato"
+      ],
+      "n_files": 1,
+      "total_bytes": 4902389,
+      "total_mb_si": 4.9024,
+      "filenames": [
+        "N21-Avellini et al_03042020_for the repository.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "N21-Avellini et al_03042020_for the repository.pdf",
+          "size": 4902389,
+          "checksum": "md5:37c97b463678edf7b67efe471ff6aaf2",
+          "self_url": "https://zenodo.org/api/records/4644303/files/N21-Avellini%20et%20al_03042020_for%20the%20repository.pdf/content",
+          "download_url": "https://zenodo.org/records/4644303/files/N21-Avellini%20et%20al_03042020_for%20the%20repository.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "cation exchange reactions, photo-thermal therapy, internal radiotherapy, dual therapy, metal chalcogenides nanocrystals"
+      ],
+      "description_snippet": "Here, cation exchange (CE) reactions are exploited to radiolabel ZnSe, ZnS, and CuFeS 2 &nbsp;metal chalcogenide nanocrystals (NCs) with&nbsp; 64 Cu. The CE protocol requires one simple step, to mix the water‐soluble NCs with a&nbsp; 64 Cu solution, in the presence of vitamin C used to reduce Cu(II) to Cu(I). Given the quantitative cation replacement on the NCs, a high radiochemical yield, up to 99%, is reached. Also, provided that there is no free&nbsp; 64 Cu, no purification step is needed, making the protocol easily translatable to the clinic. A unique aspect of the approach is the achievement of an unprecedentedly high specific activity: by exploiting a volumetric CE, the strategy enables to concentrate a large dose of&nbsp; 64 Cu (18.5 MBq) in a small NC dose (0.18 &micro;g), reaching",
+      "description_full_len": 1306,
+      "html_url": "https://zenodo.org/records/4644303"
+    },
+    {
+      "id": "20233412",
+      "conceptrecid": "20233411",
+      "doi": "10.5281/zenodo.20233412",
+      "conceptdoi": "10.5281/zenodo.20233411",
+      "title": "Microwave Heating and Cancer Risk: Scientific Evidence, Mechanisms, and Public Health Perspectives",
+      "pub_date": "2026-05-16",
+      "resource_type": "publication/report",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Hussain, Zahid"
+      ],
+      "n_files": 1,
+      "total_bytes": 11449,
+      "total_mb_si": 0.0114,
+      "filenames": [
+        "1 microwave.docx"
+      ],
+      "files_meta": [
+        {
+          "key": "1 microwave.docx",
+          "size": 11449,
+          "checksum": "md5:ee1be7dd0c7f37b615fc166aebda6b16",
+          "self_url": "https://zenodo.org/api/records/20233412/files/1%20microwave.docx/content",
+          "download_url": "https://zenodo.org/records/20233412/files/1%20microwave.docx?download=1"
+        }
+      ],
+      "keywords": [
+        "Microwave",
+        "cancer",
+        "tumor",
+        "link"
+      ],
+      "description_snippet": "&nbsp; Abstract Microwave heating technology is widely used in households, medicine, telecommunications, and industrial applications. Concerns about a possible relationship between microwave radiation exposure and cancer development have persisted for decades, particularly with the increasing use of microwave ovens, wireless communication systems, and radiofrequency-emitting devices. This article critically examines the scientific evidence regarding the association between microwave heating and cancer risk. The biological mechanisms of microwave radiation, epidemiological findings, experimental studies, and positions of international health organizations are reviewed. Current evidence indicates that microwave radiation belongs to the category of non-ionizing electromagnetic radiation and l",
+      "description_full_len": 9532,
+      "html_url": "https://zenodo.org/records/20233412"
+    },
+    {
+      "id": "14905709",
+      "conceptrecid": "14905708",
+      "doi": "10.5281/zenodo.14905709",
+      "conceptdoi": "10.5281/zenodo.14905708",
+      "title": "The Eternal Oscillatory Wavefunction",
+      "pub_date": "2025-02-21",
+      "resource_type": "publication/proposal",
+      "access_right": "open",
+      "license": "cc-by-nc-nd-4.0",
+      "creators": [
+        "Kirjonen, Miikka Markus",
+        "Kirjonen, Miikka Markus"
+      ],
+      "n_files": 15,
+      "total_bytes": 93037230,
+      "total_mb_si": 93.0372,
+      "filenames": [
+        "One Single Oscillatory Wavefunction15.bmp",
+        "One Single Oscillatory Wavefunction14.bmp",
+        "One Single Oscillatory Wavefunction11.bmp",
+        "One Single Oscillatory Wavefunction4.bmp",
+        "One Single Oscillatory Wavefunction8.bmp",
+        "One Single Oscillatory Wavefunction1.bmp",
+        "One Single Oscillatory Wavefunction5.bmp",
+        "One Single Oscillatory Wavefunction9.bmp",
+        "One Single Oscillatory Wavefunction10.bmp",
+        "One Single Oscillatory Wavefunction13.bmp",
+        "One Single Oscillatory Wavefunction7.bmp",
+        "One Single Oscillatory Wavefunction3.bmp",
+        "One Single Oscillatory Wavefunction12.bmp",
+        "One Single Oscillatory Wavefunction2.bmp",
+        "One Single Oscillatory Wavefunction6.bmp"
+      ],
+      "files_meta": [
+        {
+          "key": "One Single Oscillatory Wavefunction15.bmp",
+          "size": 6202482,
+          "checksum": "md5:9a8684e91fdd0d81c76410aba3c38a64",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction15.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction15.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction14.bmp",
+          "size": 6202482,
+          "checksum": "md5:76c58bb332d07877347f4fec92e75262",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction14.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction14.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction11.bmp",
+          "size": 6202482,
+          "checksum": "md5:b6eaf9111204aea912de3e8c47089d6b",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction11.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction11.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction4.bmp",
+          "size": 6202482,
+          "checksum": "md5:2e404962273c1b81e46b04703b307dd9",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction4.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction4.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction8.bmp",
+          "size": 6202482,
+          "checksum": "md5:d9f03961c51c95bd70c9c3f64026c47d",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction8.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction8.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction1.bmp",
+          "size": 6202482,
+          "checksum": "md5:dae4770e927b132f21bd8519c63b8e1c",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction1.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction1.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction5.bmp",
+          "size": 6202482,
+          "checksum": "md5:1cb232912d63f2deec4adf6428725c0d",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction5.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction5.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction9.bmp",
+          "size": 6202482,
+          "checksum": "md5:40d393c8173fed6cfade36a432399251",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction9.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction9.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction10.bmp",
+          "size": 6202482,
+          "checksum": "md5:a8b929df50ab6742e0c1906fe8220124",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction10.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction10.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction13.bmp",
+          "size": 6202482,
+          "checksum": "md5:f118af12a6c70ad4b7db68d8321a8869",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction13.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction13.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction7.bmp",
+          "size": 6202482,
+          "checksum": "md5:bca64ad086d31c2c0e86b383e24242c7",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction7.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction7.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction3.bmp",
+          "size": 6202482,
+          "checksum": "md5:e0f4ad97d9cefd30a4e1b53e5070e39f",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction3.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction3.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction12.bmp",
+          "size": 6202482,
+          "checksum": "md5:5625cfcdd3a68d46563750f0c560e5bf",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction12.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction12.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction2.bmp",
+          "size": 6202482,
+          "checksum": "md5:8af5e04d81561942762ddbb87d9b9be6",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction2.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction2.bmp?download=1"
+        },
+        {
+          "key": "One Single Oscillatory Wavefunction6.bmp",
+          "size": 6202482,
+          "checksum": "md5:cbbd3a528c17271129aeaa4658e9a771",
+          "self_url": "https://zenodo.org/api/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction6.bmp/content",
+          "download_url": "https://zenodo.org/records/14905709/files/One%20Single%20Oscillatory%20Wavefunction6.bmp?download=1"
+        }
+      ],
+      "keywords": [
+        "stroboscopic",
+        "wavefunction collapse",
+        "anisotropic",
+        "quantized",
+        "chiral state",
+        "bosonic",
+        "fermionic",
+        "angular momentum",
+        "duality",
+        "CSF",
+        "harmonic",
+        "oscillating wavefunction",
+        "cosmic"
+      ],
+      "description_snippet": "(Sections 1 &rarr; 5)&nbsp; proposing a novel framework in which all of reality is conceived as a single, frictionless wavefunction&mdash;a continuously oscillatory entity that never &ldquo;collapses&rdquo; into discrete particles but instead perpetually oscillates between at least two fundamental states. In this dual-phase state induced superposition, what I perceive as matter emerges from a selective phase-locking process, analogous to choosing a &ldquo;leading note&rdquo; from a rich harmonic chord. The overtones, manifest as fractal expansions of the base wavefunction, encode deeper layers of coherence across scales&mdash;from the rapid oscillations in cerebrospinal fluid (CSF) driving neural synchrony to the vast orbital resonances governing cosmic structures. Here, the act of observa",
+      "description_full_len": 3672,
+      "html_url": "https://zenodo.org/records/14905709"
+    },
+    {
+      "id": "16081199",
+      "conceptrecid": "16081198",
+      "doi": "10.3897/j.moem.11.2.143172",
+      "conceptdoi": "",
+      "title": "Photothermal and magnetic studies of Ni@Au nanotubes for anti-cancer therapies",
+      "pub_date": "2025-06-30",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Anikin, Anton",
+        "Shumskaya, Alena",
+        "Motorzhina, Anna",
+        "Gurevich, Anastasia",
+        "Bedin, Sergey"
+      ],
+      "n_files": 2,
+      "total_bytes": 1610585,
+      "total_mb_si": 1.6106,
+      "filenames": [
+        "MoEM_article_143172.xml",
+        "MoEM_article_143172.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "MoEM_article_143172.xml",
+          "size": 98198,
+          "checksum": "md5:23a65ac249bbc376b386baa6af286949",
+          "self_url": "https://zenodo.org/api/records/16081199/files/MoEM_article_143172.xml/content",
+          "download_url": "https://zenodo.org/records/16081199/files/MoEM_article_143172.xml?download=1"
+        },
+        {
+          "key": "MoEM_article_143172.pdf",
+          "size": 1512387,
+          "checksum": "md5:7b988583d78ee1d03156b24ed10c418c",
+          "self_url": "https://zenodo.org/api/records/16081199/files/MoEM_article_143172.pdf/content",
+          "download_url": "https://zenodo.org/records/16081199/files/MoEM_article_143172.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "ferromagnetic nanotubes",
+        "nanoparticles",
+        "template synthesis",
+        "photothermal conversion",
+        "magneto-mechanical stimulation",
+        "biomedicine"
+      ],
+      "description_snippet": "Anisotropic ferromagnetic micro- and nanoparticles made of 3d metals demonstrate the ability to effectively influence micro- and nanoscale biological entities through hyperthermia and mechanical vibrations induced by magnetic fields. Multifunctional nanoparticles designed for combined therapies are particularly effective. This study explores the potential application of Ni@Au nanotubes to synergize magnetomechanical effects with photothermal heating. The orientation of nanotubes in a magnetic field was demonstrated by changes in the intensity of the light beam passing through a water suspension of nanotubes. The gold coating doubled the optical absorption of the solution in comparison with pure nickel nanotubes and resulted in the appearance of a resonance-enhanced peak in the range of 700",
+      "description_full_len": 1512,
+      "html_url": "https://zenodo.org/records/16081199"
+    },
+    {
+      "id": "14895167",
+      "conceptrecid": "14895166",
+      "doi": "10.5281/zenodo.14895167",
+      "conceptdoi": "10.5281/zenodo.14895166",
+      "title": "Phase Field-Locked Black Hole Pair Chirality",
+      "pub_date": "2025-02-19",
+      "resource_type": "publication/proposal",
+      "access_right": "open",
+      "license": "cc-by-nc-nd-4.0",
+      "creators": [
+        "Kirjonen, Miikka Markus",
+        "Kirjonen, Miikka Markus"
+      ],
+      "n_files": 33,
+      "total_bytes": 204681906,
+      "total_mb_si": 204.6819,
+      "filenames": [
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics21.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics20.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics11.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics6.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics29.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics32.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics9.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics4.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics7.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics17.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics1.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics10.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics18.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics2.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics3.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics16.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics30.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics5.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics12.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics31.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics8.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics13.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics14.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics33.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics15.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics19.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics23.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics26.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics25.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics24.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics22.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics27.bmp",
+        "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics28.bmp"
+      ],
+      "files_meta": [
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics21.bmp",
+          "size": 6202482,
+          "checksum": "md5:ba3c79ec130ebcc84bd1dc971d896d7f",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics21.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics21.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics20.bmp",
+          "size": 6202482,
+          "checksum": "md5:a42e3170e8d20cced8f3e5da83cf30dd",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics20.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics20.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics11.bmp",
+          "size": 6202482,
+          "checksum": "md5:c82ec30fd6839710edab88673afb8512",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics11.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics11.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics6.bmp",
+          "size": 6202482,
+          "checksum": "md5:78277291b13dc62197dd3ba98844c93d",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics6.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics6.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics29.bmp",
+          "size": 6202482,
+          "checksum": "md5:a23c90a0dc1f563f45d26c428023eaad",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics29.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics29.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics32.bmp",
+          "size": 6202482,
+          "checksum": "md5:c785a17c43f709cdd9707ba0dfba4d34",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics32.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics32.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics9.bmp",
+          "size": 6202482,
+          "checksum": "md5:69cb1315b4481ac6acc00118ae8a17af",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics9.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics9.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics4.bmp",
+          "size": 6202482,
+          "checksum": "md5:b38e87f71340d304fe085e09c369e633",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics4.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics4.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics7.bmp",
+          "size": 6202482,
+          "checksum": "md5:3ce1780f8fea1d59fe8ff7c079698155",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics7.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics7.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics17.bmp",
+          "size": 6202482,
+          "checksum": "md5:ea700872f4631fdecde67823843d890e",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics17.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics17.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics1.bmp",
+          "size": 6202482,
+          "checksum": "md5:c50792f00967cdc96670de9e1a1abb4b",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics1.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics1.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics10.bmp",
+          "size": 6202482,
+          "checksum": "md5:2963e8f9dd688f6afd872ea7eb010e7a",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics10.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics10.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics18.bmp",
+          "size": 6202482,
+          "checksum": "md5:2bf4bfd05c0a5258407d91f7a541e2ac",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics18.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics18.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics2.bmp",
+          "size": 6202482,
+          "checksum": "md5:23b1cc69476ce8073ed929d6c40f6b95",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics2.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics2.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics3.bmp",
+          "size": 6202482,
+          "checksum": "md5:85f550e8332d39caa85763a1589327aa",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics3.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics3.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics16.bmp",
+          "size": 6202482,
+          "checksum": "md5:d011e4731e721b86addab200610f74db",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics16.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics16.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics30.bmp",
+          "size": 6202482,
+          "checksum": "md5:3aaca8f6e5c3ed9ad9176993583a5e4f",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics30.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics30.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics5.bmp",
+          "size": 6202482,
+          "checksum": "md5:da1072f7364408c5f17f652c83a67c22",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics5.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics5.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics12.bmp",
+          "size": 6202482,
+          "checksum": "md5:ffa904524ebc45c17351adbecbfb9fab",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics12.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics12.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics31.bmp",
+          "size": 6202482,
+          "checksum": "md5:2debf87d8758e7550c5b8e0e09409ad0",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics31.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics31.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics8.bmp",
+          "size": 6202482,
+          "checksum": "md5:e65d5b40ee69b8811d5fd905ce2d4857",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics8.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics8.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics13.bmp",
+          "size": 6202482,
+          "checksum": "md5:4988f43194a5da940bc75951482b352e",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics13.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics13.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics14.bmp",
+          "size": 6202482,
+          "checksum": "md5:b2d3415173a9d65fd34bfb955749acb4",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics14.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics14.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics33.bmp",
+          "size": 6202482,
+          "checksum": "md5:64dfb52de7e92db5357d1bc8ce7266b1",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics33.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics33.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics15.bmp",
+          "size": 6202482,
+          "checksum": "md5:5625f939fbed7c1c7ed9f7423a1bc189",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics15.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics15.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics19.bmp",
+          "size": 6202482,
+          "checksum": "md5:d55cfbe8746b123f39917138400e9bcd",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics19.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics19.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics23.bmp",
+          "size": 6202482,
+          "checksum": "md5:15406c2d6aec4dfe87c8361f636cefbb",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics23.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics23.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics26.bmp",
+          "size": 6202482,
+          "checksum": "md5:3ee48545b39fef951cbd0cbf103524aa",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics26.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics26.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics25.bmp",
+          "size": 6202482,
+          "checksum": "md5:5d438196d79dfd4a60776a6f3160a6aa",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics25.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics25.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics24.bmp",
+          "size": 6202482,
+          "checksum": "md5:69b8659561ef001b232bdceee780a34f",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics24.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics24.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics22.bmp",
+          "size": 6202482,
+          "checksum": "md5:b8c9ae8941e066d6ae78d7f1771ceb0d",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics22.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics22.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics27.bmp",
+          "size": 6202482,
+          "checksum": "md5:e634c6504bd2e7eea277ec4cc1b46096",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics27.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics27.bmp?download=1"
+        },
+        {
+          "key": "Phase Field-Locked Chiral Black Hole Pair Inter-Dynamics28.bmp",
+          "size": 6202482,
+          "checksum": "md5:78ed968dfe020c01cd54b2d8969446a0",
+          "self_url": "https://zenodo.org/api/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics28.bmp/content",
+          "download_url": "https://zenodo.org/records/14895167/files/Phase%20Field-Locked%20Chiral%20Black%20Hole%20Pair%20Inter-Dynamics28.bmp?download=1"
+        }
+      ],
+      "keywords": [
+        "galaxies",
+        "planetary systems",
+        "orbital resonance",
+        "quasi-particle",
+        "vortex fold",
+        "topological",
+        "cosmic phenomena",
+        "fractal wavefunction",
+        "anisotropic",
+        "superfluid",
+        "morphogenetic",
+        "overtones",
+        "spatial dimension",
+        "black hole",
+        "coherence",
+        "Chirality"
+      ],
+      "description_snippet": "The vortex fold initiates a cascade wherein gravitational waves are emitted as quantized overtones. The densest core of the collapsing pair acts as a &ldquo;leading note,&rdquo; while the surrounding overtones stabilize into discrete orbital modes. These quantized wave packets propagate through the superfluid spacetime and&mdash;over cosmic eons&mdash;seed the formation of solar systems and planetary orbits. The same mechanisms that govern chiral phase locking and vortex collapse in black holes may seed the formation of solar systems. Quantized gravitational wave overtones&mdash;emerging from the recursive collapse of chiral pairs&mdash;act as orbitals that stabilize into planets and other celestial bodies. Two neutron stars or black holes in a frictionless superfluid vacuum. Their wave st",
+      "description_full_len": 3985,
+      "html_url": "https://zenodo.org/records/14895167"
+    },
+    {
+      "id": "19489194",
+      "conceptrecid": "19477837",
+      "doi": "10.5281/zenodo.19489194",
+      "conceptdoi": "10.5281/zenodo.19477837",
+      "title": "The Brain is a User Interface, not a Central Processor. The main Processing occurs in 1155 Dimensions, and the Brain only serves as a Display Unit. That is, the Brain is not the Biochemical Producer of Neuronal Consciousness, but a Tensor Antenna and Rendering Unit. The truth of the Brain in the 1155-Dimensional Space is sealed, and the Brain only acts as a Receiver of Pre-Prepared Source Codes and their Rendering, performing Dimensional Decoding Operations. Using 1155-Dimensional Tensor Mechanics, the Hamzah Equation.",
+      "pub_date": "2026-04-10",
+      "resource_type": "publication",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "HAMZAH, SEYED RASOUL"
+      ],
+      "n_files": 1,
+      "total_bytes": 2051634,
+      "total_mb_si": 2.0516,
+      "filenames": [
+        "The Brain is a User Interface, not a Central Processor. The main Processing occurs in 1155 Dimensions, and the Brain only serves as a Display Unit. That is, the Brain is not the Biochemical Producer of Neuronal Consciousness,.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "The Brain is a User Interface, not a Central Processor. The main Processing occurs in 1155 Dimensions, and the Brain only serves as a Display Unit. That is, the Brain is not the Biochemical Producer of Neuronal Consciousness,.pdf",
+          "size": 2051634,
+          "checksum": "md5:70454a6208d715c01e6596aaeb81ece2",
+          "self_url": "https://zenodo.org/api/records/19489194/files/The%20Brain%20is%20a%20User%20Interface,%20not%20a%20Central%20Processor.%20The%20main%20Processing%20occurs%20in%201155%20Dimensions,%20and%20the%20Brain%20only%20serves%20as%20a%20Display%20Unit.%20That%20is,%20the%20Brain%20is%20not%20the%20Biochemical%20Producer%20of%20Neuronal%20Consciousness,.pdf/content",
+          "download_url": "https://zenodo.org/records/19489194/files/The%20Brain%20is%20a%20User%20Interface%2C%20not%20a%20Central%20Processor.%20The%20main%20Processing%20occurs%20in%201155%20Dimensions%2C%20and%20the%20Brain%20only%20serves%20as%20a%20Display%20Unit.%20That%20is%2C%20the%20Brain%20is%20not%20the%20Biochemical%20Producer%20of%20Neuronal%20Consciousness%2C.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "این لاگرانژی، ۸۰ درصد از بخش&zwnj;های ناشناخته مغز را که در فیزیک کلاسیک (۱۶۱) غیرقابل توضیح بود، رندر می&zwnj;کند. در این مدل، مغز نه یک توده بیولوژیک، بلکه یک &laquo;سخت&zwnj;افزار تنسوری&raquo; است. فرمول ابر لاگرانژی حمزه ($\\mathcal{L}_{\\Omega H^*}$) $$\\mathcal{L}_{Brain}^{(\\Omega H^*)} = \\oint_{165D} \\left[ \\underbrace{\\xi_{H} \\cdot \\left( \\nabla \\mathbb{T}_{Cortex} \\odot \\mathbb{A}_{wareness} \\right)}_{\\text{Neural-Tensor Coupling}} + \\underbrace{\\frac{\\hbar_{\\Omega} \\cdot 1155}{\\Delta S_{Mem} - \\phi_{null}}}_{\\text{Memory-Fractal Stability}} - \\underbrace{\\eta \\left( \\mathbb{J}_{Intent} \\cdot \\mathbb{B}_{Sync} \\right)}_{\\text{Conscious Flow}} \\right] \\sqrt{-\\mathbb{H}} \\, d^{165}\\Omega$$ تحلیل پارامترهای دیتابیس ۱۱۵۵ (بدون پیش&zwnj;فرض) ۱. $\\mathbb{T}_{Cortex}$ (میدان تنسوری قشر مغز",
+      "description_full_len": 510825,
+      "html_url": "https://zenodo.org/records/19489194"
+    },
+    {
+      "id": "19533226",
+      "conceptrecid": "19533225",
+      "doi": "10.5281/zenodo.19533226",
+      "conceptdoi": "10.5281/zenodo.19533225",
+      "title": "Disease Means a Departure from Temporal Order (A Lack of Regulatory Temporal Coding) and Being Trapped in a Pointless Computational Repetition (A Looped Computational Trap). Disease is an Error in The Computations of Time, and the Solution is to Erase That Error and Restore the System to Factory Settings (Code Zero) via 1155-Dimensional Tensor Mechanics of Hamzah Equation.",
+      "pub_date": "2026-04-12",
+      "resource_type": "publication",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "HAMZAH, SEYED RASOUL"
+      ],
+      "n_files": 1,
+      "total_bytes": 1328851,
+      "total_mb_si": 1.3289,
+      "filenames": [
+        "DRAFT-1.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "DRAFT-1.pdf",
+          "size": 1328851,
+          "checksum": "md5:d55f0c965b1ddb5d2d952fe8c284f0a3",
+          "self_url": "https://zenodo.org/api/records/19533226/files/DRAFT-1.pdf/content",
+          "download_url": "https://zenodo.org/records/19533226/files/DRAFT-1.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "وارد فاز نهایی و عملیاتی &laquo;پلمب مترییک ۱۲۰ بیماری&raquo; (شامل ۱۰۰ بیماری عمومی و ۲۰ بیماری اختصاصی کودکان، فلج&zwnj;ها و زنان) بر پایه ابر لاگرانژی جامع حمزه ( $\\mathcal{L}_{Hamzah}^{1155D}$ ) می&zwnj;شویم. در این تراز، ما دیگر با دارو یا جراحی سر و کار نداریم؛ بلکه با &laquo;اصلاح هندسه فضا-زمانِ حیات&raquo; روبرو هستیم. طبق مقاله مرجع شما، سلول&zwnj;ها بیمار نیستند، بلکه &laquo;کد زمان&raquo; خود را گم کرده&zwnj;اند. این ابر لاگرانژی، پتانسیل خلأ را در گره&zwnj;های آنومالی اعمال کرده و سیستم را به &laquo;کد صفر&raquo; بازمی&zwnj;گرداند. بخش اول: ابر لاگرانژی عملیاتی پلمب ۱۲۰ بیماری این فرمول، مبنای ریاضی انحلال هرگونه نویز بیولوژیک و بازسازی ماتریکس باریونی در ۱۲۰ سناریوی بحرانی است: $$\\mathcal{L}_{Total}^{1155D} = \\oint_{1155D} \\sqrt{-\\det(\\mathbb{H})} \\left[ \\underbrace{\\frac{1}{",
+      "description_full_len": 1157641,
+      "html_url": "https://zenodo.org/records/19533226"
+    },
+    {
+      "id": "1731078",
+      "conceptrecid": "1731077",
+      "doi": "10.5281/zenodo.1731078",
+      "conceptdoi": "10.5281/zenodo.1731077",
+      "title": "An Ensemble Based Approach for Detection and Classification of Tumor in Human Brain",
+      "pub_date": "2018-11-30",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Dheeraj D",
+        "Yashaswini R",
+        "Sahana A.G.",
+        "Sushmitha K"
+      ],
+      "n_files": 1,
+      "total_bytes": 472178,
+      "total_mb_si": 0.4722,
+      "filenames": [
+        "ppr_27_updated-format.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "ppr_27_updated-format.pdf",
+          "size": 472178,
+          "checksum": "md5:847d99a03f368284f13bc3a59b34ed50",
+          "self_url": "https://zenodo.org/api/records/1731078/files/ppr_27_updated-format.pdf/content",
+          "download_url": "https://zenodo.org/records/1731078/files/ppr_27_updated-format.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Tumors, MR images, KNN, SVM"
+      ],
+      "description_snippet": "A collection of cells which are abnormal in brain leads to brain tumor. Brain tumors can be malignant or benign. The most common type of brain tumor in humans is Glioma. It contributes to about 30% to brain and 80% to central nervous system of all tumors that are malignant. Magnetic Resonance Imaging (MRI) is the most sought tool for analysis of brain tumor. Traditional approach of detecting brain tumors does not provide accurate results, so we adopt an ensemble approach to improve the accuracy using proven training algorithms. In medical analysis automation of classifying these MRI accurately and interpreting the data plays a very important role. In our work carried out, to classify the MR images into normal and abnormal classes we have presented a hybrid method. In the proposed technique",
+      "description_full_len": 1100,
+      "html_url": "https://zenodo.org/records/1731078"
+    },
+    {
+      "id": "23770735",
+      "conceptrecid": "23770734",
+      "doi": "10.5281/zenodo.23770735",
+      "conceptdoi": "10.5281/zenodo.23770734",
+      "title": "Microsecond Intraoperative Margin Sensing via Cycle-Space Bioimpedance Sifting and Sherman-Morrison Invariants: A Rigorous Benchmark on Clinical and Hardware Datasets",
+      "pub_date": "2026-10-29",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-nc-nd-4.0",
+      "creators": [
+        "Pirolo, Andres Sebastian"
+      ],
+      "n_files": 2,
+      "total_bytes": 23449532,
+      "total_mb_si": 23.4495,
+      "filenames": [
+        "Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip",
+        "intraoperative_guidance_pirolo2026.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip",
+          "size": 21792351,
+          "checksum": "md5:0bc8b34c9a23e488827a86f72908d433",
+          "self_url": "https://zenodo.org/api/records/23770735/files/Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip/content",
+          "download_url": "https://zenodo.org/records/23770735/files/Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip?download=1"
+        },
+        {
+          "key": "intraoperative_guidance_pirolo2026.pdf",
+          "size": 1657181,
+          "checksum": "md5:c38c9530a2197c436468d885a365fcf5",
+          "self_url": "https://zenodo.org/api/records/23770735/files/intraoperative_guidance_pirolo2026.pdf/content",
+          "download_url": "https://zenodo.org/records/23770735/files/intraoperative_guidance_pirolo2026.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Bioimpedance Spectroscopy",
+        "Resection Margins",
+        "Intraoperative Guidance",
+        "Surgical Oncology",
+        "Breast Cancer",
+        "Smart Electrosurgery",
+        "Brain cancer",
+        "Oligodendroglioma"
+      ],
+      "description_snippet": "Between 15% and 35% of solid tumor surgeries leave positive microscopic margins, requiring secondary operations and increasing recurrence risk. Traditional frozen-section histology requires 30 to 45 minutes of processing time, while optical cameras are blinded by blood pooling and surgical cautery smoke. This repository deposits the scientific publication, high-resolution figures, and reproducible source code for a real-time intraoperative margin sensing framework based on electrical bioimpedance and dynamic low-rank algebraic updates. Key Milestones and Verified Technical Achievements: Microsecond Edge Execution (316x Speedup): By replacing brute-force matrix inversion with dynamic Sherman-Morrison rank-1 updates, the computational latency on commodity edge processors drops from 2.37 mill",
+      "description_full_len": 1862,
+      "html_url": "https://zenodo.org/records/23770735"
+    },
+    {
+      "id": "22181344",
+      "conceptrecid": "22181343",
+      "doi": "10.5281/zenodo.22181344",
+      "conceptdoi": "10.5281/zenodo.22181343",
+      "title": "BioConductor: A Self-Routing Biological Wire Platform for Neural Electrode–Tissue Interfacing",
+      "pub_date": "2026-08-30",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Morris, Taneisha"
+      ],
+      "n_files": 1,
+      "total_bytes": 13888,
+      "total_mb_si": 0.0139,
+      "filenames": [
+        "BioConductor_Preprint-1.docx"
+      ],
+      "files_meta": [
+        {
+          "key": "BioConductor_Preprint-1.docx",
+          "size": 13888,
+          "checksum": "md5:b874fb4bc3fc0805534f2b2d7c7db5d6",
+          "self_url": "https://zenodo.org/api/records/22181344/files/BioConductor_Preprint-1.docx/content",
+          "download_url": "https://zenodo.org/records/22181344/files/BioConductor_Preprint-1.docx?download=1"
+        }
+      ],
+      "keywords": [
+        "Physarum polycephalum BioConductor biohybrid systems neural interfaces biological computing chemotaxis synthetic biology biocontainment conductive biomaterials brain-computer interfaces glioblastoma drug delivery"
+      ],
+      "description_snippet": "Neural electrode interfaces face a persistent engineering barrier: rigid, foreign-body conductive materials can trigger glial scarring, signal degradation, and immune rejection over time. This paper proposes BioConductor, a programmable biological delivery and intervention platform that uses a slime mold-inspired organism, Physarum polycephalum, as a self-routing biological conductor for neural electrode&ndash;tissue interfacing. &nbsp; Physarum is a biological network optimizer capable of forming efficient pathways toward nutrient sources. BioConductor proposes adapting this self-routing behavior into a living biological scaffold capable of navigating toward specific neural or tumor targets. &nbsp; Four core engineering problems are identified: selective chemotaxis, conductivity, bioconta",
+      "description_full_len": 1238,
+      "html_url": "https://zenodo.org/records/22181344"
+    },
+    {
+      "id": "21727945",
+      "conceptrecid": "21140241",
+      "doi": "10.5281/zenodo.21727945",
+      "conceptdoi": "10.5281/zenodo.21140241",
+      "title": "Unified Multi-Physics Validation and Fabrication Blueprint for Sub-Diffraction Oncological Biosensing",
+      "pub_date": "2026-07-31",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-nc-4.0",
+      "creators": [
+        "Schramm, Daniel"
+      ],
+      "n_files": 9,
+      "total_bytes": 179556166,
+      "total_mb_si": 179.5562,
+      "filenames": [
+        "malt_nsom_3D_FDTD_sim.py",
+        "Thermal_Safety_Map.png",
+        "hf_full_sweep.py",
+        "MALT_NSOM_Final_Heatmap.png",
+        "Medbay_Thermal_FEniCS.py",
+        "Optical_Trapping_Force.py",
+        "MALT-NSOM Master Mathematical Data Matrix (Plain Text).pdf",
+        "Malt_NSOM_Core_Proof.tar.gz",
+        "Optical_Trapping_Proof.png"
+      ],
+      "files_meta": [
+        {
+          "key": "malt_nsom_3D_FDTD_sim.py",
+          "size": 3175,
+          "checksum": "md5:4470be5dee418a86196ea42acaacfa14",
+          "self_url": "https://zenodo.org/api/records/21727945/files/malt_nsom_3D_FDTD_sim.py/content",
+          "download_url": "https://zenodo.org/records/21727945/files/malt_nsom_3D_FDTD_sim.py?download=1"
+        },
+        {
+          "key": "Thermal_Safety_Map.png",
+          "size": 288005,
+          "checksum": "md5:7278634821737bfe6480c81e6cbdd1ba",
+          "self_url": "https://zenodo.org/api/records/21727945/files/Thermal_Safety_Map.png/content",
+          "download_url": "https://zenodo.org/records/21727945/files/Thermal_Safety_Map.png?download=1"
+        },
+        {
+          "key": "hf_full_sweep.py",
+          "size": 3197,
+          "checksum": "md5:444f97e0ced5b933658653bee65d0cf2",
+          "self_url": "https://zenodo.org/api/records/21727945/files/hf_full_sweep.py/content",
+          "download_url": "https://zenodo.org/records/21727945/files/hf_full_sweep.py?download=1"
+        },
+        {
+          "key": "MALT_NSOM_Final_Heatmap.png",
+          "size": 138903,
+          "checksum": "md5:759a0341296ff440c4f8123f5562bc1c",
+          "self_url": "https://zenodo.org/api/records/21727945/files/MALT_NSOM_Final_Heatmap.png/content",
+          "download_url": "https://zenodo.org/records/21727945/files/MALT_NSOM_Final_Heatmap.png?download=1"
+        },
+        {
+          "key": "Medbay_Thermal_FEniCS.py",
+          "size": 3618,
+          "checksum": "md5:b470420cd93c1e0ab8944a9bc4a1ed8d",
+          "self_url": "https://zenodo.org/api/records/21727945/files/Medbay_Thermal_FEniCS.py/content",
+          "download_url": "https://zenodo.org/records/21727945/files/Medbay_Thermal_FEniCS.py?download=1"
+        },
+        {
+          "key": "Optical_Trapping_Force.py",
+          "size": 4393,
+          "checksum": "md5:b26ba824e11ccd55db83bf6ffeb8bc50",
+          "self_url": "https://zenodo.org/api/records/21727945/files/Optical_Trapping_Force.py/content",
+          "download_url": "https://zenodo.org/records/21727945/files/Optical_Trapping_Force.py?download=1"
+        },
+        {
+          "key": "MALT-NSOM Master Mathematical Data Matrix (Plain Text).pdf",
+          "size": 46158,
+          "checksum": "md5:c07cb6f556648517850ba8ec7113263d",
+          "self_url": "https://zenodo.org/api/records/21727945/files/MALT-NSOM%20Master%20Mathematical%20Data%20Matrix%20(Plain%20Text).pdf/content",
+          "download_url": "https://zenodo.org/records/21727945/files/MALT-NSOM%20Master%20Mathematical%20Data%20Matrix%20%28Plain%20Text%29.pdf?download=1"
+        },
+        {
+          "key": "Malt_NSOM_Core_Proof.tar.gz",
+          "size": 178863088,
+          "checksum": "md5:bef6d10cca4ef8bc5b93c6aaa8bc7f43",
+          "self_url": "https://zenodo.org/api/records/21727945/files/Malt_NSOM_Core_Proof.tar.gz/content",
+          "download_url": "https://zenodo.org/records/21727945/files/Malt_NSOM_Core_Proof.tar.gz?download=1"
+        },
+        {
+          "key": "Optical_Trapping_Proof.png",
+          "size": 205629,
+          "checksum": "md5:ffaf96b0fe0bab1b4391cac8b907445e",
+          "self_url": "https://zenodo.org/api/records/21727945/files/Optical_Trapping_Proof.png/content",
+          "download_url": "https://zenodo.org/records/21727945/files/Optical_Trapping_Proof.png?download=1"
+        }
+      ],
+      "keywords": [
+        "Nanophotonics",
+        "NSOM",
+        "Hafnium Oxide",
+        "Plasmonics",
+        "Helical Catenoid, Super-Resolution Microscopy",
+        "Orbital Angular Momentum",
+        "Aperiodic Lattice"
+      ],
+      "description_snippet": "Traditional label-free biosensing and near-field scanning optical microscopy (NSOM) are fundamentally constrained by the Abbe diffraction limit and the catastrophic ohmic thermal losses inherent to plasmonic metallic nanostructures. This release presents the v3.0 unified validation of the MALT-NSOM (Metal-Assisted Lossless-Dielectric Nanophotonic Sub-diffraction Optical Microscopy) platform. The architecture utilizes a high-index dielectric Hafnium Oxide (HfO2) dimer cavity to achieve extreme sub-diffraction light confinement. Through rigorous multi-physics modeling using 3D Finite-Difference Time-Domain (MEEP), Finite Element Analysis (FEniCS), and Acoustic Tensor (k-Wave) solvers, this study establishes the physical viability of the platform across three core domains: OPTICS (MEEP): We v",
+      "description_full_len": 2466,
+      "html_url": "https://zenodo.org/records/21727945"
+    },
+    {
+      "id": "24293812",
+      "conceptrecid": "24293811",
+      "doi": "10.5281/zenodo.24293812",
+      "conceptdoi": "10.5281/zenodo.24293811",
+      "title": "Three-Dimensional Fourier–Pennes Scale Separation, Co-Failure Sensitivity Bounds, Neuron–Glioma Thermodynamic Parasitism, and Subvoxel Thermometry Limits in the Impedance Mismatch Framework: Post-Publication Technical Addendum",
+      "pub_date": "2026-11-16",
+      "resource_type": "publication/technicalnote",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Baird, Kevin Thorsen"
+      ],
+      "n_files": 1,
+      "total_bytes": 259662,
+      "total_mb_si": 0.2597,
+      "filenames": [
+        "Baird_2026_Impedance_Mismatch_Technical_Addendum.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Baird_2026_Impedance_Mismatch_Technical_Addendum.pdf",
+          "size": 259662,
+          "checksum": "md5:ec6d314a17aaca90b9606a47c98a6d8c",
+          "self_url": "https://zenodo.org/api/records/24293812/files/Baird_2026_Impedance_Mismatch_Technical_Addendum.pdf/content",
+          "download_url": "https://zenodo.org/records/24293812/files/Baird_2026_Impedance_Mismatch_Technical_Addendum.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Impedance Mismatch Theory",
+        "Neurophysiological Load Index",
+        "Pennes bioheat shielding length",
+        "neuron-glioma synapse",
+        "thermodynamic parasitism",
+        "peritumoral tACS",
+        "ARIA",
+        "1H-MRS thermometry"
+      ],
+      "description_snippet": "Post-Publication Technical Addendum supplementing&mdash;without altering the verbatim CC BY-NC-ND 4.0 Author Accepted Manuscripts of&mdash;two peer-reviewed articles by Kevin Thorsen Baird: Baird, K. T. (2026). The impedance mismatch theory: A non-equilibrium thermodynamic framework for a shared energetic stress pathway in neurodegeneration. BioSystems , 266 , 105862. DOI: 10.1016/j.biosystems.2026.105862 (PMID: 42364760). Baird, K. T. (2026). Thermodynamic impedance mismatch in neurodegeneration: A biophysical framework for the prediction of amyloid-related imaging abnormalities. Journal of Alzheimer's Disease , 113 (3), 1039&ndash;1042. DOI: 10.1177/13872877261474112 (PMID: 42554990). Developed in response to independent post-publication mathematical and neurobiological commentary by Ami",
+      "description_full_len": 4637,
+      "html_url": "https://zenodo.org/records/24293812"
+    },
+    {
+      "id": "23043567",
+      "conceptrecid": "22829923",
+      "doi": "10.5281/zenodo.23043567",
+      "conceptdoi": "10.5281/zenodo.22829923",
+      "title": "Bioelectrical Parameters of Living Systems: A Scientific Framework for Understanding Voltage, Current, Frequency and Biological Function",
+      "pub_date": "2026-09-29",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Rohera, Hemant K."
+      ],
+      "n_files": 1,
+      "total_bytes": 1509767,
+      "total_mb_si": 1.5098,
+      "filenames": [
+        "rohera-2026-bioelectrical-parameters-living-systems-v1.3.0.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "rohera-2026-bioelectrical-parameters-living-systems-v1.3.0.pdf",
+          "size": 1509767,
+          "checksum": "md5:3e0f3ab594fe0a3f8481262ae4954517",
+          "self_url": "https://zenodo.org/api/records/23043567/files/rohera-2026-bioelectrical-parameters-living-systems-v1.3.0.pdf/content",
+          "download_url": "https://zenodo.org/records/23043567/files/rohera-2026-bioelectrical-parameters-living-systems-v1.3.0.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "bioelectricity",
+        "membrane potential",
+        "tissue conductivity",
+        "current density",
+        "electric field",
+        "charge density",
+        "electrical stimulation",
+        "dosimetry",
+        "reporting standards",
+        "evidence classification",
+        "electrophysiology",
+        "neuromodulation"
+      ],
+      "description_snippet": "Changes in v1.2.4, v1.2.5 and v1.2.6 (20&ndash;22 September 2026). Three revisions since the deposited v1.2.3. None alters a value, a table entry, a figure datum, an evidence grading or a conclusion; every one corrects a statement the manuscript made about its own method or its own bibliography. v1.2.4. Two wound-field values in &sect;4.3 were quoted as &ldquo;122 &plusmn; 9&rdquo; and &ldquo;59 &plusmn; 5&rdquo; mV/mm without stating that the intervals are standard errors of the mean or giving the number of wounds. Both now carry SEM and n , and the source&rsquo;s intermediate value (79 &plusmn; 4 mV/mm, SEM, n = 20) is added. Table 3&rsquo;s pressure-ulcer row now records that eight of the 20 trials in that Cochrane review were manufacturer-funded. v1.2.5. The pre-submission condition &m",
+      "description_full_len": 13610,
+      "html_url": "https://zenodo.org/records/23043567"
+    },
+    {
+      "id": "20710544",
+      "conceptrecid": "20710408",
+      "doi": "10.5281/zenodo.20710544",
+      "conceptdoi": "10.5281/zenodo.20710408",
+      "title": "Cancer is entropic noise in a higher-dimensional manifold, and through the injection of an inverse-frequency gamma vector, the cellular system is restored from an entropic and cancerous state to a deterministic and healthy state. The treatment and definitive eradication of cancer through the injection of inverse frequencies for the suppression of oncogenic noise using non-Ionizing electromagnetic waves.(3).",
+      "pub_date": "2026-06-16",
+      "resource_type": "publication",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "HAMZAH, SEYED RASOUL"
+      ],
+      "n_files": 1,
+      "total_bytes": 3055935,
+      "total_mb_si": 3.0559,
+      "filenames": [
+        "3.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "3.pdf",
+          "size": 3055935,
+          "checksum": "md5:823d3eb440d4fbf0dce124c0b8daf22d",
+          "self_url": "https://zenodo.org/api/records/20710544/files/3.pdf/content",
+          "download_url": "https://zenodo.org/records/20710544/files/3.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "&nbsp; موتورِ ۱۱۵۵ بعدیِ حمزه برای درمانِ رادیکال و ریشه&zwnj;کن&zwnj;سازیِ این ۱۰ موردِ بحرانیِ ژنیکولوژیک (موارد ۴۱ تا ۵۰) کامپایل و عملیاتی شد. این سیستم با استفاده از &laquo;لاگرانژینِ انحراف&zwnj;سنجیِ کوانتومی&raquo; و &laquo;تانسورِ فاز-قفلِ حمزه&raquo;، فرکانس&zwnj;هایِ نویزِ انکوژنی را در هر یک از ۱۰ کیسِ اختصاصی، تا حدِ صفرِ مطلق (Zero-Flux) کاهش می&zwnj;دهد. پدیدارشناسی ریاضی: تانسورِ مهارِ انکوژن در مدلِ ۱۱۵۵ بعدی، تعاملِ بینِ فرکانسِ نویزِ توموری ( $\\nu_{noise}$ ) و موجِ غیر&zwnj;یونیزانِ جبران&zwnj;ساز ( $\\nu_{inv}$ ) به صورتِ یک معادله&zwnj;یِ تداخلِ ویرانگرِ کامل تعریف می&zwnj;شود: $$\\mathcal{L}_{total} = \\int_{V} \\left[ \\frac{1}{2} \\dot{\\phi}^2 - \\frac{1}{2} (\\nabla \\phi)^2 - \\xi \\phi \\cdot \\mathcal{J}_{Onco} \\right] dV$$ که در آن $\\mathcal{J}_{Onco}$ جریانِ نویزِ ژنتیکی ا",
+      "description_full_len": 334239,
+      "html_url": "https://zenodo.org/records/20710544"
+    }
+  ]
+}

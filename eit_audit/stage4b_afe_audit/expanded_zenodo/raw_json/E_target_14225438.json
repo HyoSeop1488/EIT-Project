@@ -1,0 +1,49 @@
+{
+  "record_id": "14225438",
+  "http_status": 200,
+  "error": "",
+  "versions_status": 200,
+  "versions_error": "",
+  "versions": [
+    {
+      "id": "14225438",
+      "version": "testing",
+      "pub_date": "2024-11-26",
+      "doi": "10.5281/zenodo.14225438"
+    }
+  ],
+  "summary": {
+    "id": "14225438",
+    "conceptrecid": "14225437",
+    "doi": "10.5281/zenodo.14225438",
+    "conceptdoi": "10.5281/zenodo.14225437",
+    "title": "oki-aryawan/EIT-esp32: v1.0",
+    "pub_date": "2024-11-26",
+    "resource_type": "software",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "creators": [
+      "Putu Oki Wiradita Aryawan"
+    ],
+    "n_files": 1,
+    "total_bytes": 330776,
+    "total_mb_si": 0.3308,
+    "filenames": [
+      "oki-aryawan/EIT-esp32-testing.zip"
+    ],
+    "files_meta": [
+      {
+        "key": "oki-aryawan/EIT-esp32-testing.zip",
+        "size": 330776,
+        "checksum": "md5:d70f7a6075526bfa400dcc17732da57f",
+        "self_url": "https://zenodo.org/api/records/14225438/files/oki-aryawan/EIT-esp32-testing.zip/content",
+        "download_url": "https://zenodo.org/records/14225438/files/oki-aryawan/EIT-esp32-testing.zip?download=1"
+      }
+    ],
+    "keywords": [],
+    "description_snippet": "low cost electrical impedance tomography using ESP32",
+    "description_full_len": 52,
+    "html_url": "https://zenodo.org/records/14225438"
+  },
+  "description_full_text": "low cost electrical impedance tomography using ESP32"
+}

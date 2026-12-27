@@ -1,0 +1,53 @@
+{
+  "record_id": "23314454",
+  "http_status": 200,
+  "error": "",
+  "versions_status": 200,
+  "versions_error": "",
+  "versions": [
+    {
+      "id": "23314454",
+      "version": "",
+      "pub_date": "2026-06-16",
+      "doi": "10.1007/978-3-032-28829-5_31"
+    }
+  ],
+  "summary": {
+    "id": "23314454",
+    "conceptrecid": "23314453",
+    "doi": "10.1007/978-3-032-28829-5_31",
+    "conceptdoi": "",
+    "title": "Prediction of Body Composition with a Low-Cost and Wearable Bioimpedance Analysis Device Across Various Body Locations",
+    "pub_date": "2026-06-16",
+    "resource_type": "publication/section",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "creators": [
+      "Robertz, Leon",
+      "Aghdam, Nastaran Taefi",
+      "Panfilov, Egor",
+      "Kilpijarvi, Joni",
+      "Salourmi, Tuire"
+    ],
+    "n_files": 1,
+    "total_bytes": 62247639,
+    "total_mb_si": 62.2476,
+    "filenames": [
+      "978-3-032-28829-5 (1).pdf"
+    ],
+    "files_meta": [
+      {
+        "key": "978-3-032-28829-5 (1).pdf",
+        "size": 62247639,
+        "checksum": "md5:7d5a17c9a9efccfb316ce9b8bef022ef",
+        "self_url": "https://zenodo.org/api/records/23314454/files/978-3-032-28829-5%20(1).pdf/content",
+        "download_url": "https://zenodo.org/records/23314454/files/978-3-032-28829-5%20%281%29.pdf?download=1"
+      }
+    ],
+    "keywords": [],
+    "description_snippet": "Nowadays, wearable devices offer the potential for increasing the accessibility of bioimpedance-based body composition analysis. In this study, we investigated the prediction performance of a low-cost wearable bioimpedance device (Max30009) compared to InBody770, a stationary and medically approved device, for 46 subjects (50% female, 35.9&thinsp;&plusmn;&thinsp;9.8&nbsp;years, 172.0&thinsp;&plusmn;&thinsp;cm, 74.3&thinsp;&plusmn;&thinsp;15.6&nbsp;kg, 25.0&thinsp;&plusmn;&thinsp;4.2&nbsp;kg/m 2 ) from the Oulu region. Furthermore, we analyzed whether the measurement location (hand-to-hand, hand-to-foot, hand-to-torso, and torso-to-torso) affects named performance. We conducted ridge-regression analysis with leave-one-out cross-validation for bioimpedance data (20 kHz to 200 kHz) in combina",
+    "description_full_len": 1704,
+    "html_url": "https://zenodo.org/records/23314454"
+  },
+  "description_full_text": "Nowadays, wearable devices offer the potential for increasing the accessibility of bioimpedance-based body composition analysis. In this study, we investigated the prediction performance of a low-cost wearable bioimpedance device (Max30009) compared to InBody770, a stationary and medically approved device, for 46 subjects (50% female, 35.9&thinsp;&plusmn;&thinsp;9.8&nbsp;years, 172.0&thinsp;&plusmn;&thinsp;cm, 74.3&thinsp;&plusmn;&thinsp;15.6&nbsp;kg, 25.0&thinsp;&plusmn;&thinsp;4.2&nbsp;kg/m 2 ) from the Oulu region. Furthermore, we analyzed whether the measurement location (hand-to-hand, hand-to-foot, hand-to-torso, and torso-to-torso) affects named performance. We conducted ridge-regression analysis with leave-one-out cross-validation for bioimpedance data (20 kHz to 200 kHz) in combination with anthropometrics (age, weight, height, sex, and BMI) for each location. The models explained 88% - 97% of the variance in all target variables across locations. Bland-Altman analysis revealed limits of agreement up to&thinsp;&plusmn;&thinsp;10% for water (total body water, extracellular water, and intracellular water), fat-free mass, and skeletal muscle mass. Fat parameters showed limits of agreement up to&thinsp;&plusmn;&thinsp;30%. One-way repeated-measures ANOVA revealed no significant differences between measurement locations and when compared to InBody770. To conclude, bioimpedance data of a low-cost device, in combination with anthropometrics, can estimate body composition with reasonable accuracy. This highlights the potential for integrating the measurement method and the device into affordable wearable technologies and, consequently, increasing accessibility of this method."
+}

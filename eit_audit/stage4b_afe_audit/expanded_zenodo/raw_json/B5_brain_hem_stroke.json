@@ -1,0 +1,1668 @@
+{
+  "slug": "B5_brain_hem_stroke",
+  "group": "B",
+  "query": "(\"brain hemorrhage\" OR \"intracerebral hemorrhage\" OR \"stroke\") AND (\"impedance tomography\" OR EIT)",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 24,
+  "fetched_count": 24,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%28%22brain+hemorrhage%22+OR+%22intracerebral+hemorrhage%22+OR+%22stroke%22%29+AND+%28%22impedance+tomography%22+OR+EIT%29&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%28%22brain+hemorrhage%22+OR+%22intracerebral+hemorrhage%22+OR+%22stroke%22%29+AND+%28%22impedance+tomography%22+OR+EIT%29&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "25460636",
+      "conceptrecid": "25458265",
+      "doi": "10.5281/zenodo.25460636",
+      "conceptdoi": "10.5281/zenodo.25458265",
+      "title": "Post-Darwinian & Post-Watson-Crick Biological Unification. 100 Conjectures Across 85 Branches and Sub-Branches of Entire Biology, Medical, Genetic, Surgical, and Pharmaceutical Sciences Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements. (1).",
+      "pub_date": "2026-12-20",
+      "resource_type": "publication",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "HAMZAH, SEYED RASOUL"
+      ],
+      "n_files": 1,
+      "total_bytes": 5120782,
+      "total_mb_si": 5.1208,
+      "filenames": [
+        "POST-D~1.PDF"
+      ],
+      "files_meta": [
+        {
+          "key": "POST-D~1.PDF",
+          "size": 5120782,
+          "checksum": "md5:cce7ed53fc6467aa1ec6e4340378fe2f",
+          "self_url": "https://zenodo.org/api/records/25460636/files/POST-D~1.PDF/content",
+          "download_url": "https://zenodo.org/records/25460636/files/POST-D~1.PDF?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "مقاله جامع: وحدت زیست&zwnj;شناسی، پزشکی، ژنتیک، جراحی و داروسازی پسا-داروینی و پسا-واتسون-کریکی عنوان کامل: Post-Darwinian &amp; Post-Watson-Crick Biological Unification: 100 Conjectures Across 85 Branches and Sub-Branches of Entire Biology, Medical, Genetic, Surgical, and Pharmaceutical Sciences Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements بخش اول: ۱۰ حدس و پارادوکس فرا-بنیادین علوم زیستی، ژنتیک، پزشکی و جراحی (۱ تا ۱۰ از ۱۰۰) حدس و پارادوکس ۱ از ۱۰۰: پارادوکس انفجار ترکیبی تاخوردگی پروتئین، شکست تقارن کایرال همو-ساختاری و قفل فاز ژئودزیک در فضای ۱۱۵۵-بُعدی (Combinatorial Protein Folding Explosion, Homochiral Symmetry Breaking &amp; 1155D Geodesic Phase-Lock Paradox &mdash; Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements) ",
+      "description_full_len": 550332,
+      "html_url": "https://zenodo.org/records/25460636"
+    },
+    {
+      "id": "8379840",
+      "conceptrecid": "8379839",
+      "doi": "10.5281/zenodo.8379840",
+      "conceptdoi": "10.5281/zenodo.8379839",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/catslu_asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_attce-7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=en",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679536436,
+      "total_mb_si": 5679.5364,
+      "filenames": [
+        "asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_attce-7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_attce-7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679536436,
+          "checksum": "md5:16319b1eab563735fb7d4074dd271629",
+          "self_url": "https://zenodo.org/api/records/8379840/files/asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_attce-7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8379840/files/asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_attce-7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using catslu recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/catslu/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/catslu_asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_attce-7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Tue Jun 20 20:53:08 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - pytorch version: `pytorch 1.13.1+cu117` ",
+      "description_full_len": 2146946,
+      "html_url": "https://zenodo.org/records/8379840"
+    },
+    {
+      "id": "8379925",
+      "conceptrecid": "8379924",
+      "doi": "10.5281/zenodo.8379925",
+      "conceptdoi": "10.5281/zenodo.8379924",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/portmedia_dom_asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_1k_lr5e-5_attcela_7kh_ave_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=fr",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679491394,
+      "total_mb_si": 5679.4914,
+      "filenames": [
+        "asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_1k_lr5e-5_attcela_7kh_ave_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_1k_lr5e-5_attcela_7kh_ave_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679491394,
+          "checksum": "md5:1d5b94029bd9821089e4b4dcceaae3b4",
+          "self_url": "https://zenodo.org/api/records/8379925/files/asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_1k_lr5e-5_attcela_7kh_ave_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8379925/files/asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_1k_lr5e-5_attcela_7kh_ave_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using portmedia_dom recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/portmedia_dom/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/portmedia_dom_asr_train_asr_conformer_xlsr_mbart_w15k_lr3e-5_nospecaug_init_1k_lr5e-5_attcela_7kh_ave_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Tue Jun 27 16:33:25 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - pytorch versio",
+      "description_full_len": 2146326,
+      "html_url": "https://zenodo.org/records/8379925"
+    },
+    {
+      "id": "8379958",
+      "conceptrecid": "8379957",
+      "doi": "10.5281/zenodo.8379958",
+      "conceptdoi": "10.5281/zenodo.8379957",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/portmedia_lang_asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=it",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679487551,
+      "total_mb_si": 5679.4876,
+      "filenames": [
+        "asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679487551,
+          "checksum": "md5:dbb1d3fbf485d52825220e2104356c4a",
+          "self_url": "https://zenodo.org/api/records/8379958/files/asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8379958/files/asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using portmedia_lang recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/portmedia_lang/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/portmedia_lang_asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Tue Jun 27 19:49:25 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - pytorch v",
+      "description_full_len": 2146397,
+      "html_url": "https://zenodo.org/records/8379958"
+    },
+    {
+      "id": "8379983",
+      "conceptrecid": "8379982",
+      "doi": "10.5281/zenodo.8379983",
+      "conceptdoi": "10.5281/zenodo.8379982",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/portmedia_lang_asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attce_train_7k_lr5e-5_ftmedia_it_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=it",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679435759,
+      "total_mb_si": 5679.4358,
+      "filenames": [
+        "asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attce_train_7k_lr5e-5_ftmedia_it_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attce_train_7k_lr5e-5_ftmedia_it_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679435759,
+          "checksum": "md5:b0f0b4a531218da784493e373261b652",
+          "self_url": "https://zenodo.org/api/records/8379983/files/asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attce_train_7k_lr5e-5_ftmedia_it_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8379983/files/asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attce_train_7k_lr5e-5_ftmedia_it_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using portmedia_lang recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/portmedia_lang/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/portmedia_lang_asr_train_asr_conformer_xlsr_mbart_w25k_lr2e-5_nospecaug_init_attce_train_7k_lr5e-5_ftmedia_it_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Sun Jul 2 20:00:56 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - pytor",
+      "description_full_len": 2146500,
+      "html_url": "https://zenodo.org/records/8379983"
+    },
+    {
+      "id": "8379990",
+      "conceptrecid": "8379989",
+      "doi": "10.5281/zenodo.8379990",
+      "conceptdoi": "10.5281/zenodo.8379989",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/media_asr_train_asr_conformer_xlsr_mbart_w25k_lr4e-5_nospecaug_init_attcela_init_7k-ave_lr5e-5_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=fr",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679510042,
+      "total_mb_si": 5679.51,
+      "filenames": [
+        "asr_train_asr_conformer_xlsr_mbart_w25k_lr4e-5_nospecaug_init_attcela_init_7k-ave_lr5e-5_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_xlsr_mbart_w25k_lr4e-5_nospecaug_init_attcela_init_7k-ave_lr5e-5_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679510042,
+          "checksum": "md5:145c2e393f8d805235c36281d2008f88",
+          "self_url": "https://zenodo.org/api/records/8379990/files/asr_train_asr_conformer_xlsr_mbart_w25k_lr4e-5_nospecaug_init_attcela_init_7k-ave_lr5e-5_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8379990/files/asr_train_asr_conformer_xlsr_mbart_w25k_lr4e-5_nospecaug_init_attcela_init_7k-ave_lr5e-5_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using media recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/media/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/media_asr_train_asr_conformer_xlsr_mbart_w25k_lr4e-5_nospecaug_init_attcela_init_7k-ave_lr5e-5_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Tue Jun 27 16:17:25 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - pytorch version: `pytorch 1.13.1+cu11",
+      "description_full_len": 2146395,
+      "html_url": "https://zenodo.org/records/8379990"
+    },
+    {
+      "id": "8380194",
+      "conceptrecid": "8380193",
+      "doi": "10.5281/zenodo.8380194",
+      "conceptdoi": "10.5281/zenodo.8380193",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/slue-voxpopuli_asr_train_asr_conformer_xlsr_mbart_w40k_lr5e-5_nospecaug_init_attcela_train_7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=en",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679543318,
+      "total_mb_si": 5679.5433,
+      "filenames": [
+        "asr_train_asr_conformer_xlsr_mbart_w40k_lr5e-5_nospecaug_init_attcela_train_7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_xlsr_mbart_w40k_lr5e-5_nospecaug_init_attcela_train_7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679543318,
+          "checksum": "md5:93519beddbc13aef4b1c9934e226472b",
+          "self_url": "https://zenodo.org/api/records/8380194/files/asr_train_asr_conformer_xlsr_mbart_w40k_lr5e-5_nospecaug_init_attcela_train_7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8380194/files/asr_train_asr_conformer_xlsr_mbart_w40k_lr5e-5_nospecaug_init_attcela_train_7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using slue-voxpopuli recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/slue-voxpopuli/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/slue-voxpopuli_asr_train_asr_conformer_xlsr_mbart_w40k_lr5e-5_nospecaug_init_attcela_train_7kh-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Fri Jun 23 13:28:22 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - pytorch ",
+      "description_full_len": 2146288,
+      "html_url": "https://zenodo.org/records/8380194"
+    },
+    {
+      "id": "8380248",
+      "conceptrecid": "8380247",
+      "doi": "10.5281/zenodo.8380248",
+      "conceptdoi": "10.5281/zenodo.8380247",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/slurp_entity_asr_train_asr_conformer_d1024_h8_xlsr_mbart-ft_lr00005_espnet_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=en",
+      "pub_date": "2023-09-26",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5679414051,
+      "total_mb_si": 5679.4141,
+      "filenames": [
+        "asr_train_asr_conformer_d1024_h8_xlsr_mbart-ft_lr00005_espnet_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_conformer_d1024_h8_xlsr_mbart-ft_lr00005_espnet_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5679414051,
+          "checksum": "md5:db944f24541e18a572ff91854b48e064",
+          "self_url": "https://zenodo.org/api/records/8380248/files/asr_train_asr_conformer_d1024_h8_xlsr_mbart-ft_lr00005_espnet_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/8380248/files/asr_train_asr_conformer_d1024_h8_xlsr_mbart-ft_lr00005_espnet_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using slurp_entity recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout dfcf53770233bf6cfb8de9df2299fb0ba6a493b2 pip install -e . cd egs2/slurp_entity/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/slurp_entity_asr_train_asr_conformer_d1024_h8_xlsr_mbart-ft_lr00005_espnet_nospecaug_init_attcela_train_7k-ave_lr5e-5_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Tue Jul 4 02:34:00 CEST 2023` - python version: `3.9.16 (main, Dec 7 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202207` - p",
+      "description_full_len": 2146486,
+      "html_url": "https://zenodo.org/records/8380248"
+    },
+    {
+      "id": "7377716",
+      "conceptrecid": "7377715",
+      "doi": "10.5281/zenodo.7377716",
+      "conceptdoi": "10.5281/zenodo.7377715",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/slurp_entity_asr_train_asr_branchformer_xlsr_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=en",
+      "pub_date": "2022-11-29",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5859802949,
+      "total_mb_si": 5859.8029,
+      "filenames": [
+        "asr_train_asr_branchformer_xlsr_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_branchformer_xlsr_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5859802949,
+          "checksum": "md5:8d120b061086a0cff67be2799f33aa5f",
+          "self_url": "https://zenodo.org/api/records/7377716/files/asr_train_asr_branchformer_xlsr_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/7377716/files/asr_train_asr_branchformer_xlsr_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using slurp_entity recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout e75d8dcab9c9a827763a932df5aadea964171f79 pip install -e . cd egs2/slurp_entity/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/slurp_entity_asr_train_asr_branchformer_xlsr_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Wed Sep 7 16:56:21 CEST 2022` - python version: `3.9.13 (main, Jun 9 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-2)]` - espnet version: `espnet 202207` - pytorch version: `pytorch 1.12.1+cu116` - Git hash: `a1c837ae3bef371",
+      "description_full_len": 2146565,
+      "html_url": "https://zenodo.org/records/7377716"
+    },
+    {
+      "id": "7377091",
+      "conceptrecid": "7377090",
+      "doi": "10.5281/zenodo.7377091",
+      "conceptdoi": "10.5281/zenodo.7377090",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/slue-voxpopuli_asr_train_asr_branchformer_wavlm_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=en",
+      "pub_date": "2022-11-29",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5852173059,
+      "total_mb_si": 5852.1731,
+      "filenames": [
+        "asr_train_asr_branchformer_wavlm_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_branchformer_wavlm_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5852173059,
+          "checksum": "md5:5ae2fe8e45fbeb5e9c18599896e8a94e",
+          "self_url": "https://zenodo.org/api/records/7377091/files/asr_train_asr_branchformer_wavlm_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/7377091/files/asr_train_asr_branchformer_wavlm_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using slue-voxpopuli recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout 24cfde7f3fa3a8e4abab56c8238f7ab45e757507 pip install -e . cd egs2/slue-voxpopuli/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/slue-voxpopuli_asr_train_asr_branchformer_wavlm_mbart_raw_en_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Fri Nov 25 15:57:36 CET 2022` - python version: `3.9.15 (main, Nov 9 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202209` - pytorch version: `pytorch 1.12.1+cu116` - Git hash: `24cfde7f",
+      "description_full_len": 2146026,
+      "html_url": "https://zenodo.org/records/7377091"
+    },
+    {
+      "id": "7374729",
+      "conceptrecid": "7374728",
+      "doi": "10.5281/zenodo.7374729",
+      "conceptdoi": "10.5281/zenodo.7374728",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/media_asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=fr",
+      "pub_date": "2022-11-29",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5859863677,
+      "total_mb_si": 5859.8637,
+      "filenames": [
+        "asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5859863677,
+          "checksum": "md5:1290edc7c2e46cb4d0d73843b517f5cd",
+          "self_url": "https://zenodo.org/api/records/7374729/files/asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/7374729/files/asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using media recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout 24cfde7f3fa3a8e4abab56c8238f7ab45e757507 pip install -e . cd egs2/media/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/media_asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Sat Nov 26 15:02:17 CET 2022` - python version: `3.9.15 (main, Nov 9 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202209` - pytorch version: `pytorch 1.12.1+cu116` - Git hash: `24cfde7f3fa3a8e4abab56c8238f7ab45e75",
+      "description_full_len": 2145987,
+      "html_url": "https://zenodo.org/records/7374729"
+    },
+    {
+      "id": "7374705",
+      "conceptrecid": "7374704",
+      "doi": "10.5281/zenodo.7374705",
+      "conceptdoi": "10.5281/zenodo.7374704",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/portmedia_dom_asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=fr",
+      "pub_date": "2022-11-29",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5859874456,
+      "total_mb_si": 5859.8745,
+      "filenames": [
+        "asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5859874456,
+          "checksum": "md5:4ff305a67af63c3dc6dcf4addb892a76",
+          "self_url": "https://zenodo.org/api/records/7374705/files/asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/7374705/files/asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using portmedia_dom recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout 24cfde7f3fa3a8e4abab56c8238f7ab45e757507 pip install -e . cd egs2/portmedia_dom/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/portmedia_dom_asr_train_asr_branchformer_xlsr_mbart_raw_fr_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Sat Nov 26 13:36:55 CET 2022` - python version: `3.9.15 (main, Nov 9 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202209` - pytorch version: `pytorch 1.12.1+cu116` - Git hash: `24cfde7f3fa3",
+      "description_full_len": 2146027,
+      "html_url": "https://zenodo.org/records/7374705"
+    },
+    {
+      "id": "7374681",
+      "conceptrecid": "7374680",
+      "doi": "10.5281/zenodo.7374681",
+      "conceptdoi": "10.5281/zenodo.7374680",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/portmedia_lang_asr_train_asr_branchformer_xlsr_mbart_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=it",
+      "pub_date": "2022-11-29",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 5859944402,
+      "total_mb_si": 5859.9444,
+      "filenames": [
+        "asr_train_asr_branchformer_xlsr_mbart_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_branchformer_xlsr_mbart_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 5859944402,
+          "checksum": "md5:bab55c1c93bfa86ae0e3c2f7f26e16bb",
+          "self_url": "https://zenodo.org/api/records/7374681/files/asr_train_asr_branchformer_xlsr_mbart_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/7374681/files/asr_train_asr_branchformer_xlsr_mbart_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using portmedia_lang recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout 24cfde7f3fa3a8e4abab56c8238f7ab45e757507 pip install -e . cd egs2/portmedia_lang/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/portmedia_lang_asr_train_asr_branchformer_xlsr_mbart_raw_it_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Wed Nov 23 11:00:08 CET 2022` - python version: `3.9.15 (main, Nov 9 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202209` - pytorch version: `pytorch 1.12.1+cu116` - Git hash: `24cfde7f3",
+      "description_full_len": 2146034,
+      "html_url": "https://zenodo.org/records/7374681"
+    },
+    {
+      "id": "7374635",
+      "conceptrecid": "7374634",
+      "doi": "10.5281/zenodo.7374635",
+      "conceptdoi": "10.5281/zenodo.7374634",
+      "title": "ESPnet2 pretrained model, Pavel Denisov/catslu_entity_asr_train_asr_branchformer_xlsr_mbart_raw_zh_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave, fs=16k, lang=zh",
+      "pub_date": "2022-11-29",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Pavel Denisov"
+      ],
+      "n_files": 1,
+      "total_bytes": 4962351159,
+      "total_mb_si": 4962.3512,
+      "filenames": [
+        "asr_train_asr_branchformer_xlsr_mbart_raw_zh_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "asr_train_asr_branchformer_xlsr_mbart_raw_zh_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip",
+          "size": 4962351159,
+          "checksum": "md5:04fef61a5ab25fd353e930da24d8b34a",
+          "self_url": "https://zenodo.org/api/records/7374635/files/asr_train_asr_branchformer_xlsr_mbart_raw_zh_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip/content",
+          "download_url": "https://zenodo.org/records/7374635/files/asr_train_asr_branchformer_xlsr_mbart_raw_zh_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "ESPnet",
+        "deep-learning",
+        "python",
+        "pytorch",
+        "speech-recognition",
+        "speech-synthesis",
+        "speech-translation",
+        "machine-translation"
+      ],
+      "description_snippet": "This model was trained by Pavel Denisov using catslu_entity recipe in espnet . &nbsp; Python API See https://github.com/espnet/espnet_model_zoo Evaluate in the recipe git clone https://github.com/espnet/espnet cd espnet git checkout 24cfde7f3fa3a8e4abab56c8238f7ab45e757507 pip install -e . cd egs2/catslu_entity/asr1 ./run.sh --skip_data_prep false --skip_train true --download_model Pavel Denisov/catslu_entity_asr_train_asr_branchformer_xlsr_mbart_raw_zh_hugging_face_facebook-mbart-large-50-many-to-many-mmt_sp_valid.acc.ave Results # RESULTS ## Environments - date: `Wed Nov 23 11:38:33 CET 2022` - python version: `3.9.15 (main, Nov 9 2022, 00:00:00) [GCC 11.3.1 20220421 (Red Hat 11.3.1-3)]` - espnet version: `espnet 202209` - pytorch version: `pytorch 1.12.1+cu116` - Git hash: `24cfde7f3fa3",
+      "description_full_len": 2146573,
+      "html_url": "https://zenodo.org/records/7374635"
+    },
+    {
+      "id": "4243433",
+      "conceptrecid": "4243432",
+      "doi": "10.5281/zenodo.4243433",
+      "conceptdoi": "10.5281/zenodo.4243432",
+      "title": "Mechanical ventilation for the non-critical care trained practitioner. Part 1",
+      "pub_date": "2020-12-01",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "ehab daoud",
+        "Shimabukuro Rebecca"
+      ],
+      "n_files": 1,
+      "total_bytes": 722730,
+      "total_mb_si": 0.7227,
+      "filenames": [
+        "Review of mechanical ventilation. Part 1.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Review of mechanical ventilation. Part 1.pdf",
+          "size": 722730,
+          "checksum": "md5:2d2c23b0a73f28bf82d31264aa3fdec3",
+          "self_url": "https://zenodo.org/api/records/4243433/files/Review%20of%20mechanical%20ventilation.%20Part%201.pdf/content",
+          "download_url": "https://zenodo.org/records/4243433/files/Review%20of%20mechanical%20ventilation.%20Part%201.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Mechanical ventilation",
+        "driving pressure",
+        "compliance",
+        "resistance",
+        "capnometry",
+        "dead space",
+        "respiratory therapists",
+        "hospitalist"
+      ],
+      "description_snippet": "Review of mechanical ventilation basics and concepts for the non critical care trained clinicians 2 parts series. First about basics and physics of mechanical ventilation, second series will be about different modes of mechanical ventilation",
+      "description_full_len": 241,
+      "html_url": "https://zenodo.org/records/4243433"
+    },
+    {
+      "id": "1215676",
+      "conceptrecid": "838704",
+      "doi": "10.5281/zenodo.1215676",
+      "conceptdoi": "10.5281/zenodo.838704",
+      "title": "UCLH Stroke EIT Dataset - Radiology Data",
+      "pub_date": "2017-08-03",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Goren, Nir",
+        "Dowrick, Thomas",
+        "Avery, James",
+        "Holder, David"
+      ],
+      "n_files": 22,
+      "total_bytes": 21225875734,
+      "total_mb_si": 21225.8757,
+      "filenames": [
+        "Patient_Reports_03.zip",
+        "Patient_Reports_01.zip",
+        "Patient_Reports_09.zip",
+        "Patient_Reports_07.zip",
+        "Patient_Reports_06.zip",
+        "Patient_Reports_05.zip",
+        "Patient_Reports_04.zip",
+        "Patient_Reports_15.zip",
+        "Patient_Reports_20.zip",
+        "Patient_Reports_21.zip",
+        "Patient_Reports_23.zip",
+        "Patient_Reports_24.zip",
+        "Patient_Reports_25.zip",
+        "Patient_Reports_26.zip",
+        "Patient_Reports_10.zip",
+        "Patient_Reports_11.zip",
+        "Patient_Reports_12.zip",
+        "Patient_Reports_14.zip",
+        "Patient_Reports_16.zip",
+        "Patient_Reports_17.zip",
+        "Patient_Reports_18.zip",
+        "Patient_Reports_19.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Patient_Reports_03.zip",
+          "size": 318375988,
+          "checksum": "md5:4b54c2633f97d53b1e7351e71919d3bc",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_03.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_03.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_01.zip",
+          "size": 1223867204,
+          "checksum": "md5:e00a2172d85fbb53ad2130715fcb73f3",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_01.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_01.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_09.zip",
+          "size": 326390230,
+          "checksum": "md5:9cb27e44420997fa494d0e06abb679c6",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_09.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_09.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_07.zip",
+          "size": 760799706,
+          "checksum": "md5:f75824237b0a334cb7bcd8a061fd701f",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_07.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_07.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_06.zip",
+          "size": 1435520902,
+          "checksum": "md5:81e340bdf18e972a82e5e90af9b96ba3",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_06.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_06.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_05.zip",
+          "size": 232677128,
+          "checksum": "md5:77aad0aa5a6dde534787d4722d5a3766",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_05.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_05.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_04.zip",
+          "size": 907814738,
+          "checksum": "md5:ac20cb16442e3c00dfc665dad2d160b1",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_04.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_04.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_15.zip",
+          "size": 2335412699,
+          "checksum": "md5:4919b6777eae948fe26d0db8b238bb3e",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_15.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_15.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_20.zip",
+          "size": 821619616,
+          "checksum": "md5:dd4a695407f85dd1bd29f00c71ff2945",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_20.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_20.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_21.zip",
+          "size": 698871068,
+          "checksum": "md5:f73c5611b13ca4f48e5a82c0ee71a02d",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_21.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_21.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_23.zip",
+          "size": 1367749527,
+          "checksum": "md5:29f904d8331bcede6143a61514ead742",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_23.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_23.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_24.zip",
+          "size": 1526488089,
+          "checksum": "md5:777269bd686d507cfbbfd53978d03ef2",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_24.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_24.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_25.zip",
+          "size": 1243307925,
+          "checksum": "md5:5ed312684bff4bc7deadb04cc6613d29",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_25.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_25.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_26.zip",
+          "size": 191843521,
+          "checksum": "md5:131331f1c5dddec4f591d085bfc12535",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_26.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_26.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_10.zip",
+          "size": 326781839,
+          "checksum": "md5:83ab8d6751f65771bce3711805bb5a9f",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_10.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_10.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_11.zip",
+          "size": 292184025,
+          "checksum": "md5:153ade33b8a18c598564d5570e8ae595",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_11.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_11.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_12.zip",
+          "size": 1426569263,
+          "checksum": "md5:2ae395b8f6b0df314c4bafac6110d4fa",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_12.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_12.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_14.zip",
+          "size": 1498993096,
+          "checksum": "md5:4e8b81305c25b0f519dc3fcf2baa4cf9",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_14.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_14.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_16.zip",
+          "size": 618764027,
+          "checksum": "md5:0ef97fe6f0a3b29e08be834691f27bde",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_16.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_16.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_17.zip",
+          "size": 1303322698,
+          "checksum": "md5:8d7cfee0b6d9b900863e3a06447e6863",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_17.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_17.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_18.zip",
+          "size": 1522051411,
+          "checksum": "md5:08e7efa56074f2d8546969633374985b",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_18.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_18.zip?download=1"
+        },
+        {
+          "key": "Patient_Reports_19.zip",
+          "size": 846471034,
+          "checksum": "md5:45667ebddb5103d5ee98077b700d4387",
+          "self_url": "https://zenodo.org/api/records/1215676/files/Patient_Reports_19.zip/content",
+          "download_url": "https://zenodo.org/records/1215676/files/Patient_Reports_19.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography",
+        "EIT",
+        "Stroke",
+        "Brain Imaging"
+      ],
+      "description_snippet": "The UCLH Stroke EIT Dataset - Radiology Reports Each folder contains the anonymised radiology data, and clinical reports for all patients in the study. The latest version follows the BIDS structure Full details on the use of these files are given the repository&nbsp;https://github.com/EIT-team/Stroke_EIT_Dataset Version 4&nbsp;- Latest&nbsp;BIDS version. Use this version for NIFTI files Version 3 - Initial BIDS version Version 2 - Updated DICOM. Use this version if you wish to use the original DICOM files Version 1 - Initial upload &nbsp; &nbsp;",
+      "description_full_len": 551,
+      "html_url": "https://zenodo.org/records/1215676"
+    },
+    {
+      "id": "1199630",
+      "conceptrecid": "838183",
+      "doi": "10.5281/zenodo.1199630",
+      "conceptdoi": "10.5281/zenodo.838183",
+      "title": "UCLH Stroke EIT Dataset Patients - Part 2",
+      "pub_date": "2017-08-02",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Avery,James",
+        "Goren,Nir",
+        "Mackle,Eleanor",
+        "Dowrick,Thomas",
+        "Witkowska-Wrobel,Anna"
+      ],
+      "n_files": 12,
+      "total_bytes": 31216134730,
+      "total_mb_si": 31216.1347,
+      "filenames": [
+        "Patient_22.zip",
+        "Patient_23.zip",
+        "Patient_25.zip",
+        "Patient_24.zip",
+        "Patient_15.zip",
+        "Patient_16.zip",
+        "Patient_17.zip",
+        "Patient_18.zip",
+        "Patient_26.zip",
+        "Patient_19.zip",
+        "Patient_20.zip",
+        "Patient_21.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Patient_22.zip",
+          "size": 168,
+          "checksum": "md5:ea103890bdd2185eb64ced6dcaadd138",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_22.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_22.zip?download=1"
+        },
+        {
+          "key": "Patient_23.zip",
+          "size": 4606220840,
+          "checksum": "md5:40dbf17e0538b3e45e0fc05f624af76b",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_23.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_23.zip?download=1"
+        },
+        {
+          "key": "Patient_25.zip",
+          "size": 4669789198,
+          "checksum": "md5:9d344a16030518c2486b9a3432d03ac2",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_25.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_25.zip?download=1"
+        },
+        {
+          "key": "Patient_24.zip",
+          "size": 2418659176,
+          "checksum": "md5:7419a8141fb1b26162dab18c3b4d77bd",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_24.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_24.zip?download=1"
+        },
+        {
+          "key": "Patient_15.zip",
+          "size": 1930312676,
+          "checksum": "md5:0ede32d645e4da694bbe9aaabc7dc6dc",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_15.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_15.zip?download=1"
+        },
+        {
+          "key": "Patient_16.zip",
+          "size": 1916576859,
+          "checksum": "md5:47fabd5351a5f60043950f0590346854",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_16.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_16.zip?download=1"
+        },
+        {
+          "key": "Patient_17.zip",
+          "size": 2459815476,
+          "checksum": "md5:1f776583fa067c3e2f4e6b48fe19e6da",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_17.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_17.zip?download=1"
+        },
+        {
+          "key": "Patient_18.zip",
+          "size": 2370903575,
+          "checksum": "md5:275283a5e4b7240ebd69d95153e5a62f",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_18.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_18.zip?download=1"
+        },
+        {
+          "key": "Patient_26.zip",
+          "size": 2041626694,
+          "checksum": "md5:d98eba6b25e871076cdf476be4aeef53",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_26.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_26.zip?download=1"
+        },
+        {
+          "key": "Patient_19.zip",
+          "size": 4232890775,
+          "checksum": "md5:0cd81772bc2fbf0acc0d4b562238f445",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_19.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_19.zip?download=1"
+        },
+        {
+          "key": "Patient_20.zip",
+          "size": 2523290435,
+          "checksum": "md5:bf26e9de0569d90b961b446f48242bb6",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_20.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_20.zip?download=1"
+        },
+        {
+          "key": "Patient_21.zip",
+          "size": 2046048858,
+          "checksum": "md5:76b69b0a49b5b0363a22bb8a174a44ee",
+          "self_url": "https://zenodo.org/api/records/1199630/files/Patient_21.zip/content",
+          "download_url": "https://zenodo.org/records/1199630/files/Patient_21.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "The UCLH Stroke EIT Dataset - Patient Data Part 2 Each folder contains the raw data for patients 15-26. Full details on the use of these files are given the repository https://github.com/EIT-team/Stroke_EIT_Dataset",
+      "description_full_len": 214,
+      "html_url": "https://zenodo.org/records/1199630"
+    },
+    {
+      "id": "1199523",
+      "conceptrecid": "836841",
+      "doi": "10.5281/zenodo.1199523",
+      "conceptdoi": "10.5281/zenodo.836841",
+      "title": "UCLH Stroke EIT Dataset - Subjects",
+      "pub_date": "2017-07-31",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Avery, James",
+        "Goren, Nir",
+        "Mackle, Eleanor",
+        "Dowrick, Thomas",
+        "Witkowska-Wrobel, Anna"
+      ],
+      "n_files": 10,
+      "total_bytes": 47163884283,
+      "total_mb_si": 47163.8843,
+      "filenames": [
+        "Subject_03.zip",
+        "Subject_06.zip",
+        "Subject_05.zip",
+        "Subject_02.zip",
+        "Subject_07.zip",
+        "Subject_01.zip",
+        "Subject_04.zip",
+        "Subject_10.zip",
+        "Subject_09.zip",
+        "Subject_08.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Subject_03.zip",
+          "size": 4876752566,
+          "checksum": "md5:4332b4c52464219f5c8e12a34aa121ad",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_03.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_03.zip?download=1"
+        },
+        {
+          "key": "Subject_06.zip",
+          "size": 4716386765,
+          "checksum": "md5:8378d28855c8a6a6576d20c2a60738d2",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_06.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_06.zip?download=1"
+        },
+        {
+          "key": "Subject_05.zip",
+          "size": 4889936079,
+          "checksum": "md5:33391a388f3eaeb767d6b62372988a18",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_05.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_05.zip?download=1"
+        },
+        {
+          "key": "Subject_02.zip",
+          "size": 4773244952,
+          "checksum": "md5:6afc9589c0df6b185dbecc217d35d808",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_02.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_02.zip?download=1"
+        },
+        {
+          "key": "Subject_07.zip",
+          "size": 4615052942,
+          "checksum": "md5:2292216527496987fb7aa05169aa75d8",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_07.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_07.zip?download=1"
+        },
+        {
+          "key": "Subject_01.zip",
+          "size": 4869681761,
+          "checksum": "md5:21f513f205fc67444e8244057b6e92d2",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_01.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_01.zip?download=1"
+        },
+        {
+          "key": "Subject_04.zip",
+          "size": 4817612660,
+          "checksum": "md5:3d5f4527c12a059d6741be026044c79c",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_04.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_04.zip?download=1"
+        },
+        {
+          "key": "Subject_10.zip",
+          "size": 4320762776,
+          "checksum": "md5:0f3aa813317dd7a802970f16d796e341",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_10.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_10.zip?download=1"
+        },
+        {
+          "key": "Subject_09.zip",
+          "size": 4479816711,
+          "checksum": "md5:612ccde8a068798db4d5d55f7533ba05",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_09.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_09.zip?download=1"
+        },
+        {
+          "key": "Subject_08.zip",
+          "size": 4804637071,
+          "checksum": "md5:9ea999de394f68e9374ef79091afe543",
+          "self_url": "https://zenodo.org/api/records/1199523/files/Subject_08.zip/content",
+          "download_url": "https://zenodo.org/records/1199523/files/Subject_08.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography",
+        "EIT",
+        "Stroke",
+        "Brain Imaging"
+      ],
+      "description_snippet": "The UCLH Stroke EIT Dataset - Subject Data Each folder contains the raw data for each subject recording. Full details on the use of these files are given the repository https://github.com/EIT-team/Stroke_EIT_Dataset",
+      "description_full_len": 215,
+      "html_url": "https://zenodo.org/records/1199523"
+    },
+    {
+      "id": "1199529",
+      "conceptrecid": "838175",
+      "doi": "10.5281/zenodo.1199529",
+      "conceptdoi": "10.5281/zenodo.838175",
+      "title": "UCLH Stroke EIT Dataset Patients - Part 1",
+      "pub_date": "2017-08-02",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Avery,James",
+        "Goren,Nir",
+        "Mackle,Eleanor",
+        "Dowrick,Thomas",
+        "Witkowska-Wrobel,Anna"
+      ],
+      "n_files": 14,
+      "total_bytes": 35889529312,
+      "total_mb_si": 35889.5293,
+      "filenames": [
+        "Patient_06.zip",
+        "Patient_02.zip",
+        "Patient_01.zip",
+        "Patient_14.zip",
+        "Patient_13.zip",
+        "Patient_12.zip",
+        "Patient_11.zip",
+        "Patient_10.zip",
+        "Patient_09.zip",
+        "Patient_08.zip",
+        "Patient_07.zip",
+        "Patient_05.zip",
+        "Patient_04.zip",
+        "Patient_03.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Patient_06.zip",
+          "size": 4864681174,
+          "checksum": "md5:8c8b54bf74bb636d43244bb8830eaea3",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_06.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_06.zip?download=1"
+        },
+        {
+          "key": "Patient_02.zip",
+          "size": 2072599409,
+          "checksum": "md5:8bda731f067c87b7525e5addf58aaf80",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_02.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_02.zip?download=1"
+        },
+        {
+          "key": "Patient_01.zip",
+          "size": 1924973663,
+          "checksum": "md5:728af64b53ebc5d56188a07d0bf1bc7d",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_01.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_01.zip?download=1"
+        },
+        {
+          "key": "Patient_14.zip",
+          "size": 2534213806,
+          "checksum": "md5:a1cf5f5fe3c7f9606f77439c3596342f",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_14.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_14.zip?download=1"
+        },
+        {
+          "key": "Patient_13.zip",
+          "size": 168,
+          "checksum": "md5:0e0a5b3bee388baa083044603326cade",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_13.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_13.zip?download=1"
+        },
+        {
+          "key": "Patient_12.zip",
+          "size": 4314952790,
+          "checksum": "md5:eb991f3406593a51d7664b2152401769",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_12.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_12.zip?download=1"
+        },
+        {
+          "key": "Patient_11.zip",
+          "size": 2497457952,
+          "checksum": "md5:d001108d3cf0178739977f97f1c83114",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_11.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_11.zip?download=1"
+        },
+        {
+          "key": "Patient_10.zip",
+          "size": 2936167905,
+          "checksum": "md5:a7f71571249cfa540d0c87f2db4013c3",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_10.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_10.zip?download=1"
+        },
+        {
+          "key": "Patient_09.zip",
+          "size": 2636887102,
+          "checksum": "md5:2973604e73b472d4bcbdb005f3e77824",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_09.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_09.zip?download=1"
+        },
+        {
+          "key": "Patient_08.zip",
+          "size": 168,
+          "checksum": "md5:4d97e00176eba3a683d2a0734e667035",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_08.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_08.zip?download=1"
+        },
+        {
+          "key": "Patient_07.zip",
+          "size": 4106670571,
+          "checksum": "md5:023c4fe344a86077957f4f849e81a264",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_07.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_07.zip?download=1"
+        },
+        {
+          "key": "Patient_05.zip",
+          "size": 1995826088,
+          "checksum": "md5:31eb5c9aaa2f06bc331469407387d82a",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_05.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_05.zip?download=1"
+        },
+        {
+          "key": "Patient_04.zip",
+          "size": 4038739852,
+          "checksum": "md5:d94262578a8e28880056cf83b132af9b",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_04.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_04.zip?download=1"
+        },
+        {
+          "key": "Patient_03.zip",
+          "size": 1966358664,
+          "checksum": "md5:d85e1d79ca963cf8ddbcb47ae63c7667",
+          "self_url": "https://zenodo.org/api/records/1199529/files/Patient_03.zip/content",
+          "download_url": "https://zenodo.org/records/1199529/files/Patient_03.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "The UCLH Stroke EIT Dataset - Patient Data Part 1 Each folder contains the raw data for patients 1-14. Full details on the use of these files are given the repository https://github.com/EIT-team/Stroke_EIT_Dataset",
+      "description_full_len": 213,
+      "html_url": "https://zenodo.org/records/1199529"
+    },
+    {
+      "id": "1145751",
+      "conceptrecid": "1145750",
+      "doi": "10.5281/zenodo.1145751",
+      "conceptdoi": "10.5281/zenodo.1145750",
+      "title": "Accuracy and Reliability of Noninvasive Stroke Volume Monitoring via ECG-Gated 3D Electrical Impedance Tomography in Healthy Volunteers",
+      "pub_date": "2018-01-17",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-sa-4.0",
+      "creators": [
+        "Braun, Fabian",
+        "Proença, Martin",
+        "Adler, Andy",
+        "Riedel, Thomas",
+        "Thiran, Jean-Philippe"
+      ],
+      "n_files": 14,
+      "total_bytes": 32735578285,
+      "total_mb_si": 32735.5783,
+      "filenames": [
+        "EIT06_RawData.mat",
+        "EIT03_RawData.mat",
+        "EIT05_RawData.mat",
+        "EIT02_RawData.mat",
+        "EIT07_RawData.mat",
+        "EIT01_RawData.mat",
+        "3_IMDLs.zip",
+        "EIT08_RawData.mat",
+        "2_Data_Synced.zip",
+        "1_MatlabScripts.zip",
+        "EIT09_RawData.mat",
+        "0_ReadMe.txt",
+        "EIT10_RawData.mat",
+        "EIT04_RawData.mat"
+      ],
+      "files_meta": [
+        {
+          "key": "EIT06_RawData.mat",
+          "size": 3129543449,
+          "checksum": "md5:9a03516babf66ef8058abd5024f3db61",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT06_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT06_RawData.mat?download=1"
+        },
+        {
+          "key": "EIT03_RawData.mat",
+          "size": 2973343363,
+          "checksum": "md5:cdac46c84a44be1266dc6b2805944066",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT03_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT03_RawData.mat?download=1"
+        },
+        {
+          "key": "EIT05_RawData.mat",
+          "size": 2831967444,
+          "checksum": "md5:27acbd707cf89a044edc1139946f37af",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT05_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT05_RawData.mat?download=1"
+        },
+        {
+          "key": "EIT02_RawData.mat",
+          "size": 2974459780,
+          "checksum": "md5:e59cb27e93a4035496ff520aea3682f2",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT02_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT02_RawData.mat?download=1"
+        },
+        {
+          "key": "EIT07_RawData.mat",
+          "size": 2912657415,
+          "checksum": "md5:07351f40309f56b27c3f0500a707c487",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT07_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT07_RawData.mat?download=1"
+        },
+        {
+          "key": "EIT01_RawData.mat",
+          "size": 2850161009,
+          "checksum": "md5:0c3b9ed5536741f56b55b94fb50011c4",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT01_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT01_RawData.mat?download=1"
+        },
+        {
+          "key": "3_IMDLs.zip",
+          "size": 326677873,
+          "checksum": "md5:3dfd71a4bb51dc4546b7df6a0ab3bdf4",
+          "self_url": "https://zenodo.org/api/records/1145751/files/3_IMDLs.zip/content",
+          "download_url": "https://zenodo.org/records/1145751/files/3_IMDLs.zip?download=1"
+        },
+        {
+          "key": "EIT08_RawData.mat",
+          "size": 2830186357,
+          "checksum": "md5:478709e87ad7a380ca6a341c8160900c",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT08_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT08_RawData.mat?download=1"
+        },
+        {
+          "key": "2_Data_Synced.zip",
+          "size": 3196428876,
+          "checksum": "md5:bd2483e38a36a41b7ab90520d3cd2f91",
+          "self_url": "https://zenodo.org/api/records/1145751/files/2_Data_Synced.zip/content",
+          "download_url": "https://zenodo.org/records/1145751/files/2_Data_Synced.zip?download=1"
+        },
+        {
+          "key": "1_MatlabScripts.zip",
+          "size": 55485,
+          "checksum": "md5:2957448a683762257636eb09788a8811",
+          "self_url": "https://zenodo.org/api/records/1145751/files/1_MatlabScripts.zip/content",
+          "download_url": "https://zenodo.org/records/1145751/files/1_MatlabScripts.zip?download=1"
+        },
+        {
+          "key": "EIT09_RawData.mat",
+          "size": 2975141874,
+          "checksum": "md5:73f0a591e90cb721dd10d877f2bbcf6b",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT09_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT09_RawData.mat?download=1"
+        },
+        {
+          "key": "0_ReadMe.txt",
+          "size": 11020,
+          "checksum": "md5:d5c94224722cbe85d43b946a6aa78bfe",
+          "self_url": "https://zenodo.org/api/records/1145751/files/0_ReadMe.txt/content",
+          "download_url": "https://zenodo.org/records/1145751/files/0_ReadMe.txt?download=1"
+        },
+        {
+          "key": "EIT10_RawData.mat",
+          "size": 2868833971,
+          "checksum": "md5:d40444aa98f3d05b659d241005564a32",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT10_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT10_RawData.mat?download=1"
+        },
+        {
+          "key": "EIT04_RawData.mat",
+          "size": 2866110369,
+          "checksum": "md5:19eecfba0a61de413f6807c2827110bc",
+          "self_url": "https://zenodo.org/api/records/1145751/files/EIT04_RawData.mat/content",
+          "download_url": "https://zenodo.org/records/1145751/files/EIT04_RawData.mat?download=1"
+        }
+      ],
+      "keywords": [
+        "electrical impedance tomography",
+        "EIT",
+        "3D",
+        "stroke volume",
+        "SV",
+        "cardiac output",
+        "CO",
+        "noninvasive",
+        "continuous",
+        "hemodynamic monitoring",
+        "ECG-gating",
+        "ensemble averaging"
+      ],
+      "description_snippet": "3D EIT dataset of ten healthy human volunteers, as described in the corresponding journal publication at PLOS ONE or the first author&#39;s PhD thesis at EPFL . Please also read the attached ReadMe file. When using this data please cite the corresponding journal publication: Accuracy and Reliability of Noninvasive Stroke Volume Monitoring via ECG-Gated 3D Electrical Impedance Tomography in Healthy Volunteers, PLOS ONE, 2018, https://dx.doi.org/10.1371/journal.pone.0191870",
+      "description_full_len": 476,
+      "html_url": "https://zenodo.org/records/1145751"
+    },
+    {
+      "id": "24120439",
+      "conceptrecid": "24120438",
+      "doi": "10.5281/zenodo.24120439",
+      "conceptdoi": "10.5281/zenodo.24120438",
+      "title": "Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)",
+      "pub_date": "2026-11-10",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Hamilton, Sarah",
+        "Hauptmann, Andreas",
+        "Hänninen, Asko",
+        "Kolehmainen, Ville",
+        "Niskanen, Jukka"
+      ],
+      "n_files": 10,
+      "total_bytes": 210628345,
+      "total_mb_si": 210.6283,
+      "filenames": [
+        "KIT4Agar_KIT5Head_DataTracking.xlsx",
+        "HeadPhantom.zip",
+        "KIT5HeadTank_DataTracking.pdf",
+        "GettingStarted.pdf",
+        "README.md",
+        "KIT4Agar_KIT5Head_DataTracking.pdf",
+        "KIT4AgarCylinderTank_DataTracking.pdf",
+        "AgarCylinderPhantom.zip",
+        "AgarChestPhantom.zip",
+        "KIT4AgarChestTank_DataTracking.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "KIT4Agar_KIT5Head_DataTracking.xlsx",
+          "size": 11182668,
+          "checksum": "md5:95d6e9336980f5a5603c344f4ae9f8cb",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.xlsx/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.xlsx?download=1"
+        },
+        {
+          "key": "HeadPhantom.zip",
+          "size": 151384895,
+          "checksum": "md5:a3b7c24dfd85a2248cfe5e3292e9ef92",
+          "self_url": "https://zenodo.org/api/records/24120439/files/HeadPhantom.zip/content",
+          "download_url": "https://zenodo.org/records/24120439/files/HeadPhantom.zip?download=1"
+        },
+        {
+          "key": "KIT5HeadTank_DataTracking.pdf",
+          "size": 602985,
+          "checksum": "md5:260cc02dbb66102ff350c176a882ec50",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT5HeadTank_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT5HeadTank_DataTracking.pdf?download=1"
+        },
+        {
+          "key": "GettingStarted.pdf",
+          "size": 9115625,
+          "checksum": "md5:876f7385ab6322e76c8dff978581746e",
+          "self_url": "https://zenodo.org/api/records/24120439/files/GettingStarted.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/GettingStarted.pdf?download=1"
+        },
+        {
+          "key": "README.md",
+          "size": 3507,
+          "checksum": "md5:a0059e5940ba71f45a689e93f3254f55",
+          "self_url": "https://zenodo.org/api/records/24120439/files/README.md/content",
+          "download_url": "https://zenodo.org/records/24120439/files/README.md?download=1"
+        },
+        {
+          "key": "KIT4Agar_KIT5Head_DataTracking.pdf",
+          "size": 940310,
+          "checksum": "md5:4a2c9de54b19ae49f7d6e4fcbbe84700",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4Agar_KIT5Head_DataTracking.pdf?download=1"
+        },
+        {
+          "key": "KIT4AgarCylinderTank_DataTracking.pdf",
+          "size": 122671,
+          "checksum": "md5:a277413fa36f07876fd91278f7871454",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4AgarCylinderTank_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4AgarCylinderTank_DataTracking.pdf?download=1"
+        },
+        {
+          "key": "AgarCylinderPhantom.zip",
+          "size": 12482688,
+          "checksum": "md5:658694f69f64075b6fefec2e2c597131",
+          "self_url": "https://zenodo.org/api/records/24120439/files/AgarCylinderPhantom.zip/content",
+          "download_url": "https://zenodo.org/records/24120439/files/AgarCylinderPhantom.zip?download=1"
+        },
+        {
+          "key": "AgarChestPhantom.zip",
+          "size": 24539080,
+          "checksum": "md5:8514af69c0277f339d5576dd4eb9a598",
+          "self_url": "https://zenodo.org/api/records/24120439/files/AgarChestPhantom.zip/content",
+          "download_url": "https://zenodo.org/records/24120439/files/AgarChestPhantom.zip?download=1"
+        },
+        {
+          "key": "KIT4AgarChestTank_DataTracking.pdf",
+          "size": 253916,
+          "checksum": "md5:bc092051e120de8437f5f51822139509",
+          "self_url": "https://zenodo.org/api/records/24120439/files/KIT4AgarChestTank_DataTracking.pdf/content",
+          "download_url": "https://zenodo.org/records/24120439/files/KIT4AgarChestTank_DataTracking.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "electrical impedance tomography",
+        "EIT",
+        "experimental data",
+        "phantom data",
+        "image reconstruction",
+        "conductivity",
+        "inverse problems",
+        "agar phantom",
+        "head phantom",
+        "thoracic imaging",
+        "stroke imaging",
+        "KIT4",
+        "KIT5",
+        "intracerebral hemorrhage",
+        "medical imaging"
+      ],
+      "description_snippet": "This dataset contains open Electrical Impedance Tomography (EIT) measurement data collected from biomedical imaging inspired phantoms with moderate conductivity contrasts. The measurements were made with the KIT4 and KIT5 EIT devices at the University of Eastern Finland. The data are intended for developing and testing EIT image reconstruction algorithms. The dataset includes: Agar cylinder and chest-shaped phantoms (KIT4): thoracic imaging inspired measurements with agar targets. The setups are vertically uniform, with electrodes covering the full depth of the saline, so the data are also suitable for 2D reconstruction algorithms. Head-shaped phantom (KIT5): intracerebral hemorrhage imaging inspired measurements with conductive targets, with and without a resistive skull, for 3D reconstru",
+      "description_full_len": 1482,
+      "html_url": "https://zenodo.org/records/24120439"
+    },
+    {
+      "id": "22213233",
+      "conceptrecid": "22213232",
+      "doi": "10.5281/zenodo.22213233",
+      "conceptdoi": "10.5281/zenodo.22213232",
+      "title": "Hybrid Regularization for Faulty-Electrode Electrical Impedance Tomography in Hemorrhagic Stroke",
+      "pub_date": "2026-09-28",
+      "resource_type": "publication/conferencepaper",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Yigermal Yassabie",
+        "Fernando Silva de Moura",
+        "André Kazuo Takahata"
+      ],
+      "n_files": 1,
+      "total_bytes": 4263644,
+      "total_mb_si": 4.2636,
+      "filenames": [
+        "146 - Hybrid Regularization for Faulty-Electrode Electrical Impedance Tomography in Hemorrhagic Stroke.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "146 - Hybrid Regularization for Faulty-Electrode Electrical Impedance Tomography in Hemorrhagic Stroke.pdf",
+          "size": 4263644,
+          "checksum": "md5:33b208294ae161b84615597cfe31587c",
+          "self_url": "https://zenodo.org/api/records/22213233/files/146%20-%20Hybrid%20Regularization%20for%20Faulty-Electrode%20Electrical%20Impedance%20Tomography%20in%20Hemorrhagic%20Stroke.pdf/content",
+          "download_url": "https://zenodo.org/records/22213233/files/146%20-%20Hybrid%20Regularization%20for%20Faulty-Electrode%20Electrical%20Impedance%20Tomography%20in%20Hemorrhagic%20Stroke.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical impedance tomography",
+        "hemorrhagic stroke",
+        "faulty electrodes",
+        "hybrid regularization"
+      ],
+      "description_snippet": "Electrical impedance tomography is a portable and non-ionizing imaging modality with potential for bedside monitoring of hemorrhagic stroke. Its practical use is limited by the nonlinear and ill-posed inverse problem and by sensitivity to corrupted electrode measurements. This paper presents a finite-element reconstruction framework that combines the complete electrode model with hybrid robust data fidelity and prior regularization. The proposed data-fidelity term combines a robust L1 component, which limits the influence of large residuals, with a quadratic L2 component, which remains efficient for small approximately Gaussian errors. The prior term follows the same hybrid principle by balancing smooth Tikhonov-type stabilization with sparsity-promoting edge preservation. The resulting no",
+      "description_full_len": 1344,
+      "html_url": "https://zenodo.org/records/22213233"
+    },
+    {
+      "id": "20937062",
+      "conceptrecid": "20937061",
+      "doi": "10.5281/zenodo.20937062",
+      "conceptdoi": "10.5281/zenodo.20937061",
+      "title": "BREIT: Derived Data and Pretrained Models for Brain Stroke Reconstruction with Multi-Frequency 3D EIT",
+      "pub_date": "2026-06-26",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Abdelmoumene, Djahid",
+        "Ayad, Ishak",
+        "Nguyen, Maï K.",
+        "DAVEAU, Christian"
+      ],
+      "n_files": 6,
+      "total_bytes": 12611697166,
+      "total_mb_si": 12611.6972,
+      "filenames": [
+        "breit-pkls-physio-v1.tar",
+        "breit-pkls-pat-v1.tar",
+        "breit-pkls-isles-v1.tar",
+        "SHA256SUMS.txt",
+        "breit-pkls-healthy-v1.tar",
+        "breit-checkpoints-paper-v1.tar"
+      ],
+      "files_meta": [
+        {
+          "key": "breit-pkls-physio-v1.tar",
+          "size": 649082880,
+          "checksum": "md5:248e9b276923db703144f1a976d94ea7",
+          "self_url": "https://zenodo.org/api/records/20937062/files/breit-pkls-physio-v1.tar/content",
+          "download_url": "https://zenodo.org/records/20937062/files/breit-pkls-physio-v1.tar?download=1"
+        },
+        {
+          "key": "breit-pkls-pat-v1.tar",
+          "size": 121169920,
+          "checksum": "md5:1fbee350e61995f3e304f95a6d97f76b",
+          "self_url": "https://zenodo.org/api/records/20937062/files/breit-pkls-pat-v1.tar/content",
+          "download_url": "https://zenodo.org/records/20937062/files/breit-pkls-pat-v1.tar?download=1"
+        },
+        {
+          "key": "breit-pkls-isles-v1.tar",
+          "size": 2163845120,
+          "checksum": "md5:fce05c86d6b183707324fde8bd850b34",
+          "self_url": "https://zenodo.org/api/records/20937062/files/breit-pkls-isles-v1.tar/content",
+          "download_url": "https://zenodo.org/records/20937062/files/breit-pkls-isles-v1.tar?download=1"
+        },
+        {
+          "key": "SHA256SUMS.txt",
+          "size": 526,
+          "checksum": "md5:6439bdf0422ec7fb9f85858ed0a49636",
+          "self_url": "https://zenodo.org/api/records/20937062/files/SHA256SUMS.txt/content",
+          "download_url": "https://zenodo.org/records/20937062/files/SHA256SUMS.txt?download=1"
+        },
+        {
+          "key": "breit-pkls-healthy-v1.tar",
+          "size": 1670297600,
+          "checksum": "md5:837cc2423efdbc24d5fc2946617e544e",
+          "self_url": "https://zenodo.org/api/records/20937062/files/breit-pkls-healthy-v1.tar/content",
+          "download_url": "https://zenodo.org/records/20937062/files/breit-pkls-healthy-v1.tar?download=1"
+        },
+        {
+          "key": "breit-checkpoints-paper-v1.tar",
+          "size": 8007301120,
+          "checksum": "md5:0af51ba6bd436d191dc9b9c1cb1b59e9",
+          "self_url": "https://zenodo.org/api/records/20937062/files/breit-checkpoints-paper-v1.tar/content",
+          "download_url": "https://zenodo.org/records/20937062/files/breit-checkpoints-paper-v1.tar?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography"
+      ],
+      "description_snippet": "Data and model release for BREIT, a framework for brain stroke reconstruction using multi-frequency 3D Electrical Impedance Tomography. This record includes BREIT derived head/tissue geometry tetrahedral element-wise data for ISLES-derived ischemic stroke cases, IXI-derived healthy controls, synthetic physiological cases, and derived UCLH patient geometries, as well as pretrained DeepDbar and dFNOBAR/FNO-U-Net cascade checkpoints. The release supports regeneration of forward EIT simulations, D-bar caches, and reconstruction experiments.",
+      "description_full_len": 542,
+      "html_url": "https://zenodo.org/records/20937062"
+    },
+    {
+      "id": "1111933",
+      "conceptrecid": "1111932",
+      "doi": "10.5281/zenodo.1111933",
+      "conceptdoi": "10.5281/zenodo.1111932",
+      "title": "Using Electrical Impedance Tomography to Control a Robot",
+      "pub_date": "2016-01-02",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Shayan Rezvanigilkolaei",
+        "Shayesteh Vefaghnematollahi"
+      ],
+      "n_files": 1,
+      "total_bytes": 202565,
+      "total_mb_si": 0.2026,
+      "filenames": [
+        "10003835.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "10003835.pdf",
+          "size": 202565,
+          "checksum": "md5:56cc646a96fbc243df53a5e35c36ad1c",
+          "self_url": "https://zenodo.org/api/records/1111933/files/10003835.pdf/content",
+          "download_url": "https://zenodo.org/records/1111933/files/10003835.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical impedance tomography",
+        "EIT",
+        "Surgeon robot",
+        "image processing of Electrical impedance tomography."
+      ],
+      "description_snippet": "Electrical impedance tomography is a non-invasive medical imaging technique suitable for medical applications. This paper describes an electrical impedance tomography device with the ability to navigate a robotic arm to manipulate a target object. The design of the device includes various hardware and software sections to perform medical imaging and control the robotic arm. In its hardware section an image is formed by 16 electrodes which are located around a container. This image is used to navigate a 3DOF robotic arm to reach the exact location of the target object. The data set to form the impedance imaging is obtained by having repeated current injections and voltage measurements between all electrode pairs. After performing the necessary calculations to obtain the impedance, informati",
+      "description_full_len": 1312,
+      "html_url": "https://zenodo.org/records/1111933"
+    }
+  ]
+}

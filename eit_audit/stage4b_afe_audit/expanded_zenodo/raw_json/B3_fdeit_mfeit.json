@@ -1,0 +1,237 @@
+{
+  "slug": "B3_fdeit_mfeit",
+  "group": "B",
+  "query": "\"fdEIT\" OR \"mfEIT\" OR \"frequency-difference EIT\" OR \"multi-frequency EIT\"",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 4,
+  "fetched_count": 4,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22fdEIT%22+OR+%22mfEIT%22+OR+%22frequency-difference+EIT%22+OR+%22multi-frequency+EIT%22&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22fdEIT%22+OR+%22mfEIT%22+OR+%22frequency-difference+EIT%22+OR+%22multi-frequency+EIT%22&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "1422694",
+      "conceptrecid": "1422693",
+      "doi": "10.5281/zenodo.1422694",
+      "conceptdoi": "10.5281/zenodo.1422693",
+      "title": "Multi-frequency EIT monitoring at the field scale -- Challenges and experiences from the first year",
+      "pub_date": "2018-10-03",
+      "resource_type": "poster",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Weigand, Maximilian",
+        "Zimmermann, Egon",
+        "Huisman, Johan Alexander",
+        "Kemna, Andreas"
+      ],
+      "n_files": 1,
+      "total_bytes": 9408676,
+      "total_mb_si": 9.4087,
+      "filenames": [
+        "weigand_et_al_selhausen_2018.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "weigand_et_al_selhausen_2018.pdf",
+          "size": 9408676,
+          "checksum": "md5:a7ca79b8f7382a5e8533472c5af75393",
+          "self_url": "https://zenodo.org/api/records/1422694/files/weigand_et_al_selhausen_2018.pdf/content",
+          "download_url": "https://zenodo.org/records/1422694/files/weigand_et_al_selhausen_2018.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "SIP",
+        "EIT",
+        "geophysics"
+      ],
+      "description_snippet": "Poster presented at the 5th International Workshop on Induced Polarization, 3.-5. October 2018, Rutgers University-Newark, USA Multi-frequency electrical impedance tomography (EIT) is increasingly used to capture spatial variations in the spectral IP properties of the subsurface, thereby providing important additional information for an improved subsurface characterization. Compared to electrical resistivity tomography (ERT), a much more refined and controlled measurement setup is required to minimize measurement errors, especially for frequencies above 100 Hz. These requirements make long-term monitoring applications with high-temporal and spatial resolution challenging. In our work, we report on early findings in setting up and operating a multi-year EIT monitoring system on an agricultu",
+      "description_full_len": 1860,
+      "html_url": "https://zenodo.org/records/1422694"
+    },
+    {
+      "id": "56275",
+      "conceptrecid": "637628",
+      "doi": "10.5281/zenodo.56275",
+      "conceptdoi": "",
+      "title": "Applications of Multifrequency EIT to Respiratory Control",
+      "pub_date": "2016-06-21",
+      "resource_type": "presentation",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Henry Tregidgo",
+        "William Lionheart"
+      ],
+      "n_files": 3,
+      "total_bytes": 22587147,
+      "total_mb_si": 22.5871,
+      "filenames": [
+        "245_Tregidgo_EITcontrol_avi.pdf",
+        "circlesoptmsdsqrtdifcomparetitles.avi",
+        "circlessqrtdifcomparetitles.avi"
+      ],
+      "files_meta": [
+        {
+          "key": "245_Tregidgo_EITcontrol_avi.pdf",
+          "size": 555907,
+          "checksum": "md5:00dfede58c0e368c1068aa784f74e486",
+          "self_url": "https://zenodo.org/api/records/56275/files/245_Tregidgo_EITcontrol_avi.pdf/content",
+          "download_url": "https://zenodo.org/records/56275/files/245_Tregidgo_EITcontrol_avi.pdf?download=1"
+        },
+        {
+          "key": "circlesoptmsdsqrtdifcomparetitles.avi",
+          "size": 11064674,
+          "checksum": "md5:a64ae76f0db7682f329cf445850c43e7",
+          "self_url": "https://zenodo.org/api/records/56275/files/circlesoptmsdsqrtdifcomparetitles.avi/content",
+          "download_url": "https://zenodo.org/records/56275/files/circlesoptmsdsqrtdifcomparetitles.avi?download=1"
+        },
+        {
+          "key": "circlessqrtdifcomparetitles.avi",
+          "size": 10966566,
+          "checksum": "md5:47d9e702d1abfce6754d0894c8f996bc",
+          "self_url": "https://zenodo.org/api/records/56275/files/circlessqrtdifcomparetitles.avi/content",
+          "download_url": "https://zenodo.org/records/56275/files/circlessqrtdifcomparetitles.avi?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography",
+        "Lung Modelling",
+        "Respiratory Control"
+      ],
+      "description_snippet": "This is a presentation given at the joint International Conference on Electrical Bio-Impedance and International Conference on Electrical Impedance Tomography in Stockholm Sweden 2016. The work presents possible applications of multifrequency EIT to mechanical respiratory control.",
+      "description_full_len": 281,
+      "html_url": "https://zenodo.org/records/56275"
+    },
+    {
+      "id": "18407993",
+      "conceptrecid": "18407992",
+      "doi": "10.5281/zenodo.18407993",
+      "conceptdoi": "10.5281/zenodo.18407992",
+      "title": "Supplementary Measurement Data and Images for Time-Difference vs Frequency-Difference EIT Reconstructions",
+      "pub_date": "2026-01-28",
+      "resource_type": "other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Gutiérrez López, Marcos",
+        "Gutierrez Gnecchi, Jose Antonio",
+        "Yang, Wuqiang",
+        "Reyes-Archundia, Enrique",
+        "Rodriguez-Herrejon, Javier"
+      ],
+      "n_files": 1,
+      "total_bytes": 1005920,
+      "total_mb_si": 1.0059,
+      "filenames": [
+        "data_repository.rar"
+      ],
+      "files_meta": [
+        {
+          "key": "data_repository.rar",
+          "size": 1005920,
+          "checksum": "md5:110ea8ebe9abb1567bde40f968d930e2",
+          "self_url": "https://zenodo.org/api/records/18407993/files/data_repository.rar/content",
+          "download_url": "https://zenodo.org/records/18407993/files/data_repository.rar?download=1"
+        }
+      ],
+      "keywords": [
+        "EIT",
+        "Electrical Impedance Tomography",
+        "Frequency Difference EIT",
+        "Time Difference EIT",
+        "Surface Voltage Measurements",
+        "Image EIT reconstruction",
+        "Biomedical Imaging"
+      ],
+      "description_snippet": "This repository contains voltage measurement data used for the reconstruction of EIT images (folder name: experimental_measurements). The resulting EIT images are stored in the EIT_Reconstructions folder. These images were digitally processed to compute different quantitative metrics in order to evaluate the performance of the two methodologies (time-difference versus frequency-difference) in detecting inclusions that simulate carcinomas in female breast-shaped phantoms. &nbsp; Instructions: 1) to see voltages measurements data, open the folder : experimental_measurements 2) to access the EIT recosntructions images, open the folder: EIT_Reconstructions 3) read the .txt files named \"readme\"for detailled information about the storage data and figures whitin the folders of interest.",
+      "description_full_len": 790,
+      "html_url": "https://zenodo.org/records/18407993"
+    },
+    {
+      "id": "14833292",
+      "conceptrecid": "14833291",
+      "doi": "10.5281/zenodo.14833292",
+      "conceptdoi": "10.5281/zenodo.14833291",
+      "title": "A Time-Differential and a Frequency-Differential Electrical Impedance Tomography Dataset from Tank Experiments",
+      "pub_date": "2025-06-25",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Nolte, Theresa",
+        "Gudjons, Lars",
+        "Hoog Antink, Christoph"
+      ],
+      "n_files": 5,
+      "total_bytes": 1094202904,
+      "total_mb_si": 1094.2029,
+      "filenames": [
+        "Dataset_Description.pdf",
+        "potato_target.pkl",
+        "v0.pkl",
+        "pla_target.pkl",
+        "noise.pkl"
+      ],
+      "files_meta": [
+        {
+          "key": "Dataset_Description.pdf",
+          "size": 5132610,
+          "checksum": "md5:1de9bec9af37bb57c8181eb170d6abc2",
+          "self_url": "https://zenodo.org/api/records/14833292/files/Dataset_Description.pdf/content",
+          "download_url": "https://zenodo.org/records/14833292/files/Dataset_Description.pdf?download=1"
+        },
+        {
+          "key": "potato_target.pkl",
+          "size": 588609263,
+          "checksum": "md5:c1a2888b61638cb27c04c994106fe8e5",
+          "self_url": "https://zenodo.org/api/records/14833292/files/potato_target.pkl/content",
+          "download_url": "https://zenodo.org/records/14833292/files/potato_target.pkl?download=1"
+        },
+        {
+          "key": "v0.pkl",
+          "size": 2350,
+          "checksum": "md5:78e8d6a4e4259c049ffa1bd0c9f59593",
+          "self_url": "https://zenodo.org/api/records/14833292/files/v0.pkl/content",
+          "download_url": "https://zenodo.org/records/14833292/files/v0.pkl?download=1"
+        },
+        {
+          "key": "pla_target.pkl",
+          "size": 496838915,
+          "checksum": "md5:78d5163d66e7936095b7031ed7f540da",
+          "self_url": "https://zenodo.org/api/records/14833292/files/pla_target.pkl/content",
+          "download_url": "https://zenodo.org/records/14833292/files/pla_target.pkl?download=1"
+        },
+        {
+          "key": "noise.pkl",
+          "size": 3619766,
+          "checksum": "md5:b293c66c73b3abb05355a7f9dc2d3396",
+          "self_url": "https://zenodo.org/api/records/14833292/files/noise.pkl/content",
+          "download_url": "https://zenodo.org/records/14833292/files/noise.pkl?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography",
+        "EIT",
+        "Frequency-Differential Electrical Impedance Tomography",
+        "fdEIT",
+        "Time-Differential Electrical Impedance Tomography",
+        "tdEIT",
+        "Phantom Tank",
+        "Electrical Impendance Tomography Dataset",
+        "Automated Data Collection"
+      ],
+      "description_snippet": "Electrical Impedance Tomography (EIT) often lacks publicly available datasets, particularly for frequency-differential EIT (fdEIT). This documentation covers two datasets recorded in tank experiments: one for time-differential EIT (tdEIT) and another for fdEIT. These datasets are intended for algorithm development, calculation or training, and validation.",
+      "description_full_len": 357,
+      "html_url": "https://zenodo.org/records/14833292"
+    }
+  ]
+}

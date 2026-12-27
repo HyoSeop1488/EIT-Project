@@ -1,0 +1,20 @@
+{
+  "slug": "A3_adc_mcu",
+  "group": "A",
+  "query": "(\"MCP33131\" OR \"ADS8860\" OR \"LTC2387\" OR \"STM32H7\") AND (EIT OR bioimpedance)",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 0,
+  "fetched_count": 0,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%28%22MCP33131%22+OR+%22ADS8860%22+OR+%22LTC2387%22+OR+%22STM32H7%22%29+AND+%28EIT+OR+bioimpedance%29&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%28%22MCP33131%22+OR+%22ADS8860%22+OR+%22LTC2387%22+OR+%22STM32H7%22%29+AND+%28EIT+OR+bioimpedance%29&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": []
+}

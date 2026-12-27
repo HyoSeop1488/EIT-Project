@@ -1,0 +1,20 @@
+{
+  "slug": "A2_ina_opamp",
+  "group": "A",
+  "query": "(\"AD8421\" OR \"INA849\" OR \"INA128\" OR \"OPA2810\") AND (EIT OR \"impedance tomography\")",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 0,
+  "fetched_count": 0,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%28%22AD8421%22+OR+%22INA849%22+OR+%22INA128%22+OR+%22OPA2810%22%29+AND+%28EIT+OR+%22impedance+tomography%22%29&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%28%22AD8421%22+OR+%22INA849%22+OR+%22INA128%22+OR+%22OPA2810%22%29+AND+%28EIT+OR+%22impedance+tomography%22%29&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": []
+}

@@ -1,0 +1,28 @@
+=== Step 1.0: Syntax & page-size sanity checks ===
+[SANITY] sanity_eit_unfiltered: status=200 total=176 fetched=25 pages=2 eff_sz=25 trunc=True err=
+[SANITY] sanity_date_pubdate: status=200 total=92 fetched=25 pages=2 eff_sz=25 trunc=True err=
+[SANITY] sanity_date_metadata_pubdate: status=200 total=92 fetched=25 pages=2 eff_sz=25 trunc=True err=
+Chosen date filter syntax: metadata.publication_date (total=92 vs pubdate=92)
+=== Step 1.1: Running 16 expanded paginated queries ===
+[A] A1_hv_mux: status=200 total=0 fetched=0 pages=2 eff_sz=25 trunc=False err=
+[A] A2_ina_opamp: status=200 total=0 fetched=0 pages=2 eff_sz=25 trunc=False err=
+[A] A3_adc_mcu: status=200 total=0 fetched=0 pages=2 eff_sz=25 trunc=False err=
+[A] A4_active_el: status=200 total=1 fetched=1 pages=2 eff_sz=25 trunc=False err=
+[A] A5_esp32_eit: status=200 total=2 fetched=2 pages=2 eff_sz=25 trunc=False err=
+[B] B1_eit_2024_2026: status=200 total=92 fetched=92 pages=5 eff_sz=25 trunc=False err=
+[B] B2_ktc_recent: status=200 total=1 fetched=1 pages=2 eff_sz=25 trunc=False err=
+[B] B3_fdeit_mfeit: status=200 total=4 fetched=4 pages=2 eff_sz=25 trunc=False err=
+[B] B4_head_phantom: status=200 total=1 fetched=1 pages=2 eff_sz=25 trunc=False err=
+[B] B5_brain_hem_stroke: status=200 total=24 fetched=24 pages=2 eff_sz=25 trunc=False err=
+[C] C1_gbm_dielectric: status=200 total=19 fetched=19 pages=2 eff_sz=25 trunc=False err=
+[C] C2_edema_dielectric: status=200 total=4 fetched=4 pages=2 eff_sz=25 trunc=False err=
+[C] C3_clot_dielectric: status=200 total=81 fetched=81 pages=5 eff_sz=25 trunc=False err=
+[C] C4_cole_cole_head: status=200 total=10 fetched=10 pages=2 eff_sz=25 trunc=False err=
+[D] D1_contact_z: status=200 total=0 fetched=0 pages=2 eff_sz=25 trunc=False err=
+[D] D2_helmet_ring_el: status=200 total=4 fetched=4 pages=2 eff_sz=25 trunc=False err=
+=== Step 1.2: Deepening Group E target records ===
+[E] target_22838627: status=200 files=1 mb=25.9622 versions=1 err=
+[E] target_14225438: status=200 files=1 mb=0.3308 versions=1 err=
+[E] target_21359298: status=200 files=9 mb=97.7974 versions=1 err=
+[E] target_23314454: status=200 files=1 mb=62.2476 versions=1 err=
+DONE! Saved raw_json and query_pagination_log.csv.

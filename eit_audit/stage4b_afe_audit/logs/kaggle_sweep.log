@@ -1,0 +1,24 @@
+Known Stage 1A/1A-Broad Kaggle slugs loaded: 218
+
+--- QUERY k1_ad5940: AD5940 ---
+  EXC: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+--- QUERY k2_max30009: MAX30009 ---
+  EXC: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+--- QUERY k3_fdeit: fdEIT ---
+  EXC: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+--- QUERY k4_mf_eit: multi-frequency EIT ---
+  [YES] yashanathaniel/asthma-respiratory-dataset:  Asthma vs Healthy (Binary Classification)
+  => returned=1, new_vs_stage1a=0
+
+--- QUERY k5_howland_bioz: Howland bioimpedance ---
+  EXC: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+--- QUERY k6_eit: electrical impedance tomography ---
+  [YES] scaomath/eletrical-impedance-tomography-dataset: Eletrical Impedance Tomography dataset
+  [YES] eehernandez/eit-signal-reconstruction: ITL-6K
+  [YES] yashanathaniel/asthma-respiratory-dataset:  Asthma vs Healthy (Binary Classification)
+  [YES] soumyajitpodder124/review-of-applications-of-artificial-intelligence: Review of applications of artificial intelligence
+  => returned=4, new_vs_stage1a=0
