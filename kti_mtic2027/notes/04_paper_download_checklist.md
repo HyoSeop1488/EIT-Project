@@ -1,8 +1,8 @@
 # 04 — Daftar Unduhan Paper OA & Checklist Unduh Manual (Verifikasi Penulisan)
 
 - **Total paper jurnal/buku ber-DOI:** `31` (di luar `3` dataset Zenodo).
-- **Berhasil diunduh otomatis (Open Access resmi → `papers_raw/` + teks `papers_md/`):** **`18`** paper.
-- **Perlu unduh manual (Paywalled / proteksi penerbit → akses kampus/IEEE/Elsevier/SIAM):** **`13`** paper.
+- **Status kelengkapan lokal (`papers_raw/` + `papers_md/`, gitignored):** **`29/31` *full-text* PDF** (18 OA otomatis + 11 manual via akses kampus) + **`2/31` abstrak/metadata teks** (`B_planar_2025` abstrak PubMed & `C_mueller_siltanen_2012` BibTeX buku SIAM) → **`31/31` siap verifikasi saat penulisan**.
+- *(Catatan: untuk 2 sumber yang hanya berupa abstrak/bib, kutipan pada naskah KTI dibatasi secara ketat hanya pada informasi yang terverifikasi pada abstrak/metadata tersebut tanpa mengarang isi halaman dalam.)*
 - *(Catatan keamanan: seluruh PDF di `papers_raw/` dan teks di `papers_md/` otomatis di-ignore oleh `kti_mtic2027/.gitignore` sehingga tidak ikut ter-push ke repo publik GitHub.)*
 
 ---
@@ -32,20 +32,20 @@
 
 ---
 
-## 2. Daftar Judul & DOI untuk Unduh Manual (13 Paper)
+## 2. Status 13 Paper Unduhan Manual (Selesai Diekstrak ke `papers_md/`)
 
-| Kode | Tahun | Jurnal / Sumber | Judul | DOI | Status |
-|---|---:|---|---|---|---|
-| `A_gondhowiardjo_2021` | 2021 | Medical Journal of Indonesia | Treatment delay of cancer patients in Indonesia: a reflection from a national referral hospital | https://doi.org/10.13181/mji.oa.204296 | gold (HTTPSConnectionPool(host='mji.ui.ac.id',) |
-| `A_ridner_2022_prevent` | 2022 | Lymphatic Research and Biology | A Comparison of Bioimpedance Spectroscopy or Tape Measure Triggered Compression Intervention in Chronic Breast Cancer Lymphedema Prevention | https://doi.org/10.1089/lrb.2021.0084 | hybrid (HTTP 403 / size) |
-| `B_dong_2025_cloudedge` | 2025 | IEEE Transactions on Instrumentation and Measurement | A Cloud-Edge Collaborative Learning-Based Electrical Impedance Tomography Method | https://doi.org/10.1109/tim.2025.3557103 | closed (Non-OA / Paywalled) |
-| `B_dong_2025_mamba` | 2025 | IEEE Sensors Journal | A Lightweight Imaging Reconstruction Network for EIT Based on Mamba-Wavelet Fusion | https://doi.org/10.1109/jsen.2025.3605985 | closed (Non-OA / Paywalled) |
-| `B_duran_2025` | 2025 | IFAC Journal of Systems and Control | Advancements in Electrical Impedance Tomography: Addressing electrode displacement with artificial neural networks | https://doi.org/10.1016/j.ifacsc.2025.100335 | closed (Non-OA / Paywalled) |
-| `B_li_wang_2024` | 2024 | IEEE Transactions on Instrumentation and Measurement | Development of a Portable and Low-Cost Data Acquisition System With Edge Intelligence for Electrical Impedance Tomography-Based Spatial Damage Detection | https://doi.org/10.1109/tim.2024.3470054 | closed (Non-OA / Paywalled) |
-| `B_mex_2025_breast_mfeit` | 2024 | MethodsX | Multifrequency electrical impedance tomography (Mf-EIT) for the detection of breast cancer phantom anomalies | https://doi.org/10.1016/j.mex.2024.103087 | gold (Not direct PDF (text/html;charset=utf-8)) |
-| `B_ohx_2026_modular` | 2026 | HardwareX | A portable, low-cost, and open-source electrical impedance tomography system with a modular analog front-end based on STM32 and AD5933 | https://doi.org/10.1016/j.ohx.2026.e00836 | gold (Not direct PDF (text/html;charset=utf-8)) |
-| `B_planar_2025` | 2025 | Physical and Engineering Sciences in Medicine | Design and validation of a multi-angle planar surface electrode system for electrical impedance tomography | https://doi.org/10.1007/s13246-025-01597-z | closed (Non-OA / Paywalled) |
-| `B_wang_2024_flexieit` | 2023 | IEEE Transactions on Biomedical Circuits and Systems | Flexi-EIT: A Flexible and Reconfigurable Active Electrode Electrical Impedance Tomography System | https://doi.org/10.1109/tbcas.2023.3307500 | closed (Non-OA / Paywalled) |
-| `B_xu_2024_pdan` | 2024 | IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) | Pseudo-Domain Adversarial Networks with Electrical Impedance Tomography for Electrode Offset Error | https://doi.org/10.1109/iros58592.2024.10801895 | closed (Non-OA / Paywalled) |
-| `C_mueller_siltanen_2012` | 2012 | Society for Industrial and Applied Mathematics eBooks | Linear and Nonlinear Inverse Problems with Practical Applications | https://doi.org/10.1137/1.9781611972344 | closed (Non-OA / Paywalled) |
-| `C_somersalo_1992_cem` | 1992 | SIAM Journal on Applied Mathematics | Existence and Uniqueness for Electrode Models for Electric Current Computed Tomography | https://doi.org/10.1137/0152060 | closed (Non-OA / Paywalled) |
+| Kode | Tahun | Jurnal / Sumber | Status Lokal (`papers_md/`) | DOI |
+|---|---:|---|---|---|
+| `A_gondhowiardjo_2021` | 2021 | Medical Journal of Indonesia | **Full-text PDF** (`31.732` karakter) | https://doi.org/10.13181/mji.oa.204296 |
+| `A_ridner_2022_prevent` | 2022 | Lymphatic Research and Biology | **Full-text PDF** (`43.293` karakter) | https://doi.org/10.1089/lrb.2021.0084 |
+| `B_dong_2025_cloudedge` | 2025 | IEEE Trans. Instrum. Meas. | **Full-text PDF** (`46.627` karakter) | https://doi.org/10.1109/tim.2025.3557103 |
+| `B_dong_2025_mamba` | 2025 | IEEE Sensors Journal | **Full-text PDF** (`50.751` karakter) | https://doi.org/10.1109/jsen.2025.3605985 |
+| `B_duran_2025` | 2025 | IFAC Journal of Systems and Control | **Full-text PDF** (`98.483` karakter) | https://doi.org/10.1016/j.ifacsc.2025.100335 |
+| `B_li_wang_2024` | 2024 | IEEE Trans. Instrum. Meas. | **Full-text PDF** (`56.809` karakter) | https://doi.org/10.1109/tim.2024.3470054 |
+| `B_mex_2025_breast_mfeit` | 2025 | MethodsX | **Full-text PDF** (`32.311` karakter) | https://doi.org/10.1016/j.mex.2024.103087 |
+| `B_ohx_2026_modular` | 2026 | HardwareX | **Full-text PDF** (`74.877` karakter) | https://doi.org/10.1016/j.ohx.2026.e00836 |
+| `B_planar_2025` | 2025 | Phys. Eng. Sci. Med. | **Abstrak PubMed `.txt`** (`2.542` karakter; kutip abstrak saja) | https://doi.org/10.1007/s13246-025-01597-z |
+| `B_wang_2024_flexieit` | 2024 | IEEE Trans. Biomed. Circuits Syst. | **Full-text PDF** (`51.830` karakter) | https://doi.org/10.1109/tbcas.2023.3307500 |
+| `B_xu_2024_pdan` | 2024 | IEEE/RSJ IROS | **Full-text PDF** (`34.980` karakter) | https://doi.org/10.1109/iros58592.2024.10801895 |
+| `C_mueller_siltanen_2012` | 2012 | SIAM eBooks | **BibTeX front-matter `.bib`** (`18.843` karakter; rujukan teori umum) | https://doi.org/10.1137/1.9781611972344 |
+| `C_somersalo_1992_cem` | 1992 | SIAM J. Appl. Math. | **Full-text PDF** (`40.243` karakter) | https://doi.org/10.1137/0152060 |

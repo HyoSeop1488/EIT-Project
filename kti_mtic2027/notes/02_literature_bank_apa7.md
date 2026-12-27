@@ -28,7 +28,7 @@ Seluruh entri jurnal/dataset ber-DOI di bawah ini ditarik secara terprogram dari
 ---
 
 ## Keranjang B — *State-of-the-Art* SLR (2021–2026): EIT Portabel, TinyML, Analisis Kompleks & Mitigasi Elektroda (18 Studi Inklusi Final)
-1. Ariwanto, B., Ain, K., Rulaningtyas, R., Ukhrowiyah, N., Aisya, R., Basori, A. H., & Mansur, A. B. F. (2024). Multifrequency electrical impedance tomography (Mf-EIT) for the detection of breast cancer phantom anomalies. *MethodsX*, *14*, 103087. https://doi.org/10.1016/j.mex.2024.103087
+1. Ariwanto, B., Ain, K., Rulaningtyas, R., Ukhrowiyah, N., Aisya, R., Basori, A. H., & Mansur, A. B. F. (2025). Multifrequency electrical impedance tomography (Mf-EIT) for the detection of breast cancer phantom anomalies. *MethodsX*, *14*, 103087. https://doi.org/10.1016/j.mex.2024.103087
 2. Cortés, J. C. G., Díaz-Carmona, J., Gutiérrez, A. I. B., Padilla-Medina, J. A., Alonso-Ramírez, A. A., Morales-Viscaya, J. A., Villegas-Saucillo, J. J., & Prado-Olivarez, J. (2024). Modular and Portable System Design for 3D Imaging of Breast Tumors Using Electrical Impedance Tomography. *Sensors*, *24*(19), 6370. https://doi.org/10.3390/s24196370
 3. Dong, Q., Wang, X., He, Q., & Xu, C. (2025). A Lightweight Imaging Reconstruction Network for EIT Based on Mamba-Wavelet Fusion. *IEEE Sensors Journal*, *25*(20), 38460-38470. https://doi.org/10.1109/jsen.2025.3605985
 4. Dong, Q., Wang, X., He, Q., & Xu, C. J. (2025). A Cloud-Edge Collaborative Learning-Based Electrical Impedance Tomography Method. *IEEE Transactions on Instrumentation and Measurement*, *74*, 1-9. https://doi.org/10.1109/tim.2025.3557103

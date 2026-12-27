@@ -109,7 +109,7 @@ Mengacu pada Agenda 2030 PBB (United Nations, 2015):
 | Wang et al. (2024, *IEEE TBioCAS*, *Flexi-EIT*) | Ya (elektroda aktif fleksibel) | Ya | Parsial (*reconfigurable*) | Tidak | Parsial (perangkat keras) | Unggul di *front-end* aktif, belum ada TinyML triase/peta lokasi langsung. |
 | Li & Wang (2024, *IEEE TIM*) | Ya (*edge intelligence*) | Tidak | Tidak (planar/pelat) | Parsial (*edge*) | Tidak | Aplikasi deteksi kerusakan struktural non-medis; bukan domain kompleks medis. |
 | Xu et al. (2024, *IEEE IROS*) & Duran et al. (2025, *IFAC JSC*) | Tidak | Tidak | Tidak | Tidak (PDAN/ANN berat) | **Ya** (*offset/displacement*) | Model kompensasi *electrode shift* masih berat untuk mikrokontroler. |
-| Cortés et al. (2024, *Sensors*) & Ariwanto et al. (2024, *MethodsX*) | Ya (portabel) | Ya (mfEIT) | Parsial (payudara) | Tidak | Tidak | Rekonstruksi citra fantom payudara tanpa TinyML *on-device* atau mitigasi *jitter*. |
+| Cortés et al. (2024, *Sensors*) & Ariwanto et al. (2025, *MethodsX*) | Ya (portabel) | Ya (mfEIT) | Parsial (payudara) | Tidak | Tidak | Rekonstruksi citra fantom payudara tanpa TinyML *on-device* atau mitigasi *jitter*. |
 | Dong et al. (2025a *IEEE TIM*; 2025b *IEEE Sens. J.*) | Parsial (*cloud-edge*) | Tidak | Tidak | Parsial (Mamba-Wavelet) | Tidak | Masih bergantung kolaborasi *cloud* atau arsitektur rekonstruksi penuh. |
 | Oguzhan & Istanbullu (2025, *PESM*) & Jeschke et al. (2025, *Sensors*) | Ya (*wearable*/planar) | Tidak | Parsial (planar / toraks) | Tidak | Ya (Jeschke: ML *displacement*) | Belum menggabungkan `fdEIT` simultan kompleks + TinyML <24 KiB. |
 | Febrico & Basari (2026, *HardwareX*) | **Ya** (STM32 + AD5933) | Parsial (sapuan) | Ya (AFE modular) | Tidak | Tidak | Fokus perangkat keras *open-source*; belum ada analitik TinyML triase & supresi *jitter*. |
@@ -161,7 +161,7 @@ Ringkasan angka terverifikasi langsung dari [`03_technical_sync_eit_project.md`]
 
 ## 9. Daftar Pustaka Induk (APA Style 7th Edition, A–Z, Terverifikasi)
 
-1. Ariwanto, B., Ain, K., Rulaningtyas, R., Ukhrowiyah, N., Aisya, R., Basori, A. H., & Mansur, A. B. F. (2024). Multifrequency electrical impedance tomography (Mf-EIT) for the detection of breast cancer phantom anomalies. *MethodsX*, *14*, 103087. https://doi.org/10.1016/j.mex.2024.103087
+1. Ariwanto, B., Ain, K., Rulaningtyas, R., Ukhrowiyah, N., Aisya, R., Basori, A. H., & Mansur, A. B. F. (2025). Multifrequency electrical impedance tomography (Mf-EIT) for the detection of breast cancer phantom anomalies. *MethodsX*, *14*, 103087. https://doi.org/10.1016/j.mex.2024.103087
 2. Badan Penyelenggara Jaminan Sosial (BPJS) Kesehatan. (2025). *Laporan realisasi pembiayaan jaminan kesehatan nasional dan beban penyakit katastropik tahun 2025*. BPJS Kesehatan RI.
 3. Calderón, A. P. (2006). On an inverse boundary value problem. *Computational and Applied Mathematics*, *25*(2–3), 133–138. https://doi.org/10.1590/s0101-82052006000200002
 4. Cortés, J. C. G., Díaz-Carmona, J., Gutiérrez, A. I. B., Padilla-Medina, J. A., Alonso-Ramírez, A. A., Morales-Viscaya, J. A., Villegas-Saucillo, J. J., & Prado-Olivarez, J. (2024). Modular and portable system design for 3D imaging of breast tumors using electrical impedance tomography. *Sensors*, *24*(19), 6370. https://doi.org/10.3390/s24196370
