@@ -1,0 +1,10 @@
+# Ignore third-party copyrighted PDFs, extracted full-text dumps, and heavy docs
+papers_raw/
+papers_md/
+bahan/*.pdf
+bahan/*.docx
+
+# Ignore OS/editor temp files
+*.bak
+*.swp
+.DS_Store
