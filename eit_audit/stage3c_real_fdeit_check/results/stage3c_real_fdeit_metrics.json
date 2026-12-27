@@ -1,0 +1,354 @@
+{
+  "stage": "STAGE3C_REAL_FDEIT_CHECK",
+  "date": "2026-12-27",
+  "network_downloads": 0,
+  "caveat_labels": [
+    "NON_CRANIAL_PHANTOMS_AND_EX_VIVO_MEAT (no skull/CSF/scalp)",
+    "18407993: MAGNITUDE_ONLY (col1 is 1/1024-quantized secondary channel, r=-0.84..-0.98 vs col0, NOT phase)",
+    "18407993: PAIR_ORDER_UNVERIFIED (104 rows, no pair headers; no 16x13 reshape)",
+    "18407993: MISSING_100KHZ (10/50/500/1000 kHz only)",
+    "18407993: SinHeader_DT_L1/Med_1M_CALI.csv corrupted 3-column sheet (col0\u2248Vacio, col1==E1, col2==log10(c1/c0))",
+    "18407993: Read_Me2.txt names E16 while CSV filenames use E1",
+    "19934632: 104 unordered non-adjacent pairs (incl. 1--16, excl. 14--16) != 208 adj_d1 or 96 opp_unique_d8",
+    "19934632: INTEGER_QUANTIZED Magnitud and 1-deg Fase (phase quantization ceiling = 45.95 dB)",
+    "19934632: reference_material N=1 per voltage (MD5 byte-identical across Beef/Chicken/Pig folders)",
+    "19934632: run01 settling jump (15.6%-197.6% vs runs 2-4) + monotonic run02->run04 drift (-1.9% to -11.5%)",
+    "19934632: TINY_N (N=48 all4, N=36 settled runs 2-4; only 3 static meat pieces)",
+    "19934632: eie_beef_vs_drug run_01 == run_02 (MD5 13bd55ea)"
+  ],
+  "dataset_18407993": {
+    "doi": "10.5281/zenodo.18407993",
+    "license": "cc-by-4.0",
+    "schema_flags": {
+      "modality": "MAGNITUDE_ONLY",
+      "pair_order": "PAIR_ORDER_UNVERIFIED (104 rows, no pair labels)",
+      "units": "UNVERIFIED (col0 ~143-1051)",
+      "col1_corr_col0_range": [
+        -0.9755358742505101,
+        -0.8380482030399425
+      ],
+      "col1_max_err_from_1_over_1024_grid": 0.05120000000010805,
+      "flagged_files": [
+        "SinHeader_DT_L1/Med_1M_CALI.csv: shape=(104, 3)"
+      ],
+      "missing_100kHz": true,
+      "filename_note": "Read_Me2.txt says E16; CSV filenames use E1"
+    },
+    "dr_summary": {
+      "dt_L0_50k_DR_dB": 10.970052205901922,
+      "dt_L1_50k_DR_dB": 11.653646287529543,
+      "df_L0_10k_E1_DR_dB": 13.704428006353242,
+      "df_L1_10k_E1_DR_dB": 13.313801346089402,
+      "min_DR_dB_all": 8.007814862990717,
+      "max_DR_dB_all": 16.95963430489333,
+      "median_DR_dB_all": 13.151043890356336
+    },
+    "repeats_and_self_checks": {
+      "DT_L0_1M_E6_vs_E6_2_pct": 17.301983180992934,
+      "DT_L1_1M_E6_vs_E6_2_pct": 21.920314107434486,
+      "DF_L1_E6_1M_vs_1M_2_pct": 0.6831058789910631,
+      "DF_L0_E1_CALI10k_vs_Med10k_pct": 1.8669920044105734,
+      "DF_L0_E6_CALI10k_vs_Med10k_pct": 0.8601295558009936,
+      "DF_L1_E1_CALI10k_vs_Med10k_pct": 1.1851440518963858,
+      "DF_L1_E6_CALI10k_vs_Med10k_pct": 0.685370258655992
+    },
+    "cross_level_backgrounds": {
+      "50k": {
+        "L0_CALI_vs_Vacio_pct": 1.2184230900664648,
+        "L1_CALI_vs_Vacio_pct": 1.0939955836428257,
+        "L0_vs_L1_Vacio_pct": 28.53795217005825,
+        "L0_vs_L1_CALI_pct": 28.781470394654068
+      },
+      "500k": {
+        "L0_CALI_vs_Vacio_pct": 2.9710825440217157,
+        "L1_CALI_vs_Vacio_pct": 0.8861846586602933,
+        "L0_vs_L1_Vacio_pct": 31.824628026725303,
+        "L0_vs_L1_CALI_pct": 32.74045812474595
+      },
+      "1M": {
+        "L0_CALI_vs_Vacio_pct": 0.7027926636958005,
+        "L1_CALI_vs_Vacio_pct": 0.6509285183044012,
+        "L0_vs_L1_Vacio_pct": 29.321878828142754,
+        "L0_vs_L1_CALI_pct": 29.487342362049834
+      }
+    },
+    "dt_analysis_summary": {
+      "L0_50k_E1_E6_mean_pct": 33.227686913701135,
+      "L0_50k_bg_same_pct": 1.2184230900664648,
+      "L0_50k_sar_same_mean": 27.271058128000984,
+      "L0_50k_sar_xlvl_mean": 1.1448078325084272
+    },
+    "df_repeat_1M_pct": 0.6831058789910631,
+    "df_repeat_1M_snr_eq_dB": 43.31023953990348,
+    "e1_vs_e6_separation": [
+      {
+        "mode": "tdEIT",
+        "level": "L0",
+        "freq": "50k",
+        "cos_E1_E6": 0.20892223584224728,
+        "peak_E1_1idx": 84,
+        "peak_E6_1idx": 99
+      },
+      {
+        "mode": "tdEIT",
+        "level": "L0",
+        "freq": "500k",
+        "cos_E1_E6": 0.4315813476228826,
+        "peak_E1_1idx": 99,
+        "peak_E6_1idx": 102
+      },
+      {
+        "mode": "tdEIT",
+        "level": "L0",
+        "freq": "1M",
+        "cos_E1_E6": -0.16885784394341596,
+        "peak_E1_1idx": 77,
+        "peak_E6_1idx": 13
+      },
+      {
+        "mode": "fdEIT_DT_ci",
+        "level": "L0",
+        "freq": "50k->500k",
+        "cos_E1_E6": 0.49024343116273594,
+        "peak_E1_1idx": 99,
+        "peak_E6_1idx": 69
+      },
+      {
+        "mode": "fdEIT_DT_ci",
+        "level": "L0",
+        "freq": "50k->1M",
+        "cos_E1_E6": 0.35270107012217256,
+        "peak_E1_1idx": 84,
+        "peak_E6_1idx": 102
+      },
+      {
+        "mode": "tdEIT",
+        "level": "L1",
+        "freq": "50k",
+        "cos_E1_E6": 0.025824297278893727,
+        "peak_E1_1idx": 77,
+        "peak_E6_1idx": 99
+      },
+      {
+        "mode": "tdEIT",
+        "level": "L1",
+        "freq": "500k",
+        "cos_E1_E6": 0.5295009537058067,
+        "peak_E1_1idx": 99,
+        "peak_E6_1idx": 99
+      },
+      {
+        "mode": "tdEIT",
+        "level": "L1",
+        "freq": "1M",
+        "cos_E1_E6": 0.09311533926961242,
+        "peak_E1_1idx": 69,
+        "peak_E6_1idx": 90
+      },
+      {
+        "mode": "fdEIT_DT_ci",
+        "level": "L1",
+        "freq": "50k->500k",
+        "cos_E1_E6": 0.23203678077252732,
+        "peak_E1_1idx": 99,
+        "peak_E6_1idx": 84
+      },
+      {
+        "mode": "fdEIT_DT_ci",
+        "level": "L1",
+        "freq": "50k->1M",
+        "cos_E1_E6": 0.13012439384613408,
+        "peak_E1_1idx": 39,
+        "peak_E6_1idx": 99
+      }
+    ]
+  },
+  "dataset_19934632": {
+    "doi": "10.5281/zenodo.19934632",
+    "license": "cc-by-4.0",
+    "schema_flags": {
+      "modality": "COMPLEX_INTEGER_QUANTIZED (Magnitud int, Fase int deg; Conductividad == 1/Magnitud)",
+      "pair_order": "EXPLICIT_104_PAIRS_1_TO_16_NONADJ_INCL_1_16_EXCL_14_16 (NOT standard 4-wire adj_d1=208 or opp_unique_d8=96)",
+      "ref_material_replicates": "N=1 per voltage (MD5 byte-identical across Beef/Chicken/Pig folders)",
+      "eie_duplicate_note": "eie_beef_vs_drug_measurement__1khz_10khz_run_01.csv == run_02.csv (MD5 13bd55ea)",
+      "n_tissue_runs": 4,
+      "n_voltages": 4,
+      "n_freqs": 10,
+      "freqs_hz": [
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "phase_quantization_deg": 1.0,
+      "phase_quant_ceiling_dB": 45.95
+    },
+    "snr_10k_summary": {
+      "all4_complex_dB_range": [
+        4.24,
+        21.07
+      ],
+      "r24_complex_dB_range": [
+        24.93,
+        39.49
+      ],
+      "r24_detrend_z_dB_range": [
+        30.45,
+        48.56
+      ]
+    },
+    "snr_100k_summary": {
+      "all4_complex_dB_range": [
+        3.21,
+        17.67
+      ],
+      "all4_complex_dB_median": 7.3149999999999995,
+      "r24_complex_dB_range": [
+        23.47,
+        38.48
+      ],
+      "r24_complex_dB_median": 29.475,
+      "r24_alpha_al_dB_range": [
+        29.63,
+        44.45
+      ],
+      "r24_detrend_z_dB_range": [
+        29.36,
+        45.43
+      ],
+      "r24_detrend_z_dB_median": 38.43,
+      "r24_detrend_mag_dB_range": [
+        32.47,
+        56.61
+      ],
+      "drift_r2_r4_pct_range": [
+        -11.51,
+        -1.93
+      ]
+    },
+    "residual_correlation": {
+      "mag_10k_all4": {
+        "n_runs": 48,
+        "n_active_ch": 104,
+        "mean_signed_r": 0.9626003782297,
+        "mean_abs_r": 0.9626003782297,
+        "p95_abs_r": 0.9979202888596415,
+        "white_noise_expected_mean_abs_r": 0.11638342467781128
+      },
+      "mag_100k_all4": {
+        "n_runs": 48,
+        "n_active_ch": 104,
+        "mean_signed_r": 0.9553430375403663,
+        "mean_abs_r": 0.9553430375403663,
+        "p95_abs_r": 0.9972656428112211,
+        "white_noise_expected_mean_abs_r": 0.11638342467781128
+      },
+      "mag_10k_runs2_4": {
+        "n_runs": 36,
+        "n_active_ch": 104,
+        "mean_signed_r": 0.7401931175884062,
+        "mean_abs_r": 0.7401931175884062,
+        "p95_abs_r": 0.9406544357836701,
+        "white_noise_expected_mean_abs_r": 0.1348671062689471
+      },
+      "mag_100k_runs2_4": {
+        "n_runs": 36,
+        "n_active_ch": 104,
+        "mean_signed_r": 0.8296151823692618,
+        "mean_abs_r": 0.8296151823692618,
+        "p95_abs_r": 0.9396235775955442,
+        "white_noise_expected_mean_abs_r": 0.1348671062689471
+      }
+    },
+    "ref_cross_voltage_ci_err_pct": {
+      "200mv->400mv": 47.814,
+      "200mv->1v": 100.808,
+      "200mv->2v": 133.38,
+      "400mv->200mv": 34.405,
+      "400mv->1v": 40.268,
+      "400mv->2v": 63.951,
+      "1v->200mv": 54.655,
+      "1v->400mv": 30.255,
+      "1v->2v": 18.543,
+      "2v->200mv": 62.891,
+      "2v->400mv": 41.82,
+      "2v->1v": 16.104
+    },
+    "classification_sanity": {
+      "n_samples_all4": 48,
+      "n_samples_runs2_4": 36,
+      "note": "Tiny N=48 (all4) / N=36 (runs2-4); static meat pieces (3 samples total), so LORO/LOVO reflect sample-specific spatial+spectral signatures, NOT multi-subject generalization!",
+      "fdC_LORO_logreg": {
+        "train_acc": 1.0,
+        "val_acc": 0.8333333333333333,
+        "n_folds": 4
+      },
+      "fdC_LORO_centroid": {
+        "train_acc": 0.4722222222222222,
+        "val_acc": 0.37499999999999994,
+        "n_folds": 4
+      },
+      "fdC_LOVO_logreg": {
+        "train_acc": 1.0,
+        "val_acc": 0.8125,
+        "n_folds": 4
+      },
+      "fdC_LOVO_centroid": {
+        "train_acc": 0.5,
+        "val_acc": 0.4375,
+        "n_folds": 4
+      },
+      "fdW_LOVO_logreg": {
+        "train_acc": 1.0,
+        "val_acc": 1.0,
+        "n_folds": 4
+      },
+      "fdW_LOVO_centroid": {
+        "train_acc": 1.0,
+        "val_acc": 1.0,
+        "n_folds": 4
+      },
+      "fdC_runs24_LOVO_centroid": {
+        "train_acc": 0.5555555555555556,
+        "val_acc": 0.41666666666666663,
+        "n_folds": 4
+      },
+      "fdW_runs24_LOVO_centroid": {
+        "train_acc": 1.0,
+        "val_acc": 1.0,
+        "n_folds": 4
+      },
+      "fdW_runs24_LORO_centroid": {
+        "train_acc": 1.0,
+        "val_acc": 1.0,
+        "n_folds": 3
+      }
+    }
+  },
+  "target_envelope_4b_ref": {
+    "G2a_opp8_adc_dr_100k_dB": 17.106916281125926,
+    "G2a_opp8_30mm_K64_p10_dB_range": [
+      64.55285643510409,
+      74.79545987129742
+    ],
+    "G2b_opp8_adc_dr_100k_dB": 31.91181917184814,
+    "G2b_opp8_30mm_K64_p10_dB_range": [
+      61.144967827405125,
+      71.58273189504094
+    ]
+  },
+  "plots_bytes": {
+    "exp1_18407993_tdeit_vs_fdeit.png": 276267,
+    "exp2_19934632_empirical_snr_linearity.png": 327902,
+    "exp2_19934632_tissue_dispersion_10_100k.png": 159915,
+    "exp3_real_vs_sim_envelope.png": 132158
+  },
+  "plots_total_bytes": 896242,
+  "plot_gen_wall_s": 5.71
+}
