@@ -3,7 +3,7 @@
 ## 1. Current Snapshot (Updated 2026-12-27)
 - **Lokasi Folder KTI:** `kti_mtic2027/` di dalam repo `HyoSeop1488/EIT-Project` (`origin main`)
 - **Sinkronisasi Repo Teknis:** `../eit_audit/progress.md` & `../README.md` (`HEAD` dasar teknis: `db1b743`; eksplorasi: `0a5e530`)
-- **Fase Aktif:** Fase 2 Selesai (**Outline Master KTI MTIC 2027** terkunci di `notes/05_outline_master_kti.md`) → Siap masuk penulisan draf bertahap per bab (dimulai dari **Bab I**).
+- **Fase Aktif:** Fase 3 — Penulisan Draf per Bab (**Draf Bab I Pendahuluan selesai** di `drafts/bab1_pendahuluan.md`) → Siap ditinjau sebelum lanjut ke Bab II.
 - **Dokumen Induk Utama:** [`notes/MASTER_KNOWLEDGE_BASE.md`](MASTER_KNOWLEDGE_BASE.md) (50 referensi APA 7th, **34/34 DOI terverifikasi `0 unresolved`**).
 
 ## 2. Completed Milestones
@@ -25,4 +25,5 @@
 | 2026-12-27 | Tambah `01_slr_protocol_and_screening.md`, `02_literature_bank_apa7.md`, `03_technical_sync_eit_project.md`, `MASTER_KNOWLEDGE_BASE.md`; update `PROGRESS.md` & `DECISIONS.md` | PRISMA 2020 real (`344→18`), **34/34 DOI terverifikasi (`0 unresolved`)**, 50 referensi APA 7th, 0 sumber informal, 100% sinkron `EIT-Project` | Pushed (`4592612`) |
 | 2026-12-27 | Unduh 18/31 PDF Open Access ke `papers_raw/` + ekstraksi `papers_md/` (gitignored) & buat `04_paper_download_checklist.md` | 18 PDF OA siap verifikasi *full-text*, 13 paper berbayar/terproteksi tercatat judul & DOI untuk unduh manual via akses kampus | Pushed (`b57a483`) |
 | 2026-12-27 | Ekstraksi 11 PDF manual + 2 txt/bib ke `papers_md/` (`31/31` lengkap) & koreksi tahun `Ariwanto et al. (2025)` dari header PDF | **29/31 *full-text* PDF + 2/31 abstrak/bib** siap verifikasi *grep* saat penulisan; `02`, `04`, & `MASTER_KNOWLEDGE_BASE.md` disinkronkan | Pushed (`02bac3f`) |
-| 2026-12-27 | Tambah `05_outline_master_kti.md` (Outline Master Bab I–V + Lampiran sesuai template MTIC 2027) & update `PROGRESS.md` | Struktur final, PIC, tabel/gambar, dan pemetaan angka/sitasi terkunci | Pending push |
+| 2026-12-27 | Tambah `05_outline_master_kti.md` (Outline Master Bab I–V + Lampiran sesuai template MTIC 2027) & update `PROGRESS.md` | Struktur final, PIC, tabel/gambar, dan pemetaan angka/sitasi terkunci | Pushed (`80149ff`) |
+| 2026-12-27 | Tulis draf `drafts/bab1_pendahuluan.md` (Subbab 1.1–1.5 + Tabel 1.1) & update `PROGRESS.md` | EYD V baku, sitasi APA 7th terverifikasi, 100% sinkron `MASTER_KNOWLEDGE_BASE.md`, 0 angka rekaan | Pending push |
