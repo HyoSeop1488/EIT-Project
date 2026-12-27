@@ -3,7 +3,7 @@
 ## 1. Current Snapshot (Updated 2026-12-27)
 - **Lokasi Folder KTI:** `kti_mtic2027/` di dalam repo `HyoSeop1488/EIT-Project` (`origin main`)
 - **Sinkronisasi Repo Teknis:** `../eit_audit/progress.md` & `../README.md` (`HEAD` dasar teknis: `db1b743`; eksplorasi: `0a5e530`)
-- **Fase Aktif:** Fase 3 — Penulisan Draf per Bab (**Draf Bab I Pendahuluan selesai** di `drafts/bab1_pendahuluan.md`) → Siap ditinjau sebelum lanjut ke Bab II.
+- **Fase Aktif:** Fase 3 — Penulisan Draf per Bab (**Draf Bab I & Bab II selesai** di `drafts/bab1_pendahuluan.md` dan `drafts/bab2_kajian_pustaka.md`) → Siap ditinjau sebelum lanjut ke Bab III.
 - **Dokumen Induk Utama:** [`notes/MASTER_KNOWLEDGE_BASE.md`](MASTER_KNOWLEDGE_BASE.md) (50 referensi APA 7th, **34/34 DOI terverifikasi `0 unresolved`**).
 
 ## 2. Completed Milestones
@@ -27,4 +27,5 @@
 | 2026-12-27 | Ekstraksi 11 PDF manual + 2 txt/bib ke `papers_md/` (`31/31` lengkap) & koreksi tahun `Ariwanto et al. (2025)` dari header PDF | **29/31 *full-text* PDF + 2/31 abstrak/bib** siap verifikasi *grep* saat penulisan; `02`, `04`, & `MASTER_KNOWLEDGE_BASE.md` disinkronkan | Pushed (`02bac3f`) |
 | 2026-12-27 | Tambah `05_outline_master_kti.md` (Outline Master Bab I–V + Lampiran sesuai template MTIC 2027) & update `PROGRESS.md` | Struktur final, PIC, tabel/gambar, dan pemetaan angka/sitasi terkunci | Pushed (`80149ff`) |
 | 2026-12-27 | Tulis draf `drafts/bab1_pendahuluan.md` (Subbab 1.1–1.5 + Tabel 1.1) & update `PROGRESS.md` | EYD V baku, sitasi APA 7th terverifikasi, 100% sinkron `MASTER_KNOWLEDGE_BASE.md`, 0 angka rekaan | Pushed (`7066361`) |
-| 2026-12-27 | Revisi `drafts/bab1_pendahuluan.md` (narasi lebih mengalir, Rumusan Masalah bentuk pernyataan, Tujuan fokus dampak non-teknis) | Bab I jauh lebih tajam & ramah juri lintas disiplin; 100% angka & sitasi tetap terverifikasi | Pending push |
+| 2026-12-27 | Revisi `drafts/bab1_pendahuluan.md` (narasi lebih mengalir, Rumusan Masalah bentuk pernyataan, Tujuan fokus dampak non-teknis) | Bab I jauh lebih tajam & ramah juri lintas disiplin; 100% angka & sitasi tetap terverifikasi | Pushed (`82af0ec`) |
+| 2026-12-27 | Tulis draf `drafts/bab2_kajian_pustaka.md` (Subbab 2.1–2.4 + Tabel 2.1 Matriks SOTA 18 studi PRISMA 2020) & update `PROGRESS.md` | EYD V baku, 25 sitasi APA 7th terverifikasi, 100% sinkron `MASTER_KNOWLEDGE_BASE.md` & `03_technical_sync_eit_project.md` | Pending push |
