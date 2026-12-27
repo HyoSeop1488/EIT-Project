@@ -1,0 +1,16 @@
+{
+  "cold_d1_f1_s": 25.578,
+  "warm_pert_pair_s": 27.034,
+  "fault_1000x_pair_s": 37.946,
+  "dt_jac_build_s": 0.28079049499865505,
+  "missing_scalp_pairs": 16,
+  "n_core_pairs": 21,
+  "n_full_pairs": 37,
+  "est_core_min": 13.75,
+  "est_full_min": 23.08,
+  "include_scalp_d1_4": true,
+  "parity_fdC_pct": 0.03332097223513275,
+  "parity_nl_tang025_pct": 0.0005244637881781802,
+  "e0_surviving_opp8": 72,
+  "e0_surviving_skip5": 144
+}
