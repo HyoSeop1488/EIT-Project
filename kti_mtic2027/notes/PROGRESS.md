@@ -3,7 +3,7 @@
 ## 1. Current Snapshot (Updated 2026-12-27)
 - **Lokasi Folder KTI:** `kti_mtic2027/` di dalam repo `HyoSeop1488/EIT-Project` (`origin main`)
 - **Sinkronisasi Repo Teknis:** `../eit_audit/progress.md` & `../README.md` (`HEAD` dasar teknis: `db1b743`; eksplorasi: `0a5e530`)
-- **Fase Aktif:** Fase 3 — Penulisan Draf per Bab (**Draf Bab I & Bab II selesai** di `drafts/bab1_pendahuluan.md` dan `drafts/bab2_kajian_pustaka.md`) → Siap ditinjau sebelum lanjut ke Bab III.
+- **Fase Aktif:** Fase 3 — Penulisan Draf per Bab (**Draf Bab I & Bab II ringkas + 4 grafik 300 DPI Times New Roman/Liberation Serif + data CSV selesai**) → Siap ditinjau sebelum lanjut ke Bab III.
 - **Dokumen Induk Utama:** [`notes/MASTER_KNOWLEDGE_BASE.md`](MASTER_KNOWLEDGE_BASE.md) (50 referensi APA 7th, **34/34 DOI terverifikasi `0 unresolved`**).
 
 ## 2. Completed Milestones
@@ -28,4 +28,5 @@
 | 2026-12-27 | Tambah `05_outline_master_kti.md` (Outline Master Bab I–V + Lampiran sesuai template MTIC 2027) & update `PROGRESS.md` | Struktur final, PIC, tabel/gambar, dan pemetaan angka/sitasi terkunci | Pushed (`80149ff`) |
 | 2026-12-27 | Tulis draf `drafts/bab1_pendahuluan.md` (Subbab 1.1–1.5 + Tabel 1.1) & update `PROGRESS.md` | EYD V baku, sitasi APA 7th terverifikasi, 100% sinkron `MASTER_KNOWLEDGE_BASE.md`, 0 angka rekaan | Pushed (`7066361`) |
 | 2026-12-27 | Revisi `drafts/bab1_pendahuluan.md` (narasi lebih mengalir, Rumusan Masalah bentuk pernyataan, Tujuan fokus dampak non-teknis) | Bab I jauh lebih tajam & ramah juri lintas disiplin; 100% angka & sitasi tetap terverifikasi | Pushed (`82af0ec`) |
-| 2026-12-27 | Tulis draf `drafts/bab2_kajian_pustaka.md` (Subbab 2.1–2.4 + Tabel 2.1 Matriks SOTA 18 studi PRISMA 2020) & update `PROGRESS.md` | EYD V baku, 25 sitasi APA 7th terverifikasi, 100% sinkron `MASTER_KNOWLEDGE_BASE.md` & `03_technical_sync_eit_project.md` | Pending push |
+| 2026-12-27 | Tulis draf `drafts/bab2_kajian_pustaka.md` (Subbab 2.1–2.4 + Tabel 2.1 Matriks SOTA 18 studi PRISMA 2020) & update `PROGRESS.md` | EYD V baku, 25 sitasi APA 7th terverifikasi, 100% sinkron `MASTER_KNOWLEDGE_BASE.md` & `03_technical_sync_eit_project.md` | Pushed (`99c194c`) |
+| 2026-12-27 | Buat 4 grafik 300 DPI serif (`figures/fig1_1`–`fig2_2`) + 7 tabel CSV (`figures/data/`) via `scripts/generate_figures_bab1_bab2.py`; padatkan narasi Bab I & II | Teks Bab I & II dipangkas jauh lebih ringkas dan visual; seluruh grafik teraudit visual nol tumpang tindih & 100% terverifikasi | Pending push |

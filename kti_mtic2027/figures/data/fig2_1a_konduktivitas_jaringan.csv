@@ -1,0 +1,10 @@
+Jaringan,Sigma_10kHz_S_per_m,Sigma_100kHz_S_per_m,Sumber
+CSF (Cairan Otak),2.0,2.0,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Darah Segar,0.70004,0.70292,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Otot (Proksi Scalp),0.34083,0.36185,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Substansi Abu-abu,0.11487,0.13367,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Tulang Kanselus,0.08262,0.08389,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Darah Beku (50 kHz)*,0.07942,0.07942,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Substansi Putih,0.06948,0.08185,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Lemak (Infiltrasi),0.04295,0.0434,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
+Tulang Kortikal / Tengkorak,0.02043,0.02079,"Gabriel et al. (1996); *Yang et al. (2016, 2017a)"
