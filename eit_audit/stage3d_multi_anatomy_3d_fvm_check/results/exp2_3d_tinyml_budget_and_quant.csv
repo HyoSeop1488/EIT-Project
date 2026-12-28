@@ -1,0 +1,11 @@
+protocol,model,n_heads,est_int8_bytes,macs_worst,under_24kib,under_35k_macs_worst,byte_scope
+opp_unique_d8,CircCNN_shared_H8,3 (bin+s8+2cls),1524,13648,True,True,ESTIMATED_INT8_BYTES
+opp_unique_d8,CircCNN_shared_H8,4 (bin+s8+2cls+xy),1684,14928,True,True,ESTIMATED_INT8_BYTES
+opp_unique_d8,CircCNN_shared_H12,4 (bin+s8+2cls+xy),2500,24528,True,True,ESTIMATED_INT8_BYTES
+opp_unique_d8,MLP_budgeted,3 (bin+s8+2cls),19512,18364,True,True,ESTIMATED_INT8_BYTES
+opp_unique_d8,TinyGN_grid96_k12,xy (centroid),4324,3456,True,True,ESTIMATED_INT8_BYTES
+skip5_d6,CircCNN_shared_H8,3 (bin+s8+2cls),1524,13648,True,True,ESTIMATED_INT8_BYTES
+skip5_d6,CircCNN_shared_H8,4 (bin+s8+2cls+xy),1684,14928,True,True,ESTIMATED_INT8_BYTES
+skip5_d6,CircCNN_shared_H12,4 (bin+s8+2cls+xy),2500,24528,True,True,ESTIMATED_INT8_BYTES
+skip5_d6,MLP_budgeted,3 (bin+s8+2cls),23818,23022,True,True,ESTIMATED_INT8_BYTES
+skip5_d6,TinyGN_grid96_k12,xy (centroid),6628,5760,True,True,ESTIMATED_INT8_BYTES
