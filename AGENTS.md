@@ -72,6 +72,16 @@ After completing any code, config, experiment, audit, report, docs, or commit ch
 - Log `SEED`, wall time, package versions, and exact CSV/JSON backing paths in every experiment report.
 - Always state unambiguously: metric name, **median vs mean** (e.g., `PE/R`), **fixed vs val-tuned threshold** (e.g., `th=0.50` vs `th=0.30`), **`0 dB` vs `+10 dB` SNR margin**, **rounded vs unrounded inputs**, and **physical scope** (`2D h_z=1 m` vs `3D FVM 4.0 mm` vs real tank).
 
+### Too-Good-To-Be-True Gate (Leakage vs Overfitting Audit)
+
+Treat any surprisingly high metric or jump as suspect until audited. Separate **data leakage** (invalid/inflated evaluation where test information enters training, preprocessing, or selection) from **overfitting** (memorized training patterns that fail to generalize):
+
+- **Disjoint splits:** Split `train`/`val`/`test` across physical objects/subjects, lesions, sessions, meshes, and spatial/temporal blocks — zero template copies or duplicate rows across splits.
+- **Fit strictly on `train`/`val`:** Fit scalers, `P⊥` nuisance bases, `c_i` calibration, `λ`/`C`/`α`, early stopping, and `Spec >= 0.95` thresholds without peeking at `test`.
+- **Full diagnostics:** Report `train`/`val`/`test_ID`/`test_OOD` side-by-side with learning curves, unique `N` (separate from MC noise draws), chance baselines, and sampling-bound parity (`r_min`, contrast, noise).
+- **Threshold & confound checks:** Verify actual `test_OOD` specificity at the `val`-locked threshold, label single-draw vs MC averages explicitly, and audit preprocessing variance-scaling confounds (e.g., fixed-variance `CM-rem`).
+- **Honest gate:** Do not promote or cite headline jumps until this audit passes; log ceilings, class overlap, and generalization gaps explicitly in [`eit_audit/progress.md`](eit_audit/progress.md).
+
 ## 7. Repo Safety, Git, Branching, Colab & Documentation Workflow
 
 - **Public repo (`HyoSeop1488/EIT-Project` is PUBLIC):** Never commit secrets/tokens/credentials, personal emails, phone numbers, payment info, absolute local paths, `**/lit_cache/`, third-party PDFs/text dumps, `kit4_kit5_inspect.json`, raw `downloads/`, or derived binary `.npz` arrays — follow [`.gitignore`](.gitignore) strictly.
