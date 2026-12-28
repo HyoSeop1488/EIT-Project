@@ -8,6 +8,7 @@ SCOPE LABELS:
 
 from __future__ import annotations
 
+import numbers
 import time
 from typing import Any, Dict, List, Tuple
 
@@ -58,13 +59,79 @@ def centroid_from_ds(
     return np.stack([xy_norm[:, 0] @ w_norm, xy_norm[:, 1] @ w_norm], axis=1)
 
 
+def _validate_scol_args(
+    n_cols: int,
+    s_col_ref: np.ndarray | None,
+    s_col_floor_frac: float,
+) -> Tuple[np.ndarray | None, float]:
+    """Validate optional column-sensitivity reference vector and median floor fraction."""
+    if isinstance(s_col_floor_frac, (bool, np.bool_)) or not isinstance(s_col_floor_frac, numbers.Real):
+        raise ValueError(f"s_col_floor_frac must be a real number >= 0.0, got {s_col_floor_frac!r}")
+    floor_frac = float(s_col_floor_frac)
+    if not np.isfinite(floor_frac) or floor_frac < 0.0:
+        raise ValueError(f"s_col_floor_frac must be finite and >= 0.0, got {s_col_floor_frac!r}")
+
+    if s_col_ref is None:
+        return None, floor_frac
+
+    s_ref_raw = np.asarray(s_col_ref)
+    if s_ref_raw.dtype == np.bool_ or np.iscomplexobj(s_ref_raw):
+        raise ValueError(f"s_col_ref must be real numeric, got dtype {s_ref_raw.dtype}")
+    try:
+        s_ref = s_ref_raw.astype(np.float64, copy=False)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("s_col_ref must be convertible to float64") from exc
+    if s_ref.shape != (n_cols,):
+        raise ValueError(f"s_col_ref must have shape ({n_cols},), got {s_ref.shape}")
+    if not np.all(np.isfinite(s_ref)):
+        raise ValueError("s_col_ref must contain only finite values")
+    if np.any(s_ref < 0.0):
+        raise ValueError("s_col_ref must be non-negative")
+    return s_ref, floor_frac
+
+
 def build_weighted_tikh_svd(
     J: np.ndarray,
     p: float = 0.0,
+    s_col_ref: np.ndarray | None = None,
+    s_col_floor_frac: float = 0.0,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]:
-    """Precompute SVD of column-weighted Jacobian `J_w = J @ diag(s^-p)` (NOSER exponent `p`)."""
-    s = np.linalg.norm(J, axis=0)
-    s_safe = np.where(s > 0.0, s, 1.0)
+    """Precompute SVD of column-weighted Jacobian `J_w = J @ diag(s_safe^-p)` (NOSER exponent `p`).
+
+    Column-sensitivity stabilization:
+      - Default (`s_col_ref=None, s_col_floor_frac=0.0`): uses `s_base = ||J||_col` verbatim
+        (bit-identical to pre-guard behavior).
+      - `s_col_ref`: optional `(J.shape[1],)` non-negative finite unmasked baseline column-norm
+        vector. When supplied, freezes `s_base = s_col_ref` (matching Poin 4B's
+        `masked_e0_NOSER_frozen_scol`, and identical to `max(s_cur, s_col_ref)` for any strict
+        row-masked subset `J[mask]`).
+      - `s_col_floor_frac`: optional finite float `>= 0.0`. When `> 0.0`, clamps
+        `s_eff = max(s_base, s_col_floor_frac * median(s_base))`, guarding near-zero columns
+        even when `s_col_ref` is not passed.
+      - Zero entries remaining in `s_eff` are replaced with `1.0` in `s_safe` before raising
+        to `-p`.
+
+    Why masked `NOSER` (`p > 0`) needs `s_col_ref` or `p=0.0`:
+      - Poin 4A (`KIT4 full_1264`): hard `e0` masking dropped `s_col` `63x` beneath `e0`,
+        amplifying un-floored `NOSER p=0.50` by `116x` at that blind-spot node.
+      - Poin 4B (`Nolte 14833292`): `frozen_scol` under `e0` masking (`156/208`) improved
+        L-curve `S8` to `0.750` and held blind-spot row gain at `0.04x` (`0.0419x`) vs
+        `0.63x` un-floored.
+
+    Operating-regime note for downstream `TinyGN` `k=12` SVD compression:
+      - Reliable only in damped regimes (`lam_rel >= 10`: `KIT4`/`KIT5` `cos=0.940-0.997`,
+        `Nolte 14833292` `cos=0.961-0.992`). At sharp flat-spectrum L-curve values
+        (`lam_rel < 1`), rank-12 truncation degrades severely (`KIT4 full @ 0.01`: `cos=0.177`,
+        `Nolte @ <=1.0`: `cos=0.638-0.907`).
+    """
+    s_ref, floor_frac = _validate_scol_args(J.shape[1], s_col_ref, s_col_floor_frac)
+    s_base = np.linalg.norm(J, axis=0) if s_ref is None else s_ref
+    if floor_frac > 0.0:
+        s_floor = floor_frac * float(np.median(s_base))
+        s_eff = np.maximum(s_base, s_floor)
+    else:
+        s_eff = s_base
+    s_safe = np.where(s_eff > 0.0, s_eff, 1.0)
     scale = s_safe ** (-float(p))
     Jw = J * scale[None, :]
     U, sv, Vt = np.linalg.svd(Jw, full_matrices=False)
@@ -92,9 +159,22 @@ def projector_from_svd(
     return (scale[:, None] * (Vt.T * filt[None, :])) @ U.T
 
 
-def build_gn_projector(J: np.ndarray, lam_rel: float, p: float = 0.0) -> np.ndarray:
-    """Convenience one-step `GN_Tikhonov_abs` projector builder (unclipped `lam_rel`)."""
-    U, sv, Vt, scale, tr_mean = build_weighted_tikh_svd(J, p=p)
+def build_gn_projector(
+    J: np.ndarray,
+    lam_rel: float,
+    p: float = 0.0,
+    s_col_ref: np.ndarray | None = None,
+    s_col_floor_frac: float = 0.0,
+) -> np.ndarray:
+    """Convenience one-step `GN_Tikhonov_abs` projector builder (unclipped `lam_rel`).
+
+    Passes `s_col_ref` and `s_col_floor_frac` through to `build_weighted_tikh_svd`; see its
+    docstring for masked-`NOSER` blind-spot stabilization and `TinyGN` `k=12` `lam_rel >= 10`
+    operating-regime notes.
+    """
+    U, sv, Vt, scale, tr_mean = build_weighted_tikh_svd(
+        J, p=p, s_col_ref=s_col_ref, s_col_floor_frac=s_col_floor_frac
+    )
     return projector_from_svd(U, sv, Vt, scale, tr_mean, lam_rel=lam_rel)
 
 
