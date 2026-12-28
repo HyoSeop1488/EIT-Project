@@ -29,6 +29,8 @@ After completing any code, config, experiment, audit, report, docs, or commit ch
 2. Move completed work into **Past Progress** with relative backing-file links and verified numbers.
 3. Update **Open Caveats**, **Future Plans**, or **Open Team Decisions** if scope or findings changed.
 4. Append a dated row to the **Changelog** table (`Date | Scope / Files Changed | Verified Result / Artifact | Commit / Status`).
+5. Update **Future Plans / Roadmap** (§4) with concrete, evidence-driven next steps whenever new findings shift project direction — do not leave stale plans behind.
+6. During read-only exploration runs, leave `eit_audit/progress.md` untouched until the checkpoint commit, then update it in the same commit (refreshing the previous commit's pushed hash).
 
 ## 4. Tooling, Download & Security Hygiene
 
@@ -57,12 +59,16 @@ After completing any code, config, experiment, audit, report, docs, or commit ch
   - On multi-layer CEM heads, never cap Tikhonov `λ_rel` at `0.5` (interior optima shift to `10–500`), and use 4th-order FD at `eps_rel=1e-3` behind skull+CSF (`1e-6` suffers float64 cancellation). Loose-electrode masking still leaves `0.08–0.14%` passive-shunt residual.
   - Simultaneous dual-frequency excitation is mandatory: asynchronous `±0.50°` jitter worsens `fdEIT` artifact (`2.924%` `skip5_d6`, `2.980%` `hybrid_full`), and `1-el 5×` dry contact at `100 kHz` hurts `4.3×` more than at `10 kHz`.
   - On real tank/time-series data, use grouped/block CV — never leaky random frame splits.
+  - **Promoted `src/` module landmines:**
+    - `src.protocols.build_protocol_pairs` defaults to `rel_order=True` and emits `(k+1, k)` polarity — pass `rel_order=False` for flat `std` channel order (e.g., `KIT4`/`Nolte`).
+    - Masked `NOSER` (`p > 0`) drops `s_col` beneath masked electrodes (`63× → 116×` blow-up on `KIT4`) — use `p=0.0` or `s_col_ref`/`s_col_floor_frac` in [`src/tinygn.py`](src/tinygn.py), and keep `TinyGN k=12` in the damped `λ_rel >= 10` regime.
+    - `rank1_detrend` with `cal_frames=None` on lesion-rich batches removes the lesion dipole — pass `u_axis` or disjoint null `cal_frames` (`K >= 8`; `allow_blind_batch_svd=False` in [`src/robust_pperp.py`](src/robust_pperp.py)).
 - **Verified dataset traps:**
   - `eehernandez/eit-signal-reconstruction` (`1022.1`): Block 0 (`# Counter:2`) corrupted (up to `30,053`), `0.311%` clipping at `4095`, trailing footer `['Unknown Circles:', '0']`, NO empty-tank ref, `128 Hz` metadata sampling rate conditional / carrier freq `UNVERIFIED`.
   - `tarktunataalt/breast-tissue-impedance-measurements`: duplicate row `60` (`105` unique of `106`); derived summary features, not raw sweeps.
   - `paulopinheiro/fem-simulation`: `unknown` license, `11,264` rows (not `11,520`), `150–201×` contrast (`B1–B7` `150–200×`, `B8` `151–201×`), `B8` full-mesh noise, `270` identical noiseless Normal rows — static `ERTForward.py` template only.
   - Zenodo `24120439` (KIT4/KIT5): excitation frequency `UNKNOWN` in all docs/files.
-  - Zenodo `14833292` (Nolte): `pla_target.pkl` is real `float64` (`|V|`, `64×64`, `13,718` rows with dup at `7482`) — never compare to complex noise; `voltage_diff` is unreliable (`rel_err ≈ 1.0`); `potato_target.pkl` (`64×64`, `13,717` rows) has `+155.7°` phase rotation, `0.55–2.84×` gain (`p10–p90`), and `+3.0%` run 5→6 jump; handedness reversed vs `pyeit` (`flip_b=True, flip_i=True, shift=0, +180°`).
+  - Zenodo `14833292` (Nolte): `pla_target.pkl` is real `float64` (`|V|`, `64×64`, `13,718` rows with dup at `7482`) — never compare to complex noise; `voltage_diff` = `(V_1kHz − V_500kHz)/V_500kHz` (`rel_err = 730.01×` vs `V500−V1`, max `356.0`) — exclude downstream; `potato_target.pkl` (`64×64`, `13,717` rows) has phase rotation (`circ_med=+162.67°`; Stage 1C-C `+155.7°`), `0.55–2.84×` gain (`p10–p90`), and `Run 5→6` jump (`V500` `15.14%` vec / `V1 +3.04%` norm); handedness reversed vs `pyeit` (`flip_b=True, flip_i=True, shift=0, +180°`).
   - Zenodo `25520786`: European comma decimals and 215-line config header (no column names).
   - Zenodo `3888381` (`realistic_tet_mesh_6c.msh`): mesh `tag=0` (scalp) collides with air `0` unless shifted (`tag + 1`); `+Y/-Y` L/R chirality `UNVERIFIED` without MRI header.
 
@@ -103,9 +109,9 @@ Stop and request explicit confirmation before:
 ## 9. Ground-Truth Anchors
 
 - [`configs/baseline_mvp.json`](configs/baseline_mvp.json) — canonical Stage 2A/2B protocol, seeds, and `int8` bundles.
-- [`configs/dielectric_params.json`](configs/dielectric_params.json) — PDF single-range values + `12` `null` dual-frequency slots (`UNVERIFIED_NEEDS_LITERATURE`).
-- [`eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json`](eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json) — cited `10/100 kHz` proposal (NOT yet promoted to `configs/`).
-- [`README.md`](README.md) — public collaborator overview and setup instructions.
+- [`configs/dielectric_params.json`](configs/dielectric_params.json) — on `main`: PDF single-range values + `12` `null` dual-frequency slots (`UNVERIFIED_NEEDS_LITERATURE`); on `feat/step3b-1`: `schema 1.1` (`8+1+1` populated, `2` `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK`).
+- [`eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json`](eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json) — cited `10/100 kHz` proposal (superseded on `feat/step3b-1` by `schema 1.1` for the `8+1+1` promoted slots; kept for provenance).
+- [`README.md`](README.md) — public collaborator overview and setup instructions (synced through `efb1c7b` on `feat/step3b-1`).
 - [`eit_audit/progress.md`](eit_audit/progress.md) — live snapshot, verified history, caveats, roadmap, and changelog.
 
-*Boundary:* `src/`, `configs/`, and `notebooks/` remain at the **Stage 3A baseline**; `eit_audit/stage1c_ext/stage1c_c/` and `eit_audit/stage3b_explore_*/` are read-only exploration checkpoints pending `Step 3B-1`.
+*Boundary:* `main` (`db1b743`) stays at the **Stage 3A baseline** (`12` `null` dual-freq slots); `feat/step3b-1` (pushed through `209b77d`, not yet merged to `main`) adds promoted `src/{protocols,cem_2d,tinygn,fvm3d_cem,robust_pperp}.py`, `tests/` (`21/21 OK`), `schema 1.1` dielectrics, and synced [`notebooks/colab_runner.ipynb`](notebooks/colab_runner.ipynb) & [`README.md`](README.md). Prior `eit_audit/stage1c_ext/stage1c_c/` and `eit_audit/stage3*/` directories remain read-only checkpoints.
