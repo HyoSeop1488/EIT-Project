@@ -1,0 +1,14 @@
+{
+  "elapsed_s": 28.36,
+  "n_sel": 36,
+  "n_surv": 156,
+  "n_bad": 52,
+  "blind_spot_worst_tri": 1568,
+  "blind_spot_s_full": 9.052269014262309e-07,
+  "blind_spot_s_mask": 2.794208853314016e-08,
+  "blind_spot_s_drop_factor": 32.396536871343905,
+  "blind_spot_near_e0_med_ratio": 0.12540956513845358,
+  "floor25_value": 3.419706793466307e-08,
+  "s_col_floor_pct_clamped": 0.10964912280701754,
+  "fault_scope": "SYNTHETIC_E0_FAULT_INJECTED_INTO_REAL_FRAME"
+}
