@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, Optional, Sequence, Tuple
+import warnings
 
 import numpy as np
 
@@ -523,6 +524,7 @@ def rank1_detrend(
     *,
     u_axis: Optional[np.ndarray] = None,
     cal_frames: Optional[np.ndarray] = None,
+    allow_blind_batch_svd: bool = True,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Blind rank-1 spatial drift projection `X - <X, u> u` (default additive-drift mitigator).
 
@@ -530,10 +532,18 @@ def rank1_detrend(
     `smooth_dipole_drift` in `stage3d_robust_pperp_faults` Exp D (holding `AUROC` near-flat
     from `alpha=0` to `alpha=4x` where `cm_remove` degrades sharply).
 
+    WARNING (Opsi B/C lesion-dipole trap): Calling `rank1_detrend(X)` with BOTH
+    `u_axis=None` and `cal_frames=None` on a batch containing lesions lets SVD lock onto
+    the lesion-dipole axis (`|cos(u_bl, u_true)|=0.007-0.142` on `75 dB post_pperp
+    test_OOD_thick`), collapsing `2-class` balanced accuracy to `~0.50` (`0.500-0.525`)
+    and `AUROC` to `0.58-0.72` at `alpha=0..4x`. Always pass `u_axis` or disjoint
+    drift-dominated `cal_frames` (`K >= 8` null frames).
+
     Drift axis priority:
       1. Caller-supplied `u_axis` (real unit vector of shape `(M,)`).
       2. Leading right singular vector of `[Re(cal_frames); Im(cal_frames)]`.
-      3. Leading right singular vector of `[Re(X); Im(X)]` (requires batch `N >= 2`).
+      3. Leading right singular vector of `[Re(X); Im(X)]` (requires batch `N >= 2`;
+         emits `UserWarning`, or raises `ValueError` when `allow_blind_batch_svd=False`).
 
     Returns `(X_detrended, u_unit)`.
     """
@@ -550,8 +560,17 @@ def rank1_detrend(
         _, _, vh = np.linalg.svd(M_svd, full_matrices=False)
         u = vh[0].astype(np.float64)
     else:
+        if not allow_blind_batch_svd:
+            raise ValueError(
+                "rank1_detrend blind batch SVD disabled; pass u_axis or disjoint null cal_frames (K >= 8)."
+            )
         if X2.shape[0] < 2:
             raise ValueError("rank1_detrend requires u_axis, cal_frames, or batch size N >= 2")
+        warnings.warn(
+            "rank1_detrend called without u_axis/cal_frames; blind SVD may remove lesion-dipole signal.",
+            UserWarning,
+            stacklevel=2,
+        )
         M_svd = np.vstack([np.real(X2), np.imag(X2)]) if is_cplx else X2.astype(np.float64)
         _, _, vh = np.linalg.svd(M_svd, full_matrices=False)
         u = vh[0].astype(np.float64)
