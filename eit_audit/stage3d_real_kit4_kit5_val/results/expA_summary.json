@@ -1,0 +1,107 @@
+{
+  "kit4_units": "voltages are in Volts, currents are in milli Amperes",
+  "kit4_freq_khz": "UNKNOWN",
+  "kit5_freq_khz": "UNKNOWN",
+  "kit5_3o20_minus_3o30_l2": 0.0,
+  "kit5_repeat_pairs": [
+    {
+      "pair": "3o10_Middle_NoInc",
+      "diff_pct": 0.31054214831521826,
+      "diff_snr_dB": 50.15758893786674,
+      "est_single_frame_snr_dB": 53.16788893786674,
+      "norm_drift_pct": 0.18786367893927083,
+      "current_diff_pct": 0.0484564634072742
+    },
+    {
+      "pair": "3o11_Middle_Small",
+      "diff_pct": 0.07324043811883582,
+      "diff_snr_dB": 62.70498132890772,
+      "est_single_frame_snr_dB": 65.71528132890772,
+      "norm_drift_pct": 0.031337896049385285,
+      "current_diff_pct": 0.04266247227106526
+    },
+    {
+      "pair": "3o12_Middle_Large",
+      "diff_pct": 0.1084952985339416,
+      "diff_snr_dB": 59.29178161695509,
+      "est_single_frame_snr_dB": 62.30208161695509,
+      "norm_drift_pct": 0.0388142842251092,
+      "current_diff_pct": 0.041163069805522354
+    },
+    {
+      "pair": "3o13_Middle_Skull_NoInc",
+      "diff_pct": 0.06382431790550895,
+      "diff_snr_dB": 63.90027635662591,
+      "est_single_frame_snr_dB": 66.91057635662591,
+      "norm_drift_pct": 0.03941030772870219,
+      "current_diff_pct": 0.04762356886516941
+    },
+    {
+      "pair": "3o14_Middle_Skull_Small",
+      "diff_pct": 0.06057616321865709,
+      "diff_snr_dB": 64.35396475071177,
+      "est_single_frame_snr_dB": 67.36426475071177,
+      "norm_drift_pct": 0.04874847694227457,
+      "current_diff_pct": 0.04757839820171319
+    },
+    {
+      "pair": "3o15_Middle_Skull_Large",
+      "diff_pct": 0.05724875224286227,
+      "diff_snr_dB": 64.84467948978595,
+      "est_single_frame_snr_dB": 67.85497948978595,
+      "norm_drift_pct": 0.04114495287380101,
+      "current_diff_pct": 0.04492704801280312
+    },
+    {
+      "pair": "3o33_Front_Skull_NoInc",
+      "diff_pct": 0.044599708508726396,
+      "diff_snr_dB": 67.01335959412728,
+      "est_single_frame_snr_dB": 70.02365959412728,
+      "norm_drift_pct": 0.016291420264542705,
+      "current_diff_pct": 0.04124053703197087
+    },
+    {
+      "pair": "3o34_Front_Skull_Small",
+      "diff_pct": 0.038079303742208276,
+      "diff_snr_dB": 68.38622002070994,
+      "est_single_frame_snr_dB": 71.39652002070994,
+      "norm_drift_pct": 0.01355808272601543,
+      "current_diff_pct": 0.04220190233033702
+    },
+    {
+      "pair": "3o35_Front_Skull_Large",
+      "diff_pct": 0.05349151062384182,
+      "diff_snr_dB": 65.43430274528343,
+      "est_single_frame_snr_dB": 68.44460274528343,
+      "norm_drift_pct": 0.003604815022792476,
+      "current_diff_pct": 0.03804011451855366
+    }
+  ],
+  "kit5_repeat_residual_corr": {
+    "n_pairs": 9,
+    "mean_cos_with_V": 0.4797121445625018,
+    "range_cos_with_V": [
+      0.06712417065504808,
+      0.8046401268204737
+    ],
+    "cross_pair_mean_cos": 0.22941321673340845,
+    "cross_pair_mean_abs_cos": 0.23695896659956858,
+    "ch128_mean_r": -0.006448775041754796,
+    "ch128_mean_abs_r": 0.41025330560761253,
+    "white_noise_n9_mean_r": -0.0023884762233491183,
+    "white_noise_n9_mean_abs_r": 0.29248125130910224
+  },
+  "benchmarks_comparison": {
+    "18407993_breast_phantom_repeat_snr_dB": 43.31,
+    "19934632_tissue_r24_raw_snr_dB_med": 29.48,
+    "19934632_tissue_detrend_z_snr_dB_med": 38.43,
+    "19934632_mean_r_10k_100k": [
+      0.74,
+      0.83
+    ],
+    "target_4B_G2a_opp8_30mm_K64_plus10dB": [
+      64.55,
+      74.8
+    ]
+  }
+}

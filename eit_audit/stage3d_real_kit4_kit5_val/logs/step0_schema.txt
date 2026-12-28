@@ -1,0 +1,430 @@
+================================================================
+STEP 0 SCHEMA AUDIT — ZENODO 24120439 (KIT4 & KIT5)
+================================================================
+Note: pdftotext/pypdf/pdfplumber/fitz not pre-installed.
+Checking PDF text streams via pure-Python zlib (zero installs)...
+
+--- PDF: KIT4AgarCylinderTank_DataTracking.pdf (122671 B) ---
+  Extracted 13449 chars via zlib stream scan (preview first 3500 chars):
+Ex p e r i m e n t a l Se t u p ID Ta r g e t D e t a i l s Ba c k g r o u n d Co n d u c t i v i t y Cu r r e n t Pa t t e r n s El e c t r o d e De t a i l s Fi l e n a m e Me s h F i l e s Ja c o b i a n F i l e 1o 0 1o 0_ A g a r C y l i nd e r P ha nt o m _ N o I nc . m a t 1o 1 sm a l l = 3 . 0 5 m S / c m la r g e = 0 . 6 7 m S / c m 1o 1_ A g a r C y l i nd e r P ha nt o m _ 2I nc s . m a t J_ A g a r C y l i n d e r P h a n t o m . m a t Ag a r C y l i n d e r P h a n t o m 1. 35 m S / c m ad j ac e n t sk i p - 1 sk i p - 2 sk i p - 3 al l ag ai n s t o n e 16 e l e c t r o d e s w i d t h = 2 . 5 c m he i g ht = 7c m me s h _ Ag a r C y l i n d e r P h a n t o m_ 2 D _ fo r w a r d _2 8 1 5 . m a t me s h _ Ag a r C y l i n d e r P h a n t o m_ 2 D _ in v e r s e _1 1 9 7 . m a t
+" /+, À¯Ì½ÛÏäØ-âÖ.â×+ÚÌ:×Ä^ÚÄ}ÛÃÜÅÝÇÞÉÜÈÝÈÜÈÝÉÎ¹Î¸Î¹Î¹ÐºÎ¹Î¹Ï¹ËµÊ´ËµËµÊµÉ³É³Ê´Ê´Ê³Ê³Ë´ËµÌ¶Ï¹Ï»Ð»ÐºÑ»ÐºÐ¹Ï¹Ï¸Í¶Ë³ÌµÃ¬}qFA={lXÕÂêãoýü`ïæÊ½rK=-5*#A<<:8;2.21,2969&&+f^NÙÊÞÑÉÁW£/r}p#§XÐ¼áÍÞÉÜÇÝÆÜÄÝÃÞÃáÆáÂÍ«rÉ¥jÔ´rÐ²t­hucQWONQPUAAF 323JLRKOYJMXLMRDECGFIPMJzt<¼°!ãÙðå*ûð;åÚ<¦.|³§ÛÓ&ïæ?ýøaüûyÜÓi~9:;#*+3@@CKKLUOD bÐ¶yÑ¸|Ï¸ÌµÈ°~¿§g· I´¢Ã·ßÓóé2úï3îá,ÚÌ>ÌµYÇ®rÇ®wÁªiº¤M¾«%Í¾àÖèßáØÚÌ<ÕÁp×ÁÜÇÝÉÝÉÝÉÉ²Ë´ËµÌ¶ÌµË¶Í¸Î¹Ï¹ÏºÎ¹Î¹ÏºÏ»ÐºÎ¸Î¸Î·Í·Í¶Í¶Ì¶ËµÌ¶Ê²É°È°~È°~È°È¯}É°~È±ÒºªsomcC;7ªeóð}û÷cåÛ¯ Â¬kÉ·YG/A0 @1#:-!\WYLKT@=E=;C><B43:HE/XOrc9Ä³íÛ¯ÞÎ Â±¦to{tgvoe­læ»rê¾oæºkä¹iå¹iä¸gä·eçºcé¼aè»^ïÁg¹fg^\VW^UV[XY_UV]LMWMOZCDN<<E88>??EUU\^agST\KKMGGF89@EB.ÏÂçÛóé$óí8Ã·2pa!s$°¥ÏÆ,åÝDöð_üùnÜÕa<;8 32 "65;EBJf`S¡jÆ°wÊ³zÆ¯uÁ¬z¸£r±;ÂµÛÐãÚØÌ'ÂªK¾¢^É°bÊ¯mÀ§LÈ¹Ç¯}Ç°~Ç°~Ç¯~Ç¯Ç¯~Å®|Æ¯}Ç°Ç°Å®~Ä­|Æ¯Æ¯~Å¬|Ã©wÃ¨vÃ¨vÃ¨sÄ©sÅ«tÃ¨rÅªtÏ²ybv[Ã¬zÒ¹«oVSRHD,ËÉaû÷cÕÉ¨3Ã­yÈ±}È´Î¹Ï»×½Ý½êÅìÇèÁéÀzëÂ~êÂ|èÀzèÅuÍ½ZËÇSÛÚYãàOàÞIÞÛIßÛHâÞKèåBèä8äÞ4ÛÖ+ÊÃ»³ª °©'éäTØækÄÜkÙãUçá;ïå2´«-JC"& !$"! !:6$|v$¾µ&ÜÔDðènöîkÉ¼N~l3O?,=0$0 #"  &%+ '$, "#! &%&$$%#$$%$%%%&! !#!"'&% **%$# !!""#$$&"!# ##"$!   "RE0©Må¸_ôÄ`ç¼ZÛ±Uä¸X´fQP^WU\RR^RR\PR^JMXHJVPR^QS_55<* --+,,+,+*,**,+*-, -""$  !!"!!!"H< --*%%$!  %$#$$#:3 ½«¿¤qÀ¥tÁ§vÂ©wÀ¦sÀ¦uÁ§wÃ©zÂ©zÂ©zÂ©{Ä¬~Å­Ä¬Â«}Âª~Å®¾¦yÎµkZD*$!% Â¿ùô¼àÝ»gkvnozgjveiudhsaeqberdhuimxXZd--0!   $# +*& &'&''+ * '"$#        !!!#!&"'% !+ # * &!*'" '"''!'%!&#$"#"""!!!! !!#! %#!$$#'&$'&$$$$$$#$$#$%$%&%&''#$&!!#""$ & %! &'%$%""# !!" " "!"!" ! "  $# %$#'&$'&#&%#&%#&%$%%$&%%'' 422=92<;;GIN==C"#&!/1 %+*'++ **&++ + ++*++*+,++-+,-,,,,,,,,,,-,+,+*,++ * + # + &,rOòÃ^ã·Uë½Yç¸Uè¸Tç·Tê»Vè¸Wê¼Zã³[j8ZJ95/3/-- -" !$ ""!"!d["´YµZ¶\¸^¸_¹`ºb¹b½ h¿¡kºgÃ§rË¯z³lo{vabkFEQ1 * '' &%~M÷ÆcâµVë»Xæ·VêºWè¹Wê»Xç¹Wî¿bÑ¥\?20603525LLRCCL%&-!$ " !%##!! "-' '$!±V´Y´ZµY·\·\¸^ºbºc·cÄ¥m¹hdxstZ[l<<EA:4`O8§oùâÊ÷ØÀÿáÊöÒ¬í¿zîÂzçÅóÕ¥xgM! "! ! !!!$#%'%'''+ +''ªQõÆ`à²Rì¼Wç¹Xè¹Vì½Yã·WðÁ`¨^HAIC@HJJQA?I$# + + +**-*+.*+/++/+-0,,0++0++/+,0+,0+,1,,0,-0--1,-1,-0,-1--1,.2,-1,-1,-1,,0,-1--1-.1,,0++/ '+* + ',* -''+''+&&*%% '' && $# - -*+,**.+ ,''+&&*%&*$$ && ,=;< .0.1&& ,,/++0+,/,,1++0**/**/**0*+/++/++1,-1,-2,-2-.3-.3-.4-/4,/5,.4./4./4./4.05//7//6./7/07.06.06.15.17.07.17/28.17.06./5--3,-2++2,+2+*2 +%&+&%*'&+%% + +.-2ECG005647#"%WL=`]bSSaZYaTUbVVbTUaRS`Z]jLMX ,$& +224A@A./0;8=%&-CDJWZ`PS`UWcTVcRUaRUcQSb_bo:;C ' &!'
+  ... [truncated; total 13449 chars; saving full to logs/KIT4AgarCylinderTank_DataTracking.pdf.zlib.txt]
+
+--- PDF: KIT5HeadTank_DataTracking.pdf (602985 B) ---
+  Extracted 41716 chars via zlib stream scan (preview first 3500 chars):
+Ex p e r i m e n t a l Se t u p ID Ta r g e t D e t a i l s Ba c k g r o u n d Co n d u c t i v i t y Cu r r e n t Pa t t e r n s El e c t r o d e De t a i l s Fi l e n a m e Me s h F i l e s Ja c o b i a n F i l e 3o 10 3o 10_ H e a d P ha nt o m _ M i d d l e _ N o I nc _ 1. m a t 3o 10_ H e a d P ha nt o m _ M i d d l e _ N o I nc _ 2. m a t 3o 11 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 3 . 0 c m 3o 11_ H e a d P ha nt o m _ M i d d l e _ S m a l l I nc _ 1. m a t 3o 11_ H e a d P ha nt o m _ M i d d l e _ S m a l l I nc _ 2. m a t 3o 12 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 4 . 0 c m 3o 12_ H e a d P ha nt o m _ M i d d l e _ L a r g e I nc _ 1. m a t 3o 12_ H e a d P ha nt o m _ M i d d l e _ L a r g e I nc _ 2. m a t 3o 13 3o 13_ H e a d P ha nt o m _ M i d d l e _ S k u l l _ N o I nc _ 1. m a t 3o 13_ H e a d P ha nt o m _ M i d d l e _ S k u l l _ N o I nc _ 2. m a t 3o 14 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 3 . 0 c m 3o 14_ H e a d P ha nt o m _ M i d d l e _ S k u l l _ S m a l l I nc _ 1. m a t 3o 14_ H e a d P ha nt o m _ M i d d l e _ S k u l l _ S m a l l I nc _ 2. m a t 3o 15 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 4 . 0 c m 3o 15_ H e a d P ha nt o m _ M i d d l e _ S k u l l _ L a r g e I nc _ 1. m a t 3o 15_ H e a d P ha nt o m _ M i d d l e _ S k u l l _ L a r g e I nc _ 2. m a t 3o 20 3o 20_ H e a d P ha nt o m _ B a c k _ N o I nc . m a t 3o 21 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 3 . 0 c m 3o 21_ H e a d P ha nt o m _ B a c k _ S m a l l I nc . m a t 3o 22 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 4 . 0 c m 3o 22_ H e a d P ha nt o m _ B a c k _ L a r g e I nc . m a t 3o 23 3o 23_ H e a d P ha nt o m _ B a c k _ S k u l l _ N o I nc . m a t 3o 24 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 3 . 0 c m 3o 24_ H e a d P ha nt o m _ B a c k _ S k u l l _ S m a l l I nc . m a t 3o 25 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 4 . 0 c m 3o 25_ H e a d P ha nt o m _ B a c k _ S k u l l _ L a r g e I nc . m a t 3o 30 3o 30_ H e a d P ha nt o m _ F r o nt _ N o I nc . m a t 3o 31 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 3 . 0 c m 3o 31_ H e a d P ha nt o m _ F r o nt _ S m a l l I nc . m a t 3o 32 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 4 . 0 c m 3o 32_ H e a d P ha nt o m _ F r o nt _ L a r g e I nc . m a t 3o 33 3o 33_ H e a d P ha nt o m _ F r o nt _ S k u l l _ N o I nc _ 1. m a t 3o 33_ H e a d P ha nt o m _ F r o nt _ S k u l l _ N o I nc _ 2. m a t 3o 34 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 3 . 0 c m 3o 34_ H e a d P ha nt o m _ F r o nt _ S k u l l _ S m a l l I nc _ 1. m a t 3o 34_ H e a d P ha nt o m _ F r o nt _ S k u l l _ S m a l l I nc _ 2. m a t 3o 35 4. 70 m S / c m he i g ht = 5. 4c m ra d i u s = 4 . 0 c m 3o 35_ H e a d P ha nt o m _ F r o nt _ S k u l l _ L a r g e I nc _ 1. m a t 3o 35_ H e a d P ha nt o m _ F r o nt _ S k u l l _ L a r g e I nc _ 2. m a t J_ H e a d P h a n t o m . m a t He a d P h a n t o m 4. 00 m S / c m sk i p - 1 sk i p - 3 sk i p - 6 no n- u ni f o r m 32 e l e c t r o d e s ra d i u s = 0 . 5 c m me s h _ H e a d P h a n t o m_ 3 D _ fo r w a r d _4 1 6 2 6 . m a t me s h _ H e a d P h a n t o m_ 3 D _ in v e r s e _8 8 4 8 . m a t
+.--613>58A>?GCBLBBKDDMEDQFGSDHOADNACPAAMWX\¯¬¨×ÏÇ×ÎÆ×ÐÉÖÏÆ×ÐÆÖÏÆÔÌÄÌÆº¸²©}zzxJLX57A=>HIOUÁ¿ÅÓÌÐÓÄºxrEBDÏÉÐíéðÂÀÅonxRPZ`_h44>46AZ\eÅÁÉôíôÑÍÓyyMPYW[eadlâßä £ZZcÕÔÜíêó>AG?CJ>CL=@HFJNª¥ª£«¤¨£ª¡©¢¨¡¨¡§ § ¨¡qzq`haP]VH
+  ... [truncated; total 41716 chars; saving full to logs/KIT5HeadTank_DataTracking.pdf.zlib.txt]
+
+================================================================
+STATIC READ: AgarCylinderPhantom ExampleCode
+================================================================
+
+--- Example_CylinderPhantom_LinearDifferenceImaging.m ---
+
+% This is an example code for computing a linear difference estimate of
+% conductivity between two measurements from the agar cylinder phantom.
+
+clear all, close all
+
+
+% 1) Define location of data files.
+filepath = './AgarCylinderPhantom/';
+
+
+% 2) Load two data files and create a difference data vector, dV.
+m1 = load([filepath '1o0_AgarCylinderPhantom_NoInc']);
+m2 = load([filepath '1o1_AgarCylinderPhantom_2Incs']);
+dV = m2.voltages_matrix(:) - m1.voltages_matrix(:);
+
+
+% 3) Form the noise precision matrix, iGe.
+eStd = 0.001; % Exact value not important
+iGe = (1/eStd)^2*eye(length(dV));
+
+
+% 4) Load computational mesh, mesh.
+load([filepath 'mesh_AgarCylinderPhantom_2D_inverse_1197'], 'mesh');
+
+% Visualize the mesh, if PlotMesh is in the current path.
+% PlotMesh(mesh)
+
+
+% 5) Compute the regularization precision matrix, iGs.
+% This example uses a correlation based smoothness regularization.
+% See Lieberman et al. 2010.
+
+% Regularization parameters.
+dsCL = 24.5; % Correlation distance
+cc = 0.01;   % Correlation at correlation distance as percentage of variance
+dsStd = 2.5; % Expected standard deviation of conductivity change
+
+aa = sqrt( -dsCL^2/(2*log(cc)) );
+pVar = dsStd^2;
+g = mesh.nodes;
+N = size(g,1);
+Gamma = zeros(N, N);
+for jj = 1:N
+    gd = g - g(jj,:);
+    gs = sum( gd.^2, 2 );
+    Gamma(:,jj) = pVar*exp( -( gs./(2*aa^2)) );
+end
+Gamma = Gamma + diag(0.01*Gamma(1,1)*ones(N,1)); % Stabilize
+iGs = Gamma\eye(size(Gamma));
+
+
+% 6) Load pre-computed Jacobian matrix, J.
+load([filepath 'J_AgarCylinderPhantom'], 'J')
+
+
+% 7) Compute estimate of conductivity change, ds.
+ds = (J'*iGe*J + iGs)\(J'*iGe*dV);
+
+
+% 8) Plot estimate of conductivity change.
+figure
+patch('faces', mesh.elements, 'vertices', mesh.nodes, ...
+    'facevertexcdata', ds, 'facecolor', 'interp', 'LineStyle', 'none');
+title('estimated change in conductivity')
+
+================================================================
+STATIC READ: HeadPhantom ExampleCodes
+================================================================
+
+--- PlotMesh.m (first 20 lines) ---
+function PlotMesh(mesh, figHandle, plotElectrodes, transp, showElectrodeNumbers)
+% PLOTMESH Plots 2D or 3D mesh and optionally marks the electrodes
+% and shows the electrode numbering. Transparency can be adjusted.
+%
+% REQUIRED INPUTS:
+% mesh           The computational mesh
+%  .nodes
+%  .elements
+%  .electrodes
+%  .allElectrodes
+%
+% OPTIONAL INPUTS:
+% figHandle      Handle of a figure to plot into
+% plotElectrodes Plot electrodes or not, 1 or 0
+% transp         Transparency value, 0 < transp < 1 (no transparency)
+% showElectrodeNumbers   Show electrode numbering or not, 1 or 0
+%
+% ~JMT March17
+
+
+
+================================================================
+DATASET: AgarCylinderPhantom
+================================================================
+Photos (2): ['1o0_AgarCylinderPhantom_NoInc.png', '1o1_AgarCylinderPhantom_2Incs.png']
+MAT files (5):
+  [h5] AgarCylinderPhantom/Data/1o0_AgarCylinderPhantom_NoInc.mat (0.019 MB): currents_matrix(79, 16):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(79, 16):float64
+       V: min=-0.367549 max=0.361475 nan=0 inf=0 zero=0 complex=False
+       I: min=-3 max=3 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] AgarCylinderPhantom/Data/1o1_AgarCylinderPhantom_2Incs.mat (0.019 MB): currents_matrix(79, 16):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(79, 16):float64
+       V: min=-0.43872 max=0.471891 nan=0 inf=0 zero=0 complex=False
+       I: min=-3 max=3 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [v5] AgarCylinderPhantom/Data/J_AgarCylinderPhantom.mat (11.376 MB): J(1264, 1197):float64
+  [v5] AgarCylinderPhantom/Data/mesh_AgarCylinderPhantom_2D_forward_2815.mat (0.066 MB): mesh=struct(nodes(2815, 2):float64, elements(5258, 3):uint16, surfaceNodes(370, 1):uint16, electrodes(16, 1):object, allElectrodes(208, 1):uint16)
+  [v5] AgarCylinderPhantom/Data/mesh_AgarCylinderPhantom_2D_inverse_1197.mat (0.029 MB): mesh=struct(nodes(1197, 2):float64, elements(2264, 3):uint16, surfaceNodes(128, 1):uint8, electrodes(16, 1):object, allElectrodes(64, 1):uint8)
+
+================================================================
+DATASET: HeadPhantom
+================================================================
+Photos (18): ['3o10_HeadPhantom_Middle_NoInc.jpg', '3o11_HeadPhantom_Middle_SmallInc.jpg', '3o12_HeadPhantom_Middle_LargeInc.png', '3o13_HeadPhantom_Middle_Skull_NoInc.jpg', '3o14_HeadPhantom_Middle_Skull_SmallInc.jpg', '3o15_HeadPhantom_Middle_Skull_LargeInc.jpg', '3o20_HeadPhantom_Back_NoInc.jpg', '3o21_HeadPhantom_Back_SmallInc.jpg', '3o22_HeadPhantom_Back_LargeInc.jpg', '3o23_HeadPhantom_Back_Skull_NoInc.jpg', '3o24_HeadPhantom_Back_Skull_SmallInc.jpg', '3o25_HeadPhantom_Back_Skull_LargeInc.jpg', '3o30_HeadPhantom_Front_NoInc.jpg', '3o31_HeadPhantom_Front_SmallInc.jpg', '3o32_HeadPhantom_Front_LargeInc.jpg', '3o33_HeadPhantom_Front_Skull_NoInc.jpg', '3o34_HeadPhantom_Front_Skull_SmallInc.jpg', '3o35_HeadPhantom_Front_Skull_LargeInc.jpg']
+MAT files (30):
+  [h5] HeadPhantom/Data/3o10_HeadPhantom_Middle_NoInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.176979 max=0.179201 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995897 max=0.995897 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o10_HeadPhantom_Middle_NoInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.177006 max=0.179239 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.99568 max=0.99568 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o11_HeadPhantom_Middle_SmallInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.176409 max=0.178455 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995918 max=0.995918 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o11_HeadPhantom_Middle_SmallInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.17643 max=0.178485 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995879 max=0.995879 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o12_HeadPhantom_Middle_LargeInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.175843 max=0.17781 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995625 max=0.995625 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o12_HeadPhantom_Middle_LargeInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.175961 max=0.178053 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996015 max=0.996015 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o13_HeadPhantom_Middle_Skull_NoInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.272017 max=0.270564 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.99559 max=0.99559 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o13_HeadPhantom_Middle_Skull_NoInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.272263 max=0.27083 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995635 max=0.995635 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o14_HeadPhantom_Middle_Skull_SmallInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.271344 max=0.269951 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995857 max=0.995857 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o14_HeadPhantom_Middle_Skull_SmallInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.271438 max=0.270023 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995552 max=0.995552 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o15_HeadPhantom_Middle_Skull_LargeInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.271259 max=0.269873 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996211 max=0.996211 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o15_HeadPhantom_Middle_Skull_LargeInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.271324 max=0.269922 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995823 max=0.995823 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o20_HeadPhantom_Back_NoInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.171637 max=0.173878 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996156 max=0.996156 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o21_HeadPhantom_Back_SmallInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.171547 max=0.172916 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996568 max=0.996568 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o22_HeadPhantom_Back_LargeInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.171446 max=0.172249 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995782 max=0.995782 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o23_HeadPhantom_Back_Skull_NoInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.244298 max=0.244693 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996402 max=0.996402 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o24_HeadPhantom_Back_Skull_SmallInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.242992 max=0.243705 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996253 max=0.996253 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o25_HeadPhantom_Back_Skull_LargeInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.242692 max=0.243557 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996237 max=0.996237 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o30_HeadPhantom_Front_NoInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.171637 max=0.173878 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996156 max=0.996156 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o31_HeadPhantom_Front_SmallInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.170714 max=0.173682 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996001 max=0.996001 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o32_HeadPhantom_Front_LargeInc.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.169824 max=0.17338 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995725 max=0.995725 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o33_HeadPhantom_Front_Skull_NoInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.241452 max=0.244146 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996215 max=0.996215 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o33_HeadPhantom_Front_Skull_NoInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.241458 max=0.244274 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996757 max=0.996757 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o34_HeadPhantom_Front_Skull_SmallInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.241262 max=0.243979 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995882 max=0.995882 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o34_HeadPhantom_Front_Skull_SmallInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.241273 max=0.243989 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996351 max=0.996351 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o35_HeadPhantom_Front_Skull_LargeInc_1.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.240998 max=0.243358 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.996427 max=0.996427 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [h5] HeadPhantom/Data/3o35_HeadPhantom_Front_Skull_LargeInc_2.mat (0.026 MB): currents_matrix(64, 32):float64, units_info(52, 1):uint16='voltages are in Volts, currents are in milli Amperes', voltages_matrix(64, 32):float64
+       V: min=-0.24093 max=0.243295 nan=0 inf=0 zero=0 complex=False
+       I: min=-0.995911 max=0.995911 max_row_sum=0.000e+00 nonzero_per_row=[2]
+  [v5] HeadPhantom/Data/J_HeadPhantom.mat (139.625 MB): J(2048, 8848):float64
+  [v5] HeadPhantom/Data/mesh_HeadPhantom_3D_forward_41626.mat (2.458 MB): mesh=struct(nodes(41626, 3):float64, elements(201855, 4):uint16, surfaceNodes(16699, 1):uint16, electrodes(32, 1):object, allElectrodes(3926, 1):uint16, name(1,):<U40)
+  [v5] HeadPhantom/Data/mesh_HeadPhantom_3D_inverse_8848.mat (0.448 MB): mesh=struct(nodes(8848, 3):float64, elements(36948, 4):uint16, surfaceNodes(4948, 1):uint16, electrodes(32, 1):object, allElectrodes(4948, 1):uint16, name(1,):<U39)
+
+=== INSPECT CURRENT PATTERNS (first 4 and pattern transitions) ===
+
+Pattern 1o0_AgarCylinderPhantom_NoInc.mat: shape=(79, 16) (rows=exc, cols=el)
+  rows  0..15 (n=16): dist= 1, I_pk=3.0000 mA, sample=[([0], [1]), ([1], [2])]
+  rows 16..31 (n=16): dist= 2, I_pk=3.0000 mA, sample=[([0], [2]), ([1], [3])]
+  rows 32..47 (n=16): dist= 3, I_pk=3.0000 mA, sample=[([0], [3]), ([1], [4])]
+  rows 48..63 (n=16): dist= 4, I_pk=3.0000 mA, sample=[([0], [4]), ([1], [5])]
+  rows 64..64 (n= 1): dist=15, I_pk=3.0000 mA, sample=[([1], [0])]
+  rows 65..65 (n= 1): dist=14, I_pk=3.0000 mA, sample=[([2], [0])]
+  rows 66..66 (n= 1): dist=13, I_pk=3.0000 mA, sample=[([3], [0])]
+  rows 67..67 (n= 1): dist=12, I_pk=3.0000 mA, sample=[([4], [0])]
+  rows 68..68 (n= 1): dist=11, I_pk=3.0000 mA, sample=[([5], [0])]
+  rows 69..69 (n= 1): dist=10, I_pk=3.0000 mA, sample=[([6], [0])]
+  rows 70..70 (n= 1): dist= 9, I_pk=3.0000 mA, sample=[([7], [0])]
+  rows 71..71 (n= 1): dist= 8, I_pk=3.0000 mA, sample=[([8], [0])]
+  rows 72..72 (n= 1): dist= 7, I_pk=3.0000 mA, sample=[([9], [0])]
+  rows 73..73 (n= 1): dist= 6, I_pk=3.0000 mA, sample=[([10], [0])]
+  rows 74..74 (n= 1): dist= 5, I_pk=3.0000 mA, sample=[([11], [0])]
+  rows 75..75 (n= 1): dist= 4, I_pk=3.0000 mA, sample=[([12], [0])]
+  rows 76..76 (n= 1): dist= 3, I_pk=3.0000 mA, sample=[([13], [0])]
+  rows 77..77 (n= 1): dist= 2, I_pk=3.0000 mA, sample=[([14], [0])]
+  rows 78..78 (n= 1): dist= 1, I_pk=3.0000 mA, sample=[([15], [0])]
+
+=== ALL HEADPHANTOM DATA FILES ===
+  3o10_HeadPhantom_Middle_NoInc_1.mat (0.026 MB SI)
+  3o10_HeadPhantom_Middle_NoInc_2.mat (0.026 MB SI)
+  3o11_HeadPhantom_Middle_SmallInc_1.mat (0.026 MB SI)
+  3o11_HeadPhantom_Middle_SmallInc_2.mat (0.026 MB SI)
+  3o12_HeadPhantom_Middle_LargeInc_1.mat (0.026 MB SI)
+  3o12_HeadPhantom_Middle_LargeInc_2.mat (0.026 MB SI)
+  3o13_HeadPhantom_Middle_Skull_NoInc_1.mat (0.026 MB SI)
+  3o13_HeadPhantom_Middle_Skull_NoInc_2.mat (0.026 MB SI)
+  3o14_HeadPhantom_Middle_Skull_SmallInc_1.mat (0.026 MB SI)
+  3o14_HeadPhantom_Middle_Skull_SmallInc_2.mat (0.026 MB SI)
+  3o15_HeadPhantom_Middle_Skull_LargeInc_1.mat (0.026 MB SI)
+  3o15_HeadPhantom_Middle_Skull_LargeInc_2.mat (0.026 MB SI)
+  3o20_HeadPhantom_Back_NoInc.mat (0.026 MB SI)
+  3o21_HeadPhantom_Back_SmallInc.mat (0.026 MB SI)
+  3o22_HeadPhantom_Back_LargeInc.mat (0.026 MB SI)
+  3o23_HeadPhantom_Back_Skull_NoInc.mat (0.026 MB SI)
+  3o24_HeadPhantom_Back_Skull_SmallInc.mat (0.026 MB SI)
+  3o25_HeadPhantom_Back_Skull_LargeInc.mat (0.026 MB SI)
+  3o30_HeadPhantom_Front_NoInc.mat (0.026 MB SI)
+  3o31_HeadPhantom_Front_SmallInc.mat (0.026 MB SI)
+  3o32_HeadPhantom_Front_LargeInc.mat (0.026 MB SI)
+  3o33_HeadPhantom_Front_Skull_NoInc_1.mat (0.026 MB SI)
+  3o33_HeadPhantom_Front_Skull_NoInc_2.mat (0.026 MB SI)
+  3o34_HeadPhantom_Front_Skull_SmallInc_1.mat (0.026 MB SI)
+  3o34_HeadPhantom_Front_Skull_SmallInc_2.mat (0.026 MB SI)
+  3o35_HeadPhantom_Front_Skull_LargeInc_1.mat (0.026 MB SI)
+  3o35_HeadPhantom_Front_Skull_LargeInc_2.mat (0.026 MB SI)
+  J_HeadPhantom.mat (139.625 MB SI)
+  mesh_HeadPhantom_3D_forward_41626.mat (2.458 MB SI)
+  mesh_HeadPhantom_3D_inverse_8848.mat (0.448 MB SI)
+
+=== ALL HEADPHANTOM PHOTOS (18) ===
+  3o10_HeadPhantom_Middle_NoInc.jpg
+  3o11_HeadPhantom_Middle_SmallInc.jpg
+  3o12_HeadPhantom_Middle_LargeInc.png
+  3o13_HeadPhantom_Middle_Skull_NoInc.jpg
+  3o14_HeadPhantom_Middle_Skull_SmallInc.jpg
+  3o15_HeadPhantom_Middle_Skull_LargeInc.jpg
+  3o20_HeadPhantom_Back_NoInc.jpg
+  3o21_HeadPhantom_Back_SmallInc.jpg
+  3o22_HeadPhantom_Back_LargeInc.jpg
+  3o23_HeadPhantom_Back_Skull_NoInc.jpg
+  3o24_HeadPhantom_Back_Skull_SmallInc.jpg
+  3o25_HeadPhantom_Back_Skull_LargeInc.jpg
+  3o30_HeadPhantom_Front_NoInc.jpg
+  3o31_HeadPhantom_Front_SmallInc.jpg
+  3o32_HeadPhantom_Front_LargeInc.jpg
+  3o33_HeadPhantom_Front_Skull_NoInc.jpg
+  3o34_HeadPhantom_Front_Skull_SmallInc.jpg
+  3o35_HeadPhantom_Front_Skull_LargeInc.jpg
+
+=== HEADPHANTOM CURRENT PATTERN: 3o10_HeadPhantom_Middle_NoInc_1.mat ===
+shape=(64, 32) (rows=exc, cols=el)
+  row  0: pos=[0], neg=[6], d=6, I_pk=0.99215 mA
+  row  1: pos=[2], neg=[8], d=6, I_pk=0.99262 mA
+  row  2: pos=[4], neg=[10], d=6, I_pk=0.99340 mA
+  row  3: pos=[6], neg=[12], d=6, I_pk=0.99395 mA
+  row  4: pos=[8], neg=[14], d=6, I_pk=0.99357 mA
+  row  5: pos=[10], neg=[16], d=6, I_pk=0.99345 mA
+  row  6: pos=[12], neg=[18], d=6, I_pk=0.99453 mA
+  row  7: pos=[14], neg=[20], d=6, I_pk=0.99388 mA
+  row  8: pos=[16], neg=[22], d=6, I_pk=0.99212 mA
+  row  9: pos=[18], neg=[24], d=6, I_pk=0.99253 mA
+  row 10: pos=[20], neg=[26], d=6, I_pk=0.99470 mA
+  row 11: pos=[22], neg=[28], d=6, I_pk=0.99428 mA
+  row 12: pos=[24], neg=[30], d=6, I_pk=0.99378 mA
+  row 13: pos=[26], neg=[0], d=6, I_pk=0.99400 mA
+  row 14: pos=[28], neg=[2], d=6, I_pk=0.99303 mA
+  row 15: pos=[30], neg=[4], d=6, I_pk=0.99394 mA
+  row 16: pos=[0], neg=[16], d=16, I_pk=0.99240 mA
+  row 17: pos=[0], neg=[24], d=24, I_pk=0.99243 mA
+  row 18: pos=[0], neg=[10], d=10, I_pk=0.99249 mA
+  row 19: pos=[6], neg=[24], d=18, I_pk=0.99407 mA
+  row 31: pos=[24], neg=[12], d=20, I_pk=0.99372 mA
+  row 32: pos=[0], neg=[2], d=2, I_pk=0.99496 mA
+  row 33: pos=[2], neg=[4], d=2, I_pk=0.99215 mA
+  row 47: pos=[30], neg=[0], d=2, I_pk=0.99374 mA
+  row 48: pos=[0], neg=[4], d=4, I_pk=0.99238 mA
+  row 49: pos=[2], neg=[6], d=4, I_pk=0.99268 mA
+  row 62: pos=[28], neg=[0], d=4, I_pk=0.99284 mA
+  row 63: pos=[30], neg=[2], d=4, I_pk=0.99437 mA
+
+=== SHIPPED MESHES & ELECTRODE COORDINATES ===
+
+Mesh mesh_AgarCylinderPhantom_2D_forward_2815.mat: nodes=(2815, 2) elems=(5258, 3) n_el=16
+  min=[-14. -14.] max=[14. 14.] span=[28. 28.]
+
+=== ALL 64 HEADPHANTOM CURRENT PATTERNS ===
+V.shape=(64, 32), I.shape=(64, 32)
+Check if odd electrodes ever carry current: 0.0
+  row 16 (non-unif): pos=[0], neg=[16], d=16, I_pk=0.99240
+  row 17 (non-unif): pos=[0], neg=[24], d=24, I_pk=0.99243
+  row 18 (non-unif): pos=[0], neg=[10], d=10, I_pk=0.99249
+  row 19 (non-unif): pos=[6], neg=[24], d=18, I_pk=0.99407
+  row 20 (non-unif): pos=[6], neg=[26], d=20, I_pk=0.99406
+  row 21 (non-unif): pos=[6], neg=[18], d=12, I_pk=0.99397
+  row 22 (non-unif): pos=[10], neg=[28], d=18, I_pk=0.99349
+  row 23 (non-unif): pos=[10], neg=[18], d=8, I_pk=0.99368
+  row 24 (non-unif): pos=[16], neg=[24], d=8, I_pk=0.99221
+  row 25 (non-unif): pos=[16], neg=[4], d=20, I_pk=0.99259
+  row 26 (non-unif): pos=[26], neg=[14], d=20, I_pk=0.99444
+  row 27 (non-unif): pos=[26], neg=[4], d=10, I_pk=0.99438
+  row 28 (non-unif): pos=[24], neg=[14], d=22, I_pk=0.99392
+  row 29 (non-unif): pos=[24], neg=[8], d=16, I_pk=0.99339
+  row 30 (non-unif): pos=[24], neg=[20], d=28, I_pk=0.99399
+  row 31 (non-unif): pos=[24], neg=[12], d=20, I_pk=0.99372
+
+=== CHECK MATRIX FLATTEN / TRANSPOSE CONVENTION ===
+KIT4 V[0, :6] (row 0 = inj 0->1): [ 0.20467 -0.20286 -0.0656  -0.03692 -0.02364 -0.01633]
+KIT4 V[0] mean (should be ~0 if grounded/mean-ref): 8.673617379884035e-18
+KIT4 row sums max|mean(V,axis=1)|: 7.28583859910259e-17
+KIT5 row sums max|mean(V,axis=1)|: 3.469446951953614e-18
+KIT5 max|V[0,:4]|: [0.15611 0.01354 0.0073  0.00162]
+KIT4 adj (0..15) bipolar reciprocity median=1.6960e-02 max=9.6815e-02
+KIT4 ALL 4-wire pairs (n=2296) reciprocity median=7.2551e-03 p95=3.5030e-02 max=1.5459e-01
+KIT5 ALL 4-wire pairs (n=1546) reciprocity median=1.0682e-02 p95=2.4381e-01 max=1.7714e+00
+
+=== SHIPPED MESHES & ELECTRODE COORDINATES ===
+
+Mesh mesh_AgarCylinderPhantom_2D_forward_2815.mat: nodes=(2815, 2) elems=(5258, 3) n_el=(16, 1)
+  min=[-14. -14.] max=[14. 14.] span=[28. 28.]
+  el[ 0] (MAT  1): c=[13.8777  1.7116] ang=   7.03 deg n_nodes=13
+  el[ 1] (MAT  2): c=[12.1663  6.8921] ang=  29.53 deg n_nodes=13
+  el[ 2] (MAT  3): c=[ 8.6027 11.0233] ang=  52.03 deg n_nodes=13
+  el[ 3] (MAT  4): c=[ 3.7294 13.4763] ang=  74.53 deg n_nodes=13
+  el[ 4] (MAT  5): c=[-1.7116 13.8777] ang=  97.03 deg n_nodes=13
+  el[ 5] (MAT  6): c=[-6.8921 12.1663] ang= 119.53 deg n_nodes=13
+  el[ 6] (MAT  7): c=[-11.0233   8.6027] ang= 142.03 deg n_nodes=13
+  el[ 7] (MAT  8): c=[-13.4763   3.7294] ang= 164.53 deg n_nodes=13
+  el[ 8] (MAT  9): c=[-13.8777  -1.7116] ang=-172.97 deg n_nodes=13
+  el[ 9] (MAT 10): c=[-12.1663  -6.8921] ang=-150.47 deg n_nodes=13
+  el[10] (MAT 11): c=[ -8.6027 -11.0233] ang=-127.97 deg n_nodes=13
+  el[11] (MAT 12): c=[ -3.7294 -13.4763] ang=-105.47 deg n_nodes=13
+  el[12] (MAT 13): c=[  1.7116 -13.8777] ang= -82.97 deg n_nodes=13
+  el[13] (MAT 14): c=[  6.8921 -12.1663] ang= -60.47 deg n_nodes=13
+  el[14] (MAT 15): c=[11.0233 -8.6027] ang= -37.97 deg n_nodes=13
+  el[15] (MAT 16): c=[13.4763 -3.7294] ang= -15.47 deg n_nodes=13
+
+Mesh mesh_AgarCylinderPhantom_2D_inverse_1197.mat: nodes=(1197, 2) elems=(2264, 3) n_el=(16, 1)
+  min=[-14. -14.] max=[14. 14.] span=[28. 28.]
+  el[ 0] (MAT  1): c=[13.8738  1.7112] ang=   7.03 deg n_nodes=4
+  el[ 1] (MAT  2): c=[12.1629  6.8902] ang=  29.53 deg n_nodes=4
+  el[ 2] (MAT  3): c=[ 8.6003 11.0202] ang=  52.03 deg n_nodes=4
+  el[ 3] (MAT  4): c=[ 3.7284 13.4726] ang=  74.53 deg n_nodes=4
+  el[ 4] (MAT  5): c=[-1.7112 13.8738] ang=  97.03 deg n_nodes=4
+  el[ 5] (MAT  6): c=[-6.8902 12.1629] ang= 119.53 deg n_nodes=4
+  el[ 6] (MAT  7): c=[-11.0202   8.6003] ang= 142.03 deg n_nodes=4
+  el[ 7] (MAT  8): c=[-13.4726   3.7284] ang= 164.53 deg n_nodes=4
+  el[ 8] (MAT  9): c=[-13.8738  -1.7112] ang=-172.97 deg n_nodes=4
+  el[ 9] (MAT 10): c=[-12.1629  -6.8902] ang=-150.47 deg n_nodes=4
+  el[10] (MAT 11): c=[ -8.6003 -11.0202] ang=-127.97 deg n_nodes=4
+  el[11] (MAT 12): c=[ -3.7284 -13.4726] ang=-105.47 deg n_nodes=4
+  el[12] (MAT 13): c=[  1.7112 -13.8738] ang= -82.97 deg n_nodes=4
+  el[13] (MAT 14): c=[  6.8902 -12.1629] ang= -60.47 deg n_nodes=4
+  el[14] (MAT 15): c=[11.0202 -8.6003] ang= -37.97 deg n_nodes=4
+  el[15] (MAT 16): c=[13.4726 -3.7284] ang= -15.47 deg n_nodes=4
+
+Mesh mesh_HeadPhantom_3D_forward_41626.mat: nodes=(41626, 3) elems=(201855, 4) n_el=(32, 1)
+  min=[-6.74732 -9.55244 -7.43065] max=[6.73073 9.60694 4.45168] span=[13.47806 19.15938 11.88233]
+  el[ 0] (MAT  1): c=[-0.0141 -9.513   0.5984] ang= -90.08 deg n_nodes=121
+  el[ 1] (MAT  2): c=[-2.203  -8.9321  2.4698] ang=-103.85 deg n_nodes=123
+  el[ 2] (MAT  3): c=[-1.8968 -8.4145 -2.492 ] ang=-102.70 deg n_nodes=122
+  el[ 4] (MAT  5): c=[-4.1968 -6.4005 -3.8972] ang=-123.25 deg n_nodes=125
+  el[ 8] (MAT  9): c=[-6.0789 -3.0759 -3.7514] ang=-153.16 deg n_nodes=122
+  el[12] (MAT 13): c=[-5.1814  6.5923  2.6899] ang= 128.17 deg n_nodes=122
+  el[16] (MAT 17): c=[-0.0109  9.1525 -1.9614] ang=  90.07 deg n_nodes=121
+  el[20] (MAT 21): c=[5.1658 6.6012 2.6854] ang=  51.95 deg n_nodes=125
+  el[24] (MAT 25): c=[ 3.0329 -1.8375 -6.787 ] ang= -31.21 deg n_nodes=121
+  el[28] (MAT 29): c=[ 4.5057 -7.2415  0.857 ] ang= -58.11 deg n_nodes=126
+  el[30] (MAT 31): c=[ 1.876  -8.4172 -2.4903] ang= -77.44 deg n_nodes=121
+  el[31] (MAT 32): c=[ 2.1829 -8.934   2.4714] ang= -76.27 deg n_nodes=123
+
+Mesh mesh_HeadPhantom_3D_inverse_8848.mat: nodes=(8848, 3) elems=(36948, 4) n_el=(32, 1)
+  min=[-6.74939 -9.55195 -7.4273 ] max=[6.73224 9.60278 4.46706] span=[13.48163 19.15473 11.89436]
+  el[ 0] (MAT  1): c=[ 0.015   0.0325 -0.2078] ang=  65.20 deg n_nodes=4948
+  el[ 1] (MAT  2): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[ 2] (MAT  3): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[ 4] (MAT  5): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[ 8] (MAT  9): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[12] (MAT 13): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[16] (MAT 17): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[20] (MAT 21): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[24] (MAT 25): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[28] (MAT 29): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[30] (MAT 31): c=[nan nan nan] ang=    nan deg n_nodes=0
+  el[31] (MAT 32): c=[nan nan nan] ang=    nan deg n_nodes=0

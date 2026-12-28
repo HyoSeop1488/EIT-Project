@@ -1,0 +1,60 @@
+{
+  "wall_time_s": 302.93,
+  "seed": 42,
+  "cross_domain_transfer": {
+    "KIT4_AgarCylinder": "CROSS_DOMAIN_TRANSFER_SKIPPED: PROTOCOL_OR_GEOMETRY_MISMATCH (freq UNKNOWN, dual opposite-sign inclusions 2.26x/0.50x vs single-inc training, +7.03 deg CCW el[0] offset, 7 cm cylinder height vs 2D unit-depth slice)",
+    "KIT5_HeadPhantom": "CROSS_DOMAIN_TRANSFER_SKIPPED: PROTOCOL_OR_GEOMETRY_MISMATCH (32-el 3D head vs 16-el 2D ring, 4 non-adj_d1 patterns skip5/non-uniform/skip1/skip3 on even electrodes, freq UNKNOWN)"
+  },
+  "surrogate_checks": {
+    "KIT4_cem2d": {
+      "n_nodes": 977,
+      "n_tri": 1824,
+      "sym_err": 0.0,
+      "recip_err": 1.815130033490698e-15,
+      "vref_corr_full1264": 0.9994946779125538,
+      "vref_corr_adj208": 0.9987847272995507,
+      "build_s": 0.066
+    },
+    "KIT5_fvm3d_cem": {
+      "n_act": 3673,
+      "h_mm": 8.0,
+      "sym_err": 2.823443157514334e-18,
+      "recip_err": 1.8953079722492298e-11,
+      "gauge_err": 3.2586724429961578e-09,
+      "solve_s": 6.1316,
+      "vref_corr_full2048_noskull": 0.9957839302295347,
+      "build_s": 6.824
+    }
+  },
+  "lambda_rel_lcurve": {
+    "KIT4_shipped_full_tikh": 0.005623413251903491,
+    "KIT5_shipped_full_tikh": 0.04392845456035935,
+    "KIT5_shipped_full_noser": 0.13891397050194615,
+    "KIT5_fvm3d_surrogate_noser": 0.1
+  },
+  "kit5_drift_ablation_skull_n9": {
+    "raw": {
+      "skull_med_pe_mm": 14.7622761816886,
+      "skull_sec8_acc": 1.0
+    },
+    "rescale_alpha_real": {
+      "skull_med_pe_mm": 14.460559384436852,
+      "skull_sec8_acc": 1.0
+    },
+    "rank1_detrend": {
+      "skull_med_pe_mm": 14.736385863104925,
+      "skull_sec8_acc": 1.0
+    },
+    "cm_remove": {
+      "skull_med_pe_mm": 14.762276181688605,
+      "skull_sec8_acc": 1.0
+    }
+  },
+  "kit5_timing_ms_median": {
+    "Tikhonov_Lcurve": 11.308847000009337,
+    "NOSER_p050_Lcurve": 11.489395000012337,
+    "TinyGN_grid96_k12_fp32": 0.004762222223083275,
+    "TinyGN_grid96_k12_int8sim": 0.27050172222213104,
+    "Huber_IRLS_GN_p050": 4019.568528500031
+  }
+}
