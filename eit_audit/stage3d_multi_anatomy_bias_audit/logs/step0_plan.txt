@@ -1,0 +1,38 @@
+=== STEP 0 PROBE: stage3d_multi_anatomy_bias_audit ===
+SCOPE: 2D_4LAYER_CEM_HZ_1M (NOT 3D)
+CPU count: 8
+Loaded dielectric_params.json: f1=10000.0 Hz, f2=100000.0 Hz, z1=(0.042-0.043j), z2=(0.0096-0.0026j)
+EQUIV_opp_unique_d8: rel_vs_std=MATCH, expand16_shift(+1)_vs_roll(-1)_max_err=0.000e+00
+EQUIV_skip5_d6: rel_vs_std=MATCH, shift(+1)_vs_roll(-1)_max_err=0.000e+00
+EQUIV_TinyCircCNN_bin_shift1=0.000e+00, sector8_shift2=1.110e-16
+ORDER_CEM_opp_unique_d8: vr_vs_vs_reord_max_err=0.000e+00
+ORDER_CEM_skip5_d6: vr_vs_vs_reord_max_err=0.000e+00
+TinyCircular1DCNN FD grad max_rel_err=2.626e-06
+Mesh coarse: nodes=1233, tris=2336
+Mesh fine:   nodes=2241, tris=4320
+Complex CEM symmetry ||A - A^T||_F = 0.000e+00
+Coarse dual-freq exact solve: 35.38 ms/sample
+Fine   dual-freq exact solve: 87.96 ms/sample
+Reciprocity opp_unique_d8 @ 10 kHz: 1.113e-14
+Reciprocity skip5_d6 @ 10 kHz: 9.514e-15
+--- Signal Probe (H0 2D 4-layer CEM h_z=1.0m, yang_z, fdC_sub %) ---
+ADC DR (|v2| max/min): opp8=6.98 dB, skip5=12.42 dB
+  hem_clot  r=10.0mm frac=0.25: opp8=0.0911% (60.8 dB) | skip5=0.0834% (61.6 dB)
+  hem_clot  r=10.0mm frac=0.55: opp8=0.0896% (61.0 dB) | skip5=0.0844% (61.5 dB)
+  hem_clot  r=15.0mm frac=0.25: opp8=0.1915% (54.4 dB) | skip5=0.1749% (55.1 dB)
+  hem_clot  r=15.0mm frac=0.55: opp8=0.2042% (53.8 dB) | skip5=0.1920% (54.3 dB)
+  hem_fresh r=10.0mm frac=0.25: opp8=0.0073% (82.8 dB) | skip5=0.0071% (83.0 dB)
+  hem_fresh r=10.0mm frac=0.55: opp8=0.0088% (81.1 dB) | skip5=0.0088% (81.1 dB)
+  hem_fresh r=15.0mm frac=0.25: opp8=0.0203% (73.8 dB) | skip5=0.0194% (74.2 dB)
+  hem_fresh r=15.0mm frac=0.55: opp8=0.0124% (78.2 dB) | skip5=0.0125% (78.1 dB)
+  gbm       r=10.0mm frac=0.25: opp8=0.0428% (67.4 dB) | skip5=0.0394% (68.1 dB)
+  gbm       r=10.0mm frac=0.55: opp8=0.0403% (67.9 dB) | skip5=0.0383% (68.3 dB)
+  gbm       r=15.0mm frac=0.25: opp8=0.0770% (62.3 dB) | skip5=0.0708% (63.0 dB)
+  gbm       r=15.0mm frac=0.55: opp8=0.0958% (60.4 dB) | skip5=0.0908% (60.8 dB)
+  edema     r=10.0mm frac=0.25: opp8=0.0322% (69.8 dB) | skip5=0.0294% (70.6 dB)
+  edema     r=10.0mm frac=0.55: opp8=0.0311% (70.2 dB) | skip5=0.0292% (70.7 dB)
+  edema     r=15.0mm frac=0.25: opp8=0.0642% (63.8 dB) | skip5=0.0585% (64.7 dB)
+  edema     r=15.0mm frac=0.55: opp8=0.0722% (62.8 dB) | skip5=0.0677% (63.4 dB)
+Projected EXACT NL 2D CEM wall time (1 core): 2*(2000+500) coarse + 520 fine = 222.6 s (3.71 min)
+Projected EXACT NL 2D CEM wall time (4 workers): ~74.2 s (~1.24 min)
+Adjoint Jacobian J1_opp shape=(96, 2336)
