@@ -1,0 +1,26 @@
+{
+  "generated": [
+    {
+      "name": "thigh_planar",
+      "mode": "extremity",
+      "sub_anatomy": "thigh",
+      "sensor_type": "planar_4x4",
+      "n_act": 27046,
+      "n_samples": 800,
+      "n_pos": 480,
+      "n_neg": 320,
+      "n_subjects": 5,
+      "recip_last_100k": 8.576401634955831e-10,
+      "nl_check": {
+        "pathology": "hematoma_clotted",
+        "radius_mm": 12.24,
+        "n_vox": 54,
+        "cos_mw_vs_nl_100k": 0.99673,
+        "rel_err_mw_vs_nl_100k": 0.3034
+      },
+      "elapsed_s": 436.2,
+      "file_opp8": "D:\\Lomba\\EIT-Project\\eidors_pipeline\\data\\gate0_dual\\gate0_thigh_planar.npz",
+      "file_skip5": "D:\\Lomba\\EIT-Project\\eidors_pipeline\\data\\gate0_dual\\gate0_thigh_planar_skip5.npz"
+    }
+  ]
+}
