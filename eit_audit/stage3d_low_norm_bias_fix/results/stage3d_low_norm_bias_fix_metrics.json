@@ -1,0 +1,94 @@
+{
+  "scope_labels": [
+    "3D_PARAMETRIC_4LAYER_FVM_CEM",
+    "VOXEL_SPACING_5.0MM",
+    "3888381_MSH_NOT_PRESENT_LOCALLY",
+    "SYNTHETIC_MULTI_ANATOMY_PROXIES",
+    "DESKTOP_CPU_TIMING_ONLY"
+  ],
+  "seed": 42,
+  "has_numba": true,
+  "parallel_mode": "single_process_numba_prange",
+  "fit_parity_max_diff": 0.0,
+  "n_exact_nl_solves": 420,
+  "fallback_count": 0,
+  "wall_time_prep_s": 122.26,
+  "wall_time_nl_s": 739.63,
+  "wall_time_train_s": 670.21,
+  "wall_time_total_s": 1551.22,
+  "max_rss_mib": 3706.9,
+  "wn_aug_config": {
+    "scales": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "per_scale": 27,
+    "total_aug_nulls": 81,
+    "frac_of_orig_mtrain_nulls": 0.2025
+  },
+  "source_code_finding_pos_weight_bin": "VERIFIED: src/circ_cnn_shared.py:834 and opsiC_common.py:448 already use pos_weight_bin = n_neg/n_pos = 1/3 (1:1 balanced BCE on M_train); M_val checkpointing used pos_weight_bin = 1.0 (4:1).",
+  "n_unique": {
+    "M_train_anom": 1200,
+    "M_train_null_orig": 400,
+    "M_train_wn_aug_added": 81,
+    "M_val_anom": 400,
+    "M_val_null_exact_nl": 100,
+    "test_ID_anom": 60,
+    "test_ID_null": 40,
+    "test_OOD_shape_anom": 60,
+    "test_OOD_shape_null": 40,
+    "test_OOD_thick_anom": 60,
+    "test_OOD_thick_null": 60,
+    "white_noise_probe_n": 200,
+    "n_mc_test": 20
+  },
+  "chance_baselines": {
+    "binary_auroc": 0.5,
+    "2class_bal_acc": 0.5,
+    "sector8": 0.125,
+    "quad4": 0.25
+  },
+  "repro_check_C0_78dB": {
+    "opp_unique_d8__H0_r32__78dB": {
+      "val_th_95": 0.18098,
+      "conformal_95": 0.29441,
+      "shape_max95_Mval": 0.50824,
+      "test_ID_val95_spec": 0.1875,
+      "test_ID_val95_auroc": 0.98221,
+      "logit_zero": 1.9977,
+      "prob_zero": 0.88056,
+      "white78_fpr_val95": 0.985
+    },
+    "opp_unique_d8__Ens_M_r32__78dB": {
+      "val_th_95": 0.10726,
+      "conformal_95": 0.1421,
+      "shape_max95_Mval": 0.25002,
+      "test_ID_val95_spec": 0.94875,
+      "test_ID_val95_auroc": 0.99985,
+      "logit_zero": 1.2628,
+      "prob_zero": 0.7795,
+      "white78_fpr_val95": 0.57
+    },
+    "skip5_d6__H0_r32__78dB": {
+      "val_th_95": 0.26087,
+      "conformal_95": 0.32813,
+      "shape_max95_Mval": 0.53149,
+      "test_ID_val95_spec": 0.085,
+      "test_ID_val95_auroc": 0.96708,
+      "logit_zero": 3.2467,
+      "prob_zero": 0.96256,
+      "white78_fpr_val95": 1.0
+    },
+    "skip5_d6__Ens_M_r32__78dB": {
+      "val_th_95": 0.10972,
+      "conformal_95": 0.11036,
+      "shape_max95_Mval": 0.17758,
+      "test_ID_val95_spec": 0.93375,
+      "test_ID_val95_auroc": 0.99998,
+      "logit_zero": 0.6353,
+      "prob_zero": 0.65369,
+      "white78_fpr_val95": 0.845
+    }
+  }
+}
