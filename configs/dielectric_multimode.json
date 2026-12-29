@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0-multimode",
+  "purpose": "Verified multi-area 10/100 kHz dielectric parameters for QUICK-EIT Gate 0 (cranial, thorax, breast, extremity). Healthy tissues are evaluated directly from IT'IS V5.0 (Zenodo 21376087, cc-by-4.0, 4-dispersion Cole-Cole). Unverified human pathology spectra remain explicitly flagged.",
+  "source_database": {
+    "name": "IT'IS Database V5.0 (via Zenodo 21376087)",
+    "file": "itis_v5_cole_cole_SI.csv",
+    "license": "cc-by-4.0",
+    "doi": "10.5281/zenodo.21376087",
+    "eps0_F_m": 8.8541878128e-12,
+    "frequencies_hz": [10000, 100000]
+  },
+  "contact_impedance_yang2017": {
+    "z_10k_ohm_m2": [0.042, -0.043],
+    "z_100k_ohm_m2": [0.0096, -0.0026],
+    "doi": "10.1371/journal.pone.0170563",
+    "status": "VERIFIED_PRIMARY_LITERATURE"
+  },
+  "modes": {
+    "cranial": {
+      "healthy": {
+        "scalp":         {"f1": [0.340831, 25908.71], "f2": [0.361848, 8089.15], "source": "IT'IS V5.0 Muscle proxy", "status": "VERIFIED_ITIS_V5_0_PROXY"},
+        "compact_skull": {"f1": [0.020430, 521.64],   "f2": [0.020791, 227.64],  "source": "IT'IS V5.0 Bone (Cortical)", "status": "VERIFIED_ITIS_V5_0"},
+        "csf":           {"f1": [2.000000, 109.00],   "f2": [2.000000, 109.00],  "source": "IT'IS V5.0 Cerebrospinal Fluid", "status": "VERIFIED_ITIS_V5_0"},
+        "brain":         {"f1": [0.069483, 12467.95], "f2": [0.081846, 2107.63], "source": "IT'IS V5.0 Brain (White Matter)", "status": "VERIFIED_ITIS_V5_0"}
+      },
+      "pathologies": {
+        "hemorrhage_clotted": {"id": 1, "cls2": 0, "f1": [0.0782, 3994.0],    "f2": [0.0809, 3320.0],    "source": "Yang 2016 Fig 4cd / Yang 2017 Table 1 (rabbit clot)", "status": "APPROX_DIGITIZED_CROSS_SPECIES_BRACKET"},
+        "hemorrhage_fresh":   {"id": 2, "cls2": 1, "f1": [0.700038, 5248.17], "f2": [0.702922, 5120.01], "source": "IT'IS V5.0 Blood", "status": "VERIFIED_ITIS_V5_0"},
+        "glioblastoma":       {"id": 3, "cls2": 1, "f1": [0.300, 33361.69],   "f2": [0.375, 4832.77],    "source": "Rasool 2023 (200 kHz) / bracket", "status": "PARAMETRIC_PATHOLOGY_BRACKET_NEEDS_MANUAL_CITATION_CHECK"},
+        "vasogenic_edema":    {"id": 4, "cls2": 1, "f1": [0.118, 12467.95],   "f2": [0.123, 2107.63],    "source": "Abboud 2021 (140 Hz) / bracket", "status": "PARAMETRIC_PATHOLOGY_BRACKET_NEEDS_MANUAL_CITATION_CHECK"}
+      }
+    },
+    "thorax": {
+      "healthy": {
+        "body":          {"f1": [0.340831, 25908.71], "f2": [0.361848, 8089.15], "source": "IT'IS V5.0 Muscle", "status": "VERIFIED_ITIS_V5_0"},
+        "lung_inflated": {"f1": [0.093173, 17173.71], "f2": [0.107351, 2581.29], "source": "IT'IS V5.0 Lung (Inflated)", "status": "VERIFIED_ITIS_V5_0"},
+        "heart_muscle":  {"f1": [0.154215, 70054.40], "f2": [0.215109, 9845.82], "source": "IT'IS V5.0 Heart Muscle", "status": "VERIFIED_ITIS_V5_0"},
+        "blood":         {"f1": [0.700038, 5248.17],  "f2": [0.702922, 5120.01], "source": "IT'IS V5.0 Heart Lumen / Blood", "status": "VERIFIED_ITIS_V5_0"}
+      },
+      "pathologies": {
+        "pneumothorax":         {"id": 1, "cls2": 0, "f1": [0.0001, 1.0],       "f2": [0.0001, 1.0],       "source": "IT'IS V5.0 Air (regularized >0 for FVM)", "status": "VERIFIED_ITIS_V5_0_REGULARIZED"},
+        "pleural_effusion":     {"id": 2, "cls2": 1, "f1": [1.400000, 120.00],  "f2": [1.400000, 120.00],  "source": "IT'IS V5.0 Bile ionic fluid proxy (0.5-1.5 S/m pleural fluid band)", "status": "VERIFIED_ITIS_V5_0_IONIC_FLUID_PROXY"},
+        "pulmonary_edema_defl": {"id": 3, "cls2": 1, "f1": [0.242905, 34043.85],"f2": [0.271614, 5145.25], "source": "IT'IS V5.0 Lung (Deflated) proxy", "status": "VERIFIED_ITIS_V5_0_DEFLATED_PROXY"}
+      }
+    },
+    "breast": {
+      "healthy": {
+        "skin":      {"f1": [0.002932, 29009.85], "f2": [0.065837, 15356.73], "source": "Gabriel 1996c Skin (Wet)", "status": "VERIFIED_PRIMARY_LITERATURE"},
+        "adipose":   {"f1": [0.024676, 543.13],   "f2": [0.025049, 70.61],    "source": "IT'IS V5.0 Breast Fat", "status": "VERIFIED_ITIS_V5_0"},
+        "glandular": {"f1": [0.529742, 9189.72],  "f2": [0.536972, 3301.16],  "source": "IT'IS V5.0 Breast Gland", "status": "VERIFIED_ITIS_V5_0"}
+      },
+      "pathologies": {
+        "fibrotic_resistive": {"id": 1, "cls2": 0, "f1": [0.080, 1000.0],     "f2": [0.090, 500.0],      "source": "Low-conductivity dense benign bracket (vs glandular)", "status": "PARAMETRIC_BRACKET"},
+        "breast_carcinoma":   {"id": 2, "cls2": 1, "f1": [0.280, 9189.72],    "f2": [0.350, 3301.16],    "source": "Surowiec 1988 (0.2-0.4 S/m @ 100kHz) / Jossinet 1996-1998", "status": "LITERATURE_RANGE_PARAMETRIC_EPS"},
+        "breast_cyst_fluid":  {"id": 3, "cls2": 1, "f1": [1.400000, 120.00],  "f2": [1.400000, 120.00],  "source": "IT'IS V5.0 ionic fluid proxy", "status": "VERIFIED_ITIS_V5_0_IONIC_FLUID_PROXY"}
+      }
+    },
+    "extremity": {
+      "healthy": {
+        "skin_fat":          {"f1": [0.042954, 911.54],   "f2": [0.043402, 101.49],  "source": "IT'IS V5.0 SAT (Subcutaneous Fat)", "status": "VERIFIED_ITIS_V5_0"},
+        "tissue_bg":         {"f1": [0.386352, 5335.87],  "f2": [0.388531, 472.42],  "source": "IT'IS V5.0 Connective Tissue", "status": "VERIFIED_ITIS_V5_0"},
+        "bone":              {"f1": [0.020430, 521.64],   "f2": [0.020791, 227.64],  "source": "IT'IS V5.0 Bone (Cortical)", "status": "VERIFIED_ITIS_V5_0"},
+        "muscle":            {"f1": [0.340831, 25908.71], "f2": [0.361848, 8089.15], "source": "IT'IS V5.0 Muscle", "status": "VERIFIED_ITIS_V5_0"}
+      },
+      "pathologies": {
+        "hematoma_clotted":  {"id": 1, "cls2": 0, "f1": [0.0782, 3994.0],    "f2": [0.0809, 3320.0],    "source": "Yang 2016 Fig 4cd / Yang 2017 Table 1 (rabbit clot)", "status": "APPROX_DIGITIZED_CROSS_SPECIES_BRACKET"},
+        "hematoma_fresh":    {"id": 2, "cls2": 1, "f1": [0.700038, 5248.17], "f2": [0.702922, 5120.01], "source": "IT'IS V5.0 Blood", "status": "VERIFIED_ITIS_V5_0"},
+        "soft_tissue_edema": {"id": 3, "cls2": 1, "f1": [0.550, 25908.71],   "f2": [0.580, 8089.15],    "source": "Extracellular fluid mixing bracket (1.6x muscle)", "status": "PARAMETRIC_MIXING_BRACKET"}
+      }
+    }
+  }
+}

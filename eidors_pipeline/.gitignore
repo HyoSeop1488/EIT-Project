@@ -1,0 +1,10 @@
+# Ignore generated binary datasets and caches inside eidors_pipeline/
+data/*
+!data/gate0_dual/
+data/gate0_dual/*
+!data/gate0_dual/gate0_manifest_full.json
+raw_external/
+*.npz
+*.mat
+*.msh
+__pycache__/
