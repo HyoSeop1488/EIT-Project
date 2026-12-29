@@ -29,7 +29,77 @@ from src.circ_cnn_shared import (
 )
 from src.dataset_schema import Gate0Dataset, split_disjoint_subjects
 from src.features import calibrate_ci_complex
+from src.protocols import build_protocol_pairs
 from src.robust_pperp import to_real
+
+_RING_REL_ORDER_PROTOCOLS: Tuple[str, ...] = ("opp_unique_d8", "skip5_d6")
+
+
+def build_std_to_rel_perm(protocol: str, n_el: int = 16) -> np.ndarray:
+    """Return index permutation `perm` mapping `std` (`rel_order=False`) to `rel_order=True`.
+
+    Explicitly asserts row-by-row equality `pairs_std[perm] == pairs_rel`.
+    """
+    pairs_std = build_protocol_pairs(protocol, n_el=n_el, rel_order=False)
+    pairs_rel = build_protocol_pairs(protocol, n_el=n_el, rel_order=True)
+    if pairs_std.shape != pairs_rel.shape:
+        raise ValueError(f"Protocol pair shape mismatch: std={pairs_std.shape}, rel={pairs_rel.shape}")
+    lookup: Dict[Tuple[int, int, int, int], int] = {}
+    for idx, row in enumerate(pairs_std):
+        key = (int(row[0]), int(row[1]), int(row[2]), int(row[3]))
+        if key in lookup:
+            raise ValueError(f"Duplicate protocol pair {key} in {protocol!r} std order")
+        lookup[key] = idx
+    try:
+        perm = np.array(
+            [lookup[(int(r[0]), int(r[1]), int(r[2]), int(r[3]))] for r in pairs_rel],
+            dtype=np.int64,
+        )
+    except KeyError as exc:
+        raise ValueError(f"rel_order pair {exc} missing from std order for {protocol!r}") from exc
+    if not np.array_equal(pairs_std[perm], pairs_rel):
+        raise ValueError(f"std->rel permutation check failed for protocol={protocol!r}, n_el={n_el}")
+    return perm
+
+
+def reorder_std_to_rel_if_needed(
+    X: np.ndarray,
+    *,
+    protocol: str,
+    sensor_type: str = "ring_g2a",
+    n_el: int = 16,
+    input_rel_order: bool = False,
+) -> np.ndarray:
+    """Reorder `std`-ordered `ring_g2a` channels into `rel_order=True` before `make_ring_tensor`.
+
+    - Never applies circular `rel_order` reordering to `planar_4x4` or non-ring sensors.
+    - Set `input_rel_order=True` when the input is already in `rel_order` to prevent double-reordering.
+    - Supports both complex `(..., M)` and real-stacked `[Re(M); Im(M)]` `(..., 2*M)` arrays.
+    - Mathematically commutes with `fit_train_null_pperp` / `apply_pperp_real` because the
+      block-diagonal permutation `diag(P, P)` is orthogonal (leaves singular values invariant);
+      reordering before `fit_train_null_pperp` keeps `U_nuis` and `X_ring` in one coordinate basis.
+    """
+    if not isinstance(input_rel_order, (bool, np.bool_)):
+        raise ValueError(f"input_rel_order must be a bool, got {input_rel_order!r}")
+    arr = np.asarray(X)
+    if arr.ndim < 1:
+        raise ValueError(f"X must be at least 1D, got shape {arr.shape}")
+    if bool(input_rel_order) or sensor_type != "ring_g2a" or protocol not in _RING_REL_ORDER_PROTOCOLS:
+        return arr.copy()
+
+    perm = build_std_to_rel_perm(protocol, n_el=n_el)
+    m_ch = int(perm.size)
+    last_dim = int(arr.shape[-1])
+    if last_dim == m_ch:
+        return arr[..., perm].copy()
+    if last_dim == 2 * m_ch and not np.iscomplexobj(arr):
+        re = arr[..., :m_ch][..., perm]
+        im = arr[..., m_ch:][..., perm]
+        return np.concatenate([re, im], axis=-1).copy()
+    raise ValueError(
+        f"Expected trailing dim {m_ch} (complex/single) or {2 * m_ch} (real-stacked [Re; Im]) "
+        f"for protocol={protocol!r}, got shape {arr.shape} (dtype={arr.dtype})"
+    )
 
 
 @dataclass
@@ -95,9 +165,16 @@ def export_dl_tensors(
     ds: Gate0Dataset,
     U_nuis: np.ndarray,
     split_mask: np.ndarray,
+    *,
+    input_rel_order: bool = False,
 ) -> Dict[str, np.ndarray]:
     """Lapis 3 Hook: export aligned `(X_ring, mask_3d, anatomy_slice)` for Deep Learning."""
-    X_raw = compute_calibrated_fd_features(ds)[split_mask]
+    X_raw = reorder_std_to_rel_if_needed(
+        compute_calibrated_fd_features(ds)[split_mask],
+        protocol=ds.protocol,
+        sensor_type=ds.sensor_type,
+        input_rel_order=input_rel_order,
+    )
     X_proj = apply_pperp_real(X_raw, U_nuis)
     X_ring = make_ring_tensor(X_proj, protocol=ds.protocol, normalize_l2=False)
     return {
@@ -119,6 +196,8 @@ def train_and_evaluate_mode(
     hidden_ch: int = 8,
     epochs: int = 60,
     pperp_max_rank: int = 24,
+    w_2cls: float = 0.6,
+    input_rel_order: bool = False,
     seed: int = 42,
 ) -> MultiModeArtifacts:
     """Run Lapis 1 + Lapis 2 end-to-end on a Gate 0 dataset with strictly disjoint subjects."""
@@ -130,8 +209,13 @@ def train_and_evaluate_mode(
     )
     m_tr, m_va, m_te = splits["train"], splits["val"], splits["test"]
 
-    # Lapis 1: c_i calibration + train-only P_perp + runtime energy-floor gate
-    X_all = compute_calibrated_fd_features(ds)
+    # Lapis 1: c_i calibration + std->rel_order alignment (ring_g2a only) + train-only P_perp
+    X_all = reorder_std_to_rel_if_needed(
+        compute_calibrated_fd_features(ds),
+        protocol=ds.protocol,
+        sensor_type=ds.sensor_type,
+        input_rel_order=input_rel_order,
+    )
     U_nuis = fit_train_null_pperp(X_all[m_tr], ds.label_bin[m_tr], max_rank=pperp_max_rank)
     X_proj = apply_pperp_real(X_all, U_nuis)
 
@@ -161,8 +245,14 @@ def train_and_evaluate_mode(
     y_xy_all[pos_all, 0] = np.clip((ds.lesion_xyz_r[pos_all, 0] - cx_ref) / xy_scale_mm, -1.0, 1.0)
     y_xy_all[pos_all, 1] = np.clip((ds.lesion_xyz_r[pos_all, 1] - cy_ref) / xy_scale_mm, -1.0, 1.0)
 
-    # Single-class pathology placeholder for 2-cls head (-1 disables 2-cls loss cleanly)
-    y_2cls_all = np.full(ds.n_samples, -1, dtype=np.int64)
+    # Wire 2-class pathology head when available (-1 disables 2-cls loss cleanly)
+    if ds.label_2cls is not None:
+        y_2cls_all = np.asarray(ds.label_2cls, dtype=np.int64)
+        has_2cls_tr = bool(np.any((ds.label_bin[m_tr] == 1) & (y_2cls_all[m_tr] >= 0)))
+    else:
+        y_2cls_all = np.full(ds.n_samples, -1, dtype=np.int64)
+        has_2cls_tr = False
+    eff_w_2cls = float(w_2cls) if has_2cls_tr else 0.0
 
     # Lapis 2: TinyML SharedEquivCircCNN (CircCNN_shared_H8)
     model = SharedEquivCircCNN(
@@ -185,7 +275,7 @@ def train_and_evaluate_mode(
         epochs=epochs,
         batch_size=32,
         lr=4e-3,
-        w_2cls=0.0,
+        w_2cls=eff_w_2cls,
         seed=seed,
     )
 
@@ -214,6 +304,19 @@ def train_and_evaluate_mode(
         th_val,
         neg_shape_ids=ds.subject_id[m_te][te_neg],
     )
+
+    # Balanced 2-class accuracy on positive test samples (forward_int8_sim returns sigmoid probs)
+    te_2cls_bal: Optional[float] = None
+    if has_2cls_tr and np.any(te_pos):
+        y2_te = y_2cls_all[m_te][te_pos]
+        valid2 = y2_te >= 0
+        if np.any(valid2):
+            y2_v = y2_te[valid2]
+            if np.any(y2_v == 0) and np.any(y2_v == 1):
+                p2_v = (te_out_i8["2cls"][te_pos][valid2] >= 0.5).astype(np.int64)
+                r0 = float(np.mean(p2_v[y2_v == 0] == 0))
+                r1 = float(np.mean(p2_v[y2_v == 1] == 1))
+                te_2cls_bal = 0.5 * (r0 + r1)
 
     pred_s8 = np.argmax(te_out_i8["s8"], axis=1)
     s8_acc = float(np.mean(pred_s8[te_pos] == te_s8[te_pos])) if np.any(te_pos) else 0.0
@@ -254,6 +357,9 @@ def train_and_evaluate_mode(
         "test_auroc_int8_sim": auroc_i8,
         "test_recall_at_cal_th": float(diag["recall"]),
         "test_spec_at_cal_th": float(diag["spec"]),
+        "test_bal2_int8_sim": te_2cls_bal,
+        "w_2cls_used": eff_w_2cls,
+        "input_rel_order": bool(input_rel_order),
         "test_sector8_acc": s8_acc,
         "test_sector8_pm1_acc": s8_pm1,
         "test_pe_median_mm": pe_mm,
