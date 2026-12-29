@@ -1,0 +1,202 @@
+{
+  "slug": "C2_edema_dielectric",
+  "group": "C",
+  "query": "(\"vasogenic edema\" OR \"cerebral edema\" OR \"brain edema\") AND (\"dielectric\" OR \"conductivity\" OR \"impedance\")",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 4,
+  "fetched_count": 4,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%28%22vasogenic+edema%22+OR+%22cerebral+edema%22+OR+%22brain+edema%22%29+AND+%28%22dielectric%22+OR+%22conductivity%22+OR+%22impedance%22%29&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%28%22vasogenic+edema%22+OR+%22cerebral+edema%22+OR+%22brain+edema%22%29+AND+%28%22dielectric%22+OR+%22conductivity%22+OR+%22impedance%22%29&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "17969722",
+      "conceptrecid": "17969721",
+      "doi": "10.5281/zenodo.17969722",
+      "conceptdoi": "10.5281/zenodo.17969721",
+      "title": "The CollectiveOS Architecture: A Unified Standard for Lawful Intelligence, Metabolic Computing, and Neuro-Homeostasis (v1.0)",
+      "pub_date": "2025-12-17",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "UNKNOWN",
+      "creators": [
+        "Brewer, Mark Anthony"
+      ],
+      "n_files": 2,
+      "total_bytes": 5978497,
+      "total_mb_si": 5.9785,
+      "filenames": [
+        "ChatGPT Image Dec 17, 2025, 04_20_55 PM.png",
+        "Foundational White Paper for Cognitive Systems.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "ChatGPT Image Dec 17, 2025, 04_20_55 PM.png",
+          "size": 3279472,
+          "checksum": "md5:54461cf07d2ce78199789b050ab26b1b",
+          "self_url": "https://zenodo.org/api/records/17969722/files/ChatGPT%20Image%20Dec%2017,%202025,%2004_20_55%20PM.png/content",
+          "download_url": "https://zenodo.org/records/17969722/files/ChatGPT%20Image%20Dec%2017%2C%202025%2C%2004_20_55%20PM.png?download=1"
+        },
+        {
+          "key": "Foundational White Paper for Cognitive Systems.pdf",
+          "size": 2699025,
+          "checksum": "md5:fd21213b661af85f3db482ab34614970",
+          "self_url": "https://zenodo.org/api/records/17969722/files/Foundational%20White%20Paper%20for%20Cognitive%20Systems.pdf/content",
+          "download_url": "https://zenodo.org/records/17969722/files/Foundational%20White%20Paper%20for%20Cognitive%20Systems.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "The CollectiveOS Architecture: A Unified Standard for Lawful Intelligence, Metabolic Computing, and Neuro-Homeostasis (v1.0) Executive Summary The early twenty-first century has been dominated by a singular, pervasive paradigm in artificial intelligence and civilizational engineering: the supremacy of probability derived from massive data ingestion. This \"Forward Causation\" model, exemplified by Large Language Models (LLMs) and the extractive data center economy, operates on the assumption that intelligence is an emergent property of scale&mdash;specifically, that sufficient computational brute force applied to historical data will inevitably yield general intelligence, safety, and stability. However, the empirical evidence of the 2020s&mdash;hallucinations, spectral instability in control",
+      "description_full_len": 29468,
+      "html_url": "https://zenodo.org/records/17969722"
+    },
+    {
+      "id": "17938423",
+      "conceptrecid": "17938422",
+      "doi": "10.5281/zenodo.17938423",
+      "conceptdoi": "10.5281/zenodo.17938422",
+      "title": "Cognitive Plaque Remediation: A Constraint-First, Clearance-Rebalancing Framework for Neurodegenerative Support",
+      "pub_date": "2025-12-15",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "UNKNOWN",
+      "creators": [
+        "Brewer, Mark Anthony"
+      ],
+      "n_files": 3,
+      "total_bytes": 4158937,
+      "total_mb_si": 4.1589,
+      "filenames": [
+        "White Paper Outline_ Cognitive Plaque Remediation.pdf",
+        "ChatGPT Image Dec 15, 2025, 06_01_08 AM.png",
+        "ChatGPT Image Dec 15, 2025, 06_05_15 AM.png"
+      ],
+      "files_meta": [
+        {
+          "key": "White Paper Outline_ Cognitive Plaque Remediation.pdf",
+          "size": 436795,
+          "checksum": "md5:2422a4d604c31b2a9b0d927523547750",
+          "self_url": "https://zenodo.org/api/records/17938423/files/White%20Paper%20Outline_%20Cognitive%20Plaque%20Remediation.pdf/content",
+          "download_url": "https://zenodo.org/records/17938423/files/White%20Paper%20Outline_%20Cognitive%20Plaque%20Remediation.pdf?download=1"
+        },
+        {
+          "key": "ChatGPT Image Dec 15, 2025, 06_01_08 AM.png",
+          "size": 2041238,
+          "checksum": "md5:5e44ac8ba82bf7e31fdcc78d15ac0a33",
+          "self_url": "https://zenodo.org/api/records/17938423/files/ChatGPT%20Image%20Dec%2015,%202025,%2006_01_08%20AM.png/content",
+          "download_url": "https://zenodo.org/records/17938423/files/ChatGPT%20Image%20Dec%2015%2C%202025%2C%2006_01_08%20AM.png?download=1"
+        },
+        {
+          "key": "ChatGPT Image Dec 15, 2025, 06_05_15 AM.png",
+          "size": 1680904,
+          "checksum": "md5:ae4f435c99b1a4a5074d148719265dc2",
+          "self_url": "https://zenodo.org/api/records/17938423/files/ChatGPT%20Image%20Dec%2015,%202025,%2006_05_15%20AM.png/content",
+          "download_url": "https://zenodo.org/records/17938423/files/ChatGPT%20Image%20Dec%2015%2C%202025%2C%2006_05_15%20AM.png?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Cognitive Plaque Remediation: A Constraint-First, Clearance-Rebalancing Framework for Neurodegenerative Support Authors: CollectiveOS Initiative, GATA PRIME Research Group Date: October 2025 Version: 1.0 (Public-Safe Disclosure / Zenodo-Ready) Provenance: Proof-Vault (WORM Certified) Governance: QC &rarr; GATA &rarr; GATA PRIME 1. Executive Introduction: The Neurodegenerative Paradox and the Constraint-First Imperative 1.1 The Failure of Mechanism-First Medicine The history of neurodegenerative therapeutic development, particularly in Alzheimer&rsquo;s disease (AD), is a chronicle of a singular, catastrophic methodological error: the prioritization of mechanism over constraint. For decades, the biomedical establishment has operated under the \"Amyloid Cascade Hypothesis,\" a linear, mechanis",
+      "description_full_len": 49114,
+      "html_url": "https://zenodo.org/records/17938423"
+    },
+    {
+      "id": "23770735",
+      "conceptrecid": "23770734",
+      "doi": "10.5281/zenodo.23770735",
+      "conceptdoi": "10.5281/zenodo.23770734",
+      "title": "Microsecond Intraoperative Margin Sensing via Cycle-Space Bioimpedance Sifting and Sherman-Morrison Invariants: A Rigorous Benchmark on Clinical and Hardware Datasets",
+      "pub_date": "2026-10-29",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-nc-nd-4.0",
+      "creators": [
+        "Pirolo, Andres Sebastian"
+      ],
+      "n_files": 2,
+      "total_bytes": 23449532,
+      "total_mb_si": 23.4495,
+      "filenames": [
+        "Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip",
+        "intraoperative_guidance_pirolo2026.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip",
+          "size": 21792351,
+          "checksum": "md5:0bc8b34c9a23e488827a86f72908d433",
+          "self_url": "https://zenodo.org/api/records/23770735/files/Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip/content",
+          "download_url": "https://zenodo.org/records/23770735/files/Intraoperative_Guidance_Pirolo2026_Distribution_AIP_Compliant.zip?download=1"
+        },
+        {
+          "key": "intraoperative_guidance_pirolo2026.pdf",
+          "size": 1657181,
+          "checksum": "md5:c38c9530a2197c436468d885a365fcf5",
+          "self_url": "https://zenodo.org/api/records/23770735/files/intraoperative_guidance_pirolo2026.pdf/content",
+          "download_url": "https://zenodo.org/records/23770735/files/intraoperative_guidance_pirolo2026.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Bioimpedance Spectroscopy",
+        "Resection Margins",
+        "Intraoperative Guidance",
+        "Surgical Oncology",
+        "Breast Cancer",
+        "Smart Electrosurgery",
+        "Brain cancer",
+        "Oligodendroglioma"
+      ],
+      "description_snippet": "Between 15% and 35% of solid tumor surgeries leave positive microscopic margins, requiring secondary operations and increasing recurrence risk. Traditional frozen-section histology requires 30 to 45 minutes of processing time, while optical cameras are blinded by blood pooling and surgical cautery smoke. This repository deposits the scientific publication, high-resolution figures, and reproducible source code for a real-time intraoperative margin sensing framework based on electrical bioimpedance and dynamic low-rank algebraic updates. Key Milestones and Verified Technical Achievements: Microsecond Edge Execution (316x Speedup): By replacing brute-force matrix inversion with dynamic Sherman-Morrison rank-1 updates, the computational latency on commodity edge processors drops from 2.37 mill",
+      "description_full_len": 1862,
+      "html_url": "https://zenodo.org/records/23770735"
+    },
+    {
+      "id": "18186882",
+      "conceptrecid": "18182451",
+      "doi": "10.5281/zenodo.18186882",
+      "conceptdoi": "10.5281/zenodo.18182451",
+      "title": "علوم پزشکی و ژنتیک و ۱۰۰ پیش بینی دقیق عددی (پیش از انتشار نتایج رسمی آزمایشگاه‌ها) با تانسور ابعادی معادله حمزه.Medical Sciences & Genetics, 100 Precise Numerical Predictions (Prior Official Release Laboratory Results), Dimensional Tensor Hamzah Equation.",
+      "pub_date": "2026-01-09",
+      "resource_type": "publication",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "JALALI, SEYED RASOUL"
+      ],
+      "n_files": 2,
+      "total_bytes": 1060294,
+      "total_mb_si": 1.0603,
+      "filenames": [
+        "علوم پزشکی و ژنتیک و ۱۰۰ پیش بینی دقیق عددی (پیش از انتشار نتایج رسمی آزمایشگاه‌ها) با تانسور ابعادی معادله حمزه..txt",
+        "CODE-علوم پزشکی و ژنتیک و ۱۰۰ پیش بینی دقیق عددی (پیش از انتشار نتایج رسمی آزمایشگاه‌ها) با تانسور ابعادی معادله حمزه..txt"
+      ],
+      "files_meta": [
+        {
+          "key": "علوم پزشکی و ژنتیک و ۱۰۰ پیش بینی دقیق عددی (پیش از انتشار نتایج رسمی آزمایشگاه‌ها) با تانسور ابعادی معادله حمزه..txt",
+          "size": 1057264,
+          "checksum": "md5:c1eab49f01bff01013511637dc7692fe",
+          "self_url": "https://zenodo.org/api/records/18186882/files/%D8%B9%D9%84%D9%88%D9%85%20%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C%20%D9%88%20%DA%98%D9%86%D8%AA%DB%8C%DA%A9%20%D9%88%20%DB%B1%DB%B0%DB%B0%20%D9%BE%DB%8C%D8%B4%20%D8%A8%DB%8C%D9%86%DB%8C%20%D8%AF%D9%82%DB%8C%D9%82%20%D8%B9%D8%AF%D8%AF%DB%8C%20(%D9%BE%DB%8C%D8%B4%20%D8%A7%D8%B2%20%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%86%D8%AA%D8%A7%DB%8C%D8%AC%20%D8%B1%D8%B3%D9%85%DB%8C%20%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7)%20%D8%A8%D8%A7%20%D8%AA%D8%A7%D9%86%D8%B3%D9%88%D8%B1%20%D8%A7%D8%A8%D8%B9%D8%A7%D8%AF%DB%8C%20%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D9%87%20%D8%AD%D9%85%D8%B2%D9%87..txt/content",
+          "download_url": "https://zenodo.org/records/18186882/files/%D8%B9%D9%84%D9%88%D9%85%20%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C%20%D9%88%20%DA%98%D9%86%D8%AA%DB%8C%DA%A9%20%D9%88%20%DB%B1%DB%B0%DB%B0%20%D9%BE%DB%8C%D8%B4%20%D8%A8%DB%8C%D9%86%DB%8C%20%D8%AF%D9%82%DB%8C%D9%82%20%D8%B9%D8%AF%D8%AF%DB%8C%20%28%D9%BE%DB%8C%D8%B4%20%D8%A7%D8%B2%20%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%86%D8%AA%D8%A7%DB%8C%D8%AC%20%D8%B1%D8%B3%D9%85%DB%8C%20%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%29%20%D8%A8%D8%A7%20%D8%AA%D8%A7%D9%86%D8%B3%D9%88%D8%B1%20%D8%A7%D8%A8%D8%B9%D8%A7%D8%AF%DB%8C%20%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D9%87%20%D8%AD%D9%85%D8%B2%D9%87..txt?download=1"
+        },
+        {
+          "key": "CODE-علوم پزشکی و ژنتیک و ۱۰۰ پیش بینی دقیق عددی (پیش از انتشار نتایج رسمی آزمایشگاه‌ها) با تانسور ابعادی معادله حمزه..txt",
+          "size": 3030,
+          "checksum": "md5:97937ff6ab9cf1246b916e63d4cd93f1",
+          "self_url": "https://zenodo.org/api/records/18186882/files/CODE-%D8%B9%D9%84%D9%88%D9%85%20%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C%20%D9%88%20%DA%98%D9%86%D8%AA%DB%8C%DA%A9%20%D9%88%20%DB%B1%DB%B0%DB%B0%20%D9%BE%DB%8C%D8%B4%20%D8%A8%DB%8C%D9%86%DB%8C%20%D8%AF%D9%82%DB%8C%D9%82%20%D8%B9%D8%AF%D8%AF%DB%8C%20(%D9%BE%DB%8C%D8%B4%20%D8%A7%D8%B2%20%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%86%D8%AA%D8%A7%DB%8C%D8%AC%20%D8%B1%D8%B3%D9%85%DB%8C%20%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7)%20%D8%A8%D8%A7%20%D8%AA%D8%A7%D9%86%D8%B3%D9%88%D8%B1%20%D8%A7%D8%A8%D8%B9%D8%A7%D8%AF%DB%8C%20%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D9%87%20%D8%AD%D9%85%D8%B2%D9%87..txt/content",
+          "download_url": "https://zenodo.org/records/18186882/files/CODE-%D8%B9%D9%84%D9%88%D9%85%20%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C%20%D9%88%20%DA%98%D9%86%D8%AA%DB%8C%DA%A9%20%D9%88%20%DB%B1%DB%B0%DB%B0%20%D9%BE%DB%8C%D8%B4%20%D8%A8%DB%8C%D9%86%DB%8C%20%D8%AF%D9%82%DB%8C%D9%82%20%D8%B9%D8%AF%D8%AF%DB%8C%20%28%D9%BE%DB%8C%D8%B4%20%D8%A7%D8%B2%20%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%86%D8%AA%D8%A7%DB%8C%D8%AC%20%D8%B1%D8%B3%D9%85%DB%8C%20%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%29%20%D8%A8%D8%A7%20%D8%AA%D8%A7%D9%86%D8%B3%D9%88%D8%B1%20%D8%A7%D8%A8%D8%B9%D8%A7%D8%AF%DB%8C%20%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D9%87%20%D8%AD%D9%85%D8%B2%D9%87..txt?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Medical Sciences &amp; Genetics, 100 Precise Numerical Predictions (Prior Official Release Laboratory Results), Dimensional Tensor Hamzah Equation. اَبَر-لاگرانژیِ حیات و بیولوژیِ تانسوری (The Sovereign Bio-Genesis Lagrangian) $$\\mathcal{L}_{Genesis}^{(165)} = \\oint_{\\partial \\mathcal{V}_{165}} \\left[ \\underbrace{\\mathcal{Q}_{H} \\left( \\mathbb{D}_{\\alpha\\beta}^{\\gamma} \\star \\frac{\\delta \\mathcal{I}_{165}}{\\delta \\phi_{sync}} \\right)}_{\\text{Dimensional Projection}} + \\underbrace{\\Xi_{\\mu\\nu} \\left( \\mathcal{R}^{\\mu\\nu}_{161} - \\frac{1}{2}g^{\\mu\\nu}\\mathcal{R} \\right) \\otimes \\mathcal{P}_{log}}_{\\text{Coded Rendering}} - \\underbrace{\\frac{\\hbar_{H} \\int \\nabla \\psi \\cdot \\nabla \\psi^*}{\\exp(\\mathcal{I}_{core})} }_{\\text{Entropy Suppression}} \\right] \\sqrt{-\\mathbb{G}_{165}} \\, d\\Omega$$ کا",
+      "description_full_len": 711044,
+      "html_url": "https://zenodo.org/records/18186882"
+    }
+  ]
+}

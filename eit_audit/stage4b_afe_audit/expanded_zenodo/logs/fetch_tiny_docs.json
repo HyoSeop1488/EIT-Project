@@ -1,0 +1,96 @@
+{
+  "total_bytes": 12421968,
+  "files": [
+    {
+      "rid": "14225438",
+      "file": "EIT-esp32-testing.zip",
+      "bytes": 330776,
+      "md5_ok": true,
+      "md5": "md5:d70f7a6075526bfa400dcc17732da57f"
+    },
+    {
+      "rid": "21359298",
+      "file": "EIT-DAQ-MATLAB-UI.zip",
+      "bytes": 190173,
+      "md5_ok": true,
+      "md5": "md5:0e9ae2f9076e1b3fef7bc058ac4de570"
+    },
+    {
+      "rid": "18407993",
+      "file": "data_repository.rar",
+      "bytes": 1005920,
+      "md5_ok": true,
+      "md5": "md5:110ea8ebe9abb1567bde40f968d930e2"
+    },
+    {
+      "rid": "19934632",
+      "file": "Tissues_measurements.rar",
+      "bytes": 433297,
+      "md5_ok": true,
+      "md5": "md5:af7a56d2ec5fbd37de27776df06d57f1"
+    },
+    {
+      "rid": "19934632",
+      "file": "Tissues_measurements_EIE.rar",
+      "bytes": 25942,
+      "md5_ok": true,
+      "md5": "md5:04dfdcb333ee7773ee92843aaab4a882"
+    },
+    {
+      "rid": "22213233",
+      "file": "hybrid_reg_stroke.pdf",
+      "bytes": 4263644,
+      "md5_ok": true,
+      "md5": "md5:33b208294ae161b84615597cfe31587c"
+    },
+    {
+      "rid": "22838716",
+      "file": "analog_demod_eit.pdf",
+      "bytes": 609631,
+      "md5_ok": true,
+      "md5": "md5:d6aeec1f7bd8064ef4ef57da17c824de"
+    },
+    {
+      "rid": "4013349",
+      "file": "switching_circuits_eit.pdf",
+      "bytes": 1330043,
+      "md5_ok": true,
+      "md5": "md5:96df749329c1039f8cf1a9522bed231e"
+    },
+    {
+      "rid": "17530513",
+      "file": "zilberti_neuroimage2025.pdf",
+      "bytes": 2433816,
+      "md5_ok": true,
+      "md5": "md5:ceb324f912fe288a953aea81fea94313"
+    },
+    {
+      "rid": "14278696",
+      "file": "battistel_mf_poster2024.pdf",
+      "bytes": 298357,
+      "md5_ok": true,
+      "md5": "md5:0df7959e5d745325ee11d08fa1811065"
+    },
+    {
+      "rid": "24091408",
+      "file": "battistel_iwis2026.zip",
+      "bytes": 31186,
+      "md5_ok": true,
+      "md5": "md5:a4a2160880d93fae8398ab729b2d6f08"
+    },
+    {
+      "rid": "21376087",
+      "file": "delalande_README_v2.md",
+      "bytes": 9128,
+      "md5_ok": true,
+      "md5": "md5:8d75cc25a465a1f80cbaa12a05673160"
+    },
+    {
+      "rid": "23396773",
+      "file": "rohera2026_v1.12.pdf",
+      "bytes": 1460055,
+      "md5_ok": true,
+      "md5": "md5:5ff6d20e2f2600f76f57ef8cfc4d3fae"
+    }
+  ]
+}

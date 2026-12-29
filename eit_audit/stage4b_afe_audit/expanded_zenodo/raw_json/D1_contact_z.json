@@ -1,0 +1,20 @@
+{
+  "slug": "D1_contact_z",
+  "group": "D",
+  "query": "\"contact impedance\" AND (\"electrical impedance tomography\" OR EIT)",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 0,
+  "fetched_count": 0,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22contact+impedance%22+AND+%28%22electrical+impedance+tomography%22+OR+EIT%29&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22contact+impedance%22+AND+%28%22electrical+impedance+tomography%22+OR+EIT%29&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": []
+}

@@ -1,0 +1,27 @@
+Stage 3D-Solver-Diel-Verify — Step 0 Cache & Environment Log
+Date: 2026-12-27
+Branch: feat/step3b-1 (HEAD: 8b31f7e, clean tree)
+Python: ./.venv_eit/bin/python (Python 3.11.15)
+Gitignore check: .gitignore:56:**/lit_cache/ -> eit_audit/stage3d_solver_diel_verify/lit_cache/ (IGNORED)
+MATLAB check (read-only): /usr/local/bin/matlab -> 24.1.0.2537033 (R2024a) (EIDORS NOT installed/checked; zero modifications)
+
+Prior cache reuse (eit_audit/stage4b_afe_audit/lit_cache/ext_4b/):
+- 21376087/delalande_README_v2.md (9,128 B, MD5: 8d75cc25a465a1f80cbaa12a05673160 — reused)
+- 23239050: not present in prior cache -> fetched cleanly below
+
+New tiny downloads in eit_audit/stage3d_solver_diel_verify/lit_cache/ (gitignored):
+1. Zenodo 23239050 (doi:10.5281/zenodo.23239050, license: mit-license, open, 2026-10-14):
+   - File: 23239050/Robin_CEM_Reproducibility_20261008.zip
+   - Size: 1,542,058 B (1.54 MB SI)
+   - MD5: ac9db3436f9f18a122d931626cc02c79 (MATCH Zenodo metadata)
+   - Archive safety: 106 members, 8,029,401 B uncompressed (8.03 MB < 25 MB), bad_paths=[], symlinks=[]
+   - Selectively extracted (static inspection / data only; ZERO execution): README.md, PAPER_CODE_MAP.md, assembly_summary.json, rational_exact_certificate.json, Equivalence.lean, cem_native_robin.py, cem_robin16_python_backends.py, cem_official_baseline.m, cem_robin16_assembly.m, inputs/circle16.json
+
+2. Zenodo 21376087 (doi:10.5281/zenodo.21376087, license: cc-by-4.0, open, 2026-07-15):
+   - File: 21376087/where_the_current_goes_pipeline.zip
+   - Size: 1,762,637 B (1.76 MB SI)
+   - MD5: c69b03ab5c0730888f8d3e6e74ab74e4 (MATCH Zenodo metadata)
+   - Archive safety: 49 members, 14,575,857 B uncompressed (14.58 MB < 25 MB), bad_paths=[], symlinks=[]
+   - Selectively extracted (static inspection / data only; ZERO execution): code/cole_cole_4disp_v1.py, data/tissues/itis_v5_cole_cole_SI.csv, data/tissues/itis_v5_cole_cole_raw.csv, data/tissues/testbed_8tissues_SI.csv
+
+Total new downloaded ZIPs: 3,304,695 B (3.30 MB SI < 10 MB limit).

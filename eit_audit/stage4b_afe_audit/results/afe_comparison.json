@@ -1,0 +1,131 @@
+{
+  "stage": "STAGE4B_AFE_AUDIT",
+  "audit_date": "2026-12-27",
+  "anchors_from_pathsens3d": {
+    "source": "eit_audit/stage3b_explore_pathsens3d/results/stage3b_pathsens3d_metrics.json",
+    "G2a_opp_unique_d8": {
+      "rings_mm": [44, 68],
+      "channels": 96,
+      "adc_dr_100k_dB": 17.11,
+      "30mm_non_ischemic_K1_0dB_range": [66.59, 82.86],
+      "30mm_non_ischemic_K1_p10dB_range": [76.59, 92.86],
+      "30mm_non_ischemic_K64_star_0dB_range": [54.55, 64.80],
+      "30mm_non_ischemic_K64_star_p10dB_range": [64.55, 74.80],
+      "30mm_excl_gbm_wmmatch_K64_star_p10dB_conservative_range": [69.38, 69.82],
+      "caveat": "K=64* is an ideal white-noise lower bound (-18.06 dB); omits 1/f drift, motion, respiration/cardiac correlation, and AFE nonlinearity."
+    },
+    "G2b_opp_unique_d8": {
+      "rings_mm": [36, 76],
+      "channels": 96,
+      "adc_dr_100k_dB": 31.91,
+      "30mm_non_ischemic_K1_0dB_range": [63.76, 79.64],
+      "30mm_non_ischemic_K1_p10dB_range": [73.76, 89.64],
+      "30mm_non_ischemic_K64_star_0dB_range": [51.14, 61.58],
+      "30mm_non_ischemic_K64_star_p10dB_range": [61.14, 71.58],
+      "30mm_excl_gbm_wmmatch_K64_star_p10dB_conservative_range": [66.45, 67.72],
+      "caveat": "K=64* is an ideal white-noise lower bound (-18.06 dB); omits 1/f drift, motion, respiration/cardiac correlation, and AFE nonlinearity."
+    }
+  },
+  "afe_options": {
+    "option_a_ad5940_ad5941": {
+      "vendor": "Analog Devices",
+      "simultaneous_dual_tone_10k_100k": false,
+      "excitation_note": "Single waveform generator + single hardware DFT engine; sequential frequency sweeps only (ADI EngineerZone confirmed). Violates simultaneous 10/100 kHz requirement against asynchronous phase jitter (async ±0.50 deg yields 3.28-4.12% 3D artifact).",
+      "max_excitation_freq_hz": 200000,
+      "adc_spec": "16-bit SAR ADC, 800 kSPS (1.6 MSPS variant); 80 dB typ SNR @ 20 kHz, 200 kSPS (G=1..2), 76 dB (G=4), 70 dB (G=9)",
+      "system_snr_headline": "100 dB target @ 50 kHz w/ on-chip DFT engine (headline; verify conditions in PDF)",
+      "compliance_voltage": "HSDAC ±607 mV_pk nominal sensor output (2.8-3.6 V supply); max ~59 uA_pk across 10.3 kOhm (2x5 kOhm contact + 300 Ohm head) without external Howland + HV rails",
+      "supply_voltage_v": "2.8 to 3.6",
+      "interface": "SPI (autonomous sequencer + 6 kB FIFO)",
+      "approx_unit_price_usd": "15.21 (1 pc DigiKey, AD5940BCBZ-RL)",
+      "price_tag": "APPROX_ESTIMATE_2026-12-27",
+      "spec_tag": "NEEDS_MANUAL_DATASHEET_PDF_CHECK (ADI PDF download timed out; sourced from analog.com pages/search)",
+      "verdict_mtic_2027": "NO_GO_FOR_SIMULTANEOUS_FDEIT (useful only for z_l pre-scan, sequential bench tdEIT, or low-Z extremity prototype with external HV VCCS)"
+    },
+    "option_b_max30009": {
+      "vendor": "Analog Devices (Maxim)",
+      "simultaneous_dual_tone_10k_100k": false,
+      "excitation_note": "Single programmable sine-wave current stimulus per PLL config (16 Hz to 500 kHz; BIA/BIS modes noted up to 806 kHz); dual 20-bit Sigma-Delta ADCs demodulate simultaneous I/Q at ONE tone at a time. Sequential sweep only.",
+      "max_excitation_freq_hz": 500000,
+      "drive_current_range": "16 nA_rms to 1.28 mA_rms (frequency-dependent safety lockout below 512 Hz)",
+      "noise_and_resolution": "17-bit effective resolution; web snippets alternately cite '1.1 Ohm_P-P' and '1.1 uV_P-P' noise — unresolved without official PDF!",
+      "input_ac_dr_and_z": ">1000 mV_P-P input AC DR; >1 GOhm input impedance; programmable BIOZ_GAIN 1/2/5/10 V/V",
+      "compliance_voltage": "1.71-2.0 V AVDD/DVDD (1.8 V nom); VMID_TX ± VPEAK bounded by low-voltage supply (~<=0.6 V_pk class; DRV_OOR flag). Cannot push 1.28 mA_rms (18.64 V_pk) or 0.50 mA_rms (7.28 V_pk) across 2x5 kOhm + 300 Ohm!",
+      "supply_voltage_v": "1.71 to 2.0 (1.8 V nom)",
+      "interface": "SPI",
+      "approx_unit_price_usd": "16.88 (1 pc DigiKey, MAX30009ENA+T)",
+      "price_tag": "APPROX_ESTIMATE_2026-12-27",
+      "spec_tag": "NEEDS_MANUAL_DATASHEET_PDF_CHECK (ADI PDF download timed out; 1.1 Ohm vs 1.1 uV discrepancy UNRESOLVED)",
+      "reference_dataset": "Zenodo 18440110 (MAX30009 + ADG706, 49.984 kHz single-freq, 1.28 mA_rms, 16 el; low-Z tank)",
+      "verdict_mtic_2027": "NO_GO_FOR_SIMULTANEOUS_CRANIAL_FDEIT (good single-freq 50 kHz tdEIT / wearable low-Z reference only)"
+    },
+    "option_c_discrete_howland_ina_lockin": {
+      "architecture": "Dual-tone DDS/DAC -> Buffered Improved Howland VCCS (±12 V to ±15 V rails) -> 16-ch MUX -> High-CMRR INA (AD8421 / INA849) -> Anti-alias filter -> 16-bit 500 kSPS-1 MSPS SAR ADC -> MCU DSP coherent dual-tone I/Q lock-in (STM32H723/H743 or ESP32-S3)",
+      "simultaneous_dual_tone_10k_100k": true,
+      "excitation_note": "Composite dual-tone sine u(t) = A1*sin(2*pi*10k*t) + A2*sin(2*pi*100k*t) driven continuously on one DAC; zero inter-frequency jitter! Simultaneous orthogonal DFT/I-Q bins extracted from the same ADC buffer.",
+      "compliance_voltage": "With ±12 V rails (±10 V_pk linear): dual 2x0.25 mA_rms = 7.28 V_pk fits 2x5 kOhm + 300 Ohm. With ±15 V rails (±12 V_pk linear): dual 2x0.35 mA_rms = 10.20 V_pk fits 2x5 kOhm + 300 Ohm. Asymmetric drive (0.25 mA @ 10k + 0.50 mA @ 100k) also viable within IEC NC limits.",
+      "adc_candidates": [
+        {"part": "MCP33131D-10", "bits": 16, "rate": "1 MSPS", "approx_price_usd": "5.02", "tag": "APPROX_ESTIMATE_2026-12-27; SNR NEEDS_MANUAL_DATASHEET_PDF_CHECK"},
+        {"part": "ADS8860", "bits": 16, "rate": "1 MSPS", "snr_db": 93, "approx_price_usd": "16.70-22.04", "tag": "APPROX_ESTIMATE_2026-12-27"},
+        {"part": "LTC2387CUH-16", "bits": 16, "rate": "15 MSPS (used in Zenodo 21359298)", "approx_price_usd": "48.63 (HardwareX BOM)", "tag": "VERIFIED_BOM_ZENODO_21359298"}
+      ],
+      "ina_candidates": [
+        {"part": "AD8421ARMZ", "noise_nv_rtHz": "~3 typ (3.2 max @ 1 kHz)", "bw_g1_mhz": 10, "bw_g100_mhz": 2, "cmrr_dc_db": ">=94 (G=1)", "cmrr_100k_note": "NEEDS_MANUAL_DATASHEET_PDF_CHECK (tables emphasize up to 20 kHz: 80 dB min G=1)", "approx_price_usd": "8.38-8.66", "tag": "APPROX_ESTIMATE_2026-12-27 / ZENODO_21359298_BOM"},
+        {"part": "INA828", "noise_nv_rtHz": "7 typ @ 1 kHz", "bw_g1_mhz": 2, "bw_g100_mhz": 0.26, "cmrr_dc_db": ">=90 (G=1)", "cmrr_100k_note": "Too narrow at G=100 for 100 kHz", "approx_price_usd": "PRICE_UNVERIFIED"},
+        {"part": "INA849", "noise_nv_rtHz": "1 typ @ 1 kHz (G=1000)", "bw_g1_mhz": 28, "bw_g100_mhz": 8, "cmrr_dc_db": ">=92 (G=1)", "cmrr_100k_note": "Best wideband headroom; NEEDS_MANUAL_DATASHEET_PDF_CHECK", "approx_price_usd": "PRICE_UNVERIFIED"}
+      ],
+      "mcu_candidates": [
+        {"part": "STM32H723VGT6", "core": "Cortex-M7 DP-FPU 550 MHz, 1 MB Flash, 564 KB SRAM", "approx_price_usd": "14.72 (1 pc DigiKey)", "tag": "APPROX_ESTIMATE_2026-12-27"},
+        {"part": "STM32H743ZGT6", "core": "Cortex-M7 DP-FPU 480 MHz, 1 MB Flash, 1 MB SRAM", "approx_price_usd": "18.96 (1 pc DigiKey)", "tag": "APPROX_ESTIMATE_2026-12-27"},
+        {"part": "ESP32-S3-WROOM-1-N16R8", "core": "Dual LX7 240 MHz, 16 MB Flash, 8 MB PSRAM", "approx_price_usd": "6.76 (1 pc DigiKey)", "tag": "APPROX_ESTIMATE_2026-12-27"}
+      ],
+      "theoretical_lockin_pg_1msps_dB": {"T_1ms": 26.99, "T_2ms": 30.00, "T_5ms": 33.98, "T_10ms": 36.99},
+      "verdict_mtic_2027": "GO_RECOMMENDED (ONLY option among A/B/C meeting simultaneous 10/100 kHz, 1-5 kOhm compliance headroom, and 65-75 dB post-Pperp SNR envelope)"
+    }
+  },
+  "mux_comparison": [
+    {
+      "part": "ADG1606",
+      "supply_v": "3.3-16 single / ±3.3-±8 dual",
+      "ron_typ_ohm": 4.5,
+      "ron_flat_ohm": 1.1,
+      "capacitance_note": "Cs(off) 18 pF, Cd(off) 240-248 pF, Con 263-271 pF (1 MHz) — minor web-snippet diff",
+      "isolation_xtalk": "-62 dB typ @ 1 MHz (50 Ohm, 5 pF)",
+      "approx_price_usd": "6.54-11.35 (1 pc)",
+      "tag": "NEEDS_MANUAL_DATASHEET_PDF_CHECK; APPROX_ESTIMATE_2026-12-27",
+      "suitability": "BEST for ±5..±8 V drive/sense if dual-rail <=±8 V (low Ron, good flatness); check high Cd(off) loading at 100 kHz with 5 kOhm contact!"
+    },
+    {
+      "part": "ADG706",
+      "supply_v": "1.8-5.5 single / ±2.5 dual",
+      "ron_typ_ohm": "2.5 (4.5 max) or 6 (snippets differ)",
+      "ron_flat_ohm": 0.5,
+      "capacitance_note": "Cs(off) 13 pF, Cd(off) 180 pF, Con 200 pF (1 MHz)",
+      "isolation_xtalk": "-80 dB typ @ 1 MHz, -60 dB @ 10 MHz (50 Ohm, 5 pF)",
+      "approx_price_usd": "9.73 (1 pc DigiKey)",
+      "tag": "NEEDS_MANUAL_DATASHEET_PDF_CHECK; APPROX_ESTIMATE_2026-12-27",
+      "suitability": "GOOD isolation & low Ron, but limited to ±2.5 V / 5.5 V — INSUFFICIENT for 7.3-10.2 V_pk across 2x5 kOhm!"
+    },
+    {
+      "part": "CD74HC4067",
+      "supply_v": "2.0-6.0 single (HC; TI SCHS209D PDF verified)",
+      "ron_typ_ohm": "70 @ 4.5 V / 60 @ 6 V (p.1 feature); 90 typ / 180 max @ 25C 4.5 V 1 mA (elec table)",
+      "ron_flat_ohm": "Higher / nonlinear near rails (ΔRon=10 Ohm @ 4.5 V)",
+      "capacitance_note": "CI=5 pF (control input in PDF); switch Con/Coff ~45 pF cited in Farnham 2026 (Nexperia 74HC4067BQ)",
+      "isolation_xtalk": "Switch-OFF feedthrough -75 dB @ 4.5 V (TI SCHS209D PDF, 4 Vpp)",
+      "approx_price_usd": "1.03 (Nexperia, Zenodo 21359298 BOM) / 1.15 (TI 1 pc DigiKey)",
+      "tag": "TI_PDF_VERIFIED (SCHS209D rev Dec 2024)",
+      "suitability": "Lowest cost & low cap, used in Farnham 2026 (±5 V class), but 2-6 V single-supply caps compliance for 5 kOhm loads and Ron is high (90-180 Ohm)."
+    }
+  ],
+  "reference_open_hardware_zenodo": [
+    {"id": "21359298", "doi": "10.5281/zenodo.21359298", "license": "cc-by-4.0", "bom_total": "$650.20 USD (incl. Artix-7 FPGA)", "notes": "100 Hz - 1 MHz, >80 dB SNR (PMC abstract), AD8421 + LTC2387-16 + 74HC4067 + optional Howland for >1 kOhm"},
+    {"id": "22838688", "doi": "10.5281/zenodo.22838688", "license": "cc-by-4.0", "bom_total": "N/A (LTspice study)", "notes": "EITduino 10-100 kHz, 100 Ohm-3 kOhm, 750 pF, 1% mismatch: buffered TL072 Improved Howland keeps 685-702 kHz BW & ±1.5% deviation"},
+    {"id": "5898565", "doi": "10.5281/zenodo.5898565", "license": "cc-by-4.0", "bom_total": "£272.07 ex-VAT / £326.48 inc-VAT (RS UK, Jan 2022)", "notes": "AD630ADZ single-freq analog lock-in + 4x DG506ACJ+ + INA217 + OPA37 + TL071"},
+    {"id": "18440110", "doi": "10.5281/zenodo.18440110", "license": "cc-by-4.0", "bom_total": "N/A (1.42 GB dataset skipped)", "notes": "MAX30009 + ADG706, 49.984 kHz single-freq, 1.28 mA_rms, 16 el"},
+    {"id": "14225438", "doi": "10.5281/zenodo.14225438", "license": "cc-by-4.0", "bom_total": "N/A (0.33 MB repo)", "notes": "oki-aryawan/EIT-esp32: v1.0 (uninspected code)"},
+    {"id": "22838627", "doi": "10.5281/zenodo.22838627", "license": "cc-by-4.0", "bom_total": "N/A (25.96 MB pub)", "notes": "ESP32-based EIT DAQ paper (not downloaded)"}
+  ],
+  "budget_calcs_ref": "eit_audit/stage4b_afe_audit/results/afe_budget_calcs.json",
+  "cli_gap_check_ref": "eit_audit/stage4b_afe_audit/results/cli_dataset_gap_check.csv"
+}

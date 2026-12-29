@@ -1,0 +1,1177 @@
+{
+  "slug": "sanity_date_metadata_pubdate",
+  "group": "SANITY",
+  "query": "\"electrical impedance tomography\" AND metadata.publication_date:[2024-01-01 TO 2026-12-31]",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 92,
+  "fetched_count": 25,
+  "pages_fetched": 2,
+  "truncated": true,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22+AND+metadata.publication_date%3A%5B2024-01-01+TO+2026-12-31%5D&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22electrical+impedance+tomography%22+AND+metadata.publication_date%3A%5B2024-01-01+TO+2026-12-31%5D&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "25663555",
+      "conceptrecid": "25628959",
+      "doi": "10.5281/zenodo.25663555",
+      "conceptdoi": "10.5281/zenodo.25628959",
+      "title": "MSF-EIT: code and result tables for electrical impedance tomography with displaced and detached electrodes",
+      "pub_date": "2026-12-27",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "mit-license",
+      "creators": [
+        "Nguyen Diep, Quoc Tuan"
+      ],
+      "n_files": 1,
+      "total_bytes": 38548797,
+      "total_mb_si": 38.5488,
+      "filenames": [
+        "MSF-EIT-1.2.0.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "MSF-EIT-1.2.0.zip",
+          "size": 38548797,
+          "checksum": "md5:a72d315cd4cad11f389dbc17b6d20bf2",
+          "self_url": "https://zenodo.org/api/records/25663555/files/MSF-EIT-1.2.0.zip/content",
+          "download_url": "https://zenodo.org/records/25663555/files/MSF-EIT-1.2.0.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "electrical impedance tomography",
+        "electrode displacement",
+        "electrode detachment",
+        "image reconstruction"
+      ],
+      "description_snippet": "Code and aggregate result tables for 16-electrode electrical impedance tomography with displaced and detached electrodes: estimation of the electrode angles from the reference frame, reconstruction networks, simulated test sets and evaluation. The folder \"displacement\" belongs to the manuscript \"Estimating electrode angles from a single reference frame in electrical impedance tomography with displaced and detached electrodes\". The training and test sets, the measured voltages and the trained weights are not included; the archive has only a few simulated example cases and test fixtures. Version 1.2.0 adds the folders \"displacement/part_K_phantom\" (angle estimators applied to the lymphedema limb phantom, with consistency checks and instrument errors) and \"displacement/part_L_layershape\" (tes",
+      "description_full_len": 1062,
+      "html_url": "https://zenodo.org/records/25663555"
+    },
+    {
+      "id": "25648244",
+      "conceptrecid": "25648243",
+      "doi": "10.5281/zenodo.25648244",
+      "conceptdoi": "10.5281/zenodo.25648243",
+      "title": "Dataset and source code for PSO-optimized hybrid CNN-based forearm muscle fatigue classification using electrical impedance tomography",
+      "pub_date": "2026-12-26",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "mahdi, rasha dheyaa"
+      ],
+      "n_files": 1,
+      "total_bytes": 197268148,
+      "total_mb_si": 197.2681,
+      "filenames": [
+        "Research_Data_PLOS_ONE_Clean_Code.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Research_Data_PLOS_ONE_Clean_Code.zip",
+          "size": 197268148,
+          "checksum": "md5:a7f82da05d651c3c73e9077c1d8f9cc9",
+          "self_url": "https://zenodo.org/api/records/25648244/files/Research_Data_PLOS_ONE_Clean_Code.zip/content",
+          "download_url": "https://zenodo.org/records/25648244/files/Research_Data_PLOS_ONE_Clean_Code.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "This dataset contains simulation-based electrical impedance tomography (EIT) data and source code supporting a PSO-optimized hybrid CNN framework for forearm muscle fatigue classification. The repository includes COMSOL geometry, ground-truth images, depth-weighted back projection (DW-BP) reconstructed images, CNN-enhanced images, PSO optimization results, training records, classification results, trained models, and Python source code. The dataset covers the flexor carpi ulnaris (FCU), flexor digitorum superficialis (FDS), and combined FDS&ndash;FCU muscle regions. All data were generated through computational simulations rather than human experiments. The accompanying README file describes the dataset organization and implementation workflow.",
+      "description_full_len": 754,
+      "html_url": "https://zenodo.org/records/25648244"
+    },
+    {
+      "id": "25590645",
+      "conceptrecid": "24397502",
+      "doi": "10.5281/zenodo.25590645",
+      "conceptdoi": "10.5281/zenodo.24397502",
+      "title": "A Location-Resolved Test Procedure for Electrical Impedance Tomography Reconstruction Under Emulated Electrode Loss",
+      "pub_date": "2026-12-24",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "mit-license",
+      "creators": [
+        "Diep, Quoc Tuan Nguyen",
+        "Huynh, Hoang Nhut",
+        "Tran, Trung Nghia",
+        "Ching, Congo Tak Shing"
+      ],
+      "n_files": 1,
+      "total_bytes": 73063807,
+      "total_mb_si": 73.0638,
+      "filenames": [
+        "tuannguyen0511/EIT-EAG-Electrode-Availability-v1.4.1.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "tuannguyen0511/EIT-EAG-Electrode-Availability-v1.4.1.zip",
+          "size": 73063807,
+          "checksum": "md5:149502cecd5ff45ed6a0b23bcfec619a",
+          "self_url": "https://zenodo.org/api/records/25590645/files/tuannguyen0511/EIT-EAG-Electrode-Availability-v1.4.1.zip/content",
+          "download_url": "https://zenodo.org/records/25590645/files/tuannguyen0511/EIT-EAG-Electrode-Availability-v1.4.1.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Correction. The rod electrodes of the disconnection test ( results/e01/ ) are 3 mm in diameter, not 2 mm. No computation used this value; all results are unchanged from v1.4.0. No new model weights and no new measurements. The model weights are attached to releases v1.0.0 to v1.2.0.",
+      "description_full_len": 283,
+      "html_url": "https://zenodo.org/records/25590645"
+    },
+    {
+      "id": "25184552",
+      "conceptrecid": "25184551",
+      "doi": "10.3897/folmed.66.e134512",
+      "conceptdoi": "",
+      "title": "PEEP titration guided by electrical impedance tomography in critically ill mechanically ventilated patients with acute hypoxemic respiratory failure",
+      "pub_date": "2024-12-31",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Kazakov, Dimitar",
+        "Kyosebekirov, Emral",
+        "Nikolova-Kamburova, Siyana",
+        "Stoilov, Valentin",
+        "Mitkovski, Emil"
+      ],
+      "n_files": 2,
+      "total_bytes": 815255,
+      "total_mb_si": 0.8153,
+      "filenames": [
+        "FM_article_134512.xml",
+        "FM_article_134512.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "FM_article_134512.xml",
+          "size": 63747,
+          "checksum": "md5:c54b8b2bbf0f01c5e5e5e9598a707e05",
+          "self_url": "https://zenodo.org/api/records/25184552/files/FM_article_134512.xml/content",
+          "download_url": "https://zenodo.org/records/25184552/files/FM_article_134512.xml?download=1"
+        },
+        {
+          "key": "FM_article_134512.pdf",
+          "size": 751508,
+          "checksum": "md5:6cc002540d5abea8a1337f0ec886b8dd",
+          "self_url": "https://zenodo.org/api/records/25184552/files/FM_article_134512.pdf/content",
+          "download_url": "https://zenodo.org/records/25184552/files/FM_article_134512.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "alveolar collapse",
+        "electrical impedance tomography",
+        "lung recruitment",
+        "overdistention",
+        "positive pressure"
+      ],
+      "description_snippet": "Introduction: Positive end-expiratory pressure (PEEP) titration is crucial for improving oxygenation and preventing ventilator-induced lung injury in acute hypoxemic respiratory failure. Electrical impedance tomography (EIT) offers real-time, bedside monitoring of lung ventilation distribution, potentially guiding individualized PEEP settings. Aim: The aim of this study was to assess the effect of EIT-based PEEP titration on respiratory mechanics and gas exchange in critically ill mechanically ventilated patients with acute hypoxemic respiratory failure. Materials and methods: A prospective, interventional study was conducted from April 2022 to January 2024, including adult patients with acute hypoxemic respiratory failure on invasive mechanical ventilation. Continuous EIT monitoring was p",
+      "description_full_len": 2079,
+      "html_url": "https://zenodo.org/records/25184552"
+    },
+    {
+      "id": "25162318",
+      "conceptrecid": "25162315",
+      "doi": "10.5281/zenodo.25162318",
+      "conceptdoi": "10.5281/zenodo.25162315",
+      "title": "R code for predicting global lung impedance responses to incremental CPAP from respiratory signals",
+      "pub_date": "2026-12-13",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Alao, Jude Oluwapelumi"
+      ],
+      "n_files": 5,
+      "total_bytes": 9570384,
+      "total_mb_si": 9.5704,
+      "filenames": [
+        "_R_reproduction.zip",
+        "README.md",
+        "PEEP_EIT_full_analysis_updated_v2-2.R",
+        "session_info.txt",
+        "subject_level_qc.csv"
+      ],
+      "files_meta": [
+        {
+          "key": "_R_reproduction.zip",
+          "size": 9024366,
+          "checksum": "md5:4b43753869440120360848bb2a4c55fb",
+          "self_url": "https://zenodo.org/api/records/25162318/files/_R_reproduction.zip/content",
+          "download_url": "https://zenodo.org/records/25162318/files/_R_reproduction.zip?download=1"
+        },
+        {
+          "key": "README.md",
+          "size": 9380,
+          "checksum": "md5:5670cceb75fe5ac5097856a0f493cfd0",
+          "self_url": "https://zenodo.org/api/records/25162318/files/README.md/content",
+          "download_url": "https://zenodo.org/records/25162318/files/README.md?download=1"
+        },
+        {
+          "key": "PEEP_EIT_full_analysis_updated_v2-2.R",
+          "size": 515849,
+          "checksum": "md5:10836314024ed3e7465321829c84037e",
+          "self_url": "https://zenodo.org/api/records/25162318/files/PEEP_EIT_full_analysis_updated_v2-2.R/content",
+          "download_url": "https://zenodo.org/records/25162318/files/PEEP_EIT_full_analysis_updated_v2-2.R?download=1"
+        },
+        {
+          "key": "session_info.txt",
+          "size": 1667,
+          "checksum": "md5:cb15a08ad28c3b7feb1f71dfab6bf888",
+          "self_url": "https://zenodo.org/api/records/25162318/files/session_info.txt/content",
+          "download_url": "https://zenodo.org/records/25162318/files/session_info.txt?download=1"
+        },
+        {
+          "key": "subject_level_qc.csv",
+          "size": 19122,
+          "checksum": "md5:a98e4567f939a503c2b450be7e75ee0c",
+          "self_url": "https://zenodo.org/api/records/25162318/files/subject_level_qc.csv/content",
+          "download_url": "https://zenodo.org/records/25162318/files/subject_level_qc.csv?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical impedance tomography",
+        "Positive end-expiratory pressure",
+        "End-expiratory lung impedance",
+        "Physiological signal processing"
+      ],
+      "description_snippet": "This repository contains the R code for an independent secondary analysis investigating whether non-invasive respiratory measurements improve prediction of global electrical impedance tomography (EIT) responses to incremental continuous positive airway pressure (CPAP) beyond nominal positive end-expiratory pressure (PEEP).&nbsp;The analysis uses the publicly available Respiratory Dataset from PEEP Study with Expiratory Occlusion (version 1.0.0), collected by researchers at the University of Canterbury and distributed through PhysioNet.&nbsp;The code includes respiratory signal processing, EIT quality assessment, alternative approaches to estimating end-expiratory lung impedance, baseline normalisation, assessment of observation retention, predictive modelling, nested participant-level cros",
+      "description_full_len": 1339,
+      "html_url": "https://zenodo.org/records/25162318"
+    },
+    {
+      "id": "24863702",
+      "conceptrecid": "24855970",
+      "doi": "10.5281/zenodo.24863702",
+      "conceptdoi": "10.5281/zenodo.24855970",
+      "title": "New Conjectures in Postmodern Mathematics Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(10).",
+      "pub_date": "2026-12-05",
+      "resource_type": "publication",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "HAMZAH, SEYED RASOUL"
+      ],
+      "n_files": 1,
+      "total_bytes": 4568048,
+      "total_mb_si": 4.568,
+      "filenames": [
+        "New Conjectures in Postmodern Mathematics Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(10).pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "New Conjectures in Postmodern Mathematics Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(10).pdf",
+          "size": 4568048,
+          "checksum": "md5:13c404b3327e7641ebfb3676d1a033c1",
+          "self_url": "https://zenodo.org/api/records/24863702/files/New%20Conjectures%20in%20Postmodern%20Mathematics%20Via%20the%20Hamzah%20Equation,%20Formally%20Verified%20in%20Lean%204%20with%20Zero%20sorry%20Statements.(10).pdf/content",
+          "download_url": "https://zenodo.org/records/24863702/files/New%20Conjectures%20in%20Postmodern%20Mathematics%20Via%20the%20Hamzah%20Equation%2C%20Formally%20Verified%20in%20Lean%204%20with%20Zero%20sorry%20Statements.%2810%29.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "مقاله ۵۵ از سری ۱۰۰تایی: حدس تمامیت نظریه میدان کوانتومی جبری هاگ-کاستلر-حمزه (The Hamzah-Haag-Kastler Algebraic QFT Completeness Conjecture) &mdash; از مجموعه New Conjectures in Postmodern Mathematics Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements (اثبات همه&zwnj;چیز در فیزیک و ریاضیات در چارچوب فیزیک اطلاعات حمزه HIP-1155 روی شبکه گسسته HamzahXcell با ۱۱۵۵ بعد، ۱۶۵ لایه و ۷ دروازه، بدون sorry در Lean 4، با محاسبات ۱۰۰ رقم اعشار و حساب بازه&zwnj;ای در Python، شبیه&zwnj;سازی ژاکوبین بلوکی ۴&times;۴ در C++ و پل صوری میان&zwnj;زبانی). پخش ۱ از ۳: تحلیل بنیادین، معادلات کلاسیک، سوپر-لاگرانژی ۱۱۵۵D حمزه، دترمینان ژاکوبین و ۴ کد راستی&zwnj;آزمایی حدس ۵۵ (حدس تمامیت نظریه میدان کوانتومی جبری هاگ-کاستلر-حمزه) ۱. صورت معما و پارادوکس بیان دقیق مسئله و پارادوکس.. در",
+      "description_full_len": 430053,
+      "html_url": "https://zenodo.org/records/24863702"
+    },
+    {
+      "id": "24344555",
+      "conceptrecid": "10119427",
+      "doi": "10.5281/zenodo.24344555",
+      "conceptdoi": "10.5281/zenodo.10119427",
+      "title": "Data associated with the study, \"Non-Invasive Biomarkers for Detecting Progression Toward Hypovolemic Cardiovascular Instability In A Lower Body Negative Pressure Model\".",
+      "pub_date": "2026-11-18",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Murphy, Ethan"
+      ],
+      "n_files": 1,
+      "total_bytes": 708048801,
+      "total_mb_si": 708.0488,
+      "filenames": [
+        "Mayo_LBNP_raw_data_updated_112326.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Mayo_LBNP_raw_data_updated_112326.zip",
+          "size": 708048801,
+          "checksum": "md5:eb6d5833d6d0669cf412cb03f7688b5f",
+          "self_url": "https://zenodo.org/api/records/24344555/files/Mayo_LBNP_raw_data_updated_112326.zip/content",
+          "download_url": "https://zenodo.org/records/24344555/files/Mayo_LBNP_raw_data_updated_112326.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Raw data associated with the study entitled \"Non-Invasive Biomarkers for Detecting Progression Toward Hypovolemic Cardiovascular Instability In A Lower Body Negative Pressure Model\". There were 16 subjects with 1. electrocardiogram (ECG), 2. mean arterial pressure (MAP), 3) photoplethysmography (pleth), 4) Bioimpedance Cardiography measured via a Cheetah (Startling/Medtronic) system referred to as cheetah, 5) electrical impedance from a Sentec electrical impedance tomography system, referred to as ST, and electrical impedance from a sciospec impedance analyzer, referred to as SS. Each subject underwent a lower body negative pressure (LBNP) procedure, where the LBNP was increased modeling a small hemorrhage by drawing blood to their lower extremeties. The dataset contains 5 mat (MATLAB data",
+      "description_full_len": 2871,
+      "html_url": "https://zenodo.org/records/24344555"
+    },
+    {
+      "id": "24165085",
+      "conceptrecid": "24165084",
+      "doi": "10.1007/s40140-024-00646-9",
+      "conceptdoi": "",
+      "title": "Advanced Respiratory Monitoring in the Perioperative Setting",
+      "pub_date": "2024-12-01",
+      "resource_type": "publication/other",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Jimenez-Santana, JD",
+        "Spadaro, S",
+        "Navarro, MPA",
+        "Mazzinari, G"
+      ],
+      "n_files": 1,
+      "total_bytes": 869465,
+      "total_mb_si": 0.8695,
+      "filenames": [
+        "Advanced Respiratory Monitoring in the Perioperative Setting.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Advanced Respiratory Monitoring in the Perioperative Setting.pdf",
+          "size": 869465,
+          "checksum": "md5:2f82bbd0a113db87489a22ff6e1872fe",
+          "self_url": "https://zenodo.org/api/records/24165085/files/Advanced%20Respiratory%20Monitoring%20in%20the%20Perioperative%20Setting.pdf/content",
+          "download_url": "https://zenodo.org/records/24165085/files/Advanced%20Respiratory%20Monitoring%20in%20the%20Perioperative%20Setting.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "ELECTRICAL IMPEDANCE TOMOGRAPHY (EIT)",
+        "ESOPHAGEAL PRESSURE (P-ES)",
+        "LUNG ULTRASOUND",
+        "RESPIRATORY MONITORING"
+      ],
+      "description_snippet": "Purpose of Review This narrative review explores the technical principles and evidence supporting the use of advanced respiratory monitoring tools in the perioperative setting to enhance patient care. We aim to identify which patients benefit most from these technologies during major surgeries. Recent Findings Advanced monitoring techniques, such as electrical impedance tomography (EIT), esophageal pressure (P-es) monitoring, and lung ultrasound (LUS), provide detailed insights into lung mechanics and function. Recent studies indicate these tools can optimize ventilation strategies by individualizing the lung protective ventilation, particularly in high-risk patients. Summary While these tools can help to improve intraoperative respiratory mechanics and oxygenation, further randomized clin",
+      "description_full_len": 876,
+      "html_url": "https://zenodo.org/records/24165085"
+    },
+    {
+      "id": "24091408",
+      "conceptrecid": "24091407",
+      "doi": "10.5281/zenodo.24091408",
+      "conceptdoi": "10.5281/zenodo.24091407",
+      "title": "Joint Temporal and Frequency Correlation for Multi-Frequency Electrical Impedance Tomography",
+      "pub_date": "2026-11-09",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Battistel, Alberto"
+      ],
+      "n_files": 1,
+      "total_bytes": 31186,
+      "total_mb_si": 0.0312,
+      "filenames": [
+        "alberto-battistel/joint_temporal_and_frequency_correlation_EIT_IWIS2026-v1.0.0.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "alberto-battistel/joint_temporal_and_frequency_correlation_EIT_IWIS2026-v1.0.0.zip",
+          "size": 31186,
+          "checksum": "md5:a4a2160880d93fae8398ab729b2d6f08",
+          "self_url": "https://zenodo.org/api/records/24091408/files/alberto-battistel/joint_temporal_and_frequency_correlation_EIT_IWIS2026-v1.0.0.zip/content",
+          "download_url": "https://zenodo.org/records/24091408/files/alberto-battistel/joint_temporal_and_frequency_correlation_EIT_IWIS2026-v1.0.0.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "v1.0.0 – IWIS 2026 Reproducibility Release Initial release of the simulation and analysis scripts associated with the study Joint Temporal and Frequency Correlation for Multi-Frequency Electrical Impedance Tomography , presented at the 19th International Workshop on Impedance Spectroscopy (IWIS 2026). This release provides the code required to reproduce the simulated datasets, reconstructions, statistical analyses, figures, and tables. Dependencies EITLab v0.1.0 EITLab DOI: https://doi.org/10.5281/zenodo.24084811 See the README for installation instructions and reproduction steps.",
+      "description_full_len": 587,
+      "html_url": "https://zenodo.org/records/24091408"
+    },
+    {
+      "id": "24084811",
+      "conceptrecid": "24084810",
+      "doi": "10.5281/zenodo.24084811",
+      "conceptdoi": "10.5281/zenodo.24084810",
+      "title": "alberto-battistel/eitlab: EITLab — Initial Research Release",
+      "pub_date": "2026-11-09",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Battistel, Alberto"
+      ],
+      "n_files": 1,
+      "total_bytes": 185941,
+      "total_mb_si": 0.1859,
+      "filenames": [
+        "alberto-battistel/eitlab-v0.1.0.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "alberto-battistel/eitlab-v0.1.0.zip",
+          "size": 185941,
+          "checksum": "md5:2657eed9b0c722472dee02d89ff3d125",
+          "self_url": "https://zenodo.org/api/records/24084811/files/alberto-battistel/eitlab-v0.1.0.zip/content",
+          "download_url": "https://zenodo.org/records/24084811/files/alberto-battistel/eitlab-v0.1.0.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "EITLab v0.1.0 — Initial Research Release Release date: 9 November 2026 First public release of EITLab, an open-source Python framework for Electrical Impedance Tomography (EIT) simulation, reconstruction, and visualization. EITLab provides finite-element forward modeling, sensitivity calculations, and regularized inverse reconstruction using NGSolve, SciPy, and CVXPY. This release serves as a reproducible reference version for scientific studies, including the IWIS 2026 publication. EITLab is research software under active development.",
+      "description_full_len": 541,
+      "html_url": "https://zenodo.org/records/24084811"
+    },
+    {
+      "id": "23363416",
+      "conceptrecid": "21037312",
+      "doi": "10.5281/zenodo.23363416",
+      "conceptdoi": "10.5281/zenodo.21037312",
+      "title": "eitkit: Electrical Impedance Tomography Reconstruction Toolkit",
+      "pub_date": "2026-10-14",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "mit-license",
+      "creators": [
+        "Tiamiyu, Abd'gafar Tunde"
+      ],
+      "n_files": 2,
+      "total_bytes": 3769019,
+      "total_mb_si": 3.769,
+      "filenames": [
+        "abdgafartunde/eit-reconstruction-toolkit-v0.2.0.zip",
+        "eitkit-tech-note.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "abdgafartunde/eit-reconstruction-toolkit-v0.2.0.zip",
+          "size": 2811017,
+          "checksum": "md5:38c4d611773bbe5a9615a00ab37a4592",
+          "self_url": "https://zenodo.org/api/records/23363416/files/abdgafartunde/eit-reconstruction-toolkit-v0.2.0.zip/content",
+          "download_url": "https://zenodo.org/records/23363416/files/abdgafartunde/eit-reconstruction-toolkit-v0.2.0.zip?download=1"
+        },
+        {
+          "key": "eitkit-tech-note.pdf",
+          "size": 958002,
+          "checksum": "md5:0ca9f8a0777fdfafb784c5ce6b811acc",
+          "self_url": "https://zenodo.org/api/records/23363416/files/eitkit-tech-note.pdf/content",
+          "download_url": "https://zenodo.org/records/23363416/files/eitkit-tech-note.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "electrical impedance tomography",
+        "EIT",
+        "inverse problems",
+        "finite element method",
+        "FEM",
+        "Tikhonov regularisation",
+        "total variation",
+        "ADMM",
+        "adjoint method",
+        "scientific computing",
+        "medical imaging",
+        "computational mathematics"
+      ],
+      "description_snippet": "A modular Python package for 2-D difference Electrical Impedance Tomography. The forward problem is solved by P1 finite elements with a gap electrode model and the Jacobian is computed by the adjoint method with sparse LU factorisation reuse. Inverse reconstruction employs classical regularisation: Tikhonov (L^2) with L-curve parameter selection and Total Variation (L^1) via ADMM with auto-scaled penalty. Mesh generation uses the DistMesh2D algorithm of Persson &amp; Strang (2004). The toolkit runs on NumPy, SciPy, and Matplotlib with no external mesh libraries required.",
+      "description_full_len": 577,
+      "html_url": "https://zenodo.org/records/23363416"
+    },
+    {
+      "id": "22096067",
+      "conceptrecid": "7869553",
+      "doi": "10.5281/zenodo.22096067",
+      "conceptdoi": "10.5281/zenodo.7869553",
+      "title": "eitprocessing",
+      "pub_date": "2026-08-25",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "apache2.0",
+      "creators": [
+        "Bodor, Dani",
+        "Somhorst, Peter",
+        "Jonkman, Annemijn",
+        "Baccinelli, Walter",
+        "Wisse-Smit, Jantine"
+      ],
+      "n_files": 1,
+      "total_bytes": 5777475,
+      "total_mb_si": 5.7775,
+      "filenames": [
+        "EIT-ALIVE/eitprocessing-v1.8.8.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "EIT-ALIVE/eitprocessing-v1.8.8.zip",
+          "size": 5777475,
+          "checksum": "md5:84739ecdda45b8beaa7cd01c7b34c456",
+          "self_url": "https://zenodo.org/api/records/22096067/files/EIT-ALIVE/eitprocessing-v1.8.8.zip/content",
+          "download_url": "https://zenodo.org/records/22096067/files/EIT-ALIVE/eitprocessing-v1.8.8.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "Mechanical lung ventilation",
+        "Electrical impedance tomography",
+        "Image/data processing",
+        "Advanced respiratory care"
+      ],
+      "description_snippet": "What's Changed Fixes crash when trying to iterate over a data container or using it in a numpy/scipy function. Full Changelog : https://github.com/EIT-ALIVE/eitprocessing/compare/v1.8.7...v1.8.8",
+      "description_full_len": 194,
+      "html_url": "https://zenodo.org/records/22096067"
+    },
+    {
+      "id": "21773393",
+      "conceptrecid": "21773392",
+      "doi": "10.5281/zenodo.21773393",
+      "conceptdoi": "10.5281/zenodo.21773392",
+      "title": "Data Supplement to: Reconstruction-Free EIT for Injection-Pattern Classification and Superficial Gas Velocity Regression as Proxies for Local Gas Holdup in Bubble Columns",
+      "pub_date": "2026-08-03",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Hollenberg, Moritz",
+        "Ostovar, Hossein",
+        "Sharafian, Zahra",
+        "Liebing, Tom",
+        "Korup, Oliver"
+      ],
+      "n_files": 1,
+      "total_bytes": 5707799262,
+      "total_mb_si": 5707.7993,
+      "filenames": [
+        "measurement_data_bubbly_flow.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "measurement_data_bubbly_flow.zip",
+          "size": 5707799262,
+          "checksum": "md5:f53345e798200524b8808455b5b55792",
+          "self_url": "https://zenodo.org/api/records/21773393/files/measurement_data_bubbly_flow.zip/content",
+          "download_url": "https://zenodo.org/records/21773393/files/measurement_data_bubbly_flow.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "This archive contains raw Electrical Impedance Tomography (EIT) measurement frames recorded on a laboratory bubble column reactor, alongside the corresponding gas-injection configuration and flow-rate ground truth. The data was collected to study whether raw EIT measurement frames &mdash;without reconstructing a conductivity image&mdash;can be used to: Classify which gas injector ports (\"sparger\" configuration) are active. Regress the total gas flow rate. (Note: Both metrics serve as proxies for local gas holdup in bubbly two-phase flow. The archive is self-contained and does not require the accompanying code repository to be understood or reused, though model code and training pipelines are available separately.) Experimental Setup Reactor: Cylindrical bubble column with an inner diameter",
+      "description_full_len": 6010,
+      "html_url": "https://zenodo.org/records/21773393"
+    },
+    {
+      "id": "21771095",
+      "conceptrecid": "21771094",
+      "doi": "10.5281/zenodo.21771095",
+      "conceptdoi": "10.5281/zenodo.21771094",
+      "title": "Software Supplement to: Reconstruction-Free EIT for Injection-Pattern Classification and Superficial Gas Velocity Regression as Proxies for Local Gas Holdup in Bubble Columns",
+      "pub_date": "2026-08-03",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "mit-license",
+      "creators": [
+        "Hollenberg, Moritz",
+        "Ostovar, Hossein",
+        "Sharafian, Zahra",
+        "Liebing, Tom",
+        "Korup, Oliver"
+      ],
+      "n_files": 1,
+      "total_bytes": 44108,
+      "total_mb_si": 0.0441,
+      "filenames": [
+        "Code_upload.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Code_upload.zip",
+          "size": 44108,
+          "checksum": "md5:02d99d81c97d790b5a88c58cac5ba8fe",
+          "self_url": "https://zenodo.org/api/records/21771095/files/Code_upload.zip/content",
+          "download_url": "https://zenodo.org/records/21771095/files/Code_upload.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Overview This record contains the software code, evaluation outputs, precomputed PCA-compressed datasets, and model weights accompanying the research paper: Reconstruction-Free EIT for Injection-Pattern Classification and Superficial Gas Velocity Regression as Proxies for Local Gas Holdup in Bubble Columns We use Electrical Impedance Tomography (EIT) to simultaneously identify the injection pattern (sparger configuration) and estimate the gas flow rate in a bubble column reactor. Rather than reconstructing conductivity images, we treat the raw EIT measurement frame as a feature vector and apply a range of machine learning models directly, bypassing spatial conductivity distribution reconstruction. Setup Bash &nbsp; # Clone and enter the repo git clone &lt;repo-url&gt; cd eit_repo # Create ",
+      "description_full_len": 7648,
+      "html_url": "https://zenodo.org/records/21771095"
+    },
+    {
+      "id": "21628880",
+      "conceptrecid": "18524917",
+      "doi": "10.5281/zenodo.21628880",
+      "conceptdoi": "10.5281/zenodo.18524917",
+      "title": "The 26th International Conference on Biomedical Applications of Electrical Impedance Tomography",
+      "pub_date": "2026-07-27",
+      "resource_type": "publication/annotationcollection",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Adler, Andy",
+        "Walker, Dawn",
+        "Kraśny, Marcin Jan",
+        "Frerichs, Inez",
+        "Demosthenous, Andreas"
+      ],
+      "n_files": 1,
+      "total_bytes": 47965943,
+      "total_mb_si": 47.9659,
+      "filenames": [
+        "EIT2026_ConferenceProceedings.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "EIT2026_ConferenceProceedings.pdf",
+          "size": 47965943,
+          "checksum": "md5:dbdf9532d6da0d96eb3c4a8d68d31311",
+          "self_url": "https://zenodo.org/api/records/21628880/files/EIT2026_ConferenceProceedings.pdf/content",
+          "download_url": "https://zenodo.org/records/21628880/files/EIT2026_ConferenceProceedings.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Proceedings of the&nbsp; 26th International Conference on Biomedical Applications of Electrical Impedance Tomography",
+      "description_full_len": 116,
+      "html_url": "https://zenodo.org/records/21628880"
+    },
+    {
+      "id": "21390027",
+      "conceptrecid": "21390026",
+      "doi": "10.5281/zenodo.21390027",
+      "conceptdoi": "10.5281/zenodo.21390026",
+      "title": "Rotational Electrical Impedance Tomography with Optional Limited Electrode Surface Coverage",
+      "pub_date": "2026-07-16",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "gpl-3.0-or-later",
+      "creators": [
+        "Koskela, Olli"
+      ],
+      "n_files": 16,
+      "total_bytes": 186164,
+      "total_mb_si": 0.1862,
+      "filenames": [
+        "MAIN_EFFICIENT_ROTATION.m",
+        "EightElectrodesAllCombinations.m",
+        "rotational2_inv_solve_diff_GN_one_step.m",
+        "RotationalEITmeasurement.m",
+        "ClickingRotationalMeasurement.m",
+        "CreateRotationMatrix.m",
+        "ElemNodesPolarRotation.m",
+        "rotational_inv_solve_diff_GN_one_step.m",
+        "ReadmeLAFRrEIT.pdf",
+        "AddTwoComponentNoise.m",
+        "ClickRotationalMesh.m",
+        "CreateMesh.m",
+        "ClickingRotationalJacobian.m",
+        "CreateRotationalMesh.m",
+        "CreateRotationMatrixCW.m",
+        "MAIN.m"
+      ],
+      "files_meta": [
+        {
+          "key": "MAIN_EFFICIENT_ROTATION.m",
+          "size": 5428,
+          "checksum": "md5:b42587a6e5d7e60fe1144dabe65bdd68",
+          "self_url": "https://zenodo.org/api/records/21390027/files/MAIN_EFFICIENT_ROTATION.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/MAIN_EFFICIENT_ROTATION.m?download=1"
+        },
+        {
+          "key": "EightElectrodesAllCombinations.m",
+          "size": 3321,
+          "checksum": "md5:b315d5e0dcbf80de28a9a5b622d9b06b",
+          "self_url": "https://zenodo.org/api/records/21390027/files/EightElectrodesAllCombinations.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/EightElectrodesAllCombinations.m?download=1"
+        },
+        {
+          "key": "rotational2_inv_solve_diff_GN_one_step.m",
+          "size": 4023,
+          "checksum": "md5:da80cbce66d7e6458ef4bfd809653a15",
+          "self_url": "https://zenodo.org/api/records/21390027/files/rotational2_inv_solve_diff_GN_one_step.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/rotational2_inv_solve_diff_GN_one_step.m?download=1"
+        },
+        {
+          "key": "RotationalEITmeasurement.m",
+          "size": 2607,
+          "checksum": "md5:6552d9a6e21f25e02045e2fe336b3cd8",
+          "self_url": "https://zenodo.org/api/records/21390027/files/RotationalEITmeasurement.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/RotationalEITmeasurement.m?download=1"
+        },
+        {
+          "key": "ClickingRotationalMeasurement.m",
+          "size": 1154,
+          "checksum": "md5:b71e674dcd81c9501bb736923a918e94",
+          "self_url": "https://zenodo.org/api/records/21390027/files/ClickingRotationalMeasurement.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/ClickingRotationalMeasurement.m?download=1"
+        },
+        {
+          "key": "CreateRotationMatrix.m",
+          "size": 2568,
+          "checksum": "md5:a3d64cb0e8cb207358009495132e97fb",
+          "self_url": "https://zenodo.org/api/records/21390027/files/CreateRotationMatrix.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/CreateRotationMatrix.m?download=1"
+        },
+        {
+          "key": "ElemNodesPolarRotation.m",
+          "size": 1202,
+          "checksum": "md5:8a25950b77aa8afa07f979e0423accda",
+          "self_url": "https://zenodo.org/api/records/21390027/files/ElemNodesPolarRotation.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/ElemNodesPolarRotation.m?download=1"
+        },
+        {
+          "key": "rotational_inv_solve_diff_GN_one_step.m",
+          "size": 4679,
+          "checksum": "md5:cf713583813f6ff142aa1fd9870b6bc4",
+          "self_url": "https://zenodo.org/api/records/21390027/files/rotational_inv_solve_diff_GN_one_step.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/rotational_inv_solve_diff_GN_one_step.m?download=1"
+        },
+        {
+          "key": "ReadmeLAFRrEIT.pdf",
+          "size": 140771,
+          "checksum": "md5:5b2b12980cc14db3a12d5125fe68a1fb",
+          "self_url": "https://zenodo.org/api/records/21390027/files/ReadmeLAFRrEIT.pdf/content",
+          "download_url": "https://zenodo.org/records/21390027/files/ReadmeLAFRrEIT.pdf?download=1"
+        },
+        {
+          "key": "AddTwoComponentNoise.m",
+          "size": 828,
+          "checksum": "md5:dad913e39fd19b54a482a8472318cd2b",
+          "self_url": "https://zenodo.org/api/records/21390027/files/AddTwoComponentNoise.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/AddTwoComponentNoise.m?download=1"
+        },
+        {
+          "key": "ClickRotationalMesh.m",
+          "size": 4440,
+          "checksum": "md5:ae4e57b9d79614012481d9b71a22a079",
+          "self_url": "https://zenodo.org/api/records/21390027/files/ClickRotationalMesh.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/ClickRotationalMesh.m?download=1"
+        },
+        {
+          "key": "CreateMesh.m",
+          "size": 2285,
+          "checksum": "md5:504ecf3f94f505c5b0c1ce75927e684f",
+          "self_url": "https://zenodo.org/api/records/21390027/files/CreateMesh.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/CreateMesh.m?download=1"
+        },
+        {
+          "key": "ClickingRotationalJacobian.m",
+          "size": 1048,
+          "checksum": "md5:e428f9e23100e60df6a09e513100d4b2",
+          "self_url": "https://zenodo.org/api/records/21390027/files/ClickingRotationalJacobian.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/ClickingRotationalJacobian.m?download=1"
+        },
+        {
+          "key": "CreateRotationalMesh.m",
+          "size": 6619,
+          "checksum": "md5:e8df9988e2310a859ad6b937e2f8de6a",
+          "self_url": "https://zenodo.org/api/records/21390027/files/CreateRotationalMesh.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/CreateRotationalMesh.m?download=1"
+        },
+        {
+          "key": "CreateRotationMatrixCW.m",
+          "size": 608,
+          "checksum": "md5:dec9c80b801c8d1463f150c0b6b99fe6",
+          "self_url": "https://zenodo.org/api/records/21390027/files/CreateRotationMatrixCW.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/CreateRotationMatrixCW.m?download=1"
+        },
+        {
+          "key": "MAIN.m",
+          "size": 4583,
+          "checksum": "md5:013a0027a0be5136bb36de253a559e18",
+          "self_url": "https://zenodo.org/api/records/21390027/files/MAIN.m/content",
+          "download_url": "https://zenodo.org/records/21390027/files/MAIN.m?download=1"
+        }
+      ],
+      "keywords": [
+        "electrical impedance tomography",
+        "EIDORS"
+      ],
+      "description_snippet": "Code files related to the following papers: Lehti-Poloj&auml;rvi, M., Koskela, O., Sepp&auml;nen, A., Figueiras, E., &amp; Hyttinen, J. (2018). Rotational electrical impedance tomography using electrodes with limited surface coverage provides window for multimodal sensing. Measurement Science and Technology, 29(2), 025401. (Open access: http://doi.org/10.1088/1361-6501/aa97f1 ) &nbsp;Koskela, O., Lehti-Poloj&auml;rvi, M., Sepp&auml;nen, A., Figueiras, E., &amp; Hyttinen, J. (2019). Finite Element Mapping for Efficient Image Reconstruction in Rotational Electrical Impedance Tomography. In World Congress on Medical Physics and Biomedical Engineering 2018 (pp. 901-904). Springer, Singapore. ( https://doi.org/10.1007/978-981-10-9038-7_166 )",
+      "description_full_len": 746,
+      "html_url": "https://zenodo.org/records/21390027"
+    },
+    {
+      "id": "21359298",
+      "conceptrecid": "21359297",
+      "doi": "10.5281/zenodo.21359298",
+      "conceptdoi": "10.5281/zenodo.21359297",
+      "title": "Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography System",
+      "pub_date": "2025-12-02",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Farnham, Kendall",
+        "Murphy, Ethan",
+        "Halter, Ryan"
+      ],
+      "n_files": 9,
+      "total_bytes": 97797448,
+      "total_mb_si": 97.7974,
+      "filenames": [
+        "64Ch-MUX-AFE-Gerber.zip",
+        "eit_daq_mem_config.bin",
+        "EIT-AFE-Schematics.pdf",
+        "EIT-DAQ-MATLAB-UI.zip",
+        "EIT-DAQ-BOM-Details.xlsx",
+        "64Ch-MUX-AFE-Schematics.pdf",
+        "EIT-AFE-Gerber.zip",
+        "EIT-DAQ-Vivado-Project.zip",
+        "eit_daq_top_design.bit"
+      ],
+      "files_meta": [
+        {
+          "key": "64Ch-MUX-AFE-Gerber.zip",
+          "size": 174559,
+          "checksum": "md5:355dee23a71ed38c05bbfa8e9411789a",
+          "self_url": "https://zenodo.org/api/records/21359298/files/64Ch-MUX-AFE-Gerber.zip/content",
+          "download_url": "https://zenodo.org/records/21359298/files/64Ch-MUX-AFE-Gerber.zip?download=1"
+        },
+        {
+          "key": "eit_daq_mem_config.bin",
+          "size": 3825788,
+          "checksum": "md5:f4b3abc8474d62d7144352a5e4a408b7",
+          "self_url": "https://zenodo.org/api/records/21359298/files/eit_daq_mem_config.bin/content",
+          "download_url": "https://zenodo.org/records/21359298/files/eit_daq_mem_config.bin?download=1"
+        },
+        {
+          "key": "EIT-AFE-Schematics.pdf",
+          "size": 401289,
+          "checksum": "md5:f076971c825d2df567787546a93f8151",
+          "self_url": "https://zenodo.org/api/records/21359298/files/EIT-AFE-Schematics.pdf/content",
+          "download_url": "https://zenodo.org/records/21359298/files/EIT-AFE-Schematics.pdf?download=1"
+        },
+        {
+          "key": "EIT-DAQ-MATLAB-UI.zip",
+          "size": 190173,
+          "checksum": "md5:0e9ae2f9076e1b3fef7bc058ac4de570",
+          "self_url": "https://zenodo.org/api/records/21359298/files/EIT-DAQ-MATLAB-UI.zip/content",
+          "download_url": "https://zenodo.org/records/21359298/files/EIT-DAQ-MATLAB-UI.zip?download=1"
+        },
+        {
+          "key": "EIT-DAQ-BOM-Details.xlsx",
+          "size": 25530,
+          "checksum": "md5:de37750f8fffe67962d8b7d2a1b7109a",
+          "self_url": "https://zenodo.org/api/records/21359298/files/EIT-DAQ-BOM-Details.xlsx/content",
+          "download_url": "https://zenodo.org/records/21359298/files/EIT-DAQ-BOM-Details.xlsx?download=1"
+        },
+        {
+          "key": "64Ch-MUX-AFE-Schematics.pdf",
+          "size": 354581,
+          "checksum": "md5:96b0251aa8addd74eedabe5819d33c8f",
+          "self_url": "https://zenodo.org/api/records/21359298/files/64Ch-MUX-AFE-Schematics.pdf/content",
+          "download_url": "https://zenodo.org/records/21359298/files/64Ch-MUX-AFE-Schematics.pdf?download=1"
+        },
+        {
+          "key": "EIT-AFE-Gerber.zip",
+          "size": 206496,
+          "checksum": "md5:11255cf87b4a5c75c92c0f717d2b6c4b",
+          "self_url": "https://zenodo.org/api/records/21359298/files/EIT-AFE-Gerber.zip/content",
+          "download_url": "https://zenodo.org/records/21359298/files/EIT-AFE-Gerber.zip?download=1"
+        },
+        {
+          "key": "EIT-DAQ-Vivado-Project.zip",
+          "size": 88793133,
+          "checksum": "md5:01ed53b07a180ce05835331b3b42d331",
+          "self_url": "https://zenodo.org/api/records/21359298/files/EIT-DAQ-Vivado-Project.zip/content",
+          "download_url": "https://zenodo.org/records/21359298/files/EIT-DAQ-Vivado-Project.zip?download=1"
+        },
+        {
+          "key": "eit_daq_top_design.bit",
+          "size": 3825899,
+          "checksum": "md5:fd0f9d29f7c69f3425bd37b8be43debe",
+          "self_url": "https://zenodo.org/api/records/21359298/files/eit_daq_top_design.bit/content",
+          "download_url": "https://zenodo.org/records/21359298/files/eit_daq_top_design.bit?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "This paper describes the design of a small form-factor, low-cost, portable EIT system with a custom analog front end and FPGA controller. Detailed analog and digital design choices are presented and discussed in the context of currently available state-of-the art hardware components and in relation to EIT-driven system requirements. The system is capable of acquisition speeds required for real-time imaging, provides high-SNR measurements over the 100 Hz to 1 MHz frequency range, and has customizable acquisition parameters to allow users to optimize the system for a wide variety of imaging applications. Hardware characterization results demonstrate performance metrics exceeding those of existing small form-factor EIT systems, and multi-frequency imaging results highlight the ability to prod",
+      "description_full_len": 1038,
+      "html_url": "https://zenodo.org/records/21359298"
+    },
+    {
+      "id": "12216494",
+      "conceptrecid": "12216493",
+      "doi": "10.5281/zenodo.12216494",
+      "conceptdoi": "10.5281/zenodo.12216493",
+      "title": "The 24th International Conference on Biomedical Applications of Electrical Impedance Tomography (EIT 2024) June 27th-30th, 2024    Hangzhou, China",
+      "pub_date": "2024-06-22",
+      "resource_type": "event",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Zhanqi, Zhao"
+      ],
+      "n_files": 2,
+      "total_bytes": 76920041,
+      "total_mb_si": 76.92,
+      "filenames": [
+        "Proceedings of EIT 2024.pdf",
+        "EIT 2024 Conference Program.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Proceedings of EIT 2024.pdf",
+          "size": 60662289,
+          "checksum": "md5:0e8954002968a5116e6272a1d0eac006",
+          "self_url": "https://zenodo.org/api/records/12216494/files/Proceedings%20of%20EIT%202024.pdf/content",
+          "download_url": "https://zenodo.org/records/12216494/files/Proceedings%20of%20EIT%202024.pdf?download=1"
+        },
+        {
+          "key": "EIT 2024 Conference Program.pdf",
+          "size": 16257752,
+          "checksum": "md5:d53ff13214ee476f69466653dfcfcaec",
+          "self_url": "https://zenodo.org/api/records/12216494/files/EIT%202024%20Conference%20Program.pdf/content",
+          "download_url": "https://zenodo.org/records/12216494/files/EIT%202024%20Conference%20Program.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "",
+      "description_full_len": 0,
+      "html_url": "https://zenodo.org/records/12216494"
+    },
+    {
+      "id": "12216564",
+      "conceptrecid": "12216563",
+      "doi": "10.5281/zenodo.12216564",
+      "conceptdoi": "10.5281/zenodo.12216563",
+      "title": "The 24th International Conference on Biomedical Applications of Electrical Impedance Tomography (EIT 2024) June 27th-30th, 2024    Hangzhou, China",
+      "pub_date": "2024-06-22",
+      "resource_type": "event",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Zhanqi, Zhao",
+        "Huiqing, Ge",
+        "Qing, Pan",
+        "Lixin, Xie",
+        "Feng, Fu"
+      ],
+      "n_files": 1,
+      "total_bytes": 60662289,
+      "total_mb_si": 60.6623,
+      "filenames": [
+        "Proceedings of EIT 2024.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Proceedings of EIT 2024.pdf",
+          "size": 60662289,
+          "checksum": "md5:0e8954002968a5116e6272a1d0eac006",
+          "self_url": "https://zenodo.org/api/records/12216564/files/Proceedings%20of%20EIT%202024.pdf/content",
+          "download_url": "https://zenodo.org/records/12216564/files/Proceedings%20of%20EIT%202024.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "",
+      "description_full_len": 0,
+      "html_url": "https://zenodo.org/records/12216564"
+    },
+    {
+      "id": "12220983",
+      "conceptrecid": "12220982",
+      "doi": "10.5281/zenodo.12220983",
+      "conceptdoi": "10.5281/zenodo.12220982",
+      "title": "The 24th International Conference on Biomedical Applications of Electrical Impedance Tomography (EIT 2024) June 27th-30th, 2024    Hangzhou, China",
+      "pub_date": "2024-06-22",
+      "resource_type": "event",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Zhanqi, Zhao"
+      ],
+      "n_files": 1,
+      "total_bytes": 60662289,
+      "total_mb_si": 60.6623,
+      "filenames": [
+        "Proceedings of EIT 2024.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Proceedings of EIT 2024.pdf",
+          "size": 60662289,
+          "checksum": "md5:0e8954002968a5116e6272a1d0eac006",
+          "self_url": "https://zenodo.org/api/records/12220983/files/Proceedings%20of%20EIT%202024.pdf/content",
+          "download_url": "https://zenodo.org/records/12220983/files/Proceedings%20of%20EIT%202024.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "",
+      "description_full_len": 0,
+      "html_url": "https://zenodo.org/records/12220983"
+    },
+    {
+      "id": "12221149",
+      "conceptrecid": "12221148",
+      "doi": "10.5281/zenodo.12221149",
+      "conceptdoi": "10.5281/zenodo.12221148",
+      "title": "The 24th International Conference on Biomedical Applications of Electrical Impedance Tomography (EIT 2024) June 27th-30th, 2024    Hangzhou, China",
+      "pub_date": "2024-06-22",
+      "resource_type": "event",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Zhanqi, Zhao"
+      ],
+      "n_files": 1,
+      "total_bytes": 16257752,
+      "total_mb_si": 16.2578,
+      "filenames": [
+        "EIT 2024 Conference Program.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "EIT 2024 Conference Program.pdf",
+          "size": 16257752,
+          "checksum": "md5:d53ff13214ee476f69466653dfcfcaec",
+          "self_url": "https://zenodo.org/api/records/12221149/files/EIT%202024%20Conference%20Program.pdf/content",
+          "download_url": "https://zenodo.org/records/12221149/files/EIT%202024%20Conference%20Program.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "",
+      "description_full_len": 0,
+      "html_url": "https://zenodo.org/records/12221149"
+    },
+    {
+      "id": "21167281",
+      "conceptrecid": "21167280",
+      "doi": "10.5281/zenodo.21167281",
+      "conceptdoi": "10.5281/zenodo.21167280",
+      "title": "Software Supplement to: Simulation Driven Flow-State Parameter Reconstruction in 3D-Electrical Impedance Tomography",
+      "pub_date": "2026-07-03",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "mit-license",
+      "creators": [
+        "Hollenberg, Moritz"
+      ],
+      "n_files": 1,
+      "total_bytes": 1713904,
+      "total_mb_si": 1.7139,
+      "filenames": [
+        "bubble-parameter-eit-master.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "bubble-parameter-eit-master.zip",
+          "size": 1713904,
+          "checksum": "md5:c9abe455d2b405b27e87e5e36a9b3808",
+          "self_url": "https://zenodo.org/api/records/21167281/files/bubble-parameter-eit-master.zip/content",
+          "download_url": "https://zenodo.org/records/21167281/files/bubble-parameter-eit-master.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography",
+        "EIT",
+        "CFD",
+        "EIDORS",
+        "OpenFoam"
+      ],
+      "description_snippet": "Code Supplement to Simulation Driven Flow-State Parameter Reconstruction in 3D-Electrical Impedance Tomography presented at International Conference on Biomedical Applications of Electrical Impedance Tomography (EIT 2026), Sheffield, UK. It can be used to reproduce numerical experiments to simulatively estimate flow-state parameters using Electrical Impedance Tomography. The Code is built upon EIDORS and OpenFoam",
+      "description_full_len": 416,
+      "html_url": "https://zenodo.org/records/21167281"
+    },
+    {
+      "id": "21029181",
+      "conceptrecid": "21029180",
+      "doi": "10.31641/nmj-yfyo2850",
+      "conceptdoi": "",
+      "title": "Population-based optimization of transcranial electrical stimulation protocols",
+      "pub_date": "2024-07-31",
+      "resource_type": "poster",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Salvador, Ricardo",
+        "Zhou, Junhong",
+        "Damiani, Giada",
+        "Martens, Pauline",
+        "Galán-Augé, Cristian"
+      ],
+      "n_files": 1,
+      "total_bytes": 876902,
+      "total_mb_si": 0.8769,
+      "filenames": [
+        "Neuromodec2024_poster_rnsalvador.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Neuromodec2024_poster_rnsalvador.pdf",
+          "size": 876902,
+          "checksum": "md5:579689e85e4881eb9e1000f69d174d57",
+          "self_url": "https://zenodo.org/api/records/21029181/files/Neuromodec2024_poster_rnsalvador.pdf/content",
+          "download_url": "https://zenodo.org/records/21029181/files/Neuromodec2024_poster_rnsalvador.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Synopsis This study addresses the challenge of optimizing electrode positions and currents in transcranial electrical stimulation (tES) without subject-specific MRIs. We developed head models for 53 participants using T1- and T2-weighted structural MRIs, and calculated both personalized and group-optimized protocols. The personalized protocols consistently outperformed the group-optimized ones. However, group-optimized protocols, based on a database of subjects with similar age and clinical characteristics, performed better than generic templates based on one subject only . Anatomical features, such as head perimeter, were identified as crucial for clustering subjects. This approach could enhance tES efficacy when individual MRIs are impractical, offering a viable alternative to personaliz",
+      "description_full_len": 11718,
+      "html_url": "https://zenodo.org/records/21029181"
+    },
+    {
+      "id": "20427201",
+      "conceptrecid": "20427200",
+      "doi": "10.5281/zenodo.20427201",
+      "conceptdoi": "10.5281/zenodo.20427200",
+      "title": "GiriAnu NEIT Atlas : Electrical Impedance Tomography in Neonatal Respiratory Care",
+      "pub_date": "2026-05-28",
+      "resource_type": "model",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Gupta, Girish"
+      ],
+      "n_files": 1,
+      "total_bytes": 94742,
+      "total_mb_si": 0.0947,
+      "filenames": [
+        "GiriAnu_NEIT_Atlas_v4.1 (1).html"
+      ],
+      "files_meta": [
+        {
+          "key": "GiriAnu_NEIT_Atlas_v4.1 (1).html",
+          "size": 94742,
+          "checksum": "md5:5788b34252b29d2809e75bd543548ac7",
+          "self_url": "https://zenodo.org/api/records/20427201/files/GiriAnu_NEIT_Atlas_v4.1%20(1).html/content",
+          "download_url": "https://zenodo.org/records/20427201/files/GiriAnu_NEIT_Atlas_v4.1%20%281%29.html?download=1"
+        }
+      ],
+      "keywords": [
+        "Neonate",
+        "Electrical Impedance",
+        "Tomography"
+      ],
+      "description_snippet": "&nbsp; Electrical Impedance Tomography in Neonatal Respiratory Care",
+      "description_full_len": 67,
+      "html_url": "https://zenodo.org/records/20427201"
+    },
+    {
+      "id": "19154746",
+      "conceptrecid": "15028432",
+      "doi": "10.5281/zenodo.19154746",
+      "conceptdoi": "10.5281/zenodo.15028432",
+      "title": "Online optimisation codes for dynamic electrical impedance tomography",
+      "pub_date": "2026-03-21",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "UNKNOWN",
+      "creators": [
+        "Jauhiainen, Jyrki",
+        "Dizon, Neil Kristofer",
+        "Valkonen, Tuomo",
+        "Nabou, Yassine"
+      ],
+      "n_files": 1,
+      "total_bytes": 49355512,
+      "total_mb_si": 49.3555,
+      "filenames": [
+        "online-eit-codes-0.3.0.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "online-eit-codes-0.3.0.zip",
+          "size": 49355512,
+          "checksum": "md5:47b2b237802630688b968ff0528c2f5b",
+          "self_url": "https://zenodo.org/api/records/19154746/files/online-eit-codes-0.3.0.zip/content",
+          "download_url": "https://zenodo.org/records/19154746/files/online-eit-codes-0.3.0.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "These are the Julia codes for the electical impedance tomography (EIT) experiments of the works Jauhiainen, Nabou, and Valkonen, Dynamic inverse problems: Single-loop online algorithms , arXiv:2606.10951 . Jauhiainen, Nabou, and Valkonen, Dynamic inverse problems: Online regularisation theory ,&nbsp; arXiv:2605.26022 . It is based on the codes for the previous work Dizon, Jauhiainen, Valkonen, Online optimization for dynamic electrical impedance tomography , arXiv:2412.12944 , Inverse Problems 41 (2025), 055005, doi:10.1088/1361-6420/adcb66 . However, due to several optimisation performed, running the code for those experiments will no longer produce the same results. Prerequisites These codes were written for Julia 1.12. The Julia package prequisites are from March 2026 when our experimen",
+      "description_full_len": 1620,
+      "html_url": "https://zenodo.org/records/19154746"
+    }
+  ]
+}

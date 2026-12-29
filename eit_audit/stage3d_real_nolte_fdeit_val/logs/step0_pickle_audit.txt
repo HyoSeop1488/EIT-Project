@@ -1,0 +1,51 @@
+=== STEP 0 STREAMING PICKLE OPCODE & ALLOWLIST AUDIT (Zenodo 14833292) ===
+
+[v0.pkl] size=2,350 B (match=True) md5=78e8d6a4e4259c049ffa1bd0c9f59593 (match=True)
+  proto=5 has_ext=False elapsed=0.0s op_counts={'STACK_GLOBAL': 11, 'REDUCE': 9, 'NEWOBJ': 1, 'BUILD': 4}
+  unique_globals (11):
+    - builtins.slice
+    - numpy.dtype
+    - numpy.ndarray
+    - numpy.core.multiarray._reconstruct
+    - numpy.core.numeric._frombuffer
+    - pandas._libs.internals._unpickle_block
+    - pandas.core.frame.DataFrame
+    - pandas.core.indexes.base.Index
+    - pandas.core.indexes.base._new_Index
+    - pandas.core.indexes.range.RangeIndex
+    - pandas.core.internals.managers.BlockManager
+  suspicious_globals: []
+  not_in_allowlist:   []
+
+[noise.pkl] size=3,619,766 B (match=True) md5=b293c66c73b3abb05355a7f9dc2d3396 (match=True)
+  proto=5 has_ext=False elapsed=0.02s op_counts={'STACK_GLOBAL': 11, 'REDUCE': 312, 'NEWOBJ': 1, 'BUILD': 106}
+  unique_globals (11):
+    - builtins.slice
+    - numpy.dtype
+    - numpy.ndarray
+    - numpy.core.multiarray._reconstruct
+    - numpy.core.numeric._frombuffer
+    - pandas._libs.internals._unpickle_block
+    - pandas.core.frame.DataFrame
+    - pandas.core.indexes.base.Index
+    - pandas.core.indexes.base._new_Index
+    - pandas.core.indexes.range.RangeIndex
+    - pandas.core.internals.managers.BlockManager
+  suspicious_globals: []
+  not_in_allowlist:   []
+
+[potato_target.pkl] size=588,609,263 B (match=True) md5=c1a2888b61638cb27c04c994106fe8e5 (match=True)
+  proto=5 has_ext=False elapsed=3.12s op_counts={'STACK_GLOBAL': 10, 'REDUCE': 68608, 'NEWOBJ': 1, 'BUILD': 13729}
+  unique_globals (10):
+    - builtins.slice
+    - numpy.dtype
+    - numpy.ndarray
+    - numpy.core.multiarray._reconstruct
+    - numpy.core.numeric._frombuffer
+    - pandas._libs.internals._unpickle_block
+    - pandas.core.frame.DataFrame
+    - pandas.core.indexes.base.Index
+    - pandas.core.indexes.base._new_Index
+    - pandas.core.internals.managers.BlockManager
+  suspicious_globals: []
+  not_in_allowlist:   []

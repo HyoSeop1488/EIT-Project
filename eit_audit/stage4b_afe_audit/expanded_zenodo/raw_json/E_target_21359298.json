@@ -1,0 +1,115 @@
+{
+  "record_id": "21359298",
+  "http_status": 200,
+  "error": "",
+  "versions_status": 200,
+  "versions_error": "",
+  "versions": [
+    {
+      "id": "21359298",
+      "version": "",
+      "pub_date": "2025-12-02",
+      "doi": "10.5281/zenodo.21359298"
+    }
+  ],
+  "summary": {
+    "id": "21359298",
+    "conceptrecid": "21359297",
+    "doi": "10.5281/zenodo.21359298",
+    "conceptdoi": "10.5281/zenodo.21359297",
+    "title": "Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography System",
+    "pub_date": "2025-12-02",
+    "resource_type": "software",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "creators": [
+      "Farnham, Kendall",
+      "Murphy, Ethan",
+      "Halter, Ryan"
+    ],
+    "n_files": 9,
+    "total_bytes": 97797448,
+    "total_mb_si": 97.7974,
+    "filenames": [
+      "64Ch-MUX-AFE-Gerber.zip",
+      "eit_daq_mem_config.bin",
+      "EIT-AFE-Schematics.pdf",
+      "EIT-DAQ-MATLAB-UI.zip",
+      "EIT-DAQ-BOM-Details.xlsx",
+      "64Ch-MUX-AFE-Schematics.pdf",
+      "EIT-AFE-Gerber.zip",
+      "EIT-DAQ-Vivado-Project.zip",
+      "eit_daq_top_design.bit"
+    ],
+    "files_meta": [
+      {
+        "key": "64Ch-MUX-AFE-Gerber.zip",
+        "size": 174559,
+        "checksum": "md5:355dee23a71ed38c05bbfa8e9411789a",
+        "self_url": "https://zenodo.org/api/records/21359298/files/64Ch-MUX-AFE-Gerber.zip/content",
+        "download_url": "https://zenodo.org/records/21359298/files/64Ch-MUX-AFE-Gerber.zip?download=1"
+      },
+      {
+        "key": "eit_daq_mem_config.bin",
+        "size": 3825788,
+        "checksum": "md5:f4b3abc8474d62d7144352a5e4a408b7",
+        "self_url": "https://zenodo.org/api/records/21359298/files/eit_daq_mem_config.bin/content",
+        "download_url": "https://zenodo.org/records/21359298/files/eit_daq_mem_config.bin?download=1"
+      },
+      {
+        "key": "EIT-AFE-Schematics.pdf",
+        "size": 401289,
+        "checksum": "md5:f076971c825d2df567787546a93f8151",
+        "self_url": "https://zenodo.org/api/records/21359298/files/EIT-AFE-Schematics.pdf/content",
+        "download_url": "https://zenodo.org/records/21359298/files/EIT-AFE-Schematics.pdf?download=1"
+      },
+      {
+        "key": "EIT-DAQ-MATLAB-UI.zip",
+        "size": 190173,
+        "checksum": "md5:0e9ae2f9076e1b3fef7bc058ac4de570",
+        "self_url": "https://zenodo.org/api/records/21359298/files/EIT-DAQ-MATLAB-UI.zip/content",
+        "download_url": "https://zenodo.org/records/21359298/files/EIT-DAQ-MATLAB-UI.zip?download=1"
+      },
+      {
+        "key": "EIT-DAQ-BOM-Details.xlsx",
+        "size": 25530,
+        "checksum": "md5:de37750f8fffe67962d8b7d2a1b7109a",
+        "self_url": "https://zenodo.org/api/records/21359298/files/EIT-DAQ-BOM-Details.xlsx/content",
+        "download_url": "https://zenodo.org/records/21359298/files/EIT-DAQ-BOM-Details.xlsx?download=1"
+      },
+      {
+        "key": "64Ch-MUX-AFE-Schematics.pdf",
+        "size": 354581,
+        "checksum": "md5:96b0251aa8addd74eedabe5819d33c8f",
+        "self_url": "https://zenodo.org/api/records/21359298/files/64Ch-MUX-AFE-Schematics.pdf/content",
+        "download_url": "https://zenodo.org/records/21359298/files/64Ch-MUX-AFE-Schematics.pdf?download=1"
+      },
+      {
+        "key": "EIT-AFE-Gerber.zip",
+        "size": 206496,
+        "checksum": "md5:11255cf87b4a5c75c92c0f717d2b6c4b",
+        "self_url": "https://zenodo.org/api/records/21359298/files/EIT-AFE-Gerber.zip/content",
+        "download_url": "https://zenodo.org/records/21359298/files/EIT-AFE-Gerber.zip?download=1"
+      },
+      {
+        "key": "EIT-DAQ-Vivado-Project.zip",
+        "size": 88793133,
+        "checksum": "md5:01ed53b07a180ce05835331b3b42d331",
+        "self_url": "https://zenodo.org/api/records/21359298/files/EIT-DAQ-Vivado-Project.zip/content",
+        "download_url": "https://zenodo.org/records/21359298/files/EIT-DAQ-Vivado-Project.zip?download=1"
+      },
+      {
+        "key": "eit_daq_top_design.bit",
+        "size": 3825899,
+        "checksum": "md5:fd0f9d29f7c69f3425bd37b8be43debe",
+        "self_url": "https://zenodo.org/api/records/21359298/files/eit_daq_top_design.bit/content",
+        "download_url": "https://zenodo.org/records/21359298/files/eit_daq_top_design.bit?download=1"
+      }
+    ],
+    "keywords": [],
+    "description_snippet": "This paper describes the design of a small form-factor, low-cost, portable EIT system with a custom analog front end and FPGA controller. Detailed analog and digital design choices are presented and discussed in the context of currently available state-of-the art hardware components and in relation to EIT-driven system requirements. The system is capable of acquisition speeds required for real-time imaging, provides high-SNR measurements over the 100 Hz to 1 MHz frequency range, and has customizable acquisition parameters to allow users to optimize the system for a wide variety of imaging applications. Hardware characterization results demonstrate performance metrics exceeding those of existing small form-factor EIT systems, and multi-frequency imaging results highlight the ability to prod",
+    "description_full_len": 1038,
+    "html_url": "https://zenodo.org/records/21359298"
+  },
+  "description_full_text": "This paper describes the design of a small form-factor, low-cost, portable EIT system with a custom analog front end and FPGA controller. Detailed analog and digital design choices are presented and discussed in the context of currently available state-of-the art hardware components and in relation to EIT-driven system requirements. The system is capable of acquisition speeds required for real-time imaging, provides high-SNR measurements over the 100 Hz to 1 MHz frequency range, and has customizable acquisition parameters to allow users to optimize the system for a wide variety of imaging applications. Hardware characterization results demonstrate performance metrics exceeding those of existing small form-factor EIT systems, and multi-frequency imaging results highlight the ability to produce accurate EIT images over the full bandwidth. The development of this highly configurable, high-performing, portable EIT system provides a significant step toward expanding the practical use of multi-application, real-time EIT imaging."
+}

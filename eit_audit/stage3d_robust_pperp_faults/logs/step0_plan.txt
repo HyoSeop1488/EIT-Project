@@ -1,0 +1,36 @@
+=== STAGE 3D-ROBUST-PPERP-FAULTS — STEP 0 PREFLIGHT & TIMING PROBE ===
+SEED=42 | OMEGA=1.55 | RTOL=1e-10 (fallback 1e-09)
+RSS start: 191.6 MiB
+Mesh MD5 OK: realistic_tet_mesh_6c.msh (247d5f512295fb4fd8fe66031ba059fc)
+Grid: n_act=60,222, faces=174,559, belt_center_xy=[19.79, -0.45]
+
+--- DYNAMIC SURVIVING CHANNEL COUNTS (e0 removed, src/protocols.py) ---
+  opp_unique_d8 : surviving=72/96 (dropped=24)
+  skip5_d6      : surviving=144/192 (dropped=48)
+
+Prior caches: baselines=56, perts=100, extra_perts=144, ctr30=12, expB_tests=216
+
+--- PARITY ANCHORS & JACOBIAN BUILD TIMING ---
+D1 Jacobian+SVD build (both opp8 & skip5): 0.28s
+  opp_unique_d8 : real_dim=192, cond_pz=63.83, s_max=0.05495, E16=0.9405, E32=0.9935
+  skip5_d6      : real_dim=384, cond_pz=65.31, s_max=0.07839, E16=0.9421, E32=0.9935
+  [PASS] G2a_opp8_30ctr_hem_wmscaled_fdC_pct               : got=0.03332097 ref=0.03332100 (rel=0.00008%)
+  [PASS] G2a_opp8_D1_nl_tang_025_J_pos_plus_zprop_fdC_pct  : got=0.00052446 ref=0.00052446 (rel=0.00001%)
+
+--- TIMING PROBE (COLD D1, WARM PERT, FAULTY 1000x) ---
+  COLD D1 f1 solve: 25.58s (max_it=162, res=9.82e-11, rel_diff_vs_cache=0.00e+00)
+  WARM pert f1+f2 pair: 27.03s (f1=15.08s/140it, f2=11.95s/129it, rel_diff_vs_cache=0.00e+00)
+  FAULTY 1000x e0 f1+f2 pair: 37.95s (f1=19.78s/182it/res=8.28e-11, f2=18.17s/168it/res=9.78e-11)
+
+--- SOLVE COUNT & WALL-TIME PROJECTION (budget < 28 min) ---
+  Exp A ensemble baselines (skull_0.6x, skull_1.7x, z-4mm, z+2mm): 4 pairs
+  Exp A mid_periph (r~40mm, 3 pathologies): 3 pairs
+  Exp A missing scalp_0.7x/1.4x (d1..d4): 16 pairs
+  Exp B (sweat0.5x + 1el_5x w/ X across 4 conds): 8 pairs
+  Exp C single-el faults remaining (100x, 2deg, 3mm; 1000x cached): 3 pairs
+  Exp C global belt shifts (+1.5, +3.0, -3.0 deg): 3 pairs
+  Exp D (additive drift & K=8 ramp, reuses cached test_ID/test_OOD): 0 pairs
+  CORE total (no scalp d1..d4): 21 pairs -> est 13.7 min
+  FULL total (incl. scalp d1..d4): 37 pairs -> est 23.1 min
+  PLAN DECISION: include_scalp_d1_4=True (threshold=26.0 min)
+RSS end: 756.5 MiB | Step 0 wall: 93.4s

@@ -1,0 +1,188 @@
+{
+  "stage": "STAGE3C_PHASE3C_3D_TINYML_STEP0",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "sklearn": "1.6.1",
+    "numba": "0.64.0",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "HAS_NUMBA_fvm3d": true
+  },
+  "signatures": {
+    "fvm.assemble_fvm_cem_complex": "(grid: 'FVM3DGrid', gamma_act: 'np.ndarray', elec_patches: 'Sequence[Tuple[np.ndarray, np.ndarray]]', z_l: 'complex | Sequence[complex]', dtype=<class 'numpy.complex128'>, check_sym: 'bool' = False) -> 'sp.csr_matrix'",
+    "fvm.solve_all_electrodes_fvm3d": "(A: 'sp.csr_matrix', n_act: 'int', L: 'int' = 16, omega: 'float' = 1.55, x0_mat: 'Optional[np.ndarray]' = None, rtol: 'float' = 1e-10, maxiter: 'int' = 2500, batch_size: 'int' = 8, use_numba: 'Optional[bool]' = None) -> 'Tuple[np.ndarray, np.ndarray, Dict]'",
+    "fvm.solve_ssor_cocg_batch": "(A: 'sp.csr_matrix', B: 'np.ndarray', x0: 'Optional[np.ndarray]' = None, omega: 'float' = 1.55, rtol: 'float' = 1e-10, maxiter: 'int' = 2500, batch_size: 'int' = 8, use_numba: 'Optional[bool]' = None) -> 'Tuple[np.ndarray, Dict]'",
+    "fvm.BrainAdjointModel": "(self, grid: 'FVM3DGrid', gam1: 'np.ndarray', gam2: 'np.ndarray', X1: 'np.ndarray', X2: 'np.ndarray', protos: 'Dict[str, Tuple]', prot_names: 'Sequence[str]', roi_labels: 'Sequence[int]' = (5, 6))",
+    "fvm.BrainAdjointModel.predict_mw_born": "(self, b_idx: 'np.ndarray', g1_inc: 'complex', g2_inc: 'complex') -> 'Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray]]'",
+    "rp.build_robust_pperp": "(F_d1: 'np.ndarray', preset: 'str' = 'ens_r32', *, F_skull_low: 'Optional[np.ndarray]' = None, F_skull_high: 'Optional[np.ndarray]' = None, F_z_minus_drift: 'Optional[np.ndarray]' = None, target_supp_frac: 'float' = 0.995) -> 'ProjectorSpec'",
+    "rp.DEFAULT_PRESET": "ens_r32",
+    "rp.rank1_detrend": "(X: 'np.ndarray', *, u_axis: 'Optional[np.ndarray]' = None, cal_frames: 'Optional[np.ndarray]' = None) -> 'Tuple[np.ndarray, np.ndarray]'",
+    "rp.huber_irls_fit": "(Q: 'np.ndarray', y: 'np.ndarray', n_iter: 'int' = 15, k_huber: 'float' = 1.345, reg: 'float' = 1e-12, tol: 'float' = 0.0001) -> 'Tuple[np.ndarray, np.ndarray, np.ndarray]'",
+    "rp.compensate_zl_gated": "(v1_obs: 'np.ndarray', v2_obs: 'np.ndarray', v1_ref: 'np.ndarray', v2_ref: 'np.ndarray', z1_hat: 'Sequence[complex]', z2_hat: 'Sequence[complex]', z1_nom: 'complex | Sequence[complex]', z2_nom: 'complex | Sequence[complex]', J1_zl: 'np.ndarray', J2_zl: 'np.ndarray', projector: 'Optional[ProjectorSpec]' = None, *, delta_z_thresh: 'float' = 0.05, eps: 'float' = 1e-30) -> 'Dict'"
+  },
+  "mesh_md5": "247d5f512295fb4fd8fe66031ba059fc",
+  "cyclic_equivariance": {
+    "opp_unique_d8": {
+      "rel_order_shape": [
+        8,
+        12
+      ],
+      "ring_expansion_for_conv": [
+        16,
+        12
+      ],
+      "shift_max_abs_err": {
+        "shift_1": 0.0,
+        "shift_2": 0.0,
+        "shift_3": 0.0,
+        "shift_7": 0.0,
+        "shift_8": 0.0,
+        "shift_15": 0.0
+      },
+      "max_err": 0.0,
+      "pass": true
+    },
+    "skip5_d6": {
+      "rel_order_shape": [
+        16,
+        12
+      ],
+      "ring_expansion_for_conv": [
+        16,
+        12
+      ],
+      "shift_max_abs_err": {
+        "shift_1": 0.0,
+        "shift_2": 0.0,
+        "shift_3": 0.0,
+        "shift_7": 0.0,
+        "shift_8": 0.0,
+        "shift_15": 0.0
+      },
+      "max_err": 0.0,
+      "pass": true
+    }
+  },
+  "numba_vs_scipy_synthetic": {
+    "n_act": 512,
+    "sym_err": 0.0,
+    "numba_iters": 264,
+    "scipy_iters": 264,
+    "numba_max_rel_res": 8.115126847845406e-13,
+    "scipy_max_rel_res": 8.112701075435134e-13,
+    "numba_time_s": 9.712,
+    "scipy_time_s": 0.5037,
+    "rel_diff_X": 9.174082081066498e-16,
+    "rel_diff_U": 4.72968532810684e-16,
+    "pass": true
+  },
+  "numba_vs_scipy_3888381_1rhs": {
+    "sym_A2": 0.0,
+    "numba_res": 8.079691573059374e-11,
+    "scipy_res": 8.079558555032888e-11,
+    "numba_iters": 147,
+    "scipy_iters": 147,
+    "numba_time_s": 0.904,
+    "scipy_time_s": 39.1969,
+    "rel_diff_x": 2.0122191028966195e-15,
+    "pass": true
+  },
+  "warm_pair_probe": {
+    "t_pair_s": 27.184,
+    "f1": {
+      "method": "ssor_cocg_numba_b8(w=1.55)",
+      "backend": "numba",
+      "solve_time_s": 14.6962,
+      "tot_iters": 2142,
+      "max_iters": 138,
+      "max_rel_res": 9.969798011353962e-11,
+      "used_fallback_tol": false,
+      "recip_err": 4.603374187565552e-12,
+      "gauge_err": 1.542378308159656e-09,
+      "conservation_err": 1.1117776370942173e-11
+    },
+    "f2": {
+      "method": "ssor_cocg_numba_b8(w=1.55)",
+      "backend": "numba",
+      "solve_time_s": 12.1728,
+      "tot_iters": 1952,
+      "max_iters": 125,
+      "max_rel_res": 9.815312257752443e-11,
+      "used_fallback_tol": false,
+      "recip_err": 1.668779845095298e-11,
+      "gauge_err": 1.8559120127176363e-09,
+      "conservation_err": 9.982560739096376e-11
+    }
+  },
+  "parity_checks": [
+    {
+      "check": "G2a opp8 30ctr hem_wmscaled fdC_sub_pct (FRESH src.fvm3d_cem)",
+      "got": 0.03332097223513275,
+      "ref": 0.03332097223513275,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G2a opp8 30ctr hem_wmscaled fdC_sub_pct (cached)",
+      "got": 0.03332097223513275,
+      "ref": 0.03332097223513275,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G2a opp8 D1 nl_tang_0.25 d1_hard_r48 med (%)",
+      "got": 0.0005244637881781802,
+      "ref": 0.0005244637881781802,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G2a opp_unique_d8 ens_r32 skull_0.5x tang025 SAR_mean",
+      "got": 8.616531716785207,
+      "ref": 8.616531716785207,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G2a opp_unique_d8 ens_r32 midp_r40 gbm_flat ret_pct",
+      "got": 54.11166963068448,
+      "ref": 54.11166963068448,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G2a skip5_d6 ens_r32 skull_0.5x tang025 SAR_mean",
+      "got": 7.652020684089306,
+      "ref": 7.652020684089306,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    },
+    {
+      "check": "G2a skip5_d6 ens_r32 midp_r40 gbm_flat ret_pct",
+      "got": 54.2329503173168,
+      "ref": 54.2329503173168,
+      "rel_diff_pct": 0.0,
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "timing_plan": {
+    "n_train_mw_born": 4000,
+    "n_val_mw_born": 800,
+    "n_test_id": 64,
+    "n_test_ood": 36,
+    "reuse_cached_loc_stress_tests": true,
+    "n_cached_id": 36,
+    "n_cached_ood": 18,
+    "n_new_id_solves_pairs": 28,
+    "n_new_ood_solves_pairs": 18,
+    "t_warm_pair_s": 27.18,
+    "est_new_nl_solves_min": 20.84,
+    "est_if_all_100_fresh_min": 45.31,
+    "est_total_min": 26.84
+  },
+  "wall_s": 83.11
+}

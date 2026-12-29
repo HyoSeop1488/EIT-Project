@@ -1,0 +1,211 @@
+Known Stage 1C-A Zenodo IDs loaded: 56
+API_BASE: https://zenodo.org/api/records
+
+--- TARGET RECORD 5898565 (https://zenodo.org/api/records/5898565) ---
+title: An open-source and easily replicable hardware for Electrical Impedance Tomography
+doi: 10.5281/zenodo.5898565 | pub_date: 2022-01-05 | license: cc-by-4.0 | access: open
+resource_type: {'title': 'Dataset', 'type': 'dataset'}
+n_files: 5 | total_bytes: 7939297
+description: Supplementary materials of the paper.
+  FILE: EIT_BOM.pdf (167128 B = 0.167 MB SI)
+    -> DOWNLOADED (167128 B) (zenodo_5898565_EIT_BOM.pdf)
+  FILE: EITHardware16E_Schematics.pdf (785284 B = 0.785 MB SI)
+    -> DOWNLOADED (785284 B) (zenodo_5898565_EITHardware16E_Schematics.pdf)
+  FILE: Additional_tests.pdf (6066089 B = 6.066 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: EITHardware16E_Gerber.zip (348784 B = 0.349 MB SI)
+    -> DOWNLOADED (348784 B) (zenodo_5898565_EITHardware16E_Gerber.zip)
+  FILE: EITHardware16E_EasyEDA.zip (572012 B = 0.572 MB SI)
+    -> DOWNLOADED (572012 B) (zenodo_5898565_EITHardware16E_EasyEDA.zip)
+
+--- TARGET RECORD 5040246 (https://zenodo.org/api/records/5040246) ---
+title: Simulation Circuits for A Time-Domain Approach to Electrical Impedance Tomography using Numerical Analysis of the Step Response
+doi: 10.5281/zenodo.5040246 | pub_date: 2021-06-29 | license: cc-by-4.0 | access: open
+resource_type: {'title': 'Dataset', 'type': 'dataset'}
+n_files: 2 | total_bytes: 18430
+description: SImulation circuits for the paper of the same name presented in the conference.
+  FILE: isotropic.asc (9198 B = 0.009 MB SI)
+  FILE: anisotropic.asc (9232 B = 0.009 MB SI)
+
+--- TARGET RECORD 18440110 (https://zenodo.org/api/records/18440110) ---
+title: EIT dataset with MAX30009 and ADG706
+doi: 10.5281/zenodo.18440110 | pub_date: 2026-01-31 | license: cc-by-4.0 | access: open
+resource_type: {'title': 'Dataset', 'type': 'dataset'}
+n_files: 1 | total_bytes: 1424816530
+description: This is a time difference dataset from EIT, consisting of 200,000 simulation data points built using EIDORS and 79 data points collected by ourselves. The acquisition devices used were MAX30009 and ADG706, with a constant current source excitation of 49.984 kHz 1.28 mA (RMS) and 16 electrodes. The `base` folder contains our basic experiments, including simulation and test datasets of blocks, triangles, and squares, labels, training files, and test files; the `transfer` folder contains the training set, validation set, training scripts, test results on simulation and test datasets, and comparison results with other methods; the `pretrained_checkpoint.pth` file contains pre-trained weights that can be directly used for transfer learning or testing.
+  FILE: EIT_dataset(MAX30009+ADG706).zip (1424816530 B = 1424.817 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+
+--- TARGET RECORD 24120439 (https://zenodo.org/api/records/24120439) ---
+title: Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)
+doi: 10.5281/zenodo.24120439 | pub_date: 2026-11-10 | license: cc-by-4.0 | access: open
+resource_type: {'title': 'Dataset', 'type': 'dataset'}
+n_files: 10 | total_bytes: 210628345
+description: This dataset contains open Electrical Impedance Tomography (EIT) measurement data collected from biomedical imaging inspired phantoms with moderate conductivity contrasts. The measurements were made with the KIT4 and KIT5 EIT devices at the University of Eastern Finland. The data are intended for developing and testing EIT image reconstruction algorithms. The dataset includes: Agar cylinder and chest-shaped phantoms (KIT4): thoracic imaging inspired measurements with agar targets. The setups are vertically uniform, with electrodes covering the full depth of the saline, so the data are also suitable for 2D reconstruction algorithms. Head-shaped phantom (KIT5): intracerebral hemorrhage imaging inspired measurements with conductive targets, with and without a resistive skull, for 3D reconstruction algorithms. Computational meshes (2D for the agar phantoms, 3D for the head phantom) and precomputed Jacobians. Example MATLAB codes , with sample reconstructions shown in the getting-started guide. See README.md for the file structure, data formats and instructions for running the example codes. The DataTracking PDFs give a quick overview of every experiment before you download the zips. This dataset is described in: Hamilton, S. J., Hauptmann, A., H&auml;nninen, A., Kolehmainen, V., Niskanen, J., Savolainen, T., &amp; Toivanen, J. (2026).&nbsp; Data Archive for 2D and 3D Electrical Impedance Tomography with moderate conductivity contrast phantoms . arXiv:2611.17225.
+  FILE: KIT4Agar_KIT5Head_DataTracking.xlsx (11182668 B = 11.183 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: HeadPhantom.zip (151384895 B = 151.385 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: KIT5HeadTank_DataTracking.pdf (602985 B = 0.603 MB SI)
+  FILE: GettingStarted.pdf (9115625 B = 9.116 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: README.md (3507 B = 0.004 MB SI)
+  FILE: KIT4Agar_KIT5Head_DataTracking.pdf (940310 B = 0.940 MB SI)
+  FILE: KIT4AgarCylinderTank_DataTracking.pdf (122671 B = 0.123 MB SI)
+  FILE: AgarCylinderPhantom.zip (12482688 B = 12.483 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: AgarChestPhantom.zip (24539080 B = 24.539 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: KIT4AgarChestTank_DataTracking.pdf (253916 B = 0.254 MB SI)
+
+--- TARGET RECORD 14833292 (https://zenodo.org/api/records/14833292) ---
+title: A Time-Differential and a Frequency-Differential Electrical Impedance Tomography Dataset from Tank Experiments
+doi: 10.5281/zenodo.14833292 | pub_date: 2025-06-25 | license: cc-by-4.0 | access: open
+resource_type: {'title': 'Dataset', 'type': 'dataset'}
+n_files: 5 | total_bytes: 1094202904
+description: Electrical Impedance Tomography (EIT) often lacks publicly available datasets, particularly for frequency-differential EIT (fdEIT). This documentation covers two datasets recorded in tank experiments: one for time-differential EIT (tdEIT) and another for fdEIT. These datasets are intended for algorithm development, calculation or training, and validation.
+  FILE: Dataset_Description.pdf (5132610 B = 5.133 MB SI)
+  FILE: potato_target.pkl (588609263 B = 588.609 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: v0.pkl (2350 B = 0.002 MB SI)
+  FILE: pla_target.pkl (496838915 B = 496.839 MB SI)
+    -> SKIPPED (> 5 MiB guard)
+  FILE: noise.pkl (3619766 B = 3.620 MB SI)
+
+--- QUERY q1_ad5940_eit: "AD5940" EIT ---
+  [NO_NEW] 10495815 (2024-01-12, cc-by-4.0, 51.503 MB, presentation): Thematic Event 2: Beyond gender barriers in the agrifood system: Innovative women improving food & soil health
+  [NO_NEW] 7567959 (2022-12-14, cc-by-4.0, 3.113 MB, publication): Ferroelectric-Antiferroelectric Transition of Hf1–xZrxO2 on Indium Arsenide with Enhanced Ferroelectric Charac
+  [NO_NEW] 25565518 (2026-12-23, cc-by-4.0, 3.22 MB, publication): D7.3 Replication Handbook
+  [NO_NEW] 15056675 (2024-07-31, cc-by-4.0, 1.593 MB, publication): Preliminary recommendations for assessments and increase of CS impact, catalogue of best practices and malprac
+  [NO_NEW] 25556147 (2026-12-23, cc-by-4.0, 0.288 MB, other): HarvRESt Replication Workbook
+  [YES] 8133612 (2023-07-11, cc-by-4.0, 6795.46 MB, dataset): An Extensive Dataset of Geometric Objects Placed in a Watertank for Electrical Impedance Tomography
+  [NO_NEW] 22213741 (2026-08-31, cc-by-4.0, 0.096 MB, publication): Falling Power Law Distirbutions x power -b with b->inifnite
+  [NO_NEW] 5521531 (2023-12-31, UNKNOWN, 0.0 MB, publication): Seaweed supplementation to mitigate methane (CH4) emissions by cattle (SeaCH4NGE)
+  [NO_NEW] 22285748 (2026-09-03, cc-by-4.0, 0.105 MB, publication): Maximum Entropy Distributions and the Link to Linearity in e/T
+  [NO_NEW] 20132646 (2025-04-30, cc-by-4.0, 21.005 MB, publication): ADD4KIDS European Action Plan Fast-Tracking Paediatric Innovation Adoption in Europe
+  [YES] 7192883 (2023-01-27, cc-by-4.0, 50.251 MB, dataset): Experimental Electrical Impedance Tomography Data Set Using the Spectra Bioimpedance and EIT Complete Kit
+  [NO_NEW] 10887435 (2024-03-27, cc-by-4.0, 0.195 MB, publication): EIT RawMaterials
+  [NO_NEW] 10885562 (2024-03-27, cc-by-4.0, 0.316 MB, publication): EIT Food
+  [NO_NEW] 10887336 (2024-03-27, cc-by-4.0, 0.283 MB, publication): EIT Health
+  [NO_NEW] 1489110 (2018-11-15, other-open, 3.075 MB, software): EIT-team/Parallel_CS_Altium: EEG/EIT Data collection
+  [NO_NEW] 4925841 (2021-06-17, cc-by-4.0, 0.276 MB, publication): Separation of respiration and  perfusion in Electrical Impedance  Tomography by harmonic analysis
+  [NO_NEW] 21359298 (2025-12-02, cc-by-4.0, 97.797 MB, software): Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography
+  [NO_NEW] 24354148 (2026-11-18, cc-by-4.0, 0.426 MB, dataset): O'ZBEKISTON KORXONALARIDA TANNARXNI SHAKLLANTIRISHDA BOSHQARUV HISOBINING O'RNI, AHAMIYATI VA TAKOMILLASHTIRIS
+  [NO_NEW] 10435130 (2023-12-19, cc-by-4.0, 1.889 MB, publication): D2.4 – Recommendations on Knowledge Exploitation
+  [NO_NEW] 14732758 (2025-01-24, cc-by-4.0, 0.546 MB, publication): D1.1 - Data Management Plan (DMP)
+  => total_reported=871, returned=20, new_vs_stage1c=18
+
+--- QUERY q2_max30009_eit: "MAX30009" EIT ---
+  [NO_NEW] 10495815 (2024-01-12, cc-by-4.0, 51.503 MB, presentation): Thematic Event 2: Beyond gender barriers in the agrifood system: Innovative women improving food & soil health
+  [NO_NEW] 7567959 (2022-12-14, cc-by-4.0, 3.113 MB, publication): Ferroelectric-Antiferroelectric Transition of Hf1–xZrxO2 on Indium Arsenide with Enhanced Ferroelectric Charac
+  [NO_NEW] 25565518 (2026-12-23, cc-by-4.0, 3.22 MB, publication): D7.3 Replication Handbook
+  [NO_NEW] 15056675 (2024-07-31, cc-by-4.0, 1.593 MB, publication): Preliminary recommendations for assessments and increase of CS impact, catalogue of best practices and malprac
+  [NO_NEW] 25556147 (2026-12-23, cc-by-4.0, 0.288 MB, other): HarvRESt Replication Workbook
+  [YES] 8133612 (2023-07-11, cc-by-4.0, 6795.46 MB, dataset): An Extensive Dataset of Geometric Objects Placed in a Watertank for Electrical Impedance Tomography
+  [NO_NEW] 22213741 (2026-08-31, cc-by-4.0, 0.096 MB, publication): Falling Power Law Distirbutions x power -b with b->inifnite
+  [NO_NEW] 5521531 (2023-12-31, UNKNOWN, 0.0 MB, publication): Seaweed supplementation to mitigate methane (CH4) emissions by cattle (SeaCH4NGE)
+  [NO_NEW] 22285748 (2026-09-03, cc-by-4.0, 0.105 MB, publication): Maximum Entropy Distributions and the Link to Linearity in e/T
+  [NO_NEW] 20132646 (2025-04-30, cc-by-4.0, 21.005 MB, publication): ADD4KIDS European Action Plan Fast-Tracking Paediatric Innovation Adoption in Europe
+  [YES] 7192883 (2023-01-27, cc-by-4.0, 50.251 MB, dataset): Experimental Electrical Impedance Tomography Data Set Using the Spectra Bioimpedance and EIT Complete Kit
+  [NO_NEW] 10887435 (2024-03-27, cc-by-4.0, 0.195 MB, publication): EIT RawMaterials
+  [NO_NEW] 10885562 (2024-03-27, cc-by-4.0, 0.316 MB, publication): EIT Food
+  [NO_NEW] 10887336 (2024-03-27, cc-by-4.0, 0.283 MB, publication): EIT Health
+  [NO_NEW] 1489110 (2018-11-15, other-open, 3.075 MB, software): EIT-team/Parallel_CS_Altium: EEG/EIT Data collection
+  [NO_NEW] 4925841 (2021-06-17, cc-by-4.0, 0.276 MB, publication): Separation of respiration and  perfusion in Electrical Impedance  Tomography by harmonic analysis
+  [NO_NEW] 21359298 (2025-12-02, cc-by-4.0, 97.797 MB, software): Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography
+  [NO_NEW] 24354148 (2026-11-18, cc-by-4.0, 0.426 MB, dataset): O'ZBEKISTON KORXONALARIDA TANNARXNI SHAKLLANTIRISHDA BOSHQARUV HISOBINING O'RNI, AHAMIYATI VA TAKOMILLASHTIRIS
+  [NO_NEW] 10435130 (2023-12-19, cc-by-4.0, 1.889 MB, publication): D2.4 – Recommendations on Knowledge Exploitation
+  [NO_NEW] 14732758 (2025-01-24, cc-by-4.0, 0.546 MB, publication): D1.1 - Data Management Plan (DMP)
+  => total_reported=870, returned=20, new_vs_stage1c=18
+
+--- QUERY q3_adg_mux_eit: "ADG1606" EIT OR "ADG706" EIT ---
+  [NO_NEW] 10495815 (2024-01-12, cc-by-4.0, 51.503 MB, presentation): Thematic Event 2: Beyond gender barriers in the agrifood system: Innovative women improving food & soil health
+  [NO_NEW] 7567959 (2022-12-14, cc-by-4.0, 3.113 MB, publication): Ferroelectric-Antiferroelectric Transition of Hf1–xZrxO2 on Indium Arsenide with Enhanced Ferroelectric Charac
+  [NO_NEW] 25565518 (2026-12-23, cc-by-4.0, 3.22 MB, publication): D7.3 Replication Handbook
+  [NO_NEW] 15056675 (2024-07-31, cc-by-4.0, 1.593 MB, publication): Preliminary recommendations for assessments and increase of CS impact, catalogue of best practices and malprac
+  [NO_NEW] 25556147 (2026-12-23, cc-by-4.0, 0.288 MB, other): HarvRESt Replication Workbook
+  [YES] 8133612 (2023-07-11, cc-by-4.0, 6795.46 MB, dataset): An Extensive Dataset of Geometric Objects Placed in a Watertank for Electrical Impedance Tomography
+  [NO_NEW] 22213741 (2026-08-31, cc-by-4.0, 0.096 MB, publication): Falling Power Law Distirbutions x power -b with b->inifnite
+  [NO_NEW] 5521531 (2023-12-31, UNKNOWN, 0.0 MB, publication): Seaweed supplementation to mitigate methane (CH4) emissions by cattle (SeaCH4NGE)
+  [NO_NEW] 22285748 (2026-09-03, cc-by-4.0, 0.105 MB, publication): Maximum Entropy Distributions and the Link to Linearity in e/T
+  [NO_NEW] 20132646 (2025-04-30, cc-by-4.0, 21.005 MB, publication): ADD4KIDS European Action Plan Fast-Tracking Paediatric Innovation Adoption in Europe
+  [YES] 7192883 (2023-01-27, cc-by-4.0, 50.251 MB, dataset): Experimental Electrical Impedance Tomography Data Set Using the Spectra Bioimpedance and EIT Complete Kit
+  [NO_NEW] 10887435 (2024-03-27, cc-by-4.0, 0.195 MB, publication): EIT RawMaterials
+  [NO_NEW] 10885562 (2024-03-27, cc-by-4.0, 0.316 MB, publication): EIT Food
+  [NO_NEW] 10887336 (2024-03-27, cc-by-4.0, 0.283 MB, publication): EIT Health
+  [NO_NEW] 1489110 (2018-11-15, other-open, 3.075 MB, software): EIT-team/Parallel_CS_Altium: EEG/EIT Data collection
+  [NO_NEW] 4925841 (2021-06-17, cc-by-4.0, 0.276 MB, publication): Separation of respiration and  perfusion in Electrical Impedance  Tomography by harmonic analysis
+  [NO_NEW] 21359298 (2025-12-02, cc-by-4.0, 97.797 MB, software): Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography
+  [NO_NEW] 24354148 (2026-11-18, cc-by-4.0, 0.426 MB, dataset): O'ZBEKISTON KORXONALARIDA TANNARXNI SHAKLLANTIRISHDA BOSHQARUV HISOBINING O'RNI, AHAMIYATI VA TAKOMILLASHTIRIS
+  [NO_NEW] 10435130 (2023-12-19, cc-by-4.0, 1.889 MB, publication): D2.4 – Recommendations on Knowledge Exploitation
+  [NO_NEW] 14732758 (2025-01-24, cc-by-4.0, 0.546 MB, publication): D1.1 - Data Management Plan (DMP)
+  => total_reported=869, returned=20, new_vs_stage1c=18
+
+--- QUERY q4_howland_eit: "Howland" "electrical impedance tomography" ---
+  [NO_NEW] 5482861 (2021-08-31, cc-by-4.0, 1.47 MB, publication): Designing a bench for testing medically and technically an information and measuring system for multi-frequenc
+  [NO_NEW] 5645099 (2021-10-31, cc-by-4.0, 0.835 MB, publication): Experimental dependences of measurement data on the volume of inhaled air in multi-frequency electrical impeda
+  [NO_NEW] 4806217 (2021-06-01, cc-by-4.0, 4.313 MB, publication): Electrical Impedance Tomography: the future of mechanical ventilation?
+  [NO_NEW] 3465722 (2019-09-30, cc-by-4.0, 0.914 MB, poster): Avaliação de tecnologias em tomografia de impedância elétrica multifrequencial
+  [NO_NEW] 3601851 (2019-12-31, cc-by-4.0, 0.672 MB, publication): DEVELOPMENT OF THE WEB PORTAL FOR RESEARCH SUPPORT IN THE AREA OF ELECTRICAL IMPEDANCE TOMOGRAPHY
+  [NO_NEW] 3457968 (2019-09-23, cc-by-4.0, 1.501 MB, publication): Avaliação de tecnologias em tomografia de impedância elétrica multifrequencial
+  [NO_NEW] 4013322 (2020-08-31, cc-by-4.0, 4.293 MB, publication): DEVELOPMENT AND RESEARCH OF A VIRTUAL TEST BENCH FOR ELECTRIC IMPEDANCE TOMOGRAPHY CHANNEL MAIN COMPONENTS SIM
+  [NO_NEW] 21167281 (2026-07-03, mit-license, 1.714 MB, software): Software Supplement to: Simulation Driven Flow-State Parameter Reconstruction in 3D-Electrical Impedance Tomog
+  [NO_NEW] 4013349 (2020-08-31, cc-by-4.0, 1.33 MB, publication): DEVELOPMENT OF SWITCHING AND MEASUREMENT CIRCUITS FOR PROBLEMS OF ELECTRIC IMPEDANCE TOMOGRAPHY
+  [NO_NEW] 5077941 (2021-06-30, cc-by-4.0, 1.044 MB, publication): Development of an algorithm for selecting the required frequency of injected current for multi-frequency elect
+  [NO_NEW] 14225438 (2024-11-26, cc-by-4.0, 0.331 MB, software): oki-aryawan/EIT-esp32: v1.0
+  [NO_NEW] 21390027 (2026-07-16, gpl-3.0-or-later, 0.186 MB, software): Rotational Electrical Impedance Tomography with Optional Limited Electrode Surface Coverage
+  [NO_NEW] 7495740 (2022-12-30, gpl-2.0-or-later, 8.595 MB, software): EIDORS version 3.11
+  [NO_NEW] 1257670 (2018-06-01, cc-by-sa-4.0, 9.936 MB, software): EIDORS version 3.9.1
+  [NO_NEW] 8037618 (2023-06-12, cc-by-4.0, 66.21 MB, publication): Proceedings of the 23rd International Conference on Biomedical Applications of Electrical Impedance Tomography
+  [NO_NEW] 3247168 (2019-12-31, cc-by-4.0, 10.612 MB, publication): EIDORS version 3.10
+  [NO_NEW] 583266 (2017-06-21, cc-by-sa-4.0, 10.02 MB, software): EIDORS v3.9
+  [YES] 10801591 (2024-03-27, cc-by-4.0, 115.188 MB, dataset): Simulated EIT circular targets with noise and blur
+  [YES] 1203914 (2017-04-04, cc-by-4.0, 23.609 MB, dataset): 2D electrical impedance tomography dataset
+  [NO_NEW] 18168 (2012-05-23, cc-by-4.0, 57.714 MB, publication): Proceedings of the 13th International Conference on Biomedical Applications of Electrical Impedance Tomography
+  => total_reported=1164, returned=20, new_vs_stage1c=18
+
+--- QUERY q5_mf_eit_hw: "multi-frequency EIT" hardware OR AFE ---
+  [NO_NEW] 56275 (2016-06-21, cc-by-4.0, 22.587 MB, presentation): Applications of Multifrequency EIT to Respiratory Control
+  [NO_NEW] 15101090 (2019-02-01, cc-by-4.0, 19.958 MB, publication): An Open Hardware Design for Internet of Things Power Quality and Energy Saving Solutions
+  [NO_NEW] 1422694 (2018-10-03, cc-by-4.0, 9.409 MB, poster): Multi-frequency EIT monitoring at the field scale -- Challenges and experiences from the first year
+  [NO_NEW] 5115844 (2021-07-27, cc-by-4.0, 4.992 MB, publication): Control Algorithms Implementation for LVACDC Active Frontend
+  [NO_NEW] 21359298 (2025-12-02, cc-by-4.0, 97.797 MB, software): Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography
+  [NO_NEW] 25056096 (2026-12-10, cc-by-4.0, 0.462 MB, publication): Detection of DRAM IC Incorrect Positioning in Burn-in Sockets Using YOLO and PatchCore
+  [NO_NEW] 18277531 (2026-01-17, cc-by-4.0, 0.501 MB, publication): Design and Implementation of a Cost-Effective Analog Front-End for Lithium-Ion Battery Management Systems
+  [NO_NEW] 13940412 (2024-10-16, cc-by-sa-4.0, 999.646 MB, dataset): Spiking Seizure Classification Dataset
+  [NO_NEW] 7329078 (2022-12-01, cc-by-4.0, 0.705 MB, publication): A robust 4.0 dual-classifier for determining the internal condition of watermelons using YOLOv4-tiny and senso
+  [NO_NEW] 10035889 (2023-10-24, cc-by-4.0, 114.435 MB, presentation): Open Science Hardware for realising more equitable research collaborations
+  [NO_NEW] 7967506 (2023-05-16, cc-by-sa-4.0, 12.348 MB, presentation): Open science hardware for realising globally equitable knowledge production
+  [NO_NEW] 10906097 (2024-04-02, cc-by-4.0, 68.409 MB, presentation): Open Science Hardware and its benefits for respiratory health research
+  [NO_NEW] 11238020 (2023-11-30, cc-by-4.0, 0.648 MB, publication): Etiology and Outcome of Children with Acute Febrile Encephalopathy in A Tertiary Care Centre from Eastern Indi
+  [NO_NEW] 18714278 (2026-02-20, cc-by-4.0, 41.136 MB, presentation): A Compendium of Academic Presentations from the Mental Health Department, Afe Babalola University Multi-System
+  [NO_NEW] 13999732 (2024-10-28, cc-by-4.0, 0.903 MB, publication): Use of Thromboelastography in Early Detection of Coagulopathy in Amniotic Fluid Embolism
+  [NO_NEW] 6812200 (2022-06-30, cc-by-4.0, 0.668 MB, publication): Phytochemicals profile and in-vitro antidiabetic potentials of fractionated extracts of Entada Africana and Le
+  [NO_NEW] 15132795 (2025-03-31, cc-by-sa-4.0, 47.579 MB, presentation): Representing epistemological and disciplinary diversity in open research discourse
+  [NO_NEW] 19166387 (2026-03-01, cc-by-4.0, 0.432 MB, publication): Cognitive Fluency and Code-Mixing in Digital Advertising: An Exploratory Study of the Nigerian Online Market S
+  [NO_NEW] 10160106 (2023-11-20, cc-by-sa-4.0, 19.461 MB, presentation): Open Source Hardware for Enabling More Equitable, Open, and Reproducible Research
+  [NO_NEW] 17153668 (2025-09-18, cc-by-4.0, 1.523 MB, presentation): Uncertainty current evolvements in NFDI4Objects
+  => total_reported=41126, returned=20, new_vs_stage1c=20
+
+--- QUERY q6_cranial_phantom: "cranial EIT" phantom "head" ---
+  [NO_NEW] 10722466 (2023-10-20, cc-by-4.0, 90.53 MB, publication): Design and Realisation of a Phantom Head for Robotic Neurosurgery Research
+  [NO_NEW] 4084660 (2018-12-01, cc-by-4.0, 0.555 MB, publication): Assessment of Electromagnetic Absorption towards Human Head Using Specific Absorption Rate
+  [NO_NEW] 8192513 (2023-08-01, cc-by-4.0, 1060.863 MB, dataset): Machine Learning Features from Proton Therapy Treatment Simulations with the Bergen DTC Prototype for Range Ve
+  [NO_NEW] 12700802 (2020-12-18, cc-by-4.0, 5.25 MB, publication): Signal-Space Projection Suppresses the tACS Artifact in EEG Recordings
+  [NO_NEW] 5725260 (2018-01-01, cc-by-4.0, 5.47 MB, publication): A simple head-sized phantom for realistic static and radiofrequency characterization at high fields
+  [NO_NEW] 8192778 (2023-08-01, cc-by-4.0, 20579.736 MB, dataset): Proton Therapy Treatment Simulations with the Bergen DTC Prototype for Range Verification
+  [NO_NEW] 1643416 (2018-11-28, other-open, 41.622 MB, software): EIT-team/Reconstruction: Recon Initial Release
+  [NO_NEW] 7840374 (2023-04-18, cc-by-4.0, 5744.518 MB, publication): Statistical Image Reconstruction with Beam-Hardening compensation for X-ray CT by a calibration step (2DIterBH
+  [NO_NEW] 10667939 (2020-09-30, cc-by-4.0, 0.501 MB, publication): Development of Synthetic Bones for ANSI Chest Phantom Dosimetry
+  [NO_NEW] 4420453 (2019-03-01, cc-by-4.0, 0.25 MB, publication): A study of specific absorption rate in human head due to electromagnetic exposure to 4G signals
+  [NO_NEW] 6542233 (2022-02-11, cc-by-4.0, 0.971 MB, publication): Evaluation of prior information in microwave tomography experiments for brain stroke detection
+  [NO_NEW] 24437282 (2026-11-22, cc-by-4.0, 2.473 MB, dataset): Cropped optical scan of CIRS Model 605 head phantom
+  [NO_NEW] 25148702 (2025-10-22, cc-by-4.0, 2.893 MB, publication): Optimizing CT imaging: a cutting-edge validation of quality assurance across scanners
+  [NO_NEW] 17879108 (2025-12-10, cc-by-4.0, 5722.555 MB, dataset): CBCT projection images of phantoms
+  [NO_NEW] 21550597 (2024-11-26, cc-by-4.0, 0.631 MB, publication): Relationship between Low-Contrast Detectability and Water-Equivalent Diameter on the Hitachi Water Phantom
+  [NO_NEW] 11503556 (2024-06-06, cc-by-4.0, 0.946 MB, publication): THE EVOLUTION OF A VIVID VIRTUAL THE CORTEX AVATAR OF INFANT
+  [NO_NEW] 13341214 (2024-08-19, cc-by-4.0, 30066.495 MB, dataset): The Phantom EEG Dataset
+  [NO_NEW] 11174653 (2024-05-07, cc-by-4.0, 0.0 MB, physicalobject): Mounting plate and distance holder to mount patient-specific 3D printed dental models in a phantom head in cor
+  [NO_NEW] 21596789 (2017-10-31, cc-by-4.0, 0.545 MB, publication): Evaluation  and Validation of Computed Tomography Dose Accuracy(CTDIw AND CTDIvol)
+  [NO_NEW] 2542717 (2018-09-23, cc-by-4.0, 0.52 MB, publication): SDN-based Multi-Core Power-over-Fiber (PoF) System for 5G Fronthaul: Towards PoF Pooling
+  => total_reported=245648, returned=20, new_vs_stage1c=20

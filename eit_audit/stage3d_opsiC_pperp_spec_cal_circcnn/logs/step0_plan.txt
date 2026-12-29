@@ -1,0 +1,33 @@
+=== Opsi C Step 0 Preflight & Timing Probe ===
+Equivariance:
+  eq_bin_1el        : 0.000e+00
+  eq_2cls_1el       : 0.000e+00
+  eq_s8_2el         : 2.776e-17
+  eq_xy_1el         : 5.898e-17
+  eq_opp8_antipar   : 0.000e+00
+Central FD grad check (max across all params): 1.472e-06
+  grad[W1 ]: 4.079e-07
+  grad[b1 ]: 1.745e-08
+  grad[W2 ]: 8.703e-07
+  grad[b2 ]: 5.291e-09
+  grad[Wb1]: 1.304e-06
+  grad[bb1]: 6.747e-09
+  grad[Wb2]: 3.368e-07
+  grad[bb2]: 6.085e-12
+  grad[Wc1]: 1.013e-06
+  grad[bc1]: 1.115e-08
+  grad[Wc2]: 3.418e-07
+  grad[bc2]: 3.076e-10
+  grad[Ws1]: 1.472e-06
+  grad[bs1]: 3.016e-07
+  grad[Ws2]: 1.473e-07
+  grad[bs2]: 2.776e-13
+  grad[Wx1]: 1.122e-06
+  grad[bx1]: 1.254e-06
+  grad[Wx2]: 1.356e-06
+  grad[bx2]: 1.136e-09
+CircCNN_shared(H=8,Hh=8): 3head=1524 B / 13648 MACs | 4head=1684 B / 14928 MACs [ESTIMATED_INT8_BYTES]
+CircCNN_shared(H=12,Hh=8): 3head=2308 B / 22736 MACs | 4head=2500 B / 24528 MACs [ESTIMATED_INT8_BYTES]
+2D CEM coarse mesh (1233 nodes, 2336 tris) build+2 solves: 0.046 s
+2D CEM fine   mesh (2289 nodes, 4416 tris) build+2 solves: 0.109 s
+CircCNN_shared(H=8) 1 epoch (1800 samples, bs=64): 0.147 s

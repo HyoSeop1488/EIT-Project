@@ -1,0 +1,32 @@
+Loaded 60 rows from /content/EIT-Project/eit_audit/stage3b_explore_pathsens3d/results/pathsens3d_full.csv
+Missing 20mm left_Y+ pairs to solve: 8
+  G2a healthy ready: DR100=17.11 dB, P_perp 0.12s
+  [extra G2a 20leftY+] edema_cur_140hz_anchor        : fdC=0.01318% (p=0.00668%, ret= 50.7%) SNR0p=83.50 dB ph=  -7.80°
+  [extra G2a 20leftY+] edema_moderate_030_flat       : fdC=0.02135% (p=0.01057%, ret= 49.5%) SNR0p=79.52 dB ph=  -5.61°
+  [extra G2a 20leftY+] edema_plasma_proxy_071        : fdC=0.02171% (p=0.01107%, ret= 51.0%) SNR0p=79.11 dB ph=  -5.02°
+  [extra G2a 20leftY+] ischemic_cytotoxic_yang16_cd  : fdC=0.00358% (p=0.00154%, ret= 42.9%) SNR0p=96.26 dB ph=  -3.32°
+  G2b healthy ready: DR100=31.91 dB, P_perp 0.15s
+  [extra G2b 20leftY+] edema_cur_140hz_anchor        : fdC=0.01607% (p=0.01029%, ret= 64.1%) SNR0p=79.75 dB ph=  -7.76°
+  [extra G2b 20leftY+] edema_moderate_030_flat       : fdC=0.02621% (p=0.01589%, ret= 60.6%) SNR0p=75.98 dB ph=  -5.58°
+  [extra G2b 20leftY+] edema_plasma_proxy_071        : fdC=0.02713% (p=0.01615%, ret= 59.5%) SNR0p=75.83 dB ph=  -4.98°
+  [extra G2b 20leftY+] ischemic_cytotoxic_yang16_cd  : fdC=0.00449% (p=0.00263%, ret= 58.5%) SNR0p=91.61 dB ph=  -3.27°
+Updated /content/EIT-Project/eit_audit/stage3b_explore_pathsens3d/results/pathsens3d_full.csv -> 68 total rows (expected 68)
+
+=== STEP 1.2: EXACT PARITY GATE VS comp3d ===
+  [PARITY PASS] G2a 30center hem_clot_cur_5000 fdC_sub_pct      : got=0.044429 ref=0.044429 (rel=0.00000%)
+  [PARITY PASS] G2a 30center hem_clot_cur_5000 snr0_dB          : got=67.046728 ref=67.046728 (rel=0.00000%)
+  [PARITY PASS] G2a 30center hem_clot_cur_5000 phase_deg        : got=-43.289530 ref=-43.289530 (rel=0.00000%)
+  [PARITY PASS] G2a 30center gbm_cur_disp_p25_er15 fdC_sub_pct  : got=0.017984 ref=0.017984 (rel=0.00000%)
+  [PARITY PASS] G2a 30center gbm_cur_disp_p25_er15 snr0_dB      : got=74.902401 ref=74.902400 (rel=0.00000%)
+  [PARITY PASS] G2a 30center edema_cur_140hz_anchor fdC_sub_pct : got=0.018930 ref=0.018930 (rel=0.00001%)
+  [PARITY PASS] G2a 30center edema_cur_140hz_anchor snr0_dB     : got=74.457067 ref=74.457066 (rel=0.00000%)
+  [PARITY PASS] G2a 20left_Y+ edema_cur_140hz_anchor ret_fdC_pct: got=50.679712 ref=50.679718 (rel=0.00001%)
+  [PARITY PASS] G2b 30center hem_clot_cur_5000 fdC_sub_pct      : got=0.059782 ref=0.059782 (rel=0.00000%)
+  [PARITY PASS] G2b 30center hem_clot_cur_5000 snr0_dB          : got=64.468613 ref=64.468613 (rel=0.00000%)
+  [PARITY PASS] G2b 30center gbm_cur_disp_p25_er15 fdC_sub_pct  : got=0.025489 ref=0.025489 (rel=0.00000%)
+  [PARITY PASS] G2b 30center gbm_cur_disp_p25_er15 snr0_dB      : got=71.873035 ref=71.873035 (rel=0.00000%)
+  [PARITY PASS] G2b 30front edema_cur_140hz_anchor ret_fdC_pct  : got=50.395545 ref=50.395540 (rel=0.00001%)
+  [PARITY PASS] G2a adc_dr_100k_dB                              : got=17.106916 ref=17.106916 (rel=0.00000%)
+  [PARITY PASS] G2b adc_dr_100k_dB                              : got=31.911819 ref=31.911819 (rel=0.00000%)
+Saved /content/EIT-Project/eit_audit/stage3b_explore_pathsens3d/results/pathsens3d_dipole_vs_3dfvm.csv (15 rows)
+Saved run_metadata.json | extra_wall=250.9s | ALL PARITY PASSED (15 checks)!

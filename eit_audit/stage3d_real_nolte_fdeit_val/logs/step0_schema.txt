@@ -1,0 +1,173 @@
+=== STEP 0 SCHEMA & ORIENTATION INSPECTION (Zenodo 14833292) ===
+MD5 report: {"v0.pkl": {"bytes": 2350, "expected_bytes": 2350, "size_match": true, "md5": "78e8d6a4e4259c049ffa1bd0c9f59593", "expected_md5": "78e8d6a4e4259c049ffa1bd0c9f59593", "md5_match": true}, "noise.pkl": {"bytes": 3619766, "expected_bytes": 3619766, "size_match": true, "md5": "b293c66c73b3abb05355a7f9dc2d3396", "expected_md5": "b293c66c73b3abb05355a7f9dc2d3396", "md5_match": true}, "potato_target.pkl": {"bytes": 588609263, "expected_bytes": 588609263, "size_match": true, "md5": "c1a2888b61638cb27c04c994106fe8e5", "expected_md5": "c1a2888b61638cb27c04c994106fe8e5", "md5_match": true}}
+
+[v0.pkl] type=DataFrame shape=(208, 1) cols=['v0'] seen=11
+  {"name": "v0[v0]", "shape": [208], "dtype": "float64", "is_complex": false, "nan_count": 0, "inf_count": 0, "exact_zero_count": 0, "min": 0.00012585317865269172, "max": 0.0029549603610244503, "med": 0.0002993020526098608}
+
+[noise.pkl] type=DataFrame shape=(100, 2) cols=['images', 'voltages'] seen=11
+  {"name": "noise[images]", "shape": [100, 64, 64], "dtype": "float64", "is_complex": false, "nan_count": 0, "inf_count": 0, "exact_zero_count": 406700, "min": 0.0, "max": 1.0, "med": 0.0}
+  {"name": "noise[voltages]", "shape": [100, 208], "dtype": "complex128", "is_complex": true, "nan_count": 0, "inf_count": 0, "exact_zero_count": 0, "min_mag": 0.00011854226870091112, "max_mag": 0.0031362894155038, "med_mag": 0.00030242610772177026, "min_real": 5.797296762466431e-05, "max_real": 0.003081131726503372, "min_imag": -5.508586764335632e-05, "max_imag": 0.00064870435744524, "imag_over_real_norm": 0.19246906561059227}
+
+[potato_target.pkl] loaded in 1.04s type=DataFrame shape=(13717, 4) cols=['images', 'voltages_1khz', 'voltages_500khz', 'voltage_diff'] seen=10
+  {"name": "potato[images]", "shape": [13717, 64, 64], "dtype": "float64", "is_complex": false, "nan_count": 0, "inf_count": 0, "exact_zero_count": 55787039, "min": 0.0, "max": 1.0, "med": 0.0}
+  {"name": "potato[voltages_1khz]", "shape": [13717, 208], "dtype": "complex128", "is_complex": true, "nan_count": 0, "inf_count": 0, "exact_zero_count": 0, "min_mag": 0.0001305855512199131, "max_mag": 0.0037101343251308857, "med_mag": 0.0003218171997223702, "min_real": 0.00012988573871552944, "max_real": 0.003635443572420627, "min_imag": -3.697595093399286e-05, "max_imag": 0.0007515212055295706, "imag_over_real_norm": 0.20538302027442135}
+  {"name": "potato[voltages_500khz]", "shape": [13717, 208], "dtype": "complex128", "is_complex": true, "nan_count": 0, "inf_count": 0, "exact_zero_count": 0, "min_mag": 6.358034924831944e-07, "max_mag": 0.005663386591380531, "med_mag": 0.0006373939046161754, "min_real": -0.005216905847191811, "max_real": 0.0005503520369529724, "min_imag": -0.0014109760522842407, "max_imag": 0.0025145113468170166, "imag_over_real_norm": 0.4317730892963423}
+  {"name": "potato[voltage_diff]", "shape": [13717, 208], "dtype": "complex128", "is_complex": true, "nan_count": 0, "inf_count": 0, "exact_zero_count": 0, "min_mag": 0.0011458354143386318, "max_mag": 356.026726473891, "med_mag": 1.5057435633771132, "min_real": -93.03722782258065, "max_real": 234.0356863542346, "min_imag": -268.2952244756085, "max_imag": 60.8736902927905, "imag_over_real_norm": 0.5080873805236754}
+
+[positions] n_rows=13717 n_empty_masks=0 n_unique_pos=1247 counts_min=11 counts_max=11 area_min=29.0 area_med=29.0 area_max=29.0
+  exact_div=True n_runs=11
+
+[voltage_diff check] col=voltage_diff med||vd-(V500-V1)||/||V500-V1||=730.008776, vs -(V500-V1)=731.043696, mag_diff=729.919459, med||vd||=27.891587, med||V500-V1||=0.038220, med||V500||=0.023187, med||V1||=0.017526
+  extra checks: med||vd-(V1-v0)||/||V1-v0||=7626.622742, med||vd-(V500-v0)||/||V500-v0||=735.104202, med_corr_abs(vd, raw_fd)=0.0516, sample_vd[0,:5]=[(-1.5871-0.3298j), (-1.4172-0.1269j), (-1.6375-0.4071j), (-1.424-0.2996j), (-1.2932-0.4098j)], sample_raw_fd[0,:5]=[(-0.0068+0.0007j), (-0.0028-0j), (-0.001+0.0001j), (-0.0008+0.0002j), (-0.0006+0.0003j)]
+  med||vd-(V500-V1)/V1||/||rel||=0.859826
+  med_std_across_rows(|voltage_diff|)=0.046922, med_abs(voltage_diff)=1.505744
+
+[run_summary] [{"run": 0, "same_pos_order_as_run0": true, "med_norm_V1": 0.01744, "med_norm_V500": 0.023124}, {"run": 1, "same_pos_order_as_run0": true, "med_norm_V1": 0.017417, "med_norm_V500": 0.023157}, {"run": 2, "same_pos_order_as_run0": true, "med_norm_V1": 0.017312, "med_norm_V500": 0.023036}, {"run": 3, "same_pos_order_as_run0": true, "med_norm_V1": 0.017335, "med_norm_V500": 0.023037}, {"run": 4, "same_pos_order_as_run0": true, "med_norm_V1": 0.017404, "med_norm_V500": 0.023138}, {"run": 5, "same_pos_order_as_run0": true, "med_norm_V1": 0.017356, "med_norm_V500": 0.023116}, {"run": 6, "same_pos_order_as_run0": true, "med_norm_V1": 0.017871, "med_norm_V500": 0.023325}, {"run": 7, "same_pos_order_as_run0": true, "med_norm_V1": 0.01793, "med_norm_V500": 0.023446}, {"run": 8, "same_pos_order_as_run0": true, "med_norm_V1": 0.017946, "med_norm_V500": 0.023478}, {"run": 9, "same_pos_order_as_run0": true, "med_norm_V1": 0.017934, "med_norm_V500": 0.023469}, {"run": 10, "same_pos_order_as_run0": true, "med_norm_V1": 0.017909, "med_norm_V500": 0.023441}]
+
+[orientation_vs_cem2d] {
+  "cem2d_r_direct_std_relFalse": 0.9925997092768227,
+  "cem2d_top5_v0_corrs": [
+    {
+      "flip_b": false,
+      "flip_i": false,
+      "shift": 0,
+      "corr": 0.9925997092768227
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 0,
+      "corr": 0.9925996861578262
+    },
+    {
+      "flip_b": false,
+      "flip_i": false,
+      "shift": 1,
+      "corr": 0.7205535448857822
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 15,
+      "corr": 0.7205530799519516
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 1,
+      "corr": 0.7099394147894158
+    }
+  ],
+  "cem2d_best_v0_corr_relFalse_shift0": {
+    "flip_b_False_flip_i_False_shift_0": 0.9925997092768227,
+    "flip_b_True_flip_i_True_shift_0": 0.9925996861578262
+  },
+  "tank_centroid_px": [
+    31.5,
+    31.5
+  ],
+  "tank_r_max_px": 28.991378028648448,
+  "top_10_orientation_matches_1khz": [
+    {
+      "flip_b": false,
+      "flip_i": false,
+      "shift": 0,
+      "sgn": "neg_ds",
+      "ymode": "img_y_down",
+      "offset_deg": -179.72,
+      "med_err_deg": 1.65,
+      "p90_err_deg": 3.81
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 0,
+      "sgn": "neg_ds",
+      "ymode": "math_y_up",
+      "offset_deg": 179.68,
+      "med_err_deg": 1.77,
+      "p90_err_deg": 3.99
+    },
+    {
+      "flip_b": false,
+      "flip_i": false,
+      "shift": 1,
+      "sgn": "neg_ds",
+      "ymode": "img_y_down",
+      "offset_deg": -170.24,
+      "med_err_deg": 5.32,
+      "p90_err_deg": 18.6
+    },
+    {
+      "flip_b": false,
+      "flip_i": false,
+      "shift": 15,
+      "sgn": "pos_ds",
+      "ymode": "img_y_down",
+      "offset_deg": 172.12,
+      "med_err_deg": 5.58,
+      "p90_err_deg": 86.91
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 15,
+      "sgn": "neg_ds",
+      "ymode": "math_y_up",
+      "offset_deg": 171.91,
+      "med_err_deg": 5.98,
+      "p90_err_deg": 20.34
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 1,
+      "sgn": "pos_ds",
+      "ymode": "math_y_up",
+      "offset_deg": -171.0,
+      "med_err_deg": 6.8,
+      "p90_err_deg": 85.05
+    },
+    {
+      "flip_b": false,
+      "flip_i": false,
+      "shift": 15,
+      "sgn": "neg_ds",
+      "ymode": "img_y_down",
+      "offset_deg": 174.36,
+      "med_err_deg": 7.2,
+      "p90_err_deg": 19.67
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 2,
+      "sgn": "pos_ds",
+      "ymode": "math_y_up",
+      "offset_deg": 170.6,
+      "med_err_deg": 7.67,
+      "p90_err_deg": 130.12
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 1,
+      "sgn": "neg_ds",
+      "ymode": "math_y_up",
+      "offset_deg": -175.44,
+      "med_err_deg": 7.9,
+      "p90_err_deg": 23.91
+    },
+    {
+      "flip_b": true,
+      "flip_i": true,
+      "shift": 15,
+      "sgn": "pos_ds",
+      "ymode": "math_y_up",
+      "offset_deg": 166.83,
+      "med_err_deg": 8.46,
+      "p90_err_deg": 86.83
+    }
+  ],
+  "note_polarity": "src.protocols.build_protocol_pairs('adj_d1', 16, rel_order=False) uses (k+1, k) polarity (V[k+1]-V[k]), matching standard pyeit U-profile; check sign=-1 vs +1 in top_10_orientation_matches_1khz."
+}

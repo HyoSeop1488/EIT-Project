@@ -1,0 +1,64 @@
+{
+  "slug": "A4_active_el",
+  "group": "A",
+  "query": "\"active electrode\" AND \"electrical impedance tomography\"",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 1,
+  "fetched_count": 1,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22active+electrode%22+AND+%22electrical+impedance+tomography%22&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22active+electrode%22+AND+%22electrical+impedance+tomography%22&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "4013349",
+      "conceptrecid": "4013348",
+      "doi": "10.15587/1729-4061.2020.210776",
+      "conceptdoi": "",
+      "title": "DEVELOPMENT OF SWITCHING AND MEASUREMENT CIRCUITS FOR PROBLEMS OF ELECTRIC IMPEDANCE TOMOGRAPHY",
+      "pub_date": "2020-08-31",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Artem Kucher",
+        "Nuri Narakidze",
+        "Polina Tjaglicova",
+        "Maryana Filonova"
+      ],
+      "n_files": 1,
+      "total_bytes": 1330043,
+      "total_mb_si": 1.33,
+      "filenames": [
+        "Development of switching and measurement circuits for problems of electric impedance tomography.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Development of switching and measurement circuits for problems of electric impedance tomography.pdf",
+          "size": 1330043,
+          "checksum": "md5:96df749329c1039f8cf1a9522bed231e",
+          "self_url": "https://zenodo.org/api/records/4013349/files/Development%20of%20switching%20and%20measurement%20circuits%20for%20problems%20of%20electric%20impedance%20tomography.pdf/content",
+          "download_url": "https://zenodo.org/records/4013349/files/Development%20of%20switching%20and%20measurement%20circuits%20for%20problems%20of%20electric%20impedance%20tomography.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "electric impedance tomography",
+        "image reconstruction",
+        "medical visualization",
+        "conductivity distribution",
+        "measurement",
+        "switcher"
+      ],
+      "description_snippet": "This study solves the relevant problem of selecting an optimal switching and measurement circuit for the problems of reconstruction of the field of change in the conductivity in a biological object. Based on an analysis of publications in the area of construction of the hardware part of the EIT devices, the main types of the systems were identified: sequential, parallel, and mixed. Because of the low cost, sequential architecture became most common. Due to the low level of a useful signal in the study of lung ventilation, the differential measurement circuit, which enables amplification of a difference signal, is considered optimal. A difference signal changes significantly as it moves away from injecting electrodes, so the optimal use of the analog-to-digital converter scale requires a ch",
+      "description_full_len": 1774,
+      "html_url": "https://zenodo.org/records/4013349"
+    }
+  ]
+}

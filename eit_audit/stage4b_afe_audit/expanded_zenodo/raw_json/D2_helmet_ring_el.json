@@ -1,0 +1,194 @@
+{
+  "slug": "D2_helmet_ring_el",
+  "group": "D",
+  "query": "\"electrode\" AND (\"3D printed\" OR \"helmet\" OR \"ring\" OR \"dual-ring\" OR \"staggered\") AND (\"electrical impedance tomography\" OR EIT)",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 4,
+  "fetched_count": 4,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22electrode%22+AND+%28%223D+printed%22+OR+%22helmet%22+OR+%22ring%22+OR+%22dual-ring%22+OR+%22staggered%22%29+AND+%28%22electrical+impedance+tomography%22+OR+EIT%29&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22electrode%22+AND+%28%223D+printed%22+OR+%22helmet%22+OR+%22ring%22+OR+%22dual-ring%22+OR+%22staggered%22%29+AND+%28%22electrical+impedance+tomography%22+OR+EIT%29&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "21773393",
+      "conceptrecid": "21773392",
+      "doi": "10.5281/zenodo.21773393",
+      "conceptdoi": "10.5281/zenodo.21773392",
+      "title": "Data Supplement to: Reconstruction-Free EIT for Injection-Pattern Classification and Superficial Gas Velocity Regression as Proxies for Local Gas Holdup in Bubble Columns",
+      "pub_date": "2026-08-03",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Hollenberg, Moritz",
+        "Ostovar, Hossein",
+        "Sharafian, Zahra",
+        "Liebing, Tom",
+        "Korup, Oliver"
+      ],
+      "n_files": 1,
+      "total_bytes": 5707799262,
+      "total_mb_si": 5707.7993,
+      "filenames": [
+        "measurement_data_bubbly_flow.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "measurement_data_bubbly_flow.zip",
+          "size": 5707799262,
+          "checksum": "md5:f53345e798200524b8808455b5b55792",
+          "self_url": "https://zenodo.org/api/records/21773393/files/measurement_data_bubbly_flow.zip/content",
+          "download_url": "https://zenodo.org/records/21773393/files/measurement_data_bubbly_flow.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "This archive contains raw Electrical Impedance Tomography (EIT) measurement frames recorded on a laboratory bubble column reactor, alongside the corresponding gas-injection configuration and flow-rate ground truth. The data was collected to study whether raw EIT measurement frames &mdash;without reconstructing a conductivity image&mdash;can be used to: Classify which gas injector ports (\"sparger\" configuration) are active. Regress the total gas flow rate. (Note: Both metrics serve as proxies for local gas holdup in bubbly two-phase flow. The archive is self-contained and does not require the accompanying code repository to be understood or reused, though model code and training pipelines are available separately.) Experimental Setup Reactor: Cylindrical bubble column with an inner diameter",
+      "description_full_len": 6010,
+      "html_url": "https://zenodo.org/records/21773393"
+    },
+    {
+      "id": "21771095",
+      "conceptrecid": "21771094",
+      "doi": "10.5281/zenodo.21771095",
+      "conceptdoi": "10.5281/zenodo.21771094",
+      "title": "Software Supplement to: Reconstruction-Free EIT for Injection-Pattern Classification and Superficial Gas Velocity Regression as Proxies for Local Gas Holdup in Bubble Columns",
+      "pub_date": "2026-08-03",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "mit-license",
+      "creators": [
+        "Hollenberg, Moritz",
+        "Ostovar, Hossein",
+        "Sharafian, Zahra",
+        "Liebing, Tom",
+        "Korup, Oliver"
+      ],
+      "n_files": 1,
+      "total_bytes": 44108,
+      "total_mb_si": 0.0441,
+      "filenames": [
+        "Code_upload.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Code_upload.zip",
+          "size": 44108,
+          "checksum": "md5:02d99d81c97d790b5a88c58cac5ba8fe",
+          "self_url": "https://zenodo.org/api/records/21771095/files/Code_upload.zip/content",
+          "download_url": "https://zenodo.org/records/21771095/files/Code_upload.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Overview This record contains the software code, evaluation outputs, precomputed PCA-compressed datasets, and model weights accompanying the research paper: Reconstruction-Free EIT for Injection-Pattern Classification and Superficial Gas Velocity Regression as Proxies for Local Gas Holdup in Bubble Columns We use Electrical Impedance Tomography (EIT) to simultaneously identify the injection pattern (sparger configuration) and estimate the gas flow rate in a bubble column reactor. Rather than reconstructing conductivity images, we treat the raw EIT measurement frame as a feature vector and apply a range of machine learning models directly, bypassing spatial conductivity distribution reconstruction. Setup Bash &nbsp; # Clone and enter the repo git clone &lt;repo-url&gt; cd eit_repo # Create ",
+      "description_full_len": 7648,
+      "html_url": "https://zenodo.org/records/21771095"
+    },
+    {
+      "id": "17829975",
+      "conceptrecid": "17829974",
+      "doi": "10.5281/zenodo.17829975",
+      "conceptdoi": "10.5281/zenodo.17829974",
+      "title": "EIT with a wrapped-around electrode belt",
+      "pub_date": "2025-12-05",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Adler, Andy",
+        "Araos, Joaquín"
+      ],
+      "n_files": 5,
+      "total_bytes": 102796293,
+      "total_mb_si": 102.7963,
+      "filenames": [
+        "7-19-24 Dougal (Transition 8 to 12).eit",
+        "DougalEITLeads.heic",
+        "7-19-24 Dougal (Transition 5 to 8).eit",
+        "7-19-24: Dougal (No CPAP).eit",
+        "Wrap-Around-Electrodes.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "7-19-24 Dougal (Transition 8 to 12).eit",
+          "size": 32977466,
+          "checksum": "md5:05df8852f6f615f9c97c28aa97225118",
+          "self_url": "https://zenodo.org/api/records/17829975/files/7-19-24%20Dougal%20(Transition%208%20to%2012).eit/content",
+          "download_url": "https://zenodo.org/records/17829975/files/7-19-24%20Dougal%20%28Transition%208%20to%2012%29.eit?download=1"
+        },
+        {
+          "key": "DougalEITLeads.heic",
+          "size": 2775249,
+          "checksum": "md5:281fc1b45723617b0be759259a9b2ce8",
+          "self_url": "https://zenodo.org/api/records/17829975/files/DougalEITLeads.heic/content",
+          "download_url": "https://zenodo.org/records/17829975/files/DougalEITLeads.heic?download=1"
+        },
+        {
+          "key": "7-19-24 Dougal (Transition 5 to 8).eit",
+          "size": 32977466,
+          "checksum": "md5:bfd658fb4eeab2fe15b8efa6cf7ec96a",
+          "self_url": "https://zenodo.org/api/records/17829975/files/7-19-24%20Dougal%20(Transition%205%20to%208).eit/content",
+          "download_url": "https://zenodo.org/records/17829975/files/7-19-24%20Dougal%20%28Transition%205%20to%208%29.eit?download=1"
+        },
+        {
+          "key": "7-19-24: Dougal (No CPAP).eit",
+          "size": 32977466,
+          "checksum": "md5:3142b799617bd896d6965c523847e7b5",
+          "self_url": "https://zenodo.org/api/records/17829975/files/7-19-24:%20Dougal%20(No%20CPAP).eit/content",
+          "download_url": "https://zenodo.org/records/17829975/files/7-19-24%3A%20Dougal%20%28No%20CPAP%29.eit?download=1"
+        },
+        {
+          "key": "Wrap-Around-Electrodes.pdf",
+          "size": 1088646,
+          "checksum": "md5:528023dbe42f2a2ac2cdde4aeb4bccc2",
+          "self_url": "https://zenodo.org/api/records/17829975/files/Wrap-Around-Electrodes.pdf/content",
+          "download_url": "https://zenodo.org/records/17829975/files/Wrap-Around-Electrodes.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Brachycephalic dogs have shortened skull bones giving the face and nose a pushed-in appearance. These animals can have obstructive airways disease and often require surgical correction. We conducted this study to define how different helmet CPAP levels alter cardiopulmonary mechanics in sedated dogs, providing physiologic evidence to inform more effective and safer clinical CPAP use.",
+      "description_full_len": 386,
+      "html_url": "https://zenodo.org/records/17829975"
+    },
+    {
+      "id": "20210041",
+      "conceptrecid": "20210040",
+      "doi": "10.5281/zenodo.20210041",
+      "conceptdoi": "10.5281/zenodo.20210040",
+      "title": "PAO Multi‑Modal Diagnostic PMMD – Listening to the Body at Seven Frequencies · 5 Physical Layers · 7 Biological Models · EIT · NIRS · Thermal · Acoustic · 1 Hz (R⁰) · 7.83 Hz (R³²) · Target Cost €500‑1,500 · Village‑Deployable Triage",
+      "pub_date": "2026-05-15",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Arnold, Oleg"
+      ],
+      "n_files": 1,
+      "total_bytes": 332113,
+      "total_mb_si": 0.3321,
+      "filenames": [
+        "pao_pmmd_diagnostics_EN.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "pao_pmmd_diagnostics_EN.pdf",
+          "size": 332113,
+          "checksum": "md5:a2e3791bd800f143f5909b4bb49e63cd",
+          "self_url": "https://zenodo.org/api/records/20210041/files/pao_pmmd_diagnostics_EN.pdf/content",
+          "download_url": "https://zenodo.org/records/20210041/files/pao_pmmd_diagnostics_EN.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "PAO Multi‑Modal Diagnostic (PMMD) &ndash; a new diagnostic paradigm based on seven biological models and five physical sensing layers. The device is designed for village‑level triage, costing &euro;500‑1,500, answering one critical question: &bdquo;Does this patient need to travel 100 km to a city hospital for expensive imaging?&ldquo; &nbsp; **The core insight:** Standard MRI is expensive because of a 1983 design choice (superconducting magnets at 1.5 T, liquid helium at &minus;269&deg;C). But nature diagnoses without any of that &ndash; bats use ultrasound, dolphins focus biosonar, electric fish map impedance, snakes see temperature differences of 0.003&deg;C, platypuses sense micro‑volt bioelectric fields, mantis shrimp see 16 wavelengths, and star‑nosed moles feel mechanical impedance.",
+      "description_full_len": 3442,
+      "html_url": "https://zenodo.org/records/20210041"
+    }
+  ]
+}

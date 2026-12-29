@@ -1,0 +1,459 @@
+{
+  "total_unique_prior": 65,
+  "stage1c_count": 56,
+  "stage4b_count": 14,
+  "stage4b_only": [
+    "1111933",
+    "3457968",
+    "3465722",
+    "3601851",
+    "5645099",
+    "21359298",
+    "22838627",
+    "22838688",
+    "23314454"
+  ],
+  "concept_to_rids": {
+    "600666": [
+      "575863"
+    ],
+    "609353": [
+      "16838"
+    ],
+    "747853": [
+      "260087"
+    ],
+    "836841": [
+      "1199523"
+    ],
+    "838293": [
+      "838294"
+    ],
+    "838704": [
+      "1215676"
+    ],
+    "1145750": [
+      "1145751"
+    ],
+    "1203913": [
+      "1203914"
+    ],
+    "1302330": [
+      "1302331"
+    ],
+    "1313685": [
+      "1313709"
+    ],
+    "3888380": [
+      "3888381"
+    ],
+    "4453755": [
+      "4453756"
+    ],
+    "4471804": [
+      "4475417"
+    ],
+    "4783526": [
+      "4783547"
+    ],
+    "4959199": [
+      "4959200"
+    ],
+    "5040245": [
+      "5040246"
+    ],
+    "5718938": [
+      "24502396"
+    ],
+    "5821831": [
+      "5898565"
+    ],
+    "6866506": [
+      "6908522"
+    ],
+    "7005395": [
+      "7005396"
+    ],
+    "7192882": [
+      "7192883"
+    ],
+    "7796665": [
+      "7796666"
+    ],
+    "7804747": [
+      "8133612"
+    ],
+    "8252369": [
+      "10986692"
+    ],
+    "10119427": [
+      "24344555"
+    ],
+    "10726485": [
+      "10726486"
+    ],
+    "10727270": [
+      "10727271"
+    ],
+    "10801590": [
+      "10801591"
+    ],
+    "10838420": [
+      "10838421"
+    ],
+    "10888807": [
+      "10888808"
+    ],
+    "11085703": [
+      "11085704"
+    ],
+    "13847653": [
+      "13847654"
+    ],
+    "14779513": [
+      "14779514"
+    ],
+    "14779619": [
+      "14779620"
+    ],
+    "14780502": [
+      "14780503"
+    ],
+    "14833291": [
+      "14833292"
+    ],
+    "14939010": [
+      "14939011"
+    ],
+    "15671145": [
+      "15671146"
+    ],
+    "17001019": [
+      "17001321"
+    ],
+    "17109970": [
+      "17109971"
+    ],
+    "17475639": [
+      "17475640"
+    ],
+    "18027913": [
+      "18779564"
+    ],
+    "18440109": [
+      "18440110"
+    ],
+    "18444814": [
+      "18444815"
+    ],
+    "18988812": [
+      "18988813"
+    ],
+    "19496521": [
+      "19496522"
+    ],
+    "19558488": [
+      "19558489"
+    ],
+    "20227135": [
+      "20227136"
+    ],
+    "20395828": [
+      "20395829"
+    ],
+    "20937061": [
+      "20937062"
+    ],
+    "21773392": [
+      "21773393"
+    ],
+    "22873414": [
+      "22873415"
+    ],
+    "23551710": [
+      "23551711"
+    ],
+    "24120438": [
+      "24120439"
+    ],
+    "24820248": [
+      "24820249"
+    ],
+    "25520785": [
+      "25520786"
+    ]
+  },
+  "ids": {
+    "16838": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "260087": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "575863": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "838294": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "1111933": [
+      "stage4b_gap_csv"
+    ],
+    "1145751": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "1199523": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "1203914": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "1215676": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "1302331": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "1313709": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "3457968": [
+      "stage4b_gap_csv"
+    ],
+    "3465722": [
+      "stage4b_gap_csv"
+    ],
+    "3601851": [
+      "stage4b_gap_csv"
+    ],
+    "3888381": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "4453756": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "4475417": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "4783547": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "4959200": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "5040246": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all",
+      "stage4b_gap_csv"
+    ],
+    "5645099": [
+      "stage4b_gap_csv"
+    ],
+    "5898565": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all",
+      "stage4b_gap_csv"
+    ],
+    "6908522": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "7005396": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "7192883": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "7796666": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "8133612": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "10726486": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "10727271": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "10801591": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "10838421": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "10888808": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "10986692": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "11085704": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "13847654": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "14779514": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "14779620": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "14780503": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "14833292": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all",
+      "stage4b_gap_csv"
+    ],
+    "14939011": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "15671146": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "17001321": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "17109971": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "17475640": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "18440110": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all",
+      "stage4b_gap_csv"
+    ],
+    "18444815": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "18779564": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "18988813": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "19496522": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "19558489": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "20227136": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "20395829": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "20937062": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ],
+    "21359298": [
+      "stage4b_gap_csv"
+    ],
+    "21773393": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "22838627": [
+      "stage4b_gap_csv"
+    ],
+    "22838688": [
+      "stage4b_gap_csv"
+    ],
+    "22873415": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "23314454": [
+      "stage4b_gap_csv"
+    ],
+    "23551711": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "24120439": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all",
+      "stage4b_gap_csv"
+    ],
+    "24344555": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "24502396": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "24820249": [
+      "stage1c_raw_zenodo",
+      "stage1c_triaged_all"
+    ],
+    "25520786": [
+      "stage1c_raw_zenodo",
+      "stage1c_report_md",
+      "stage1c_triaged_all"
+    ]
+  }
+}

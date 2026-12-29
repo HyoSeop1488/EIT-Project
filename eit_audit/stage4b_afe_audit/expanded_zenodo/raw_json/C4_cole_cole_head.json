@@ -1,0 +1,423 @@
+{
+  "slug": "C4_cole_cole_head",
+  "group": "C",
+  "query": "\"Cole-Cole\" AND (\"brain\" OR \"skull\" OR \"scalp\" OR \"tumor\" OR \"blood\")",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 10,
+  "fetched_count": 10,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22Cole-Cole%22+AND+%28%22brain%22+OR+%22skull%22+OR+%22scalp%22+OR+%22tumor%22+OR+%22blood%22%29&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22Cole-Cole%22+AND+%28%22brain%22+OR+%22skull%22+OR+%22scalp%22+OR+%22tumor%22+OR+%22blood%22%29&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "5732972",
+      "conceptrecid": "5732971",
+      "doi": "10.5281/zenodo.5732972",
+      "conceptdoi": "10.5281/zenodo.5732971",
+      "title": "The Contribution of Storage Medium and Membranes in the Microwave Dielectric Response of Packed Red Blood Cells Suspension",
+      "pub_date": "2020-03-02",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Larisa Latypova",
+        "Gregory Barshtein",
+        "Dan Arbell",
+        "Yuri Feldman"
+      ],
+      "n_files": 1,
+      "total_bytes": 1284709,
+      "total_mb_si": 1.2847,
+      "filenames": [
+        "The Contribution of Storage Medium and Membranes in the Microwave Dielectric Response of Packed Red Blood Cells Suspension.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "The Contribution of Storage Medium and Membranes in the Microwave Dielectric Response of Packed Red Blood Cells Suspension.pdf",
+          "size": 1284709,
+          "checksum": "md5:b1cb3c3d4b742e1a921d4a05ae5331c8",
+          "self_url": "https://zenodo.org/api/records/5732972/files/The%20Contribution%20of%20Storage%20Medium%20and%20Membranes%20in%20the%20Microwave%20Dielectric%20Response%20of%20Packed%20Red%20Blood%20Cells%20Suspension.pdf/content",
+          "download_url": "https://zenodo.org/records/5732972/files/The%20Contribution%20of%20Storage%20Medium%20and%20Membranes%20in%20the%20Microwave%20Dielectric%20Response%20of%20Packed%20Red%20Blood%20Cells%20Suspension.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "microwave dielectric spectroscopy (MDS)",
+        "red blood cells (RBC)",
+        "packed red blood cells (PRBC)",
+        "water main relaxation peak",
+        "Cole-Cole (CC) function",
+        "broadening parameter α",
+        "relaxation time τ",
+        "dielectric strength ∆ε"
+      ],
+      "description_snippet": "During cold storage, packed red blood cells (PRBCs) undergo slow detrimental changes that are collectively termed storage lesion. The aging of the cells causes alterations in the composition of the storage medium in the PRBC unit. In this paper, we present the comparison of the dielectric response of water in the primary (fresh) storage medium (citrate phosphate dextrose adenine solution, CPDA-1) versus the storage medium from three expired units of PRBCs. Dielectric response of the water molecules has been characterized by the dielectric spectroscopy technique in the microwave frequency band (0.5&ndash;40 GHz). The dominant phenomenon is the significant increase of the dielectric strength and decreases in the relaxation time &tau; for the samples of the stored medium in comparison with th",
+      "description_full_len": 1093,
+      "html_url": "https://zenodo.org/records/5732972"
+    },
+    {
+      "id": "17530513",
+      "conceptrecid": "17530512",
+      "doi": "10.1016/j.neuroimage.2025.121559",
+      "conceptdoi": "",
+      "title": "Linking dielectric dispersion and age in brain tissues via water content-based Electric Properties Tomography",
+      "pub_date": "2025-10-30",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Zilberti, Luca"
+      ],
+      "n_files": 1,
+      "total_bytes": 2433816,
+      "total_mb_si": 2.4338,
+      "filenames": [
+        "NeuroImage2025.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "NeuroImage2025.pdf",
+          "size": 2433816,
+          "checksum": "md5:ceb324f912fe288a953aea81fea94313",
+          "self_url": "https://zenodo.org/api/records/17530513/files/NeuroImage2025.pdf/content",
+          "download_url": "https://zenodo.org/records/17530513/files/NeuroImage2025.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Electric properties tomography (EPT)",
+        "Brain development",
+        "Conductivity maps",
+        "Dielectric dispersion"
+      ],
+      "description_snippet": "Popular dielectric dispersion models of biological tissues, which describe dielectric properties as a function of frequency, do not account for age-related variations. In particular, existing databases have limited validity in pediatric populations. In this work, we applied water content-based Electric Properties Tomography in vivo to healthy subjects across the lifespan to incorporate age-related information into dielectric dispersion models of white and grey matter. Water content, derived from magnetic resonance fingerprinting-based 𝑇1 mapping, was modelled as a function of age. The age-water relationships was then integrated with Cole-Cole dispersion via water-dependent permittivity and conductivity equations. The resulting model allows obtaining age-specific conductivity and permittivi",
+      "description_full_len": 1305,
+      "html_url": "https://zenodo.org/records/17530513"
+    },
+    {
+      "id": "4446156",
+      "conceptrecid": "4446155",
+      "doi": "10.5281/zenodo.4446156",
+      "conceptdoi": "10.5281/zenodo.4446155",
+      "title": "Optomecánica Médica: Análisis de Métodos y Técnicas de Separación de Partículas Aplicados a los Estudios Oncológicos",
+      "pub_date": "2021-01-17",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Rodríguez Rosas, Jesús Alberto"
+      ],
+      "n_files": 1,
+      "total_bytes": 1340867,
+      "total_mb_si": 1.3409,
+      "filenames": [
+        "VP ART-RE-51-03.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "VP ART-RE-51-03.pdf",
+          "size": 1340867,
+          "checksum": "md5:9efe561f77161bea652aadf89bec6a34",
+          "self_url": "https://zenodo.org/api/records/4446156/files/VP%20ART-RE-51-03.pdf/content",
+          "download_url": "https://zenodo.org/records/4446156/files/VP%20ART-RE-51-03.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Optomecánica",
+        "oncología",
+        "micropartículas",
+        "láseres",
+        "medicina",
+        "Optomechanics",
+        "oncology",
+        "microparticles",
+        "lasers",
+        "medicine"
+      ],
+      "description_snippet": "RESUMEN En el presente art&iacute;culo se realiza una comparativa de algunos m&eacute;todos de separaci&oacute;n de part&iacute;culas y micro part&iacute;culas mediante t&eacute;cnicas de laboratorio que se utilizan en campos de la biotecnolog&iacute;a, &oacute;ptica y f&iacute;sica. Se comparan algunos ejemplos de lentes &oacute;pticos especiales, dise&ntilde;ados mediante el simulador COMSOL Multiphysics 5.3a, con el cual se hacen an&aacute;lisis f&iacute;sicos para probar el funcionamiento de cada uno de los lentes y determinar la precisi&oacute;n y exactitud de cada uno de ellos. El objetivo de este art&iacute;culo de divulgaci&oacute;n es dar a conocer la metodolog&iacute;a m&aacute;s adecuada para hacerle frente a un padecimiento oncol&oacute;gico de etapa temprana, para ello se hace",
+      "description_full_len": 1666,
+      "html_url": "https://zenodo.org/records/4446156"
+    },
+    {
+      "id": "1108799",
+      "conceptrecid": "1108798",
+      "doi": "10.5281/zenodo.1108799",
+      "conceptdoi": "10.5281/zenodo.1108798",
+      "title": "Screening Post-Menopausal Women for Osteoporosis by Complex Impedance Measurements of the Dominant Arm",
+      "pub_date": "2015-08-01",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Fırat Matur",
+        "Yekta Ülgen"
+      ],
+      "n_files": 1,
+      "total_bytes": 292070,
+      "total_mb_si": 0.2921,
+      "filenames": [
+        "10002362.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "10002362.pdf",
+          "size": 292070,
+          "checksum": "md5:c3d6b21c19d0fe7f1ffa0a95ba5d11e9",
+          "self_url": "https://zenodo.org/api/records/1108799/files/10002362.pdf/content",
+          "download_url": "https://zenodo.org/records/1108799/files/10002362.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Bio-impedance spectroscopy",
+        "bone mineral density",
+        "characteristic frequency",
+        "osteoporosis",
+        "receiver operating curve."
+      ],
+      "description_snippet": "Cole-Cole parameters of 40 post-menopausal women are compared with their DEXA bone mineral density measurements. Impedance characteristics of four extremities are compared; left and right extremities are statistically same, but lower extremities are statistically different than upper ones due to their different fat content. The correlation of Cole-Cole impedance parameters to bone mineral density (BMD) is observed to be higher for dominant arm. With the post-menopausal population, ANOVA tests of the dominant arm characteristic frequency, as a predictor for DEXA classified osteopenic and osteoporic population around lumbar spine, is statistically very significant. When used for total lumbar spine osteoporosis diagnosis, the area under the Receiver Operating Curve of the characteristic frequ",
+      "description_full_len": 1155,
+      "html_url": "https://zenodo.org/records/1108799"
+    },
+    {
+      "id": "19260069",
+      "conceptrecid": "19260068",
+      "doi": "10.5281/zenodo.19260069",
+      "conceptdoi": "10.5281/zenodo.19260068",
+      "title": "A Low‑Cost, Non‑Ionizing Microwave Radar for Early Breast Cancer Detection",
+      "pub_date": "2026-03-27",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Haifa, Jaafar"
+      ],
+      "n_files": 1,
+      "total_bytes": 1142434,
+      "total_mb_si": 1.1424,
+      "filenames": [
+        "Last Proposal.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "Last Proposal.pdf",
+          "size": 1142434,
+          "checksum": "md5:28766ffe307750f1ca3599129baea6cd",
+          "self_url": "https://zenodo.org/api/records/19260069/files/Last%20Proposal.pdf/content",
+          "download_url": "https://zenodo.org/records/19260069/files/Last%20Proposal.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "This work presents the development of a computational model for an early breast cancer detection device based on radar principles using non-ionizing microwave waves, aiming to provide a safe, low-cost alternative to traditional methods that rely on X-rays. The model is based on a multi-layer structure (skin, fat, muscle, tumor) and simulates wave propagation using the transmission line method, taking into account the frequency-dependent electrical properties according to the Cole-Cole model. A-scan and B-scan signals were generated, followed by the application of a Delay-and-Sum algorithm to form a tomographic image. The results demonstrated a clear ability to distinguish a tumor with a diameter of 5 mm and a depth of 2.5 cm. The method also proved robust when noise was added at a signal-t",
+      "description_full_len": 971,
+      "html_url": "https://zenodo.org/records/19260069"
+    },
+    {
+      "id": "20768244",
+      "conceptrecid": "20768243",
+      "doi": "10.5281/zenodo.20768244",
+      "conceptdoi": "10.5281/zenodo.20768243",
+      "title": "基于统一场耦合与分时相位变调控的非侵入式经颅磁-脑电脑机接口完整模型   Title: Complete Model of Non-Invasive TMS-EEG Brain-Computer Interface Based on Unified Field Coupling and Time-Division Phase Transition Regulation",
+      "pub_date": "2026-06-20",
+      "resource_type": "publication/preprint",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Sun, Hechun"
+      ],
+      "n_files": 1,
+      "total_bytes": 151507,
+      "total_mb_si": 0.1515,
+      "filenames": [
+        "太极统一场论_BCI论文_孙贺纯.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "太极统一场论_BCI论文_孙贺纯.pdf",
+          "size": 151507,
+          "checksum": "md5:504d854625d6569c88afa2f1ef7c8c62",
+          "self_url": "https://zenodo.org/api/records/20768244/files/%E5%A4%AA%E6%9E%81%E7%BB%9F%E4%B8%80%E5%9C%BA%E8%AE%BA_BCI%E8%AE%BA%E6%96%87_%E5%AD%99%E8%B4%BA%E7%BA%AF.pdf/content",
+          "download_url": "https://zenodo.org/records/20768244/files/%E5%A4%AA%E6%9E%81%E7%BB%9F%E4%B8%80%E5%9C%BA%E8%AE%BA_BCI%E8%AE%BA%E6%96%87_%E5%AD%99%E8%B4%BA%E7%BA%AF.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "非侵入脑机接口;经颅磁-脑电;统一场耦合;传输矩阵;朗道相变;分时闭环;主动推理"
+      ],
+      "description_snippet": "针对开颅植入式脑机接口创伤大、体表非侵入式经颅磁刺激(TMS)脑电(EEG)系统存在电磁伪迹、跨颅耦合效率低、人机同步操控不稳定等行业矛盾,本文建立一套兼顾电动力学、认知主动推理、朗道随机相变理论的一体化数理模型。以统一场耦合关系K=-1为核心基准,区分植入设备理想耦合K\\equiv-1与体表设备弱耦合K=-1\\pm\\varepsilon两种物理模态;采用复标量亥姆霍兹方程描述大脑内源神经场,依托五层介质传输矩阵(TMM)结合Cole-Cole色散模型精准量化颅骨电磁衰减损耗;引入变分自由能最小化实现脑机双向意图编码,改良BCM突触权重更新规则刻画长期神经可塑性;构建带注意力调制、高斯随机噪声的朗道相变动力学方程,推导人机同步临界耦合功率,量化脑控训练&ldquo;生疏-顿悟-稳定&rdquo;演化规律。针对TMS脉冲造成EEG放大器饱和的工程瓶颈,设计分时复用回合制准实时闭环架构,通过FPGA硬件时序隔离刺激与采集通道,从物理层面消除电磁伪迹。配套完整数值仿真模型、标准化人体试验流程,整套理论具备严格数学自洽性与硬件可实现性,为康复、认知增强类无创脑机设备提供完整设计理论与落地实施路径。Aiming at the industrial contradictions such as severe trauma of implantable brain-computer interfaces (BCIs), electromagnetic artifacts, low transcranial coupling efficiency and unstable human-machine synchronous control of non-invasive transcranial magnetic stimulation (TMS)-electroencephalogram",
+      "description_full_len": 2753,
+      "html_url": "https://zenodo.org/records/20768244"
+    },
+    {
+      "id": "22871876",
+      "conceptrecid": "22871875",
+      "doi": "10.5281/zenodo.22871876",
+      "conceptdoi": "10.5281/zenodo.22871875",
+      "title": "A Voice-Context and Multimodal Biosignal Fusion Platform for Real-Time Cardio-Cerebrovascular Monitoring and Emergency Response: System Design, Electrical Safety Architecture, and Simulation-Based Feasibility Study",
+      "pub_date": "2026-09-21",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Whi-Young Kim",
+        "Evgeniya, Shevtsova"
+      ],
+      "n_files": 1,
+      "total_bytes": 990458,
+      "total_mb_si": 0.9905,
+      "filenames": [
+        "0605183193.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "0605183193.pdf",
+          "size": 990458,
+          "checksum": "md5:021eeb5eb575ca1aea9fac18e85fc166",
+          "self_url": "https://zenodo.org/api/records/22871876/files/0605183193.pdf/content",
+          "download_url": "https://zenodo.org/records/22871876/files/0605183193.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Acute ischemic stroke and acute coronary syndrome are representative time-sensitive emergencies in which the interval from symptom onset to treatment strongly influences clinical outcome. This study designed a multimodal digital-health platform that integrates a user&rsquo;s voice-reported symptoms with electroencephalography (EEG), electrocardiography (ECG), electromyography (EMG), electrooculography (EOG), peripheral oxygen saturation (SpO₂), and exploratory bioimpedance information to enable real-time monitoring of cardio-cerebrovascular risk and to support emergency medical response. The proposed platform was organized into four layers. Layer 1 performs voice input and symptom-context extraction using the Web Speech API. Layer 2 acquires eight-channel EEG using the ADS1299, ECG using t",
+      "description_full_len": 3924,
+      "html_url": "https://zenodo.org/records/22871876"
+    },
+    {
+      "id": "22871738",
+      "conceptrecid": "22871737",
+      "doi": "10.5281/zenodo.22871738",
+      "conceptdoi": "10.5281/zenodo.22871737",
+      "title": "A Voice-Context and Multimodal Biosignal Fusion Platform for Real-Time Cardio-Cerebrovascular Monitoring and Emergency Response: System Design, Electrical Safety Architecture, and Simulation-Based Feasibility Study",
+      "pub_date": "2026-09-21",
+      "resource_type": "publication/article",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Whi-Young Kim",
+        "Evgeniya, Shevtsova"
+      ],
+      "n_files": 1,
+      "total_bytes": 989602,
+      "total_mb_si": 0.9896,
+      "filenames": [
+        "0605156165.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "0605156165.pdf",
+          "size": 989602,
+          "checksum": "md5:fa42440c47ff79fdd9ea73871622e163",
+          "self_url": "https://zenodo.org/api/records/22871738/files/0605156165.pdf/content",
+          "download_url": "https://zenodo.org/records/22871738/files/0605156165.pdf?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Acute ischemic stroke and acute coronary syndrome are representative time-sensitive emergencies in which the interval from symptom onset to treatment strongly influences clinical outcome. This study designed a multimodal digital-health platform that integrates a user&rsquo;s voice-reported symptoms with electroencephalography (EEG), electrocardiography (ECG), electromyography (EMG), electrooculography (EOG), peripheral oxygen saturation (SpO₂), and exploratory bioimpedance information to enable real-time monitoring of cardio-cerebrovascular risk and to support emergency medical response. The proposed platform was organized into four layers. Layer 1 performs voice input and symptom-context extraction using the Web Speech API. Layer 2 acquires eight-channel EEG using the ADS1299, ECG using t",
+      "description_full_len": 3924,
+      "html_url": "https://zenodo.org/records/22871738"
+    },
+    {
+      "id": "25646651",
+      "conceptrecid": "25646650",
+      "doi": "10.5281/zenodo.25646651",
+      "conceptdoi": "10.5281/zenodo.25646650",
+      "title": "Seq 699_ Preclinical Physical-Layer Implementation and Sub-2-Microsecond Hard-Real-Time Control Verification on Zynq-7000 SoC for Pancreatic Tumor Ablation Protocols: BUFIO/IOB Direct Interlocks, Variable-Projection Cole-Cole Bioimpedance Spectroscopy, PBLOCK/Ferrite EMI Suppression, and XADC Thermal-Drift Compensation Under Clinical HIC Governance",
+      "pub_date": "2026-12-26",
+      "resource_type": "publication/preprint",
+      "access_right": "restricted",
+      "license": "UNKNOWN",
+      "creators": [
+        "Hasebe(長谷部), Yoko(洋子)"
+      ],
+      "n_files": 0,
+      "total_bytes": 0,
+      "total_mb_si": 0.0,
+      "filenames": [],
+      "files_meta": [],
+      "keywords": [
+        "ALPII Zynq-7000 SoC Hard-Real-Time FPGA Interlock Vivado Static Timing Analysis (STA) BUFIO and IOB Direct Routing Bioimpedance Spectroscopy Cole-Cole Dispersion Model Variable Projection Optimization Pancreatic Tumor Ablation Control Ferrite Bead LC Resonance Damping Vivado PBLOCK Floorplanning XADC Thermal-Drift Compensation Zero-Telemetry Medical Hardware Human-in-Command (HIC) Vendor-Neutral Governance Human Sovereignty NLL-v1.0-2026"
+      ],
+      "description_snippet": "This working monograph presents a preclinical biomedical-engineering verification specification and epistemic provenance audit under ALPII Sequence ID Seq 699_, detailing a deterministic Zynq-7000 SoC (programmable logic [PL] and dual ARM Cortex-A9 processing system [PS]) closed-loop impedance-monitoring and sub-2-microsecond energy-shutoff architecture designed to mitigate rapid tissue vaporization (\"popcorn\" phenomena) and thermal carbonization during pancreatic radiofrequency (RF) ablation, irreversible electroporation (IRE), and optically gated ablation research. Extending ALPII's Zynq-7000 extreme-noise impedance boundary-detection lineage (10.5281/zenodo.22850950; 10.5281/zenodo.23003366) and pancreatic ductal adenocarcinoma (PDAC) focal-control specifications (Seq 676_, 10.5281/zeno",
+      "description_full_len": 6048,
+      "html_url": "https://zenodo.org/records/25646651"
+    },
+    {
+      "id": "21376087",
+      "conceptrecid": "21376086",
+      "doi": "10.5281/zenodo.21376087",
+      "conceptdoi": "10.5281/zenodo.21376086",
+      "title": "Where the current goes: simulation pipeline, source data, and results for a spectral and energetic benchmark of eight neurostimulation waveforms across eight target tissues",
+      "pub_date": "2026-07-15",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Delalande, Bernard",
+        "Tamagawa, Hirohisa"
+      ],
+      "n_files": 6,
+      "total_bytes": 1781333,
+      "total_mb_si": 1.7813,
+      "filenames": [
+        "CITATION.cff",
+        "requirements.txt",
+        "preprint_reference.txt",
+        "README_v2.md",
+        "where_the_current_goes_pipeline.zip",
+        "LICENSE.txt"
+      ],
+      "files_meta": [
+        {
+          "key": "CITATION.cff",
+          "size": 1909,
+          "checksum": "md5:2d7902458659b1796b01d703d52151aa",
+          "self_url": "https://zenodo.org/api/records/21376087/files/CITATION.cff/content",
+          "download_url": "https://zenodo.org/records/21376087/files/CITATION.cff?download=1"
+        },
+        {
+          "key": "requirements.txt",
+          "size": 626,
+          "checksum": "md5:897c01b73f751017df6bac65d9758a3f",
+          "self_url": "https://zenodo.org/api/records/21376087/files/requirements.txt/content",
+          "download_url": "https://zenodo.org/records/21376087/files/requirements.txt?download=1"
+        },
+        {
+          "key": "preprint_reference.txt",
+          "size": 50,
+          "checksum": "md5:37d67a1f50e573a391aa4a84a546bf25",
+          "self_url": "https://zenodo.org/api/records/21376087/files/preprint_reference.txt/content",
+          "download_url": "https://zenodo.org/records/21376087/files/preprint_reference.txt?download=1"
+        },
+        {
+          "key": "README_v2.md",
+          "size": 9128,
+          "checksum": "md5:8d75cc25a465a1f80cbaa12a05673160",
+          "self_url": "https://zenodo.org/api/records/21376087/files/README_v2.md/content",
+          "download_url": "https://zenodo.org/records/21376087/files/README_v2.md?download=1"
+        },
+        {
+          "key": "where_the_current_goes_pipeline.zip",
+          "size": 1762637,
+          "checksum": "md5:c69b03ab5c0730888f8d3e6e74ab74e4",
+          "self_url": "https://zenodo.org/api/records/21376087/files/where_the_current_goes_pipeline.zip/content",
+          "download_url": "https://zenodo.org/records/21376087/files/where_the_current_goes_pipeline.zip?download=1"
+        },
+        {
+          "key": "LICENSE.txt",
+          "size": 6983,
+          "checksum": "md5:ab799c3e3416100dfa5955e9985507ff",
+          "self_url": "https://zenodo.org/api/records/21376087/files/LICENSE.txt/content",
+          "download_url": "https://zenodo.org/records/21376087/files/LICENSE.txt?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "Rectangular biphasic pulses are the industrial default in deep brain stimulation, cardiac pacing, cochlear implants, and transcutaneous electrical nerve stimulation. The choice dates from mid-twentieth-century hardware constraints and has never been systematically revisited against modern signal-theoretic criteria. This dataset accompanies a spectral and energetic benchmark of eight candidate stimulation waveforms across eight target tissues that puts the industrial rectangle back in a comparative frame. The waveform panel comprises the plain rectangular biphasic pulse, the rectangle with interphase gap, the clinical asymmetric 1:9 rectangle, the symmetric triangle, the half sine, the truncated Gaussian of Wongsarnpigoon and Grill (2010), the exponential decay, and a smooth cubic B&eacute;",
+      "description_full_len": 2592,
+      "html_url": "https://zenodo.org/records/21376087"
+    }
+  ]
+}

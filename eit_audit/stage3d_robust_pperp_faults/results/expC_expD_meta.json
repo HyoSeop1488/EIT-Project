@@ -1,0 +1,32 @@
+{
+  "expC": {
+    "n_loc_items": 6,
+    "e0_surviving": {
+      "opp_unique_d8": 72,
+      "skip5_d6": 144
+    }
+  },
+  "expD": {
+    "emp_corr_log": {
+      "opp_unique_d8_uniform_cm_alpha2": 0.8092,
+      "opp_unique_d8_uniform_cm_alpha4": 0.9442,
+      "opp_unique_d8_smooth_dipole_drift_alpha2": 0.7406,
+      "opp_unique_d8_smooth_dipole_drift_alpha4": 0.9131,
+      "skip5_d6_uniform_cm_alpha2": 0.7718,
+      "skip5_d6_uniform_cm_alpha4": 0.9311,
+      "skip5_d6_smooth_dipole_drift_alpha2": 0.6996,
+      "skip5_d6_smooth_dipole_drift_alpha4": 0.8944
+    },
+    "n_train_mw_born": 800,
+    "n_mc": 25
+  },
+  "solver_stats": {
+    "n_solves": 12,
+    "n_fallbacks": 0,
+    "max_rel_res": 9.972655096806163e-11,
+    "max_recip": 1.5154502253363837e-11,
+    "max_gauge": 3.847076068418788e-09,
+    "total_solve_s": 194.499
+  },
+  "wall_time_s": 229.5
+}

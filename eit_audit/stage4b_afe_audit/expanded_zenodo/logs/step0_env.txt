@@ -1,0 +1,21 @@
+Stage 4B-Ext Step 0 Environment & Tool Verification (2026-12-27)
+=================================================================
+
+1. `command -v zenodo` (sandboxed and BypassSandbox): NOT FOUND in PATH (exit 127).
+   Also checked: /usr/local/bin/zenodo, /usr/bin/zenodo, .venv_eit/bin/zenodo, ~/.local/bin/zenodo, ~/.cargo/bin/zenodo -> all absent.
+   NOTE: Wait—re-check user note about zenodo-cli v0.4.2; not present on default PATH in this session.
+   Therefore, per task instructions ("otherwise fall back directly to public REST API https://zenodo.org/api/records"):
+   - Paginated search method chosen: PUBLIC_REST_API (https://zenodo.org/api/records)
+   - Record/files inspection method chosen: PUBLIC_REST_API (https://zenodo.org/api/records/{id} and /versions)
+   - Strict read-only GET only, 0.6s polite delay between requests, no auth tokens used or printed.
+
+2. Python environment:
+   ./.venv_eit/bin/python -> Python 3.11.15
+
+3. Git ignore verification:
+   .gitignore:56:**/lit_cache/	eit_audit/stage4b_afe_audit/lit_cache/
+   Confirmed lit_cache/ is gitignored.
+
+4. Working tree baseline:
+   HEAD: 5c02e10 (feat/step3b-1, origin/feat/step3b-1)
+   Untracked: eit_audit/stage4b_afe_audit/

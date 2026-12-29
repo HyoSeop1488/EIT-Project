@@ -1,0 +1,164 @@
+=== EXP A.1: LOADING/SOLVING SHARED LESION LIBRARY (D1, yang_z) ===
+  [lesion G1  20mm center  glioblas] f1=10.7s(it=133) f2=13.2s(it=124) | tot_new=2 (34s)
+  [lesion G1  20mm center  hemorrha] f1=12.5s(it=131) f2=10.4s(it=116) | tot_new=4 (57s)
+  [lesion G1  20mm center  vasogeni] f1=13.9s(it=126) f2=8.1s(it=111) | tot_new=6 (79s)
+  [lesion G1  20mm front   glioblas] f1=15.3s(it=137) f2=11.2s(it=125) | tot_new=8 (105s)
+  [lesion G1  20mm front   hemorrha] f1=13.2s(it=135) f2=12.2s(it=122) | tot_new=10 (131s)
+  [lesion G1  20mm front   vasogeni] f1=11.0s(it=130) f2=13.3s(it=113) | tot_new=12 (155s)
+  [lesion G1  20mm left_Y+ glioblas] f1=10.2s(it=141) f2=14.0s(it=128) | tot_new=14 (179s)
+  [lesion G1  20mm left_Y+ hemorrha] f1=10.8s(it=128) f2=11.7s(it=121) | tot_new=16 (202s)
+  [lesion G1  20mm left_Y+ vasogeni] f1=12.9s(it=135) f2=9.8s(it=121) | tot_new=18 (225s)
+  [lesion G1  30mm center  glioblas] f1=14.8s(it=141) f2=9.3s(it=129) | tot_new=20 (249s)
+  [lesion G1  30mm center  hemorrha] f1=14.1s(it=133) f2=10.7s(it=124) | tot_new=22 (274s)
+  [lesion G1  30mm center  vasogeni] f1=12.1s(it=132) f2=11.5s(it=119) | tot_new=24 (298s)
+  [lesion G1  30mm front   glioblas] f1=11.5s(it=144) f2=14.0s(it=132) | tot_new=26 (323s)
+  [lesion G1  30mm front   hemorrha] f1=10.1s(it=136) f2=13.1s(it=127) | tot_new=28 (347s)
+  [lesion G1  30mm front   vasogeni] f1=12.3s(it=137) f2=10.9s(it=123) | tot_new=30 (370s)
+  [lesion G1  30mm left_Y+ glioblas] f1=14.7s(it=143) f2=9.2s(it=132) | tot_new=32 (394s)
+  [lesion G1  30mm left_Y+ hemorrha] f1=14.2s(it=133) f2=10.4s(it=128) | tot_new=34 (418s)
+  [lesion G1  30mm left_Y+ vasogeni] f1=12.8s(it=138) f2=11.7s(it=123) | tot_new=36 (443s)
+  [lesion G2a 20mm center  glioblas] f1=11.0s(it=134) f2=13.4s(it=124) | tot_new=38 (468s)
+  [lesion G2a 20mm center  hemorrha] f1=9.0s(it=129) f2=13.1s(it=118) | tot_new=40 (490s)
+  [lesion G2a 20mm center  vasogeni] f1=8.7s(it=124) f2=12.1s(it=110) | tot_new=42 (511s)
+  [lesion G2a 20mm front   glioblas] f1=11.3s(it=137) f2=11.8s(it=126) | tot_new=44 (534s)
+  [lesion G2a 20mm front   hemorrha] f1=11.8s(it=135) f2=10.2s(it=121) | tot_new=46 (556s)
+  [lesion G2a 20mm front   vasogeni] f1=12.6s(it=130) f2=8.8s(it=113) | tot_new=48 (577s)
+  [lesion G2a 20mm left_Y+ glioblas] f1=14.6s(it=139) f2=9.1s(it=127) | tot_new=50 (601s)
+  [lesion G2a 20mm left_Y+ hemorrha] f1=14.4s(it=128) f2=10.0s(it=120) | tot_new=52 (625s)
+  [lesion G2a 20mm left_Y+ vasogeni] f1=12.9s(it=133) f2=11.1s(it=121) | tot_new=54 (650s)
+  [lesion G2a 30mm center  glioblas] f1=11.6s(it=140) f2=13.8s(it=129) | tot_new=56 (675s)
+  [lesion G2a 30mm center  hemorrha] f1=9.8s(it=132) f2=13.1s(it=123) | tot_new=58 (698s)
+  [lesion G2a 30mm center  vasogeni] f1=10.8s(it=132) f2=11.3s(it=116) | tot_new=60 (720s)
+  [lesion G2a 30mm front   glioblas] f1=13.5s(it=144) f2=10.3s(it=129) | tot_new=62 (744s)
+  [lesion G2a 30mm front   hemorrha] f1=14.2s(it=136) f2=8.7s(it=124) | tot_new=64 (767s)
+  [lesion G2a 30mm front   vasogeni] f1=14.1s(it=137) f2=9.6s(it=123) | tot_new=66 (791s)
+  [lesion G2a 30mm left_Y+ glioblas] f1=13.3s(it=143) f2=12.5s(it=130) | tot_new=68 (817s)
+  [lesion G2a 30mm left_Y+ hemorrha] f1=10.6s(it=134) f2=13.4s(it=125) | tot_new=70 (841s)
+  [lesion G2a 30mm left_Y+ vasogeni] f1=10.4s(it=135) f2=13.1s(it=123) | tot_new=72 (864s)
+  [lesion G2b 20mm center  glioblas] f1=13.1s(it=135) f2=10.4s(it=123) | tot_new=74 (888s)
+  [lesion G2b 20mm center  hemorrha] f1=14.0s(it=131) f2=8.4s(it=118) | tot_new=76 (910s)
+  [lesion G2b 20mm center  vasogeni] f1=13.5s(it=126) f2=7.8s(it=112) | tot_new=78 (932s)
+  [lesion G2b 20mm front   glioblas] f1=14.4s(it=137) f2=9.9s(it=123) | tot_new=80 (956s)
+  [lesion G2b 20mm front   hemorrha] f1=12.6s(it=135) f2=10.8s(it=120) | tot_new=82 (980s)
+  [lesion G2b 20mm front   vasogeni] f1=11.4s(it=130) f2=11.2s(it=112) | tot_new=84 (1002s)
+  [lesion G2b 20mm left_Y+ glioblas] f1=11.3s(it=140) f2=13.6s(it=128) | tot_new=86 (1027s)
+  [lesion G2b 20mm left_Y+ hemorrha] f1=8.8s(it=125) f2=13.2s(it=122) | tot_new=88 (1049s)
+  [lesion G2b 20mm left_Y+ vasogeni] f1=10.8s(it=134) f2=11.8s(it=119) | tot_new=90 (1072s)
+  [lesion G2b 30mm center  glioblas] f1=13.1s(it=138) f2=10.4s(it=130) | tot_new=92 (1096s)
+  [lesion G2b 30mm center  hemorrha] f1=14.2s(it=132) f2=8.5s(it=126) | tot_new=94 (1118s)
+  [lesion G2b 30mm center  vasogeni] f1=14.1s(it=132) f2=9.0s(it=116) | tot_new=96 (1142s)
+  [lesion G2b 30mm front   glioblas] f1=14.1s(it=144) f2=12.4s(it=128) | tot_new=98 (1168s)
+  [lesion G2b 30mm front   hemorrha] f1=11.0s(it=135) f2=13.6s(it=123) | tot_new=100 (1193s)
+  [lesion G2b 30mm front   vasogeni] f1=9.7s(it=137) f2=13.5s(it=122) | tot_new=102 (1216s)
+  [lesion G2b 30mm left_Y+ glioblas] f1=12.9s(it=143) f2=11.7s(it=129) | tot_new=104 (1241s)
+  [lesion G2b 30mm left_Y+ hemorrha] f1=14.2s(it=133) f2=8.9s(it=127) | tot_new=106 (1264s)
+  [lesion G2b 30mm left_Y+ vasogeni] f1=14.2s(it=136) f2=9.8s(it=123) | tot_new=108 (1288s)
+
+=== PARITY CHECK vs stage3b_explore_fdeit3d/exp2_electrode_geometries.csv ===
+  G2b adj_d1    : new=0.028521% old=0.028521% |diff|=2.43e-17% (ref_rounded=0.028521%)
+  G1  skip5_d6  : new=0.003585% old=0.003585% |diff|=2.17e-17% (ref_rounded=0.003585%)
+
+=== NUMERATOR / DENOMINATOR DECOMPOSITION (20 mm center GBM_disp) ===
+  G1  adj_d1        : ||U2||=  98.05 ||dU2||=1.5705e-02 ||ddU_fdC||=1.6808e-03 fdC=0.00171% (95.32dB) min|U2|=0.206 DR=40.6dB
+  G1  skip5_d6      : ||U2||= 231.02 ||dU2||=8.8808e-02 ||ddU_fdC||=8.2811e-03 fdC=0.00358% (88.91dB) min|U2|=2.096 DR=25.1dB
+  G1  opp_unique_d8 : ||U2||= 161.64 ||dU2||=7.0130e-02 ||ddU_fdC||=6.4582e-03 fdC=0.00400% (87.97dB) min|U2|=3.744 DR=19.6dB
+  G1  hybrid_full   : ||U2||= 260.36 ||dU2||=6.4192e-02 ||ddU_fdC||=6.2734e-03 fdC=0.00241% (92.36dB) min|U2|=0.206 DR=47.4dB
+  G2a adj_d1        : ||U2||=  58.60 ||dU2||=2.6511e-02 ||ddU_fdC||=3.4859e-03 fdC=0.00595% (84.51dB) min|U2|=0.006 DR=65.6dB
+  G2a skip5_d6      : ||U2||= 177.73 ||dU2||=8.9300e-02 ||ddU_fdC||=8.8181e-03 fdC=0.00496% (86.09dB) min|U2|=2.175 DR=21.9dB
+  G2a opp_unique_d8 : ||U2||= 124.19 ||dU2||=7.0546e-02 ||ddU_fdC||=6.9233e-03 fdC=0.00557% (85.08dB) min|U2|=3.555 DR=17.1dB
+  G2a hybrid_full   : ||U2||= 194.50 ||dU2||=6.8491e-02 ||ddU_fdC||=7.2395e-03 fdC=0.00372% (88.58dB) min|U2|=0.006 DR=76.6dB
+  G2b adj_d1        : ||U2||=  54.10 ||dU2||=5.7458e-02 ||ddU_fdC||=1.5429e-02 fdC=0.02852% (70.90dB) min|U2|=0.054 DR=47.1dB
+  G2b skip5_d6      : ||U2||= 130.71 ||dU2||=8.8209e-02 ||ddU_fdC||=9.0460e-03 fdC=0.00692% (83.20dB) min|U2|=0.254 DR=38.2dB
+  G2b opp_unique_d8 : ||U2||=  91.54 ||dU2||=6.9693e-02 ||ddU_fdC||=7.1447e-03 fdC=0.00780% (82.15dB) min|U2|=0.425 DR=31.9dB
+  G2b hybrid_full   : ||U2||= 143.46 ||dU2||=8.5358e-02 ||ddU_fdC||=1.6778e-02 fdC=0.01169% (78.64dB) min|U2|=0.054 DR=54.7dB
+
+--- G1 / flat_z: Jacobians built in 0.29s ---
+
+--- G1 / yang_z: Jacobians built in 0.29s ---
+  VERIFY G1 tangential ±0.25: adj_d1 fdC err=0.74% | skip5 err=0.50% | opp8 err=0.51%
+  VERIFY G1 tangential ±0.5: adj_d1 fdC err=0.65% | skip5 err=0.41% | opp8 err=0.46%
+  VERIFY G1 axial      ±0.5: adj_d1 fdC err=0.02% | skip5 err=0.20% | opp8 err=0.21%
+  VERIFY G1 axial      ±1.0: adj_d1 fdC err=0.23% | skip5 err=0.73% | opp8 err=0.76%
+  FAULT G1 1el_5x_10k_only   : adj_d1=0.1004% skip5=0.0570% opp8=0.0573%
+  FAULT G1 1el_5x_100k_only  : adj_d1=0.3152% skip5=0.1810% opp8=0.1818%
+  FAULT G1 1el_5x_both_freq  : adj_d1=0.2379% skip5=0.1372% opp8=0.1378%
+  FAULT G1 unif_0.5x_sweat   : adj_d1=0.4864% skip5=0.2669% opp8=0.2723%
+
+--- G2a / flat_z: Jacobians built in 0.27s ---
+
+--- G2a / yang_z: Jacobians built in 0.34s ---
+  VERIFY G2a tangential ±0.25: adj_d1 fdC err=1.45% | skip5 err=1.93% | opp8 err=1.99%
+  VERIFY G2a tangential ±0.5: adj_d1 fdC err=2.65% | skip5 err=3.83% | opp8 err=3.90%
+  VERIFY G2a axial      ±0.5: adj_d1 fdC err=0.48% | skip5 err=0.00% | opp8 err=0.11%
+  VERIFY G2a axial      ±1.0: adj_d1 fdC err=0.60% | skip5 err=3.37% | opp8 err=3.12%
+  FAULT G2a 1el_5x_10k_only   : adj_d1=0.0315% skip5=0.0174% opp8=0.0176%
+  FAULT G2a 1el_5x_100k_only  : adj_d1=0.0995% skip5=0.0561% opp8=0.0565%
+  FAULT G2a 1el_5x_both_freq  : adj_d1=0.0746% skip5=0.0424% opp8=0.0427%
+  FAULT G2a unif_0.5x_sweat   : adj_d1=0.3645% skip5=0.2229% opp8=0.2265%
+
+--- G2b / flat_z: Jacobians built in 0.15s ---
+
+--- G2b / yang_z: Jacobians built in 0.19s ---
+  VERIFY G2b tangential ±0.25: adj_d1 fdC err=0.39% | skip5 err=0.81% | opp8 err=0.22%
+  VERIFY G2b tangential ±0.5: adj_d1 fdC err=0.83% | skip5 err=1.84% | opp8 err=0.66%
+  VERIFY G2b axial      ±0.5: adj_d1 fdC err=0.00% | skip5 err=6.33% | opp8 err=4.52%
+  VERIFY G2b axial      ±1.0: adj_d1 fdC err=0.04% | skip5 err=11.85% | opp8 err=8.57%
+  FAULT G2b 1el_5x_10k_only   : adj_d1=0.0282% skip5=0.0145% opp8=0.0149%
+  FAULT G2b 1el_5x_100k_only  : adj_d1=0.0947% skip5=0.0465% opp8=0.0475%
+  FAULT G2b 1el_5x_both_freq  : adj_d1=0.0737% skip5=0.0353% opp8=0.0360%
+  FAULT G2b unif_0.5x_sweat   : adj_d1=0.4380% skip5=0.2566% opp8=0.2602%
+
+=== EXP A KEY PARETO SUMMARY (tangential ±0.25° & axial ±0.5 mm, yang_z vs flat_z) ===
+
+  Condition: tangential_sim (0.25)
+    G1  flat_z adj_d1        : fdC=0.01492% td100=1.804% | SAR_fdC(g30c=0.36, h30c=0.82, h30f=2.48) DR=40.6dB
+    G1  flat_z skip5_d6      : fdC=0.01649% td100=1.368% | SAR_fdC(g30c=0.69, h30c=1.82, h30f=3.40) DR=25.1dB
+    G1  flat_z opp_unique_d8 : fdC=0.01658% td100=1.381% | SAR_fdC(g30c=0.76, h30c=2.04, h30f=3.47) DR=19.6dB
+    G1  yang_z adj_d1        : fdC=0.06798% td100=1.804% | SAR_fdC(g30c=0.08, h30c=0.18, h30f=0.55) DR=40.6dB
+    G1  yang_z skip5_d6      : fdC=0.05242% td100=1.368% | SAR_fdC(g30c=0.22, h30c=0.57, h30f=1.07) DR=25.1dB
+    G1  yang_z opp_unique_d8 : fdC=0.05264% td100=1.381% | SAR_fdC(g30c=0.24, h30c=0.64, h30f=1.09) DR=19.6dB
+    G2a flat_z adj_d1        : fdC=0.02860% td100=1.679% | SAR_fdC(g30c=0.86, h30c=1.31, h30f=2.48) DR=65.6dB
+    G2a flat_z skip5_d6      : fdC=0.01417% td100=1.136% | SAR_fdC(g30c=1.13, h30c=2.78, h30f=4.89) DR=21.9dB
+    G2a flat_z opp_unique_d8 : fdC=0.01415% td100=1.141% | SAR_fdC(g30c=1.27, h30c=3.14, h30f=5.04) DR=17.1dB
+    G2a yang_z adj_d1        : fdC=0.09153% td100=1.679% | SAR_fdC(g30c=0.27, h30c=0.41, h30f=0.77) DR=65.6dB
+    G2a yang_z skip5_d6      : fdC=0.03596% td100=1.136% | SAR_fdC(g30c=0.44, h30c=1.09, h30f=1.93) DR=21.9dB
+    G2a yang_z opp_unique_d8 : fdC=0.03640% td100=1.141% | SAR_fdC(g30c=0.49, h30c=1.22, h30f=1.96) DR=17.1dB
+    G2b flat_z adj_d1        : fdC=0.46549% td100=1.259% | SAR_fdC(g30c=0.26, h30c=0.20, h30f=0.25) DR=47.1dB
+    G2b flat_z skip5_d6      : fdC=0.06797% td100=1.122% | SAR_fdC(g30c=0.33, h30c=0.78, h30f=1.26) DR=38.2dB
+    G2b flat_z opp_unique_d8 : fdC=0.04323% td100=1.122% | SAR_fdC(g30c=0.59, h30c=1.38, h30f=2.04) DR=31.9dB
+    G2b yang_z adj_d1        : fdC=0.46051% td100=1.259% | SAR_fdC(g30c=0.27, h30c=0.20, h30f=0.25) DR=47.1dB
+    G2b yang_z skip5_d6      : fdC=0.10868% td100=1.122% | SAR_fdC(g30c=0.21, h30c=0.49, h30f=0.79) DR=38.2dB
+    G2b yang_z opp_unique_d8 : fdC=0.08193% td100=1.122% | SAR_fdC(g30c=0.31, h30c=0.73, h30f=1.08) DR=31.9dB
+
+  Condition: axial_sim (0.5)
+    G1  flat_z adj_d1        : fdC=0.00841% td100=0.260% | SAR_fdC(g30c=0.64, h30c=1.45, h30f=4.41) DR=40.6dB
+    G1  flat_z skip5_d6      : fdC=0.00794% td100=0.194% | SAR_fdC(g30c=1.43, h30c=3.78, h30f=7.06) DR=25.1dB
+    G1  flat_z opp_unique_d8 : fdC=0.00824% td100=0.199% | SAR_fdC(g30c=1.54, h30c=4.11, h30f=6.98) DR=19.6dB
+    G1  yang_z adj_d1        : fdC=0.05094% td100=0.260% | SAR_fdC(g30c=0.11, h30c=0.24, h30f=0.73) DR=40.6dB
+    G1  yang_z skip5_d6      : fdC=0.03724% td100=0.194% | SAR_fdC(g30c=0.31, h30c=0.81, h30f=1.51) DR=25.1dB
+    G1  yang_z opp_unique_d8 : fdC=0.03753% td100=0.199% | SAR_fdC(g30c=0.34, h30c=0.90, h30f=1.53) DR=19.6dB
+    G2a flat_z adj_d1        : fdC=0.05233% td100=2.195% | SAR_fdC(g30c=0.47, h30c=0.72, h30f=1.35) DR=65.6dB
+    G2a flat_z skip5_d6      : fdC=0.01384% td100=0.974% | SAR_fdC(g30c=1.15, h30c=2.84, h30f=5.01) DR=21.9dB
+    G2a flat_z opp_unique_d8 : fdC=0.01404% td100=0.990% | SAR_fdC(g30c=1.28, h30c=3.16, h30f=5.08) DR=17.1dB
+    G2a yang_z adj_d1        : fdC=0.13873% td100=2.195% | SAR_fdC(g30c=0.18, h30c=0.27, h30f=0.51) DR=65.6dB
+    G2a yang_z skip5_d6      : fdC=0.03510% td100=0.974% | SAR_fdC(g30c=0.46, h30c=1.12, h30f=1.97) DR=21.9dB
+    G2a yang_z opp_unique_d8 : fdC=0.03553% td100=0.990% | SAR_fdC(g30c=0.51, h30c=1.25, h30f=2.01) DR=17.1dB
+    G2b flat_z adj_d1        : fdC=0.93523% td100=2.484% | SAR_fdC(g30c=0.13, h30c=0.10, h30f=0.12) DR=47.1dB
+    G2b flat_z skip5_d6      : fdC=0.13246% td100=1.346% | SAR_fdC(g30c=0.17, h30c=0.40, h30f=0.65) DR=38.2dB
+    G2b flat_z opp_unique_d8 : fdC=0.07576% td100=1.371% | SAR_fdC(g30c=0.34, h30c=0.79, h30f=1.16) DR=31.9dB
+    G2b yang_z adj_d1        : fdC=0.90600% td100=2.484% | SAR_fdC(g30c=0.14, h30c=0.10, h30f=0.13) DR=47.1dB
+    G2b yang_z skip5_d6      : fdC=0.15632% td100=1.346% | SAR_fdC(g30c=0.14, h30c=0.34, h30f=0.55) DR=38.2dB
+    G2b yang_z opp_unique_d8 : fdC=0.08551% td100=1.371% | SAR_fdC(g30c=0.30, h30c=0.70, h30f=1.03) DR=31.9dB
+
+  Condition: unif_0.5x_sweat (0.5)
+    G1  yang_z adj_d1        : fdC=0.48637% td100=0.895% | SAR_fdC(g30c=0.01, h30c=0.03, h30f=0.08) DR=40.6dB
+    G1  yang_z skip5_d6      : fdC=0.26690% td100=0.483% | SAR_fdC(g30c=0.04, h30c=0.11, h30f=0.21) DR=25.1dB
+    G1  yang_z opp_unique_d8 : fdC=0.27226% td100=0.493% | SAR_fdC(g30c=0.05, h30c=0.12, h30f=0.21) DR=19.6dB
+    G2a yang_z adj_d1        : fdC=0.36452% td100=0.722% | SAR_fdC(g30c=0.07, h30c=0.10, h30f=0.19) DR=65.6dB
+    G2a yang_z skip5_d6      : fdC=0.22286% td100=0.439% | SAR_fdC(g30c=0.07, h30c=0.18, h30f=0.31) DR=21.9dB
+    G2a yang_z opp_unique_d8 : fdC=0.22652% td100=0.446% | SAR_fdC(g30c=0.08, h30c=0.20, h30f=0.31) DR=17.1dB
+    G2b yang_z adj_d1        : fdC=0.43798% td100=0.812% | SAR_fdC(g30c=0.28, h30c=0.21, h30f=0.26) DR=47.1dB
+    G2b yang_z skip5_d6      : fdC=0.25655% td100=0.498% | SAR_fdC(g30c=0.09, h30c=0.21, h30f=0.33) DR=38.2dB
+    G2b yang_z opp_unique_d8 : fdC=0.26025% td100=0.507% | SAR_fdC(g30c=0.10, h30c=0.23, h30f=0.34) DR=31.9dB
+
+EXP A DONE in 1843.8s

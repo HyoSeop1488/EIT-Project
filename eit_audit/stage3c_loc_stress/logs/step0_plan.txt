@@ -1,0 +1,42 @@
+=== STAGE 3C-LOC-STRESS — STEP 0 PREFLIGHT, BORN CHECK & TIMING PROBE ===
+SEED=42 | OMEGA=1.55 | RTOL=1e-10 (fallback 1e-09)
+RSS start: 191.1 MiB
+Mesh MD5 OK: realistic_tet_mesh_6c.msh (247d5f512295fb4fd8fe66031ba059fc)
+Grid: n_act=60,222, interior_faces=174,559, belt_center_xy=[19.79, -0.45]
+Prior caches loaded: baselines=56 keys, perts=100 keys, ctr30=12 keys
+
+--- PARITY ANCHORS (vs comp3d / pathsens3d / stage3c_cross_subj_loc3d) ---
+  Projector SVD G2a opp_unique_d8 : real_dim=192, cond_pz=63.83, s_max=0.0550, E16=0.9405, E32=0.9935
+  Projector SVD G2a skip5_d6      : real_dim=384, cond_pz=65.31, s_max=0.0784, E16=0.9421, E32=0.9935
+  Projector SVD G2b opp_unique_d8 : real_dim=192, cond_pz=229.30, s_max=0.1643, E16=0.9779, E32=0.9980
+  [PASS] G2a_opp8_30ctr_hem_wmscaled_fdC_pct               : got=0.03332097 ref=0.03332100 (rel=0.00008%)
+  [PASS] G2a_opp8_30ctr_hem_wmscaled_ret_fdC_pct           : got=85.84910070 ref=85.84910100 (rel=0.00000%)
+  [PASS] G2a_opp8_D1_nl_tang_025_J_pos_plus_zprop_fdC_pct  : got=0.00052446 ref=0.00052446 (rel=0.00001%)
+  [PASS] G2a_opp8_adc_dr_100k_dB                           : got=17.10691628 ref=17.10691629 (rel=0.00000%)
+
+--- GESELOWITZ ADJOINT SENSITIVITY S BUILD & EXACT NONLINEAR CHECK (30 mm center) ---
+  Built BrainAdjointModel(G2a): n_brain=19,311, n_faces=65,251, time=3.00s, RSS=972.8 MiB
+  [G2a opp_unique_d8 hem_clot_yang16_] S_lin fdC: cos=+0.9967 rel=0.385 mag=0.620x | faceBorn fdC: cos=+0.9980 rel=0.291 mag=0.714x
+  [G2a skip5_d6      hem_clot_yang16_] S_lin fdC: cos=+0.9965 rel=0.386 mag=0.620x | faceBorn fdC: cos=+0.9978 rel=0.292 mag=0.714x
+  [G2a opp_unique_d8 gbm_rasool_solid] S_lin fdC: cos=+0.9864 rel=1.821 mag=2.800x | faceBorn fdC: cos=+0.9906 rel=1.303 mag=2.287x
+  [G2a skip5_d6      gbm_rasool_solid] S_lin fdC: cos=+0.9861 rel=1.826 mag=2.805x | faceBorn fdC: cos=+0.9903 rel=1.306 mag=2.289x
+  [G2a opp_unique_d8 edema_moderate_0] S_lin fdC: cos=+0.9890 rel=1.313 mag=2.293x | faceBorn fdC: cos=+0.9922 rel=0.937 mag=1.921x
+  [G2a skip5_d6      edema_moderate_0] S_lin fdC: cos=+0.9887 rel=1.315 mag=2.296x | faceBorn fdC: cos=+0.9919 rel=0.938 mag=1.922x
+  Built BrainAdjointModel(G2b): n_brain=19,311, n_faces=65,251, time=0.88s, RSS=1008.4 MiB
+  [G2b opp_unique_d8 hem_clot_yang16_] S_lin fdC: cos=+0.9965 rel=0.386 mag=0.620x | faceBorn fdC: cos=+0.9972 rel=0.300 mag=0.707x
+  [G2b opp_unique_d8 gbm_rasool_solid] S_lin fdC: cos=+0.9866 rel=1.771 mag=2.750x | faceBorn fdC: cos=+0.9908 rel=1.288 mag=2.271x
+  [G2b opp_unique_d8 edema_moderate_0] S_lin fdC: cos=+0.9895 rel=1.294 mag=2.275x | faceBorn fdC: cos=+0.9925 rel=0.939 mag=1.923x
+
+--- TIMING PROBE (FRESH WARM SOLVES + CACHE INVENTORY) ---
+  Cached draw #0 RNG check (G2a D1 tang025_d0 f1): rel_diff=0.000e+00 (time=16.16s, it=140)
+  WARM G2a 2x8 pair (f1+f2): 26.79s (it=141/131)
+  WARM G2b dip8 pair (f1+f2): 15.15s (it=140/129)
+
+--- WALL-TIME PROJECTION (target < 28 min) ---
+  Missing Exp A core5 (n=5): G2a=36 pairs, G2b=36 pairs -> est 25.2 min
+  Missing Exp A scalp2 (n=5): G2a=16 pairs, G2b=16 pairs -> est 11.2 min
+  Exp B FULL (test_ID=48 + test_OOD=24, both G2a+G2b): 72+72 pairs -> est 50.3 min
+  Exp B TRIM (test_ID=32 + test_OOD=24, both G2a+G2b): 56+56 pairs -> est 39.1 min
+  Total core5 + ExpB_full = 75.5 min
+  Total core5+scalp2 + ExpB_full = 86.7 min
+  Total core5 + ExpB_trim32 = 64.3 min

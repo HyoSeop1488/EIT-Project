@@ -1,0 +1,96 @@
+{
+  "slug": "A5_esp32_eit",
+  "group": "A",
+  "query": "\"ESP32\" AND \"electrical impedance tomography\"",
+  "sort": "bestmatch",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 2,
+  "fetched_count": 2,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22ESP32%22+AND+%22electrical+impedance+tomography%22&sort=bestmatch&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22ESP32%22+AND+%22electrical+impedance+tomography%22&sort=bestmatch&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "14225438",
+      "conceptrecid": "14225437",
+      "doi": "10.5281/zenodo.14225438",
+      "conceptdoi": "10.5281/zenodo.14225437",
+      "title": "oki-aryawan/EIT-esp32: v1.0",
+      "pub_date": "2024-11-26",
+      "resource_type": "software",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Putu Oki Wiradita Aryawan"
+      ],
+      "n_files": 1,
+      "total_bytes": 330776,
+      "total_mb_si": 0.3308,
+      "filenames": [
+        "oki-aryawan/EIT-esp32-testing.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "oki-aryawan/EIT-esp32-testing.zip",
+          "size": 330776,
+          "checksum": "md5:d70f7a6075526bfa400dcc17732da57f",
+          "self_url": "https://zenodo.org/api/records/14225438/files/oki-aryawan/EIT-esp32-testing.zip/content",
+          "download_url": "https://zenodo.org/records/14225438/files/oki-aryawan/EIT-esp32-testing.zip?download=1"
+        }
+      ],
+      "keywords": [],
+      "description_snippet": "low cost electrical impedance tomography using ESP32",
+      "description_full_len": 52,
+      "html_url": "https://zenodo.org/records/14225438"
+    },
+    {
+      "id": "22838627",
+      "conceptrecid": "22838626",
+      "doi": "10.5281/zenodo.22838627",
+      "conceptdoi": "10.5281/zenodo.22838626",
+      "title": "Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture",
+      "pub_date": "2026-09-28",
+      "resource_type": "publication/conferencepaper",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Laís Moreira de Castro",
+        "Mauri Saraiva dos Santos",
+        "Luis G. de Sousa",
+        "Antonio Jefferson Mangueira Sales",
+        "Daniel Xavier Gouveia"
+      ],
+      "n_files": 1,
+      "total_bytes": 25962241,
+      "total_mb_si": 25.9622,
+      "filenames": [
+        "504 - Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture.pdf"
+      ],
+      "files_meta": [
+        {
+          "key": "504 - Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture.pdf",
+          "size": 25962241,
+          "checksum": "md5:ae2ea2ddd111466887bbeab95d819748",
+          "self_url": "https://zenodo.org/api/records/22838627/files/504%20-%20Development%20of%20an%20Electrical%20Impedance%20Tomography%20System%20Using%20an%20ESP32-Based%20Data%20Acquisition%20Architecture.pdf/content",
+          "download_url": "https://zenodo.org/records/22838627/files/504%20-%20Development%20of%20an%20Electrical%20Impedance%20Tomography%20System%20Using%20an%20ESP32-Based%20Data%20Acquisition%20Architecture.pdf?download=1"
+        }
+      ],
+      "keywords": [
+        "Electrical Impedance Tomography",
+        "ESP32",
+        "biomedical instrumentation",
+        "Howland current source"
+      ],
+      "description_snippet": "Several studies on Electrical Impedance Tomography (EIT) and impedance image reconstruction using the EIDORS framework have been reported in the literature. However, the implementation of complete EIT systems remains challenging due to the complexity of the analog front-end, current injection circuitry, signal acquisition, and image reconstruction. This work presents a noninvasive 16-electrode EIT system for reconstructing electrical impedance images of cylindrical phantoms using open-source software. The proposed architecture comprises a modified Howland current source delivering a 1 mA excitation current at 47.3 kHz, analog signal conditioning, electrode multiplexing, an ESP32-based data acquisition unit, and image reconstruction using the EIDORS framework in GNU Octave. A 16-electrode a",
+      "description_full_len": 1181,
+      "html_url": "https://zenodo.org/records/22838627"
+    }
+  ]
+}

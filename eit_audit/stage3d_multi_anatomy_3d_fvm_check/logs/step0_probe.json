@@ -1,0 +1,251 @@
+{
+  "has_numba": true,
+  "probes": [
+    {
+      "spacing_mm": 6.0,
+      "vol_shape": [
+        40,
+        40,
+        19
+      ],
+      "n_act": 10959,
+      "n_brain": 5267,
+      "region_voxels": {
+        "scalp": 2298,
+        "skull": 2054,
+        "csf": 1340,
+        "brain": 5267
+      },
+      "skull_watertight_violations": 0,
+      "ring_label": "2-ring 8+8 z=44/68mm (dz=24mm)",
+      "electrode_info_n_faces": [
+        43,
+        62
+      ],
+      "sym_err": 0.0,
+      "imag_leak": 0.0,
+      "recip_err_f1": 8.026132589838536e-12,
+      "recip_err_f2": 1.922903261337921e-11,
+      "gauge_err_f1": 3.5200273324384277e-09,
+      "gauge_err_f2": 2.6838204286209857e-09,
+      "used_fallback_tol_cold": false,
+      "opp8_pair_check_max": 7.119291619286993e-15,
+      "t_cold_f1_s": 0.523,
+      "t_cold_f2_s": 0.583,
+      "t_warm_pair_mean_s": 0.809,
+      "t_j_elec_adj_s": 0.053,
+      "t_brain_adj_s": 0.884,
+      "t_total_probe_s": 16.714,
+      "max_rss_mib": 435.5,
+      "mw_born_checks": [
+        {
+          "p_type": "hem_clot",
+          "diam_mm": 30.0,
+          "n_vox": 65,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.05987,
+          "opp_unique_d8_snr0_dB": 64.46,
+          "opp_unique_d8_mw_rel": 0.0143,
+          "opp_unique_d8_mw_cos": 0.99995,
+          "skip5_d6_fdC_pct": 0.05576,
+          "skip5_d6_snr0_dB": 65.07,
+          "skip5_d6_mw_rel": 0.0144,
+          "skip5_d6_mw_cos": 0.99995
+        },
+        {
+          "p_type": "hem_clot",
+          "diam_mm": 24.0,
+          "n_vox": 32,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.03057,
+          "opp_unique_d8_snr0_dB": 70.29,
+          "opp_unique_d8_mw_rel": 0.0209,
+          "opp_unique_d8_mw_cos": 0.9999,
+          "skip5_d6_fdC_pct": 0.0285,
+          "skip5_d6_snr0_dB": 70.9,
+          "skip5_d6_mw_rel": 0.021,
+          "skip5_d6_mw_cos": 0.9999
+        },
+        {
+          "p_type": "gbm",
+          "diam_mm": 30.0,
+          "n_vox": 65,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.02696,
+          "opp_unique_d8_snr0_dB": 71.38,
+          "opp_unique_d8_mw_rel": 0.0618,
+          "opp_unique_d8_mw_cos": 0.99917,
+          "skip5_d6_fdC_pct": 0.02479,
+          "skip5_d6_snr0_dB": 72.11,
+          "skip5_d6_mw_rel": 0.062,
+          "skip5_d6_mw_cos": 0.99917
+        },
+        {
+          "p_type": "gbm",
+          "diam_mm": 24.0,
+          "n_vox": 32,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.01179,
+          "opp_unique_d8_snr0_dB": 78.57,
+          "opp_unique_d8_mw_rel": 0.0859,
+          "opp_unique_d8_mw_cos": 0.99891,
+          "skip5_d6_fdC_pct": 0.01082,
+          "skip5_d6_snr0_dB": 79.32,
+          "skip5_d6_mw_rel": 0.0865,
+          "skip5_d6_mw_cos": 0.99888
+        },
+        {
+          "p_type": "edema",
+          "diam_mm": 30.0,
+          "n_vox": 65,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.02258,
+          "opp_unique_d8_snr0_dB": 72.93,
+          "opp_unique_d8_mw_rel": 0.0584,
+          "opp_unique_d8_mw_cos": 0.99985,
+          "skip5_d6_fdC_pct": 0.02113,
+          "skip5_d6_snr0_dB": 73.5,
+          "skip5_d6_mw_rel": 0.0589,
+          "skip5_d6_mw_cos": 0.99984
+        },
+        {
+          "p_type": "edema",
+          "diam_mm": 24.0,
+          "n_vox": 32,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.01198,
+          "opp_unique_d8_snr0_dB": 78.43,
+          "opp_unique_d8_mw_rel": 0.09,
+          "opp_unique_d8_mw_cos": 0.99981,
+          "skip5_d6_fdC_pct": 0.01123,
+          "skip5_d6_snr0_dB": 78.99,
+          "skip5_d6_mw_rel": 0.0901,
+          "skip5_d6_mw_cos": 0.99982
+        }
+      ]
+    },
+    {
+      "spacing_mm": 5.0,
+      "vol_shape": [
+        47,
+        47,
+        22
+      ],
+      "n_act": 18916,
+      "n_brain": 9365,
+      "region_voxels": {
+        "scalp": 3688,
+        "skull": 3894,
+        "csf": 1969,
+        "brain": 9365
+      },
+      "skull_watertight_violations": 0,
+      "ring_label": "2-ring 8+8 z=44/68mm (dz=24mm)",
+      "electrode_info_n_faces": [
+        63,
+        93
+      ],
+      "sym_err": 0.0,
+      "imag_leak": 0.0,
+      "recip_err_f1": 5.7493455723611426e-12,
+      "recip_err_f2": 1.8853788596461994e-11,
+      "gauge_err_f1": 1.9965301714147655e-09,
+      "gauge_err_f2": 1.8816784240808613e-09,
+      "used_fallback_tol_cold": false,
+      "opp8_pair_check_max": 7.105427357601002e-15,
+      "t_cold_f1_s": 1.063,
+      "t_cold_f2_s": 0.976,
+      "t_warm_pair_mean_s": 1.74,
+      "t_j_elec_adj_s": 0.067,
+      "t_brain_adj_s": 1.499,
+      "t_total_probe_s": 15.292,
+      "max_rss_mib": 544.0,
+      "mw_born_checks": [
+        {
+          "p_type": "hem_clot",
+          "diam_mm": 30.0,
+          "n_vox": 114,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.06505,
+          "opp_unique_d8_snr0_dB": 63.74,
+          "opp_unique_d8_mw_rel": 0.0127,
+          "opp_unique_d8_mw_cos": 0.99996,
+          "skip5_d6_fdC_pct": 0.06061,
+          "skip5_d6_snr0_dB": 64.35,
+          "skip5_d6_mw_rel": 0.0128,
+          "skip5_d6_mw_cos": 0.99996
+        },
+        {
+          "p_type": "hem_clot",
+          "diam_mm": 24.0,
+          "n_vox": 57,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.0335,
+          "opp_unique_d8_snr0_dB": 69.5,
+          "opp_unique_d8_mw_rel": 0.0146,
+          "opp_unique_d8_mw_cos": 0.99995,
+          "skip5_d6_fdC_pct": 0.03128,
+          "skip5_d6_snr0_dB": 70.1,
+          "skip5_d6_mw_rel": 0.0147,
+          "skip5_d6_mw_cos": 0.99995
+        },
+        {
+          "p_type": "gbm",
+          "diam_mm": 30.0,
+          "n_vox": 114,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.02798,
+          "opp_unique_d8_snr0_dB": 71.06,
+          "opp_unique_d8_mw_rel": 0.0432,
+          "opp_unique_d8_mw_cos": 0.99995,
+          "skip5_d6_fdC_pct": 0.02575,
+          "skip5_d6_snr0_dB": 71.78,
+          "skip5_d6_mw_rel": 0.0432,
+          "skip5_d6_mw_cos": 0.99995
+        },
+        {
+          "p_type": "gbm",
+          "diam_mm": 24.0,
+          "n_vox": 57,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.01302,
+          "opp_unique_d8_snr0_dB": 77.71,
+          "opp_unique_d8_mw_rel": 0.0464,
+          "opp_unique_d8_mw_cos": 0.99952,
+          "skip5_d6_fdC_pct": 0.01197,
+          "skip5_d6_snr0_dB": 78.44,
+          "skip5_d6_mw_rel": 0.0465,
+          "skip5_d6_mw_cos": 0.99951
+        },
+        {
+          "p_type": "edema",
+          "diam_mm": 30.0,
+          "n_vox": 114,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.02514,
+          "opp_unique_d8_snr0_dB": 71.99,
+          "opp_unique_d8_mw_rel": 0.0483,
+          "opp_unique_d8_mw_cos": 0.99999,
+          "skip5_d6_fdC_pct": 0.02354,
+          "skip5_d6_snr0_dB": 72.57,
+          "skip5_d6_mw_rel": 0.0484,
+          "skip5_d6_mw_cos": 0.99999
+        },
+        {
+          "p_type": "edema",
+          "diam_mm": 24.0,
+          "n_vox": 57,
+          "fallback": false,
+          "opp_unique_d8_fdC_pct": 0.01351,
+          "opp_unique_d8_snr0_dB": 77.39,
+          "opp_unique_d8_mw_rel": 0.0562,
+          "opp_unique_d8_mw_cos": 0.99994,
+          "skip5_d6_fdC_pct": 0.01268,
+          "skip5_d6_snr0_dB": 77.94,
+          "skip5_d6_mw_rel": 0.0564,
+          "skip5_d6_mw_cos": 0.99994
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+Loaded 112 tissues from IT'IS V5.0 CSV.
+EPS0_ITIS vs EPS0_CFG rel diff = 4.744e-10
+All-zero/unpopulated IT'IS V5.0 rows: ['Blood Plasma', 'Blood Serum', 'Lymph']
+
+=== EXACT-MATCH RAW COLE-COLE PARAMETER DIFFS ===
+  blood                  <-> Blood                     : ['tau1:8.377e-12->8.377000000000001e-12', 'tau2:1.3263e-07->1.32629e-07', 'tau3:0.00015916->0.000159155']
+  bone_cancellous        <-> Bone (Cancellous)         : ['tau3:0.00015916->0.000159155']
+  bone_cortical          <-> Bone (Cortical)           : ['tau3:0.00015916->0.000159155']
+  brain_grey_matter      <-> Brain (Grey Matter)       : ['tau3:0.0001061->0.00010610299999999998']
+  brain_white_matter     <-> Brain (White Matter)      : ['tau2:7.958e-09->7.958000000000001e-09']
+  csf                    <-> Cerebrospinal Fluid       : ['tau3:0.00015916->0.000159155']
+  fat_infiltrated        <-> Fat (Average Infiltrated) : ['tau1:7.96e-12->7.958e-12', 'tau2:1.592e-08->1.5915e-08', 'tau3:0.00015915->0.000159155']
+  fat_not_infiltrated    <-> Fat (Not Infiltrated)     : ['tau3:0.00015916->0.000159155']
+  muscle                 <-> Muscle                    : ['tau2:3.5368e-07->3.53678e-07']
+  skin_dry               <-> Skin                      : ['tau2:3.2481e-08->3.2481000000000005e-08', 'tau3:0.00015916->0.000159155']
+
+Max |Δσ%| across exact-match rows:  0.001615%
+Max |Δε_r%| across exact-match rows: 0.003566%
+Pathology hits in IT'IS V5.0: []
+Dura (info only): 10k=0.5013 S/m / 904.7, 100k=0.5019 S/m / 326.3
+
+=== 10 & 100 kHz SUMMARY (core + variants) ===
+  scalp                     | Muscle                    |  10k | sig=0.340831   vs 0.3408315  (  0.000145%) | er=25908.71  vs 25908.7082 (    -7e-06%) | EXACT_<=0.01%
+  scalp                     | Muscle                    | 100k | sig=0.361849   vs 0.36184848 ( -0.000145%) | er=8089.15   vs 8089.1535 (   4.3e-05%) | EXACT_<=0.01%
+  scalp                     | Scalp                     |  10k | sig=0.340831   vs 0.00020408 (-99.940122%) | er=25908.71  vs 1133.5616 (-95.624786%) | DIFF_>5%
+  scalp                     | Scalp                     | 100k | sig=0.361849   vs 0.00045129 (-99.875283%) | er=8089.15   vs 1119.2126 (-86.164027%) | DIFF_>5%
+  scalp                     | Skin                      |  10k | sig=0.340831   vs 0.00020408 (-99.940122%) | er=25908.71  vs 1133.5616 (-95.624786%) | DIFF_>5%
+  scalp                     | Skin                      | 100k | sig=0.361849   vs 0.00045129 (-99.875283%) | er=8089.15   vs 1119.2126 (-86.164027%) | DIFF_>5%
+  scalp                     | Fat (Average Infiltrated) |  10k | sig=0.340831   vs 0.04295375 (-87.397346%) | er=25908.71  vs 911.5375  (-96.481733%) | DIFF_>5%
+  scalp                     | Fat (Average Infiltrated) | 100k | sig=0.361849   vs 0.04340163 (-88.005597%) | er=8089.15   vs 101.4933  (-98.745316%) | DIFF_>5%
+  compact_skull             | Bone (Cortical)           |  10k | sig=0.02043    vs 0.02043033 (  0.001615%) | er=521.63    vs 521.6433  (  0.002544%) | EXACT_<=0.01%
+  compact_skull             | Bone (Cortical)           | 100k | sig=0.020791   vs 0.02079103 (  0.000122%) | er=227.64    vs 227.6418  (  0.000785%) | EXACT_<=0.01%
+  compact_skull             | Skull (Cortical)          |  10k | sig=0.02043    vs 0.02043033 (  0.001615%) | er=521.63    vs 521.6433  (  0.002544%) | EXACT_<=0.01%
+  compact_skull             | Skull (Cortical)          | 100k | sig=0.020791   vs 0.02079103 (  0.000122%) | er=227.64    vs 227.6418  (  0.000785%) | EXACT_<=0.01%
+  compact_skull             | Skull                     |  10k | sig=0.02043    vs 0.02043033 (  0.001615%) | er=521.63    vs 521.6433  (  0.002544%) | EXACT_<=0.01%
+  compact_skull             | Skull                     | 100k | sig=0.020791   vs 0.02079103 (  0.000122%) | er=227.64    vs 227.6418  (  0.000785%) | EXACT_<=0.01%
+  csf                       | Cerebrospinal Fluid       |  10k | sig=2.0        vs 2.0        (       0.0%) | er=109.0     vs 109.0     (    -2e-05%) | EXACT_<=0.01%
+  csf                       | Cerebrospinal Fluid       | 100k | sig=2.0        vs 2.00000023 (   1.1e-05%) | er=109.0     vs 108.9998  ( -0.000195%) | EXACT_<=0.01%
+  white_matter              | Brain (White Matter)      |  10k | sig=0.069483   vs 0.06948254 ( -0.000657%) | er=12467.95  vs 12467.9464 (  -2.9e-05%) | EXACT_<=0.01%
+  white_matter              | Brain (White Matter)      | 100k | sig=0.081846   vs 0.08184649 (  0.000593%) | er=2107.63   vs 2107.6281 (  -8.8e-05%) | EXACT_<=0.01%
+  gray_matter               | Brain (Grey Matter)       |  10k | sig=0.11487    vs 0.11486953 ( -0.000413%) | er=22241.13  vs 22240.5648 ( -0.002541%) | EXACT_<=0.01%
+  gray_matter               | Brain (Grey Matter)       | 100k | sig=0.133668   vs 0.13366689 ( -0.000828%) | er=3221.84   vs 3221.7786 ( -0.001905%) | EXACT_<=0.01%
+  blood                     | Blood                     |  10k | sig=0.700038   vs 0.70003826 (   3.8e-05%) | er=5248.17   vs 5248.1698 (    -4e-06%) | EXACT_<=0.01%
+  blood                     | Blood                     | 100k | sig=0.702922   vs 0.70292172 (    -4e-05%) | er=5120.01   vs 5120.0092 (  -1.6e-05%) | EXACT_<=0.01%
+  muscle                    | Muscle                    |  10k | sig=0.340831   vs 0.3408315  (  0.000145%) | er=25908.71  vs 25908.7082 (    -7e-06%) | EXACT_<=0.01%
+  muscle                    | Muscle                    | 100k | sig=0.361849   vs 0.36184848 ( -0.000145%) | er=8089.15   vs 8089.1535 (   4.3e-05%) | EXACT_<=0.01%
+  fat                       | Fat                       |  10k | sig=0.042954   vs 0.04295375 (  -0.00058%) | er=911.57    vs 911.5375  ( -0.003566%) | EXACT_<=0.01%
+  fat                       | Fat                       | 100k | sig=0.043402   vs 0.04340163 ( -0.000861%) | er=101.49    vs 101.4933  (  0.003213%) | EXACT_<=0.01%
+  fat                       | Fat (Average Infiltrated) |  10k | sig=0.042954   vs 0.04295375 (  -0.00058%) | er=911.57    vs 911.5375  ( -0.003566%) | EXACT_<=0.01%
+  fat                       | Fat (Average Infiltrated) | 100k | sig=0.043402   vs 0.04340163 ( -0.000861%) | er=101.49    vs 101.4933  (  0.003213%) | EXACT_<=0.01%
+  fat                       | SAT (Subcutaneous Fat)    |  10k | sig=0.042954   vs 0.04295375 (  -0.00058%) | er=911.57    vs 911.5375  ( -0.003566%) | EXACT_<=0.01%
+  fat                       | SAT (Subcutaneous Fat)    | 100k | sig=0.043402   vs 0.04340163 ( -0.000861%) | er=101.49    vs 101.4933  (  0.003213%) | EXACT_<=0.01%
+  fat                       | Fat (Not Infiltrated)     |  10k | sig=0.042954   vs 0.02383059 (-44.520679%) | er=911.57    vs 1085.2979 ( 19.058092%) | DIFF_>5%
+  fat                       | Fat (Not Infiltrated)     | 100k | sig=0.043402   vs 0.02441423 (-43.748606%) | er=101.49    vs 92.8847   ( -8.478936%) | DIFF_>5%
+  fat                       | Breast Fat                |  10k | sig=0.042954   vs 0.02467601 (-42.552478%) | er=911.57    vs 543.1332  (-40.417831%) | DIFF_>5%
+  fat                       | Breast Fat                | 100k | sig=0.043402   vs 0.02504866 (-42.286843%) | er=101.49    vs 70.6098   (-30.426841%) | DIFF_>5%
+  cortical_bone             | Bone (Cortical)           |  10k | sig=0.02043    vs 0.02043033 (  0.001615%) | er=521.63    vs 521.6433  (  0.002544%) | EXACT_<=0.01%
+  cortical_bone             | Bone (Cortical)           | 100k | sig=0.020791   vs 0.02079103 (  0.000122%) | er=227.64    vs 227.6418  (  0.000785%) | EXACT_<=0.01%
+  cortical_bone             | Skull (Cortical)          |  10k | sig=0.02043    vs 0.02043033 (  0.001615%) | er=521.63    vs 521.6433  (  0.002544%) | EXACT_<=0.01%
+  cortical_bone             | Skull (Cortical)          | 100k | sig=0.020791   vs 0.02079103 (  0.000122%) | er=227.64    vs 227.6418  (  0.000785%) | EXACT_<=0.01%
+  bone_cancellous_extra     | Bone (Cancellous)         |  10k | sig=0.082623   vs 0.08262303 (   3.9e-05%) | er=1657.7318 vs 1657.7719 (  0.002415%) | EXACT_<=0.01%
+  bone_cancellous_extra     | Bone (Cancellous)         | 100k | sig=0.08389188 vs 0.08389195 (   7.7e-05%) | er=471.7019  vs 471.7063  (  0.000932%) | EXACT_<=0.01%
+  bone_cancellous_extra     | Skull (Cancellous)        |  10k | sig=0.082623   vs 0.08262303 (   3.9e-05%) | er=1657.7318 vs 1657.7719 (  0.002415%) | EXACT_<=0.01%
+  bone_cancellous_extra     | Skull (Cancellous)        | 100k | sig=0.08389188 vs 0.08389195 (   7.7e-05%) | er=471.7019  vs 471.7063  (  0.000932%) | EXACT_<=0.01%
+  skin_dry_extra            | Skin                      |  10k | sig=0.00020408 vs 0.00020408 (       0.0%) | er=1133.5616 vs 1133.5616 (       0.0%) | EXACT_<=0.01%
+  skin_dry_extra            | Skin                      | 100k | sig=0.00045129 vs 0.00045129 (       0.0%) | er=1119.2126 vs 1119.2126 (       0.0%) | EXACT_<=0.01%
+  skin_dry_extra            | Scalp                     |  10k | sig=0.00020408 vs 0.00020408 (       0.0%) | er=1133.5616 vs 1133.5616 (       0.0%) | EXACT_<=0.01%
+  skin_dry_extra            | Scalp                     | 100k | sig=0.00045129 vs 0.00045129 (       0.0%) | er=1119.2126 vs 1119.2126 (       0.0%) | EXACT_<=0.01%
+  fat_not_infiltrated_extra | Fat (Not Infiltrated)     |  10k | sig=0.02383053 vs 0.02383059 (  0.000239%) | er=1085.2662 vs 1085.2979 (  0.002915%) | EXACT_<=0.01%
+  fat_not_infiltrated_extra | Fat (Not Infiltrated)     | 100k | sig=0.02441416 vs 0.02441423 (   0.00028%) | er=92.8834   vs 92.8847   (  0.001378%) | EXACT_<=0.01%
+  skin_wet_extra            | MISSING_IN_ITIS_V5_EXPORT |  10k | sig=0.00293173 vs            (          %) | er=29009.8513 vs           (          %) | MISSING_IN_ITIS_V5
+  skin_wet_extra            | MISSING_IN_ITIS_V5_EXPORT | 100k | sig=0.06583739 vs            (          %) | er=15356.7266 vs           (          %) | MISSING_IN_ITIS_V5
+
+Recommendation: NO_CONFIG_CHANGE_NEEDED
+Saved: eit_audit/stage3d_solver_diel_verify/results/dielectric_gabriel_vs_itis_v5.csv

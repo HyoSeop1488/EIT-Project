@@ -1,0 +1,58 @@
+{
+  "record_id": "22838627",
+  "http_status": 200,
+  "error": "",
+  "versions_status": 200,
+  "versions_error": "",
+  "versions": [
+    {
+      "id": "22838627",
+      "version": "",
+      "pub_date": "2026-09-28",
+      "doi": "10.5281/zenodo.22838627"
+    }
+  ],
+  "summary": {
+    "id": "22838627",
+    "conceptrecid": "22838626",
+    "doi": "10.5281/zenodo.22838627",
+    "conceptdoi": "10.5281/zenodo.22838626",
+    "title": "Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture",
+    "pub_date": "2026-09-28",
+    "resource_type": "publication/conferencepaper",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "creators": [
+      "Laís Moreira de Castro",
+      "Mauri Saraiva dos Santos",
+      "Luis G. de Sousa",
+      "Antonio Jefferson Mangueira Sales",
+      "Daniel Xavier Gouveia"
+    ],
+    "n_files": 1,
+    "total_bytes": 25962241,
+    "total_mb_si": 25.9622,
+    "filenames": [
+      "504 - Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture.pdf"
+    ],
+    "files_meta": [
+      {
+        "key": "504 - Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture.pdf",
+        "size": 25962241,
+        "checksum": "md5:ae2ea2ddd111466887bbeab95d819748",
+        "self_url": "https://zenodo.org/api/records/22838627/files/504%20-%20Development%20of%20an%20Electrical%20Impedance%20Tomography%20System%20Using%20an%20ESP32-Based%20Data%20Acquisition%20Architecture.pdf/content",
+        "download_url": "https://zenodo.org/records/22838627/files/504%20-%20Development%20of%20an%20Electrical%20Impedance%20Tomography%20System%20Using%20an%20ESP32-Based%20Data%20Acquisition%20Architecture.pdf?download=1"
+      }
+    ],
+    "keywords": [
+      "Electrical Impedance Tomography",
+      "ESP32",
+      "biomedical instrumentation",
+      "Howland current source"
+    ],
+    "description_snippet": "Several studies on Electrical Impedance Tomography (EIT) and impedance image reconstruction using the EIDORS framework have been reported in the literature. However, the implementation of complete EIT systems remains challenging due to the complexity of the analog front-end, current injection circuitry, signal acquisition, and image reconstruction. This work presents a noninvasive 16-electrode EIT system for reconstructing electrical impedance images of cylindrical phantoms using open-source software. The proposed architecture comprises a modified Howland current source delivering a 1 mA excitation current at 47.3 kHz, analog signal conditioning, electrode multiplexing, an ESP32-based data acquisition unit, and image reconstruction using the EIDORS framework in GNU Octave. A 16-electrode a",
+    "description_full_len": 1181,
+    "html_url": "https://zenodo.org/records/22838627"
+  },
+  "description_full_text": "Several studies on Electrical Impedance Tomography (EIT) and impedance image reconstruction using the EIDORS framework have been reported in the literature. However, the implementation of complete EIT systems remains challenging due to the complexity of the analog front-end, current injection circuitry, signal acquisition, and image reconstruction. This work presents a noninvasive 16-electrode EIT system for reconstructing electrical impedance images of cylindrical phantoms using open-source software. The proposed architecture comprises a modified Howland current source delivering a 1 mA excitation current at 47.3 kHz, analog signal conditioning, electrode multiplexing, an ESP32-based data acquisition unit, and image reconstruction using the EIDORS framework in GNU Octave. A 16-electrode adjacent stimulation protocol was adopted, providing 208 voltage measurements per acquisition cycle. Experimental results obtained with insulating objects immersed in a conductive phantom demonstrate that the proposed system is capable of detecting and localizing conductivity perturbations, validating the acquisition hardware and image reconstruction methodology for EIT research."
+}

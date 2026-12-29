@@ -1,0 +1,468 @@
+{
+  "generated_at_utc": "2026-12-27T00:30:43Z",
+  "method": "public Zenodo REST API fallback (zenodo CLI not installed)",
+  "target_records": {
+    "5898565": {
+      "summary": {
+        "platform": "Zenodo",
+        "id": "5898565",
+        "doi": "10.5281/zenodo.5898565",
+        "title": "An open-source and easily replicable hardware for Electrical Impedance Tomography",
+        "pub_date": "2022-01-05",
+        "resource_type": "dataset",
+        "license": "cc-by-4.0",
+        "access_right": "open",
+        "n_files": 5,
+        "total_bytes": 7939297,
+        "total_mb_si": 7.939,
+        "file_names": "EIT_BOM.pdf; EITHardware16E_Schematics.pdf; Additional_tests.pdf; EITHardware16E_Gerber.zip; EITHardware16E_EasyEDA.zip",
+        "in_stage1c_ext": "YES",
+        "source_query": "explicit_target",
+        "keywords": "",
+        "description_snippet": "Supplementary materials of the paper."
+      },
+      "description_full": "Supplementary materials of the paper.",
+      "creators": [
+        "Benoit Brazey",
+        "Yassine Haddab",
+        "Nabil Zemiti",
+        "Frederick Mailly",
+        "Pascal Nouet"
+      ],
+      "files": [
+        {
+          "key": "EIT_BOM.pdf",
+          "size": 167128,
+          "checksum": "md5:0254ecd3db20f3dfb0a2cb6bb9e4f60f"
+        },
+        {
+          "key": "EITHardware16E_Schematics.pdf",
+          "size": 785284,
+          "checksum": "md5:3c4b837b5e81444f159ea677d0635c99"
+        },
+        {
+          "key": "Additional_tests.pdf",
+          "size": 6066089,
+          "checksum": "md5:5c968a86897c706e3058f1d2c4d9286f"
+        },
+        {
+          "key": "EITHardware16E_Gerber.zip",
+          "size": 348784,
+          "checksum": "md5:c634d41a226f2187838ccc4ef72b1cc1"
+        },
+        {
+          "key": "EITHardware16E_EasyEDA.zip",
+          "size": 572012,
+          "checksum": "md5:b2084ac4ef1403be5ea6ef1b04455e2a"
+        }
+      ],
+      "downloaded_small_docs": [
+        {
+          "key": "EIT_BOM.pdf",
+          "bytes": 167128,
+          "status": "DOWNLOADED (167128 B)",
+          "cached_as": "zenodo_5898565_EIT_BOM.pdf"
+        },
+        {
+          "key": "EITHardware16E_Schematics.pdf",
+          "bytes": 785284,
+          "status": "DOWNLOADED (785284 B)",
+          "cached_as": "zenodo_5898565_EITHardware16E_Schematics.pdf"
+        },
+        {
+          "key": "EITHardware16E_Gerber.zip",
+          "bytes": 348784,
+          "status": "DOWNLOADED (348784 B)",
+          "cached_as": "zenodo_5898565_EITHardware16E_Gerber.zip"
+        },
+        {
+          "key": "EITHardware16E_EasyEDA.zip",
+          "bytes": 572012,
+          "status": "DOWNLOADED (572012 B)",
+          "cached_as": "zenodo_5898565_EITHardware16E_EasyEDA.zip"
+        }
+      ]
+    },
+    "5040246": {
+      "summary": {
+        "platform": "Zenodo",
+        "id": "5040246",
+        "doi": "10.5281/zenodo.5040246",
+        "title": "Simulation Circuits for A Time-Domain Approach to Electrical Impedance Tomography using Numerical Analysis of the Step Response",
+        "pub_date": "2021-06-29",
+        "resource_type": "dataset",
+        "license": "cc-by-4.0",
+        "access_right": "open",
+        "n_files": 2,
+        "total_bytes": 18430,
+        "total_mb_si": 0.018,
+        "file_names": "isotropic.asc; anisotropic.asc",
+        "in_stage1c_ext": "YES",
+        "source_query": "explicit_target",
+        "keywords": "",
+        "description_snippet": "SImulation circuits for the paper of the same name presented in the conference."
+      },
+      "description_full": "SImulation circuits for the paper of the same name presented in the conference.",
+      "creators": [
+        "David, Marcelo",
+        "Amran, Omer",
+        "Simhi, Ron",
+        "Simini, Franco"
+      ],
+      "files": [
+        {
+          "key": "isotropic.asc",
+          "size": 9198,
+          "checksum": "md5:108b2f69481254f99226b3aa539edf7a"
+        },
+        {
+          "key": "anisotropic.asc",
+          "size": 9232,
+          "checksum": "md5:82703a7a13d8fa5ef739487da4025570"
+        }
+      ],
+      "downloaded_small_docs": []
+    },
+    "18440110": {
+      "summary": {
+        "platform": "Zenodo",
+        "id": "18440110",
+        "doi": "10.5281/zenodo.18440110",
+        "title": "EIT dataset with MAX30009 and ADG706",
+        "pub_date": "2026-01-31",
+        "resource_type": "dataset",
+        "license": "cc-by-4.0",
+        "access_right": "open",
+        "n_files": 1,
+        "total_bytes": 1424816530,
+        "total_mb_si": 1424.817,
+        "file_names": "EIT_dataset(MAX30009+ADG706).zip",
+        "in_stage1c_ext": "YES",
+        "source_query": "explicit_target",
+        "keywords": "",
+        "description_snippet": "This is a time difference dataset from EIT, consisting of 200,000 simulation data points built using EIDORS and 79 data points collected by ourselves. The acquisition devices used were MAX30009 and ADG706, with a constant current source excitation of 49.984 kHz 1.28 mA (RMS) and 16 electrodes. The `base` folder contains our basic experiments, including simulation and test datasets of blocks, trian..."
+      },
+      "description_full": "This is a time difference dataset from EIT, consisting of 200,000 simulation data points built using EIDORS and 79 data points collected by ourselves. The acquisition devices used were MAX30009 and ADG706, with a constant current source excitation of 49.984 kHz 1.28 mA (RMS) and 16 electrodes. The `base` folder contains our basic experiments, including simulation and test datasets of blocks, triangles, and squares, labels, training files, and test files; the `transfer` folder contains the training set, validation set, training scripts, test results on simulation and test datasets, and comparison results with other methods; the `pretrained_checkpoint.pth` file contains pre-trained weights that can be directly used for transfer learning or testing.",
+      "creators": [
+        "Deng, Tianyi"
+      ],
+      "files": [
+        {
+          "key": "EIT_dataset(MAX30009+ADG706).zip",
+          "size": 1424816530,
+          "checksum": "md5:a997c896252fe53e3dd4758949a2a41b"
+        }
+      ],
+      "downloaded_small_docs": []
+    },
+    "24120439": {
+      "summary": {
+        "platform": "Zenodo",
+        "id": "24120439",
+        "doi": "10.5281/zenodo.24120439",
+        "title": "Open Electrical Impedance Tomography data from phantoms with moderate conductivity contrast for 2D and 3D reconstruction (KIT4 and KIT5)",
+        "pub_date": "2026-11-10",
+        "resource_type": "dataset",
+        "license": "cc-by-4.0",
+        "access_right": "open",
+        "n_files": 10,
+        "total_bytes": 210628345,
+        "total_mb_si": 210.628,
+        "file_names": "KIT4Agar_KIT5Head_DataTracking.xlsx; HeadPhantom.zip; KIT5HeadTank_DataTracking.pdf; GettingStarted.pdf; README.md; KIT4Agar_KIT5Head_DataTracking.pdf; KIT4AgarCylinderTank_DataTracking.pdf; AgarCylinderPhantom.zip; AgarChestPhantom.zip; KIT4AgarChestTank_DataTracking.pdf",
+        "in_stage1c_ext": "YES",
+        "source_query": "explicit_target",
+        "keywords": "electrical impedance tomography, EIT, experimental data, phantom data, image reconstruction, conductivity, inverse problems, agar phantom, head phantom, thoracic imaging, stroke imaging, KIT4, KIT5, i",
+        "description_snippet": "This dataset contains open Electrical Impedance Tomography (EIT) measurement data collected from biomedical imaging inspired phantoms with moderate conductivity contrasts. The measurements were made with the KIT4 and KIT5 EIT devices at the University of Eastern Finland. The data are intended for developing and testing EIT image reconstruction algorithms. The dataset includes: Agar cylinder and ch..."
+      },
+      "description_full": "This dataset contains open Electrical Impedance Tomography (EIT) measurement data collected from biomedical imaging inspired phantoms with moderate conductivity contrasts. The measurements were made with the KIT4 and KIT5 EIT devices at the University of Eastern Finland. The data are intended for developing and testing EIT image reconstruction algorithms. The dataset includes: Agar cylinder and chest-shaped phantoms (KIT4): thoracic imaging inspired measurements with agar targets. The setups are vertically uniform, with electrodes covering the full depth of the saline, so the data are also suitable for 2D reconstruction algorithms. Head-shaped phantom (KIT5): intracerebral hemorrhage imaging inspired measurements with conductive targets, with and without a resistive skull, for 3D reconstruction algorithms. Computational meshes (2D for the agar phantoms, 3D for the head phantom) and precomputed Jacobians. Example MATLAB codes , with sample reconstructions shown in the getting-started guide. See README.md for the file structure, data formats and instructions for running the example codes. The DataTracking PDFs give a quick overview of every experiment before you download the zips. This dataset is described in: Hamilton, S. J., Hauptmann, A., H&auml;nninen, A., Kolehmainen, V., Niskanen, J., Savolainen, T., &amp; Toivanen, J. (2026).&nbsp; Data Archive for 2D and 3D Electrical Impedance Tomography with moderate conductivity contrast phantoms . arXiv:2611.17225.",
+      "creators": [
+        "Hamilton, Sarah",
+        "Hauptmann, Andreas",
+        "H\u00e4nninen, Asko",
+        "Kolehmainen, Ville",
+        "Niskanen, Jukka",
+        "Savolainen, Tuomo",
+        "Toivanen, Jussi"
+      ],
+      "files": [
+        {
+          "key": "KIT4Agar_KIT5Head_DataTracking.xlsx",
+          "size": 11182668,
+          "checksum": "md5:95d6e9336980f5a5603c344f4ae9f8cb"
+        },
+        {
+          "key": "HeadPhantom.zip",
+          "size": 151384895,
+          "checksum": "md5:a3b7c24dfd85a2248cfe5e3292e9ef92"
+        },
+        {
+          "key": "KIT5HeadTank_DataTracking.pdf",
+          "size": 602985,
+          "checksum": "md5:260cc02dbb66102ff350c176a882ec50"
+        },
+        {
+          "key": "GettingStarted.pdf",
+          "size": 9115625,
+          "checksum": "md5:876f7385ab6322e76c8dff978581746e"
+        },
+        {
+          "key": "README.md",
+          "size": 3507,
+          "checksum": "md5:a0059e5940ba71f45a689e93f3254f55"
+        },
+        {
+          "key": "KIT4Agar_KIT5Head_DataTracking.pdf",
+          "size": 940310,
+          "checksum": "md5:4a2c9de54b19ae49f7d6e4fcbbe84700"
+        },
+        {
+          "key": "KIT4AgarCylinderTank_DataTracking.pdf",
+          "size": 122671,
+          "checksum": "md5:a277413fa36f07876fd91278f7871454"
+        },
+        {
+          "key": "AgarCylinderPhantom.zip",
+          "size": 12482688,
+          "checksum": "md5:658694f69f64075b6fefec2e2c597131"
+        },
+        {
+          "key": "AgarChestPhantom.zip",
+          "size": 24539080,
+          "checksum": "md5:8514af69c0277f339d5576dd4eb9a598"
+        },
+        {
+          "key": "KIT4AgarChestTank_DataTracking.pdf",
+          "size": 253916,
+          "checksum": "md5:bc092051e120de8437f5f51822139509"
+        }
+      ],
+      "downloaded_small_docs": []
+    },
+    "14833292": {
+      "summary": {
+        "platform": "Zenodo",
+        "id": "14833292",
+        "doi": "10.5281/zenodo.14833292",
+        "title": "A Time-Differential and a Frequency-Differential Electrical Impedance Tomography Dataset from Tank Experiments",
+        "pub_date": "2025-06-25",
+        "resource_type": "dataset",
+        "license": "cc-by-4.0",
+        "access_right": "open",
+        "n_files": 5,
+        "total_bytes": 1094202904,
+        "total_mb_si": 1094.203,
+        "file_names": "Dataset_Description.pdf; potato_target.pkl; v0.pkl; pla_target.pkl; noise.pkl",
+        "in_stage1c_ext": "YES",
+        "source_query": "explicit_target",
+        "keywords": "Electrical Impedance Tomography, EIT, Frequency-Differential Electrical Impedance Tomography, fdEIT, Time-Differential Electrical Impedance Tomography, tdEIT, Phantom Tank, Electrical Impendance Tomog",
+        "description_snippet": "Electrical Impedance Tomography (EIT) often lacks publicly available datasets, particularly for frequency-differential EIT (fdEIT). This documentation covers two datasets recorded in tank experiments: one for time-differential EIT (tdEIT) and another for fdEIT. These datasets are intended for algorithm development, calculation or training, and validation."
+      },
+      "description_full": "Electrical Impedance Tomography (EIT) often lacks publicly available datasets, particularly for frequency-differential EIT (fdEIT). This documentation covers two datasets recorded in tank experiments: one for time-differential EIT (tdEIT) and another for fdEIT. These datasets are intended for algorithm development, calculation or training, and validation.",
+      "creators": [
+        "Nolte, Theresa",
+        "Gudjons, Lars",
+        "Hoog Antink, Christoph"
+      ],
+      "files": [
+        {
+          "key": "Dataset_Description.pdf",
+          "size": 5132610,
+          "checksum": "md5:1de9bec9af37bb57c8181eb170d6abc2"
+        },
+        {
+          "key": "potato_target.pkl",
+          "size": 588609263,
+          "checksum": "md5:c1a2888b61638cb27c04c994106fe8e5"
+        },
+        {
+          "key": "v0.pkl",
+          "size": 2350,
+          "checksum": "md5:78e8d6a4e4259c049ffa1bd0c9f59593"
+        },
+        {
+          "key": "pla_target.pkl",
+          "size": 496838915,
+          "checksum": "md5:78d5163d66e7936095b7031ed7f540da"
+        },
+        {
+          "key": "noise.pkl",
+          "size": 3619766,
+          "checksum": "md5:b293c66c73b3abb05355a7f9dc2d3396"
+        }
+      ],
+      "downloaded_small_docs": []
+    }
+  },
+  "query_stats": {
+    "q1_ad5940_eit": {
+      "query": "\"AD5940\" EIT",
+      "total_reported": 871,
+      "returned": 20,
+      "new_vs_stage1c": 18,
+      "ids": [
+        "10495815",
+        "7567959",
+        "25565518",
+        "15056675",
+        "25556147",
+        "8133612",
+        "22213741",
+        "5521531",
+        "22285748",
+        "20132646",
+        "7192883",
+        "10887435",
+        "10885562",
+        "10887336",
+        "1489110",
+        "4925841",
+        "21359298",
+        "24354148",
+        "10435130",
+        "14732758"
+      ]
+    },
+    "q2_max30009_eit": {
+      "query": "\"MAX30009\" EIT",
+      "total_reported": 870,
+      "returned": 20,
+      "new_vs_stage1c": 18,
+      "ids": [
+        "10495815",
+        "7567959",
+        "25565518",
+        "15056675",
+        "25556147",
+        "8133612",
+        "22213741",
+        "5521531",
+        "22285748",
+        "20132646",
+        "7192883",
+        "10887435",
+        "10885562",
+        "10887336",
+        "1489110",
+        "4925841",
+        "21359298",
+        "24354148",
+        "10435130",
+        "14732758"
+      ]
+    },
+    "q3_adg_mux_eit": {
+      "query": "\"ADG1606\" EIT OR \"ADG706\" EIT",
+      "total_reported": 869,
+      "returned": 20,
+      "new_vs_stage1c": 18,
+      "ids": [
+        "10495815",
+        "7567959",
+        "25565518",
+        "15056675",
+        "25556147",
+        "8133612",
+        "22213741",
+        "5521531",
+        "22285748",
+        "20132646",
+        "7192883",
+        "10887435",
+        "10885562",
+        "10887336",
+        "1489110",
+        "4925841",
+        "21359298",
+        "24354148",
+        "10435130",
+        "14732758"
+      ]
+    },
+    "q4_howland_eit": {
+      "query": "\"Howland\" \"electrical impedance tomography\"",
+      "total_reported": 1164,
+      "returned": 20,
+      "new_vs_stage1c": 18,
+      "ids": [
+        "5482861",
+        "5645099",
+        "4806217",
+        "3465722",
+        "3601851",
+        "3457968",
+        "4013322",
+        "21167281",
+        "4013349",
+        "5077941",
+        "14225438",
+        "21390027",
+        "7495740",
+        "1257670",
+        "8037618",
+        "3247168",
+        "583266",
+        "10801591",
+        "1203914",
+        "18168"
+      ]
+    },
+    "q5_mf_eit_hw": {
+      "query": "\"multi-frequency EIT\" hardware OR AFE",
+      "total_reported": 41126,
+      "returned": 20,
+      "new_vs_stage1c": 20,
+      "ids": [
+        "56275",
+        "15101090",
+        "1422694",
+        "5115844",
+        "21359298",
+        "25056096",
+        "18277531",
+        "13940412",
+        "7329078",
+        "10035889",
+        "7967506",
+        "10906097",
+        "11238020",
+        "18714278",
+        "13999732",
+        "6812200",
+        "15132795",
+        "19166387",
+        "10160106",
+        "17153668"
+      ]
+    },
+    "q6_cranial_phantom": {
+      "query": "\"cranial EIT\" phantom \"head\"",
+      "total_reported": 245648,
+      "returned": 20,
+      "new_vs_stage1c": 20,
+      "ids": [
+        "10722466",
+        "4084660",
+        "8192513",
+        "12700802",
+        "5725260",
+        "8192778",
+        "1643416",
+        "7840374",
+        "10667939",
+        "4420453",
+        "6542233",
+        "24437282",
+        "25148702",
+        "17879108",
+        "21550597",
+        "11503556",
+        "13341214",
+        "11174653",
+        "21596789",
+        "2542717"
+      ]
+    }
+  },
+  "unique_records_count": 84,
+  "new_vs_stage1c_count": 75
+}

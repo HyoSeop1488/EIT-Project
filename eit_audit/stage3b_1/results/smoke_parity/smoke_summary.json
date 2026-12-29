@@ -1,0 +1,49 @@
+{
+  "mode": "smoke_int8_bundle_eval",
+  "results": [
+    {
+      "mode": "extremity",
+      "task": "binary",
+      "bundle": "eit_audit/stage2b/models/extremity_binary_MLP32_16_int8.npz",
+      "flash_int8_bytes": 7576,
+      "macs": 7184,
+      "int8_40dB": 0.9169562500000001,
+      "metric": "AUROC",
+      "int8_30dB": 0.7653125
+    },
+    {
+      "mode": "extremity",
+      "task": "sector8",
+      "bundle": "eit_audit/stage2b/models/extremity_sector8_MLP64_32_int8.npz",
+      "flash_int8_bytes": 16448,
+      "macs": 15616,
+      "int8_40dB": 0.75,
+      "metric": "Acc",
+      "int8_30dB": 0.475
+    },
+    {
+      "mode": "cranial",
+      "task": "binary",
+      "bundle": "eit_audit/stage2b/models/cranial_binary_MLP32_16_int8.npz",
+      "flash_int8_bytes": 7576,
+      "macs": 7184,
+      "int8_40dB": 0.76919375,
+      "metric": "AUROC",
+      "int8_30dB": 0.61691875
+    },
+    {
+      "mode": "cranial",
+      "task": "sector8",
+      "bundle": "eit_audit/stage2b/models/cranial_sector8_MLP64_32_int8.npz",
+      "flash_int8_bytes": 16448,
+      "macs": 15616,
+      "int8_40dB": 0.56,
+      "metric": "Acc",
+      "int8_30dB": 0.3225
+    }
+  ],
+  "device_used": "cpu",
+  "config_path": "configs/baseline_mvp.json",
+  "data_dir": "eit_audit/stage2a/data",
+  "elapsed_s": 0.651
+}

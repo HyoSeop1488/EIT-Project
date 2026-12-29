@@ -1,0 +1,336 @@
+=== STEP 0 SCHEMA INSPECTION ===
+
+--- RECORD 18407993: 51 extracted files ---
+  Data_Repository/EIT_Reconstructions/Read_Me.txt | bytes=1782 | lines=27 | md5=c2d50a6d
+    TXT: *The folders Freq_Diff_L0_images, Freq_Diff_L1_images, Time_Diff_L0_images, and Time_Diff_L1_images contain the images reconstructed using Electrical Impedance Tomography. These images were subsequently used for image processing and for the calculation of quantitative metrics to assess the reconstruction capability in detecting inclusions at different positions and measurement frequencies, as well as to compare both methods (time-difference and frequency-difference).
+    TXT: 
+    TXT: L0--> Level Zero (ring of electrodes close to the chest)
+    TXT: L1--> Level One (ring of electrodes close to the tip of the shape cup sensor)
+    TXT: 
+    TXT: Within each Freq_Diff_LX_images folder, the images are labeled as follows:
+    TXT: 
+    TXT: Cal_10k --> Reference EIT Image
+    TXT: E6_1M-->  EIT Image at 1 MHz for inclusion in front of Electrode 6
+    TXT: E6_50k--> EIT Image at 50 kHz for inclusion in front of Electrode 6
+    TXT: E6_500k--> EIT Image at 500 kHz for inclusion in front of Electrode 6
+    TXT: E16_1M--> EIT Image at 1 MHz for inclusion in front of Electrode 16
+    TXT: E16_50k--> EIT Image at 50 kHz for inclusion in front of Electrode 16
+    TXT: E16_500k--> EIT Image at 500 kHz for inclusion in front of Electrode 16
+    TXT: 
+    TXT: Within each Time_Diff_LX_images folder, the images are labeled as follows:
+    TXT: 
+    TXT: CCE6_1M--> EIT Image at 1 MHz for inclusion in front of Electrode 6
+    TXT: CCE6_50k -->EIT Image at 50 kHz for inclusion in front of Electrode 6
+    TXT: CCE6_500k -->EIT Image at 500 kHz for inclusion in front of Electrode 6
+    TXT: CCE16_1M-->EIT Image at 1 MHz for inclusion in front of Electrode 16
+    TXT: CCE16_50k -->EIT Image at 50 kHz for inclusion in front of Electrode 16
+    TXT: CCE16_500k -->EIT Image at 500 kHz for inclusion in front of Electrode 16
+    TXT: 
+    TXT: SC_1M --> Reference EIT Image at 1MHz
+    TXT: SC_50k --> Reference EIT Image at 50 kHz
+    TXT: SC_500k --> Reference EIT Image at 500 kHz
+  Data_Repository/Instructions.txt | bytes=791 | lines=7 | md5=51f8881c
+    TXT: This repository contains voltage measurement data used for the reconstruction of EIT images (folder name: experimental_measurements). The resulting EIT images are stored in the EIT_Reconstructions folder. These images were digitally processed to compute different quantitative metrics in order to evaluate the performance of the two methodologies (time-difference versus frequency-difference) in detecting inclusions that simulate carcinomas in female breast-shaped phantoms.
+    TXT: 
+    TXT: Instruction:
+    TXT: 1) to see voltages measurements data, open the folder : experimental_measurements
+    TXT: 2) to access the EIT recosntructions images, open the folder:
+    TXT: EIT_Reconstructions
+    TXT: 3) read the .txt files named "readme"for detailled information about the storage data and figures whitin the folders of interest.
+  Data_Repository/experimental_measurements/Read_Me2.txt | bytes=4269 | lines=62 | md5=e3925aca
+    TXT: ***The excel archives contain the data of 104 independent voltage measurements, corresponding to evaluation and reference frequencies. These data are used to reconstruct Frequency-Difference  EIT images. ***
+    TXT: 
+    TXT: The data of level zero is contained in Freq_Diff_L0_Data.xlsx, the sheets are organized as follow:
+    TXT: 
+    TXT: *Experimental measurements with the inclusion in front of electrode 16:
+    TXT: 
+    TXT: *The EIT reconstruction corresponding to the no-inclusion case at a given experimental frequency is obtained by computing the frequency-difference voltage between DifFreq_Cali_10K_E16_CALI and DifFreq_Cali_10K_E16_Med_10k_MEAS.
+    TXT: *Experimental case reconstructions are obtained by calculating the voltage difference between the reference measurements and the corresponding experimental measurements at a specific frequency. 
+    TXT: 
+    TXT: DifFreq_Cali_10K_E16_CALI--> reference measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E16_Med_10k_MEAS --> experimental measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E16_Med_50k_MEAS--> experimental measurements at 50kHz
+    TXT: DifFreq_Cali_10K_E16_Med_500k_MEAS--> experimental measurements at 500kHz
+    TXT: DifFreq_Cali_10K_E16_Med_1M_MEAS--> experimental measurements at 1MHz
+    TXT: 
+    TXT: *Experimental measurements with the inclusion in front of electrode 6
+    TXT: *The EIT reconstruction corresponding to the no-inclusion case at a given experimental frequency is obtained by computing the frequency-difference voltage between DifFreq_Cali_10K_E6_CALI and DifFreq_Cali_10K_E6_Med_10k_MEAS.
+    TXT: DifFreq_Cali_10K_E6_CALI --> reference measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E6_Med_10k_MEAS --> experimental measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E6_Med_50k_MEAS --> experimental measurements at 50kHz
+    TXT: DifFreq_Cali_10K_E6_Med_500k_MEAS --> experimental measurements at 500kHz
+    TXT: DifFreq_Cali_10K_E6_Med_1M_MEAS --> experimental measurements at 1MHz
+    TXT: 
+    TXT: The data of level one is contained in Freq_Diff_L1_Data.xlsx, the sheets are organized as follow:
+    TXT: 
+    TXT: *Experimental measurements with the inclusion in front of electrode 16
+    TXT: DifFreq_Cali_10K_E16_CALI--> reference measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E16_Med_10k_MEAS --> experimental measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E16_Med_50k_MEAS--> experimental measurements at 50kHz
+    TXT: DifFreq_Cali_10K_E16_Med_500k_MEAS--> experimental measurements at 500kHz
+  SinHeader_DF_L0/DifFreq_Cali_10K_E1_CALI.csv | bytes=1745 | lines=104 | md5=581691ca
+  SinHeader_DF_L0/DifFreq_Cali_10K_E1_Med_10K_MEASURE.csv | bytes=1744 | lines=104 | md5=57cce72a
+  SinHeader_DF_L0/DifFreq_Cali_10K_E1_Med_1M_MEASURE.csv | bytes=1744 | lines=104 | md5=c2f49bc7
+  SinHeader_DF_L0/DifFreq_Cali_10K_E1_Med_500K_MEASURE.csv | bytes=1739 | lines=104 | md5=16eabb30
+  SinHeader_DF_L0/DifFreq_Cali_10K_E1_Med_50K_MEASURE.csv | bytes=1731 | lines=104 | md5=2521c462
+  SinHeader_DF_L0/DifFreq_Cali_10K_E6_CALI.csv | bytes=1743 | lines=104 | md5=7fe99323
+  SinHeader_DF_L0/DifFreq_Cali_10K_E6_Med_10K_MEASURE.csv | bytes=1730 | lines=104 | md5=867767fb
+  SinHeader_DF_L0/DifFreq_Cali_10K_E6_Med_1M_MEASURE.csv | bytes=1739 | lines=104 | md5=acfaa403
+  SinHeader_DF_L0/DifFreq_Cali_10K_E6_Med_500K_MEASURE.csv | bytes=1750 | lines=104 | md5=6be11cc2
+  SinHeader_DF_L0/DifFreq_Cali_10K_E6_Med_50K_MEASURE.csv | bytes=1742 | lines=104 | md5=6beb5887
+  SinHeader_DF_L0/Read_Me.txt | bytes=1080 | lines=18 | md5=b10a98ae
+    TXT: The excel archives contain the data of 104 independet voltage measurements, corresponding to evaluation and reference frequencies, at level zero. These data are used to recosntruct Frequency-Difference  EIT images. 
+    TXT: 
+    TXT: *Experimental measurements with the inclusion in front of electrode 16
+    TXT: DifFreq_Cali_10K_E16_CALI--> reference measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E16_Med_10k_MEAS --> experimental measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E16_Med_50k_MEAS--> experimental measurements at 50kHz
+    TXT: DifFreq_Cali_10K_E16_Med_500k_MEAS--> experimental measurements at 500kHz
+    TXT: DifFreq_Cali_10K_E16_Med_1M_MEAS--> experimental measurements at 1MHz
+    TXT: 
+    TXT: *Experimental measurements with the inclusion infront of electrode 6
+    TXT: DifFreq_Cali_10K_E6_CALI --> reference measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E6_Med_10k_MEAS --> experimental measurements at 10kHz
+    TXT: DifFreq_Cali_10K_E6_Med_50k_MEAS --> experimental measurements at 50kHz
+    TXT: DifFreq_Cali_10K_E6_Med_500k_MEAS --> experimental measurements at 500kHz
+    TXT: DifFreq_Cali_10K_E6_Med_1M_MEAS --> experimental measurements at 1MHz
+    TXT: 
+    TXT: 
+    TXT: 		
+  SinHeader_DF_L1/DifFreq_Cali_10K_E1_CALI.CSV | bytes=1757 | lines=104 | md5=c57d42bc
+  SinHeader_DF_L1/DifFreq_Cali_10K_E1_Med_10K_MEASURE.CSV | bytes=1738 | lines=104 | md5=d07e0b81
+  SinHeader_DF_L1/DifFreq_Cali_10K_E1_Med_1M_MEASURE.CSV | bytes=1743 | lines=104 | md5=3c07f30b
+  SinHeader_DF_L1/DifFreq_Cali_10K_E1_Med_500K_MEASURE.CSV | bytes=1741 | lines=104 | md5=524ff76d
+  SinHeader_DF_L1/DifFreq_Cali_10K_E1_Med_50K_MEASURE.CSV | bytes=1746 | lines=104 | md5=ab72f224
+  SinHeader_DF_L1/DifFreq_Cali_10K_E6_CALI.CSV | bytes=1734 | lines=104 | md5=ef430800
+  SinHeader_DF_L1/DifFreq_Cali_10K_E6_Med_10K_MEASURE.CSV | bytes=1739 | lines=104 | md5=9e7db5db
+  SinHeader_DF_L1/DifFreq_Cali_10K_E6_Med_1M_2_MEASURE.CSV | bytes=1752 | lines=104 | md5=95bc4b7d
+  SinHeader_DF_L1/DifFreq_Cali_10K_E6_Med_1M_MEASURE.CSV | bytes=1739 | lines=104 | md5=bae463d3
+  SinHeader_DF_L1/DifFreq_Cali_10K_E6_Med_500K_MEASURE.CSV | bytes=1741 | lines=104 | md5=0c58b0f7
+  SinHeader_DF_L1/DifFreq_Cali_10K_E6_Med_50K_MEASURE.CSV | bytes=1740 | lines=104 | md5=67cd37ed
+  SinHeader_DT_L0/Med_1M_CALI.csv | bytes=1753 | lines=104 | md5=c4aea5a6
+  SinHeader_DT_L0/Med_1M_E1_MEASURE.csv | bytes=1753 | lines=104 | md5=16e3c028
+  SinHeader_DT_L0/Med_1M_E6_2_MEASURE.csv | bytes=1744 | lines=104 | md5=5abe0ef2
+  SinHeader_DT_L0/Med_1M_E6_MEASURE.csv | bytes=1741 | lines=104 | md5=28d85a09
+  SinHeader_DT_L0/Med_1M_Vacio_MEASURE.csv | bytes=1749 | lines=104 | md5=6812dd60
+  SinHeader_DT_L0/Med_500K_CALI.csv | bytes=1752 | lines=104 | md5=636fd4e9
+  SinHeader_DT_L0/Med_500K_E1_MEASURE.csv | bytes=1735 | lines=104 | md5=488fe0e7
+  SinHeader_DT_L0/Med_500K_E6_MEASURE.csv | bytes=1742 | lines=104 | md5=cb41c39a
+  SinHeader_DT_L0/Med_500K_Vacio_MEASURE.csv | bytes=1745 | lines=104 | md5=fb5af286
+  SinHeader_DT_L0/Med_50K_CALI.csv | bytes=1744 | lines=104 | md5=11183265
+  SinHeader_DT_L0/Med_50K_Carne_E1_MEASURE.csv | bytes=1747 | lines=104 | md5=0e586af1
+  SinHeader_DT_L0/Med_50K_Carne_E6_MEASURE.csv | bytes=1745 | lines=104 | md5=7e71326b
+  SinHeader_DT_L0/Med_50K_Vacio_MEASURE.csv | bytes=1754 | lines=104 | md5=03e729e2
+  SinHeader_DT_L1/Med_1M_CALI.csv | bytes=3211 | lines=104 | md5=46921224
+  SinHeader_DT_L1/Med_1M_E1_MEASURE.csv | bytes=1740 | lines=104 | md5=e7883d2c
+  SinHeader_DT_L1/Med_1M_E6_2_MEASURE.csv | bytes=1745 | lines=104 | md5=4d6ea971
+  SinHeader_DT_L1/Med_1M_E6_MEASURE.csv | bytes=1744 | lines=104 | md5=b9e0d35d
+  SinHeader_DT_L1/Med_1M_Vacio_MEASURE.csv | bytes=1730 | lines=104 | md5=3b834d6b
+  SinHeader_DT_L1/Med_500K_CALI.csv | bytes=1745 | lines=104 | md5=4ade8888
+  SinHeader_DT_L1/Med_500K_E1_MEASURE.csv | bytes=1740 | lines=104 | md5=4c7dc749
+  SinHeader_DT_L1/Med_500K_E6_MEASURE.csv | bytes=1746 | lines=104 | md5=526f1160
+  SinHeader_DT_L1/Med_500K_Vacio_MEASURE.csv | bytes=1751 | lines=104 | md5=cf02cd26
+  SinHeader_DT_L1/Med_50K_CALI.csv | bytes=1756 | lines=104 | md5=a8724ac7
+  SinHeader_DT_L1/Med_50K_Carne_E1_MEASURE.csv | bytes=1755 | lines=104 | md5=41d2719c
+  SinHeader_DT_L1/Med_50K_Carne_E6_MEASURE.csv | bytes=1759 | lines=104 | md5=a4f658d0
+  SinHeader_DT_L1/Med_50K_Vacio_MEASURE.csv | bytes=1754 | lines=104 | md5=c50484ec
+
+--- SAMPLE CONTENT 18407993 ---
+  SAMPLE Data_Repository/EIT_Reconstructions/Read_Me.txt (lines=27):
+    *The folders Freq_Diff_L0_images, Freq_Diff_L1_images, Time_Diff_L0_images, and Time_Diff_L1_images contain the images reconstructed using Electrical Impedance Tomography. These images were subsequently used for image processing and for the calculation of quantitative metrics to assess the reconstruction capability in detecting inclusions at different positions and measurement frequencies, as well as to compare both methods (time-difference and frequency-difference).
+    
+    L0--> Level Zero (ring of electrodes close to the chest)
+    L1--> Level One (ring of electrodes close to the tip of the shape cup sensor)
+    
+    Within each Freq_Diff_LX_images folder, the images are labeled as follows:
+    ... TAIL:
+    SC_50k --> Reference EIT Image at 50 kHz
+    SC_500k --> Reference EIT Image at 500 kHz
+  SAMPLE Data_Repository/Instructions.txt (lines=7):
+    This repository contains voltage measurement data used for the reconstruction of EIT images (folder name: experimental_measurements). The resulting EIT images are stored in the EIT_Reconstructions folder. These images were digitally processed to compute different quantitative metrics in order to evaluate the performance of the two methodologies (time-difference versus frequency-difference) in detecting inclusions that simulate carcinomas in female breast-shaped phantoms.
+    
+    Instruction:
+    1) to see voltages measurements data, open the folder : experimental_measurements
+    2) to access the EIT recosntructions images, open the folder:
+    EIT_Reconstructions
+    ... TAIL:
+    EIT_Reconstructions
+    3) read the .txt files named "readme"for detailled information about the storage data and figures whitin the folders of interest.
+  SAMPLE Data_Repository/experimental_measurements/Read_Me2.txt (lines=62):
+    ***The excel archives contain the data of 104 independent voltage measurements, corresponding to evaluation and reference frequencies. These data are used to reconstruct Frequency-Difference  EIT images. ***
+    
+    The data of level zero is contained in Freq_Diff_L0_Data.xlsx, the sheets are organized as follow:
+    
+    *Experimental measurements with the inclusion in front of electrode 16:
+    
+    ... TAIL:
+    Med_500K_E6_MEASURE --> experimental measurements at 500K
+    Med_1M_E6_MEASURE --> experimental measurements at 1M
+  SAMPLE SinHeader_DF_L0/DifFreq_Cali_10K_E1_CALI.csv (lines=104):
+    273.5884,1.0791
+    219.3153,1.1455
+    175.8087,1.1895
+    173.1928,1.1885
+    176.4688,1.1855
+    175.151,1.1885
+    ... TAIL:
+    386.2222,1.0352
+    708.7761,0.9756
+  SAMPLE SinHeader_DF_L0/Read_Me.txt (lines=18):
+    The excel archives contain the data of 104 independet voltage measurements, corresponding to evaluation and reference frequencies, at level zero. These data are used to recosntruct Frequency-Difference  EIT images. 
+    
+    *Experimental measurements with the inclusion in front of electrode 16
+    DifFreq_Cali_10K_E16_CALI--> reference measurements at 10kHz
+    DifFreq_Cali_10K_E16_Med_10k_MEAS --> experimental measurements at 10kHz
+    DifFreq_Cali_10K_E16_Med_50k_MEAS--> experimental measurements at 50kHz
+    ... TAIL:
+    
+    		
+  SAMPLE SinHeader_DF_L1/DifFreq_Cali_10K_E1_CALI.CSV (lines=104):
+    255.7412,1.1045
+    183.2078,1.1279
+    161.8948,1.1328
+    158.8894,1.1338
+    157.7029,1.1328
+    169.3418,1.1328
+    ... TAIL:
+    198.2091,1.1328
+    303.8579,1.0654
+  SAMPLE SinHeader_DT_L0/Med_1M_CALI.csv (lines=104):
+    343.8599,1.0293
+    212.8375,1.1504
+    188.7838,1.1777
+    178.464,1.1904
+    176.4688,1.1914
+    181.8397,1.1836
+    ... TAIL:
+    268.5095,1.0869
+    469.3239,1.001
+  SAMPLE SinHeader_DT_L1/Med_1M_CALI.csv (lines=104):
+    295.9902,243.5802,-0.084635349
+    205.0086,198.2091,-0.01464849
+    183.2078,186.6732,0.008138013
+    179.8067,208.8864,0.065104295
+    166.1982,177.1314,0.027669239
+    157.113,153.0449,-0.011393259
+    ... TAIL:
+    216.8634,188.0776,-0.061849188
+    340.0155,275.6467,-0.091145918
+
+--- RECORD 19934632: 74 extracted files ---
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_1v_run01.csv | bytes=39913 | lines=1041 | md5=13027169
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_1v_run02.csv | bytes=38483 | lines=1041 | md5=d804b328
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_1v_run03.csv | bytes=38453 | lines=1041 | md5=5a1dc9e7
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_1v_run04.csv | bytes=38445 | lines=1041 | md5=1d525aa0
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_200mv_run01.csv | bytes=42443 | lines=1041 | md5=dfea8671
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_200mv_run02.csv | bytes=42107 | lines=1041 | md5=60f93d9a
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_200mv_run03.csv | bytes=42087 | lines=1041 | md5=d9716431
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_200mv_run04.csv | bytes=41947 | lines=1041 | md5=15fd61e4
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_2v_run01.csv | bytes=40050 | lines=1041 | md5=7ffaa604
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_2v_run02.csv | bytes=38503 | lines=1041 | md5=6e8db4a4
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_2v_run03.csv | bytes=38435 | lines=1041 | md5=5623300d
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_2v_run04.csv | bytes=38439 | lines=1041 | md5=6b36f84d
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_400mv_run01.csv | bytes=42666 | lines=1041 | md5=f786aac3
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_400mv_run02.csv | bytes=41733 | lines=1041 | md5=76341612
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_400mv_run03.csv | bytes=41778 | lines=1041 | md5=ba42df5c
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_400mv_run04.csv | bytes=41713 | lines=1041 | md5=a7f0af49
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_reference_material_1v.csv | bytes=40308 | lines=1041 | md5=dd780e76
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_reference_material_200mv.csv | bytes=48761 | lines=1041 | md5=c9453882
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_reference_material_2v.csv | bytes=40296 | lines=1041 | md5=347e9f7c
+  Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_reference_material_400mv.csv | bytes=48657 | lines=1041 | md5=3dbea6ba
+  Tissues_measurements/Chicken Tissue/eit_raw_Chicken_1khz_100khz_reference_material_1v.csv | bytes=40308 | lines=1041 | md5=dd780e76
+  Tissues_measurements/Chicken Tissue/eit_raw_Chicken_1khz_100khz_reference_material_200mv.csv | bytes=48761 | lines=1041 | md5=c9453882
+  Tissues_measurements/Chicken Tissue/eit_raw_Chicken_1khz_100khz_reference_material_2v.csv | bytes=40296 | lines=1041 | md5=347e9f7c
+  Tissues_measurements/Chicken Tissue/eit_raw_Chicken_1khz_100khz_reference_material_400mv.csv | bytes=48657 | lines=1041 | md5=3dbea6ba
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_1v_run01.csv | bytes=39911 | lines=1041 | md5=b6be2e58
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_1v_run02.csv | bytes=39437 | lines=1041 | md5=9b5cc395
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_1v_run03.csv | bytes=39426 | lines=1041 | md5=49596eae
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_1v_run04.csv | bytes=39413 | lines=1041 | md5=a78e09aa
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_200mv_run01.csv | bytes=43230 | lines=1041 | md5=b503328f
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_200mv_run02.csv | bytes=42591 | lines=1041 | md5=5b6aaf20
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_200mv_run03.csv | bytes=42496 | lines=1041 | md5=16a59acf
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_200mv_run04.csv | bytes=42495 | lines=1041 | md5=788a93f2
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_2v_run01.csv | bytes=39973 | lines=1041 | md5=6c8eee9d
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_2v_run02.csv | bytes=39509 | lines=1041 | md5=016bf1de
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_2v_run03.csv | bytes=39464 | lines=1041 | md5=87847618
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_2v_run04.csv | bytes=39449 | lines=1041 | md5=147e3b90
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_400mv_run01.csv | bytes=43113 | lines=1041 | md5=79c3dc6c
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_400mv_run02.csv | bytes=42759 | lines=1041 | md5=7b253e3d
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_400mv_run03.csv | bytes=42687 | lines=1041 | md5=55bc9892
+  Tissues_measurements/Chicken Tissue/eit_raw_chicken_1khz_100khz_400mv_run04.csv | bytes=42610 | lines=1041 | md5=7a5d1cba
+  Tissues_measurements/Pig_Tissue/eit_raw_Chicken_1khz_100khz_reference_material_1v.csv | bytes=40308 | lines=1041 | md5=dd780e76
+  Tissues_measurements/Pig_Tissue/eit_raw_Chicken_1khz_100khz_reference_material_200mv.csv | bytes=48761 | lines=1041 | md5=c9453882
+  Tissues_measurements/Pig_Tissue/eit_raw_Chicken_1khz_100khz_reference_material_2v.csv | bytes=40296 | lines=1041 | md5=347e9f7c
+  Tissues_measurements/Pig_Tissue/eit_raw_Chicken_1khz_100khz_reference_material_400mv.csv | bytes=48657 | lines=1041 | md5=3dbea6ba
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_1v_run01.csv | bytes=40149 | lines=1041 | md5=c0914b0c
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_1v_run02.csv | bytes=39050 | lines=1041 | md5=1dc2538d
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_1v_run03.csv | bytes=39038 | lines=1041 | md5=da83de21
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_1v_run04.csv | bytes=38977 | lines=1041 | md5=68378a6a
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_200mv_run01.csv | bytes=43299 | lines=1041 | md5=2920f252
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_200mv_run02.csv | bytes=41914 | lines=1041 | md5=4eef583c
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_200mv_run03.csv | bytes=41926 | lines=1041 | md5=359904f5
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_200mv_run04.csv | bytes=41914 | lines=1041 | md5=a688b488
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_2v_run01.csv | bytes=40124 | lines=1041 | md5=cd71a7cc
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_2v_run02.csv | bytes=39349 | lines=1041 | md5=fb8c19a8
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_2v_run03.csv | bytes=39208 | lines=1041 | md5=c19b4057
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_2v_run04.csv | bytes=39213 | lines=1041 | md5=fa6919cf
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_400mv_run01.csv | bytes=43285 | lines=1041 | md5=8b76ab40
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_400mv_run02.csv | bytes=41948 | lines=1041 | md5=51c4df03
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_400mv_run03.csv | bytes=41904 | lines=1041 | md5=c8002672
+  Tissues_measurements/Pig_Tissue/eit_raw_pork_1khz_100khz_400mv_run04.csv | bytes=41899 | lines=1041 | md5=3ead3cfb
+  Tissues_measurements_EIE/eie_beef_measurement_1khz_10khz_run_01.csv | bytes=3060 | lines=43 | md5=75f7f9e7
+  Tissues_measurements_EIE/eie_beef_measurement_1khz_10khz_run_02.csv | bytes=3110 | lines=43 | md5=b880d756
+  Tissues_measurements_EIE/eie_beef_vs_drug_measurement__1khz_10khz_run_01.csv | bytes=3646 | lines=43 | md5=13bd55ea
+  Tissues_measurements_EIE/eie_beef_vs_drug_measurement__1khz_10khz_run_02.csv | bytes=3646 | lines=43 | md5=13bd55ea
+  Tissues_measurements_EIE/eie_chicken_measurement__1khz_10khz_run_01.csv | bytes=3050 | lines=43 | md5=825b5180
+  Tissues_measurements_EIE/eie_chicken_measurement__1khz_10khz_run_02.csv | bytes=3074 | lines=43 | md5=cdd6cff5
+  Tissues_measurements_EIE/eie_chicken_vs_drug_measurement__1khz_10khz_run_01.csv | bytes=3067 | lines=43 | md5=4d606efd
+  Tissues_measurements_EIE/eie_chicken_vs_drug_measurement__1khz_10khz_run_02.csv | bytes=3659 | lines=43 | md5=97e46757
+  Tissues_measurements_EIE/eie_drug_measurement__1khz_10khz_run_01.csv | bytes=3064 | lines=43 | md5=5de0517b
+  Tissues_measurements_EIE/eie_drug_measurement__1khz_10khz_run_02.csv | bytes=3066 | lines=43 | md5=8c8a0e11
+  Tissues_measurements_EIE/eie_pork_measurement__1khz_10khz_run_01.csv | bytes=3064 | lines=43 | md5=95e128b5
+  Tissues_measurements_EIE/eie_pork_measurement__1khz_10khz_run_02.csv | bytes=3054 | lines=43 | md5=addc1f72
+  Tissues_measurements_EIE/eie_pork_vs_drug_measurement__1khz_10khz_run_01.csv | bytes=3061 | lines=43 | md5=8d4228e3
+  Tissues_measurements_EIE/eie_pork_vs_drug_measurement__1khz_10khz_run_02.csv | bytes=3644 | lines=43 | md5=c56ed497
+
+--- SAMPLE CONTENT 19934632 ---
+  SAMPLE Tissues_measurements/Beef Tissue/eit_raw_beef_1khz_100khz_1v_run01.csv (lines=1041):
+    Medicion,Par de Medicion,Voltaje de exitacion,Frecuencia,Magnitud,Fase,Conductividad
+    1,1--3,1V,10000,1063,5,0.000940734
+    2,1--4,1V,10000,1119,4,0.000893655
+    3,1--5,1V,10000,1065,4,0.000938967
+    4,1--6,1V,10000,955,3,0.00104712
+    5,1--7,1V,10000,1158,5,0.000863558
+    ... TAIL:
+    103,13--15,1V,100000,1536,21,0.000651042
+    104,13--16,1V,100000,1461,20,0.000684463
+  SAMPLE Tissues_measurements/Chicken Tissue/eit_raw_Chicken_1khz_100khz_reference_material_1v.csv (lines=1041):
+    Medicion,Par de Medicion,Voltaje de exitacion,Frecuencia,Magnitud,Fase,Conductividad
+    1,1--3,1V,10000,2072,11,0.000482625
+    2,1--4,1V,10000,2286,11,0.000437445
+    3,1--5,1V,10000,2286,11,0.000437445
+    4,1--6,1V,10000,2342,11,0.000426985
+    5,1--7,1V,10000,2400,12,0.000416667
+    ... TAIL:
+    103,13--15,1V,100000,3012,31,0.000332005
+    104,13--16,1V,100000,3312,35,0.000301932
+  SAMPLE Tissues_measurements/Pig_Tissue/eit_raw_Chicken_1khz_100khz_reference_material_1v.csv (lines=1041):
+    Medicion,Par de Medicion,Voltaje de exitacion,Frecuencia,Magnitud,Fase,Conductividad
+    1,1--3,1V,10000,2072,11,0.000482625
+    2,1--4,1V,10000,2286,11,0.000437445
+    3,1--5,1V,10000,2286,11,0.000437445
+    4,1--6,1V,10000,2342,11,0.000426985
+    5,1--7,1V,10000,2400,12,0.000416667
+    ... TAIL:
+    103,13--15,1V,100000,3012,31,0.000332005
+    104,13--16,1V,100000,3312,35,0.000301932
+  SAMPLE Tissues_measurements_EIE/eie_beef_measurement_1khz_10khz_run_01.csv (lines=43):
+    Impedance Spectroscopy,41 freqs,27/05/2025 19:22:56,,,,
+    freq / Hz,neg. Phase / �,Idc / uA,Z / Ohm,Z' / Ohm,-Z'' / Ohm,Cs / F
+    10000,8.034678055,6.613997,296.748991,293.836,41.477328,3.83716E-07
+    7949.125,9.115675077,6.38933,300.9002191,297.1,47.67108,4.19997E-07
+    6313.131,10.36689573,6.590062,305.3516809,300.367,54.948288,4.58798E-07
+    5010.02,11.79970133,6.762748,310.3787833,303.82,63.469652,5.00512E-07
+    ... TAIL:
+    1.258992,38.87836997,4.570086,8971.13937,6983.854,5630.908,2.24501E-05
+    0.999999,37.3672324,3.856294,10091.47457,8020.319,6124.732,2.59856E-05

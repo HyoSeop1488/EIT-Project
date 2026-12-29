@@ -1,0 +1,22 @@
+=== STAGE 3B-EXPLORE-PATHSENS3D: RESOLVED 15 PATHOLOGY CASES ===
+Sources: configs/dielectric_params.json & eit_audit/stage3b_explore_lit_pathology/results/pathology_lit_verification.json
+f1=10000 Hz, f2=100000 Hz, eps0=8.8541878128e-12 F/m
+Derived ratios: WM s2/s1=1.177928 (+17.79%), Yang17 clot/WM@50k=0.671344, Rasool solid/GM@200k=2.180490x, perinec/GM@200k=1.451247x
+
+case_id                          group                    s1       er1       s2       er2   s2/s1  tag
+------------------------------------------------------------------------------------------------------------------------------------------
+hem_clot_cur_5000                hemorrhage_clotted  0.07942   5000.00  0.07942   5000.00  1.0000  PARAMETRIC_PLACEHOLDER
+hem_clot_yang16_cd_abs           hemorrhage_clotted  0.07820   3994.00  0.08090   3320.00  1.0345  APPROX_DIGITIZED
+hem_clot_yang16_4ab_abs          hemorrhage_clotted  0.07970   4386.00  0.08270   3852.00  1.0376  APPROX_DIGITIZED
+hem_clot_yang16_cd_wmscaled      hemorrhage_clotted  0.04665   3994.00  0.05495   3320.00  1.1779  CROSS_SPECIES_RATIO_SENSITIVITY_BRACKET
+hem_fresh_gabriel                hemorrhage_clotted  0.70004   5248.17  0.70292   5120.01  1.0041  VERIFIED_PRIMARY_LITERATURE
+gbm_cur_disp_p25_er15            glioblastoma        0.30000  33361.69  0.37500   4832.77  1.2500  PARAMETRIC_PATHOLOGY_BRACKET / NEEDS_MANUAL_CITATION_CHECK
+gbm_rasool_wm_matched_er15       glioblastoma        0.30000  33361.69  0.35338   4832.77  1.1779  NEEDS_MANUAL_CITATION_CHECK
+gbm_rasool_wm_matched_er218      glioblastoma        0.30000  48496.57  0.35338   7025.19  1.1779  NEEDS_MANUAL_CITATION_CHECK
+gbm_rasool_solid_flat_er15       glioblastoma        0.36900  33361.69  0.36900   4832.77  1.0000  NEEDS_MANUAL_CITATION_CHECK
+gbm_rasool_solid_flat_er218      glioblastoma        0.36900  48496.57  0.36900   7025.19  1.0000  NEEDS_MANUAL_CITATION_CHECK
+gbm_rasool_perinec_flat_er145    glioblastoma        0.26000  32277.36  0.26000   4675.68  1.0000  NEEDS_MANUAL_CITATION_CHECK
+edema_cur_140hz_anchor           edema_ischemic      0.11800  12467.95  0.12300   2107.63  1.0424  PARAMETRIC_PATHOLOGY_BRACKET / NEEDS_MANUAL_CITATION_CHECK
+edema_moderate_030_flat          edema_ischemic      0.30000  12467.95  0.30000   2107.63  1.0000  PARAMETRIC_MIXING_BRACKET
+edema_plasma_proxy_071           edema_ischemic      0.71000  12467.95  0.71000   2107.63  1.0000  MODELING_PROXY_ONLY
+ischemic_cytotoxic_yang16_cd     edema_ischemic      0.12790  19615.00  0.14610   3360.00  1.1423  APPROX_DIGITIZED_CYTOTOXIC_ISCHEMIC_RABBIT_GM_CONTROL

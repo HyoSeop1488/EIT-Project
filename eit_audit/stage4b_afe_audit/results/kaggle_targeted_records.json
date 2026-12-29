@@ -1,0 +1,106 @@
+{
+  "query_stats": {
+    "k1_ad5940": {
+      "query": "AD5940",
+      "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    "k2_max30009": {
+      "query": "MAX30009",
+      "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    "k3_fdeit": {
+      "query": "fdEIT",
+      "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    "k4_mf_eit": {
+      "query": "multi-frequency EIT",
+      "returned": 1,
+      "new_vs_stage1a": 0
+    },
+    "k5_howland_bioz": {
+      "query": "Howland bioimpedance",
+      "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    "k6_eit": {
+      "query": "electrical impedance tomography",
+      "returned": 4,
+      "new_vs_stage1a": 0
+    }
+  },
+  "unique_records_count": 4,
+  "new_vs_stage1a_count": 0,
+  "records": [
+    {
+      "platform": "Kaggle",
+      "id": "yashanathaniel/asthma-respiratory-dataset",
+      "doi": "",
+      "title": " Asthma vs Healthy (Binary Classification)",
+      "pub_date": "",
+      "resource_type": "dataset",
+      "license": "UNKNOWN",
+      "access_right": "kaggle",
+      "n_files": "",
+      "total_bytes": "",
+      "total_mb_si": "",
+      "file_names": "",
+      "in_stage1a_or_1c": "YES",
+      "source_query": "k4_mf_eit;k6_eit",
+      "keywords": "",
+      "description_snippet": ""
+    },
+    {
+      "platform": "Kaggle",
+      "id": "scaomath/eletrical-impedance-tomography-dataset",
+      "doi": "",
+      "title": "Eletrical Impedance Tomography dataset",
+      "pub_date": "",
+      "resource_type": "dataset",
+      "license": "UNKNOWN",
+      "access_right": "kaggle",
+      "n_files": "",
+      "total_bytes": "",
+      "total_mb_si": "",
+      "file_names": "",
+      "in_stage1a_or_1c": "YES",
+      "source_query": "k6_eit",
+      "keywords": "",
+      "description_snippet": ""
+    },
+    {
+      "platform": "Kaggle",
+      "id": "eehernandez/eit-signal-reconstruction",
+      "doi": "",
+      "title": "ITL-6K",
+      "pub_date": "",
+      "resource_type": "dataset",
+      "license": "UNKNOWN",
+      "access_right": "kaggle",
+      "n_files": "",
+      "total_bytes": "",
+      "total_mb_si": "",
+      "file_names": "",
+      "in_stage1a_or_1c": "YES",
+      "source_query": "k6_eit",
+      "keywords": "",
+      "description_snippet": ""
+    },
+    {
+      "platform": "Kaggle",
+      "id": "soumyajitpodder124/review-of-applications-of-artificial-intelligence",
+      "doi": "",
+      "title": "Review of applications of artificial intelligence",
+      "pub_date": "",
+      "resource_type": "dataset",
+      "license": "UNKNOWN",
+      "access_right": "kaggle",
+      "n_files": "",
+      "total_bytes": "",
+      "total_mb_si": "",
+      "file_names": "",
+      "in_stage1a_or_1c": "YES",
+      "source_query": "k6_eit",
+      "keywords": "",
+      "description_snippet": ""
+    }
+  ]
+}

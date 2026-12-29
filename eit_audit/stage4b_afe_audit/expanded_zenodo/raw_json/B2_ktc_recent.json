@@ -1,0 +1,81 @@
+{
+  "slug": "B2_ktc_recent",
+  "group": "B",
+  "query": "\"KTC2024\" OR \"KTC2025\" OR \"Kuopio Tomography Challenge\"",
+  "sort": "mostrecent",
+  "method": "PUBLIC_REST_API",
+  "requested_size": 100,
+  "effective_page_size": 25,
+  "hits_total": 1,
+  "fetched_count": 1,
+  "pages_fetched": 2,
+  "truncated": false,
+  "http_status": 200,
+  "error": "",
+  "urls_called": [
+    "https://zenodo.org/api/records?q=%22KTC2024%22+OR+%22KTC2025%22+OR+%22Kuopio+Tomography+Challenge%22&sort=mostrecent&size=100&page=1",
+    "https://zenodo.org/api/records?q=%22KTC2024%22+OR+%22KTC2025%22+OR+%22Kuopio+Tomography+Challenge%22&sort=mostrecent&size=25&page=1"
+  ],
+  "hits": [
+    {
+      "id": "10986692",
+      "conceptrecid": "8252369",
+      "doi": "10.5281/zenodo.10986692",
+      "conceptdoi": "10.5281/zenodo.8252369",
+      "title": "Kuopio Tomography Challenge 2023 open electrical impedance tomographic dataset (KTC 2023)",
+      "pub_date": "2024-04-17",
+      "resource_type": "dataset",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Räsänen, Mikko & Kuusela, Petri & Jauhiainen, Jyrki & Arif, Muhammad & Scheel, Kenneth & Savolainen, Tuomo & Seppänen, Aku"
+      ],
+      "n_files": 4,
+      "total_bytes": 6241392,
+      "total_mb_si": 6.2414,
+      "filenames": [
+        "Codes_Matlab.zip",
+        "EvaluationData_full.zip",
+        "Codes_Python.zip",
+        "EvaluationData.zip"
+      ],
+      "files_meta": [
+        {
+          "key": "Codes_Matlab.zip",
+          "size": 2014484,
+          "checksum": "md5:9b52f73c699e9a75af07984d3d885825",
+          "self_url": "https://zenodo.org/api/records/10986692/files/Codes_Matlab.zip/content",
+          "download_url": "https://zenodo.org/records/10986692/files/Codes_Matlab.zip?download=1"
+        },
+        {
+          "key": "EvaluationData_full.zip",
+          "size": 599040,
+          "checksum": "md5:340d9751f62001b0cc0e1a869bd429a6",
+          "self_url": "https://zenodo.org/api/records/10986692/files/EvaluationData_full.zip/content",
+          "download_url": "https://zenodo.org/records/10986692/files/EvaluationData_full.zip?download=1"
+        },
+        {
+          "key": "Codes_Python.zip",
+          "size": 3201639,
+          "checksum": "md5:aaf8ee2e9fb6c64e5ae6f5d18141e940",
+          "self_url": "https://zenodo.org/api/records/10986692/files/Codes_Python.zip/content",
+          "download_url": "https://zenodo.org/records/10986692/files/Codes_Python.zip?download=1"
+        },
+        {
+          "key": "EvaluationData.zip",
+          "size": 426229,
+          "checksum": "md5:b23be74ac5951ae93a12351552a12c5c",
+          "self_url": "https://zenodo.org/api/records/10986692/files/EvaluationData.zip/content",
+          "download_url": "https://zenodo.org/records/10986692/files/EvaluationData.zip?download=1"
+        }
+      ],
+      "keywords": [
+        "Electric impedance tomography",
+        "Limited data"
+      ],
+      "description_snippet": "Notice: v3 update 17.4.2023. Ground truth images were corrected slightly. The older ground truth images had a geometric distortion caused by cropping the photographs to the outer boundary of the imaging chamber, instead of the inner boundary on which the measurement electrodes were located. In addition, version 3 now contains both the limited EIT data used in the challenge evaluation, as well as the full EIT data with no measurements left out. It is recommended to download version v3 and replace the v2 version with it if using the data for research purposes. This dataset is primarily designed for the Kuopio Tomography Challenge 2023 (KTC 2023), but it can be used for generic algorithm research and development in 2D Electric Impedance Tomography (EIT) image reconstruction. The purpose of KT",
+      "description_full_len": 3260,
+      "html_url": "https://zenodo.org/records/10986692"
+    }
+  ]
+}

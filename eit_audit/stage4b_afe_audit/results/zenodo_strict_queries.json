@@ -1,0 +1,153 @@
+{
+  "s1_ad5940": {
+    "query": "\"AD5940\" AND (\"EIT\" OR \"electrical impedance tomography\")",
+    "total": 0,
+    "hits": []
+  },
+  "s2_max30009": {
+    "query": "\"MAX30009\" AND (\"EIT\" OR \"electrical impedance tomography\" OR \"bioimpedance\")",
+    "total": 2,
+    "hits": [
+      {
+        "id": "23314454",
+        "doi": "10.1007/978-3-032-28829-5_31",
+        "date": "2026-06-16",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 62.25,
+        "title": "Prediction of Body Composition with a Low-Cost and Wearable Bioimpedance Analysis Device Across Various Body Locations"
+      },
+      {
+        "id": "18440110",
+        "doi": "10.5281/zenodo.18440110",
+        "date": "2026-01-31",
+        "type": "dataset",
+        "license": "cc-by-4.0",
+        "mb_si": 1424.82,
+        "title": "EIT dataset with MAX30009 and ADG706"
+      }
+    ]
+  },
+  "s3_adg_mux": {
+    "query": "(\"ADG1606\" OR \"ADG706\") AND (\"EIT\" OR \"electrical impedance tomography\")",
+    "total": 1,
+    "hits": [
+      {
+        "id": "18440110",
+        "doi": "10.5281/zenodo.18440110",
+        "date": "2026-01-31",
+        "type": "dataset",
+        "license": "cc-by-4.0",
+        "mb_si": 1424.82,
+        "title": "EIT dataset with MAX30009 and ADG706"
+      }
+    ]
+  },
+  "s4_howland": {
+    "query": "\"Howland\" AND \"electrical impedance tomography\"",
+    "total": 4,
+    "hits": [
+      {
+        "id": "3465722",
+        "doi": "10.5281/zenodo.3465722",
+        "date": "2019-09-30",
+        "type": "poster",
+        "license": "cc-by-4.0",
+        "mb_si": 0.91,
+        "title": "Avalia\u00e7\u00e3o de tecnologias em tomografia de imped\u00e2ncia el\u00e9trica multifrequencial"
+      },
+      {
+        "id": "3457968",
+        "doi": "10.5281/zenodo.3457968",
+        "date": "2019-09-23",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 1.5,
+        "title": "Avalia\u00e7\u00e3o de tecnologias em tomografia de imped\u00e2ncia el\u00e9trica multifrequencial"
+      },
+      {
+        "id": "22838627",
+        "doi": "10.5281/zenodo.22838627",
+        "date": "2026-09-28",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 25.96,
+        "title": "Development of an Electrical Impedance Tomography System Using an ESP32-Based Data Acquisition Architecture"
+      },
+      {
+        "id": "22838688",
+        "doi": "10.5281/zenodo.22838688",
+        "date": "2026-09-28",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 0.52,
+        "title": "Comparison Study of Three Different Howland Current Pump Architectures for a Low-Cost EITduino Device"
+      }
+    ]
+  },
+  "s5_mf_hw": {
+    "query": "\"multi-frequency\" AND \"electrical impedance tomography\" AND (hardware OR AFE OR \"current source\")",
+    "total": 6,
+    "hits": [
+      {
+        "id": "21359298",
+        "doi": "10.5281/zenodo.21359298",
+        "date": "2025-12-02",
+        "type": "software",
+        "license": "cc-by-4.0",
+        "mb_si": 97.8,
+        "title": "Design and Implementation of a Portable, High-Speed, Wide-Bandwidth FPGA-Based Electrical Impedance Tomography System"
+      },
+      {
+        "id": "5645099",
+        "doi": "10.15587/1729-4061.2021.241769",
+        "date": "2021-10-31",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 0.83,
+        "title": "Experimental dependences of measurement data on the volume of inhaled air in multi-frequency electrical impedance tomography"
+      },
+      {
+        "id": "3601851",
+        "doi": "10.15587/1729-4061.2019.184318",
+        "date": "2019-12-31",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 0.67,
+        "title": "DEVELOPMENT OF THE WEB PORTAL FOR RESEARCH SUPPORT IN THE AREA OF ELECTRICAL IMPEDANCE TOMOGRAPHY"
+      },
+      {
+        "id": "3465722",
+        "doi": "10.5281/zenodo.3465722",
+        "date": "2019-09-30",
+        "type": "poster",
+        "license": "cc-by-4.0",
+        "mb_si": 0.91,
+        "title": "Avalia\u00e7\u00e3o de tecnologias em tomografia de imped\u00e2ncia el\u00e9trica multifrequencial"
+      },
+      {
+        "id": "3457968",
+        "doi": "10.5281/zenodo.3457968",
+        "date": "2019-09-23",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 1.5,
+        "title": "Avalia\u00e7\u00e3o de tecnologias em tomografia de imped\u00e2ncia el\u00e9trica multifrequencial"
+      },
+      {
+        "id": "1111933",
+        "doi": "10.5281/zenodo.1111933",
+        "date": "2016-01-02",
+        "type": "publication",
+        "license": "cc-by-4.0",
+        "mb_si": 0.2,
+        "title": "Using Electrical Impedance Tomography to Control a Robot"
+      }
+    ]
+  },
+  "s6_cranial": {
+    "query": "\"cranial EIT\" OR (\"head\" AND \"phantom\" AND \"electrical impedance tomography\" AND (\"multi-frequency\" OR \"fdEIT\"))",
+    "total": 0,
+    "hits": []
+  }
+}

@@ -1,0 +1,6 @@
+Step 0 Timing & Feasibility Plan (stage3d_multi_anatomy_3d_fvm_check)
+HAS_NUMBA: True
+3888381_MSH: NOT_PRESENT_LOCALLY (running purely on 3D_PARAMETRIC_4LAYER_FVM_CEM)
+
+h=6.0 mm: n_act=10959, n_brain=5267, cold_pair=1.11s, warm_pair=0.81s, j_adj=0.05s, b_adj=0.88s, rss=435.5 MiB, est_full_run=7.0 min, skull_viol=0
+h=5.0 mm: n_act=18916, n_brain=9365, cold_pair=2.04s, warm_pair=1.74s, j_adj=0.07s, b_adj=1.50s, rss=544.0 MiB, est_full_run=14.5 min, skull_viol=0

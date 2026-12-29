@@ -1,0 +1,174 @@
+{
+  "stage": "STAGE3B_EXPLORE_COMP3D",
+  "scope_and_caveats": {
+    "mesh": "Zenodo 3888381 realistic_tet_mesh_6c.msh (odc-by, single 49 y male MRI, 4.0 mm FVM)",
+    "chirality": "+Y/-Y left/right UNVERIFIED",
+    "dielectric_config": "configs/dielectric_params.json schema 1.1 (read-only)",
+    "pathology_flags": {
+      "GBM_disp": "PARAMETRIC_PATHOLOGY_BRACKET / NEEDS_MANUAL_CITATION_CHECK",
+      "vasogenic_edema": "PARAMETRIC_PATHOLOGY_BRACKET / NEEDS_MANUAL_CITATION_CHECK",
+      "hemorrhage_clotted_eps_r": "5000.0 PARAMETRIC_PLACEHOLDER (sigma=0.07942 S/m Yang 2016/2017)",
+      "scalp": "muscle proxy",
+      "yang_z": "1.0 cm^2 electrode area assumption (Yang 2017)"
+    }
+  },
+  "expA_parity": {
+    "G2b_adj_d1_20mm_ctr_gbm_disp_pct": 0.0285206456501723,
+    "G1_skip5_d6_20mm_ctr_gbm_disp_pct": 0.0035845790331536
+  },
+  "expA_adjoint_vs_nl_max_rel_err": {
+    "G1": {
+      "adj_d1": 0.0074089364190559,
+      "skip5_d6": 0.0072937414579073,
+      "opp_unique_d8": 0.0076242791645755
+    },
+    "G2a": {
+      "adj_d1": 0.0264643871206516,
+      "skip5_d6": 0.0383198753055029,
+      "opp_unique_d8": 0.0389969461571502
+    },
+    "G2b": {
+      "adj_d1": 0.0083191219655786,
+      "skip5_d6": 0.1185385477521152,
+      "opp_unique_d8": 0.0857167026631908
+    }
+  },
+  "expA_baseline_dr_db": {
+    "G1": {
+      "adj_d1": 40.62099939290767,
+      "skip5_d6": 25.082672838098603,
+      "opp_unique_d8": 19.58043201980101,
+      "hybrid_full": 47.37923656974733
+    },
+    "G2a": {
+      "adj_d1": 65.61605567543953,
+      "skip5_d6": 21.931167166466075,
+      "opp_unique_d8": 17.106916285512764,
+      "hybrid_full": 76.5629617274938
+    },
+    "G2b": {
+      "adj_d1": 47.1083805929985,
+      "skip5_d6": 38.22631755397743,
+      "opp_unique_d8": 31.91181913211328,
+      "hybrid_full": 54.65579860964362
+    }
+  },
+  "expB_observability_cond_100k": {
+    "G1": {
+      "adj_d1": {
+        "4wire_only": 4.02467526704189,
+        "4wire_plus_proto_drive": 1115.656596532668
+      },
+      "skip5_d6": {
+        "4wire_only": 3.3042305942197894,
+        "4wire_plus_proto_drive": 413.9714348008371
+      },
+      "opp_unique_d8": {
+        "4wire_only": 3.1765440424436115,
+        "4wire_plus_proto_drive": 644.9389418114383
+      }
+    },
+    "G2a": {
+      "adj_d1": {
+        "4wire_only": 6.571318816731488,
+        "4wire_plus_proto_drive": 1761.6221674608446
+      },
+      "skip5_d6": {
+        "4wire_only": 6.261165945230889,
+        "4wire_plus_proto_drive": 904.8510542224901
+      },
+      "opp_unique_d8": {
+        "4wire_only": 6.115320911726706,
+        "4wire_plus_proto_drive": 1665.6755552300287
+      }
+    },
+    "G2b": {
+      "adj_d1": {
+        "4wire_only": 15.055871638914558,
+        "4wire_plus_proto_drive": 1554.8152644835527
+      },
+      "skip5_d6": {
+        "4wire_only": 13.01465495189246,
+        "4wire_plus_proto_drive": 1045.46066257084
+      },
+      "opp_unique_d8": {
+        "4wire_only": 13.181193224119212,
+        "4wire_plus_proto_drive": 2917.1015393389675
+      }
+    }
+  },
+  "expC_real_vs_complex_proj": {
+    "G1": {
+      "adj_d1": {
+        "hem30_ctr_ret_real_stacked_pct": 97.16312177702379,
+        "hem30_ctr_ret_complex_herm_pct": 89.59676566710114,
+        "real_dim": 416,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      },
+      "skip5_d6": {
+        "hem30_ctr_ret_real_stacked_pct": 93.92864978266435,
+        "hem30_ctr_ret_complex_herm_pct": 78.23833358321289,
+        "real_dim": 384,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      },
+      "opp_unique_d8": {
+        "hem30_ctr_ret_real_stacked_pct": 93.46105251765732,
+        "hem30_ctr_ret_complex_herm_pct": 75.65393670639338,
+        "real_dim": 192,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      }
+    },
+    "G2a": {
+      "adj_d1": {
+        "hem30_ctr_ret_real_stacked_pct": 94.40517036781694,
+        "hem30_ctr_ret_complex_herm_pct": 78.14893615160027,
+        "real_dim": 416,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      },
+      "skip5_d6": {
+        "hem30_ctr_ret_real_stacked_pct": 87.90342399584961,
+        "hem30_ctr_ret_complex_herm_pct": 71.19287012774839,
+        "real_dim": 384,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      },
+      "opp_unique_d8": {
+        "hem30_ctr_ret_real_stacked_pct": 86.83227500098516,
+        "hem30_ctr_ret_complex_herm_pct": 65.23707203223539,
+        "real_dim": 192,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      }
+    },
+    "G2b": {
+      "adj_d1": {
+        "hem30_ctr_ret_real_stacked_pct": 86.91497908964378,
+        "hem30_ctr_ret_complex_herm_pct": 52.214697815611345,
+        "real_dim": 416,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      },
+      "skip5_d6": {
+        "hem30_ctr_ret_real_stacked_pct": 93.8713520536418,
+        "hem30_ctr_ret_complex_herm_pct": 72.15386377866623,
+        "real_dim": 384,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      },
+      "opp_unique_d8": {
+        "hem30_ctr_ret_real_stacked_pct": 92.81150335768429,
+        "hem30_ctr_ret_complex_herm_pct": 65.55947961875552,
+        "real_dim": 192,
+        "rank_real_proj": 32,
+        "rank_cplx_proj_equiv_real_dims": 64
+      }
+    }
+  },
+  "expC_nl_crossings_sar_gt_1_h30c": 155,
+  "expC_nl_crossings_sar_gt_3_h30c": 113,
+  "plots_mib": 0.6353
+}

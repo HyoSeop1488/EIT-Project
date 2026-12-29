@@ -1,0 +1,30 @@
+=== STEP 0: PREFLIGHT, 3888381 PARITY GATE & TIMING PROBE ===
+Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0] | Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+Packages: {"numpy": "2.4.6", "scipy": "1.16.3", "pandas": "2.2.3", "matplotlib": "3.10.0", "sklearn": "1.6.1", "numba": "0.64.0", "torch": "2.14.1+cpu", "cuda_available": false, "HAS_NUMBA_fvm3d": true}
+Verified src/ signatures:
+  fvm.assemble_fvm_cem_complex: (grid: 'FVM3DGrid', gamma_act: 'np.ndarray', elec_patches: 'Sequence[Tuple[np.ndarray, np.ndarray]]', z_l: 'complex | Sequence[complex]', dtype=<class 'numpy.complex128'>, check_sym: 'bool' = False) -> 'sp.csr_matrix'
+  fvm.solve_all_electrodes_fvm3d: (A: 'sp.csr_matrix', n_act: 'int', L: 'int' = 16, omega: 'float' = 1.55, x0_mat: 'Optional[np.ndarray]' = None, rtol: 'float' = 1e-10, maxiter: 'int' = 2500, batch_size: 'int' = 8, use_numba: 'Optional[bool]' = None) -> 'Tuple[np.ndarray, np.ndarray, Dict]'
+  fvm.solve_ssor_cocg_batch: (A: 'sp.csr_matrix', B: 'np.ndarray', x0: 'Optional[np.ndarray]' = None, omega: 'float' = 1.55, rtol: 'float' = 1e-10, maxiter: 'int' = 2500, batch_size: 'int' = 8, use_numba: 'Optional[bool]' = None) -> 'Tuple[np.ndarray, Dict]'
+  fvm.BrainAdjointModel: (self, grid: 'FVM3DGrid', gam1: 'np.ndarray', gam2: 'np.ndarray', X1: 'np.ndarray', X2: 'np.ndarray', protos: 'Dict[str, Tuple]', prot_names: 'Sequence[str]', roi_labels: 'Sequence[int]' = (5, 6))
+  fvm.BrainAdjointModel.predict_mw_born: (self, b_idx: 'np.ndarray', g1_inc: 'complex', g2_inc: 'complex') -> 'Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray]]'
+  rp.build_robust_pperp: (F_d1: 'np.ndarray', preset: 'str' = 'ens_r32', *, F_skull_low: 'Optional[np.ndarray]' = None, F_skull_high: 'Optional[np.ndarray]' = None, F_z_minus_drift: 'Optional[np.ndarray]' = None, target_supp_frac: 'float' = 0.995) -> 'ProjectorSpec'
+  rp.DEFAULT_PRESET: ens_r32
+  rp.rank1_detrend: (X: 'np.ndarray', *, u_axis: 'Optional[np.ndarray]' = None, cal_frames: 'Optional[np.ndarray]' = None) -> 'Tuple[np.ndarray, np.ndarray]'
+  rp.huber_irls_fit: (Q: 'np.ndarray', y: 'np.ndarray', n_iter: 'int' = 15, k_huber: 'float' = 1.345, reg: 'float' = 1e-12, tol: 'float' = 0.0001) -> 'Tuple[np.ndarray, np.ndarray, np.ndarray]'
+  rp.compensate_zl_gated: (v1_obs: 'np.ndarray', v2_obs: 'np.ndarray', v1_ref: 'np.ndarray', v2_ref: 'np.ndarray', z1_hat: 'Sequence[complex]', z2_hat: 'Sequence[complex]', z1_nom: 'complex | Sequence[complex]', z2_nom: 'complex | Sequence[complex]', J1_zl: 'np.ndarray', J2_zl: 'np.ndarray', projector: 'Optional[ProjectorSpec]' = None, *, delta_z_thresh: 'float' = 0.05, eps: 'float' = 1e-30) -> 'Dict'
+MD5 OK: realistic_tet_mesh_6c.msh == 247d5f512295fb4fd8fe66031ba059fc
+Cyclic equivariance [opp_unique_d8]: max_err=0.00e+00, ring_shape=[16, 12], pass=True
+Cyclic equivariance [skip5_d6]: max_err=0.00e+00, ring_shape=[16, 12], pass=True
+Numba vs SciPy synthetic: {"n_act": 512, "sym_err": 0.0, "numba_iters": 264, "scipy_iters": 264, "numba_max_rel_res": 8.115126847845406e-13, "scipy_max_rel_res": 8.112701075435134e-13, "numba_time_s": 9.712, "scipy_time_s": 0.5037, "rel_diff_X": 9.174082081066498e-16, "rel_diff_U": 4.72968532810684e-16, "pass": true}
+Grid: shape=(55, 48, 57), n_act=60,222, 2-ring 8+8 z=44/68mm (dz=24mm)
+3888381 Numba vs SciPy 1-RHS check: {"sym_A2": 0.0, "numba_res": 8.079691573059374e-11, "scipy_res": 8.079558555032888e-11, "numba_iters": 147, "scipy_iters": 147, "numba_time_s": 0.904, "scipy_time_s": 39.1969, "rel_diff_x": 2.0122191028966195e-15, "pass": true}
+Warm-started 2x8 pair probe (f1+f2): 27.18 s (f1: 14.6962s res=9.97e-11 recip=4.60e-12; f2: 12.1728s res=9.82e-11 recip=1.67e-11)
+  [PASS] G2a opp8 30ctr hem_wmscaled fdC_sub_pct (FRESH src.fvm3d_cem): got=0.033320972, ref=0.033320972, rel_diff=0.00000%
+  [PASS] G2a opp8 30ctr hem_wmscaled fdC_sub_pct (cached): got=0.033320972, ref=0.033320972, rel_diff=0.00000%
+  [PASS] G2a opp8 D1 nl_tang_0.25 d1_hard_r48 med (%): got=0.00052446379, ref=0.00052446379, rel_diff=0.00000%
+  [PASS] G2a opp_unique_d8 ens_r32 skull_0.5x tang025 SAR_mean: got=8.6165317, ref=8.6165317, rel_diff=0.00000%
+  [PASS] G2a opp_unique_d8 ens_r32 midp_r40 gbm_flat ret_pct: got=54.11167, ref=54.11167, rel_diff=0.00000%
+  [PASS] G2a skip5_d6 ens_r32 skull_0.5x tang025 SAR_mean: got=7.6520207, ref=7.6520207, rel_diff=0.00000%
+  [PASS] G2a skip5_d6 ens_r32 midp_r40 gbm_flat ret_pct: got=54.23295, ref=54.23295, rel_diff=0.00000%
+Timing plan: {"n_train_mw_born": 4000, "n_val_mw_born": 800, "n_test_id": 64, "n_test_ood": 36, "reuse_cached_loc_stress_tests": true, "n_cached_id": 36, "n_cached_ood": 18, "n_new_id_solves_pairs": 28, "n_new_ood_solves_pairs": 18, "t_warm_pair_s": 27.18, "est_new_nl_solves_min": 20.84, "est_if_all_100_fresh_min": 45.31, "est_total_min": 26.84}
+STEP 0 OVERALL: ALL_PASS (wall=83.11s)

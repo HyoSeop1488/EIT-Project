@@ -1,0 +1,113 @@
+<HOME>/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-fo1xwmcf because there was an issue with the default path (<HOME>/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+[Gate 0] HAS_NUMBA=True, fit_circ_cnn_custom parity max_diff=0.00e+00, SEED=42
+[Step 1] Preparing 40 3D head states (H0, M_train[16], M_val[10], test_ID[1], OOD_shape[6], OOD_thick[6])...
+  Prep done in 122.3s
+  MW-Born/adjoint solved in 2.6s
+[Step 2] Running 420 exact-NL 3D FVM solves (single_process_numba_prange)...
+  [NL  60/420] M_val_null     elapsed=103.6s (1.73 s/solve, ETA=621.3s, fb=0)
+  [NL 120/420] test_ID        elapsed=207.8s (1.73 s/solve, ETA=519.5s, fb=0)
+  [NL 180/420] test_ID        elapsed=316.8s (1.76 s/solve, ETA=422.5s, fb=0)
+  [NL 240/420] test_OOD_shape elapsed=422.1s (1.76 s/solve, ETA=316.6s, fb=0)
+  [NL 300/420] test_OOD_shape elapsed=530.1s (1.77 s/solve, ETA=212.0s, fb=0)
+  [NL 360/420] test_OOD_thick elapsed=628.9s (1.75 s/solve, ETA=104.8s, fb=0)
+  [NL 420/420] test_OOD_thick elapsed=739.6s (1.76 s/solve, ETA=  0.0s, fb=0)
+  Exact-NL done in 739.6s (1.76 s/solve, fb=0)
+[Step 3] Running bias-fix ablation grid (52 SharedEquivCircCNN H=8 fits)...
+  [opp_ H0_r32    71dB] C0_baseline          p0=0.861 wnFPR=0.245 ID_Spec=0.746 Th_AUC=0.9553 (12.3s)
+  [opp_ H0_r32    71dB] C1b_bal_train_val    p0=0.795 wnFPR=0.275 ID_Spec=0.734 Th_AUC=0.9553 (12.4s)
+  [opp_ H0_r32    71dB] C2_wn_null_aug       p0=0.846 wnFPR=0.225 ID_Spec=0.760 Th_AUC=0.9429 (13.0s)
+  [opp_ H0_r32    71dB] C3_bal_plus_wn       p0=0.839 wnFPR=0.315 ID_Spec=0.725 Th_AUC=0.9475 (13.0s)
+  [opp_ H0_r32    71dB] C4_wn_plus_std       p0=0.858 wnFPR=0.250 ID_Spec=0.780 Th_AUC=0.9413 (13.1s)
+  [opp_ H0_r32    71dB] C5_bal_wn_plus_std   p0=0.789 wnFPR=0.360 ID_Spec=0.691 Th_AUC=0.9393 (13.0s)
+  [opp_ H0_r32    78dB] C0_baseline          p0=0.881 wnFPR=0.985 ID_Spec=0.188 Th_AUC=0.9823 (12.3s)
+  [opp_ H0_r32    78dB] C1a_unweighted_3to1  p0=0.939 wnFPR=1.000 ID_Spec=0.075 Th_AUC=0.9772 (12.5s)
+  [opp_ H0_r32    78dB] C1b_bal_train_val    p0=0.862 wnFPR=0.965 ID_Spec=0.220 Th_AUC=0.9801 (12.4s)
+  [opp_ H0_r32    78dB] C2_wn_null_aug       p0=0.807 wnFPR=0.895 ID_Spec=0.309 Th_AUC=0.9916 (13.2s)
+  [opp_ H0_r32    78dB] C3_bal_plus_wn       p0=0.807 wnFPR=0.895 ID_Spec=0.309 Th_AUC=0.9916 (13.1s)
+  [opp_ H0_r32    78dB] C4_wn_plus_std       p0=0.624 wnFPR=0.785 ID_Spec=0.379 Th_AUC=0.9897 (13.0s)
+  [opp_ H0_r32    78dB] C5_bal_wn_plus_std   p0=0.440 wnFPR=0.810 ID_Spec=0.376 Th_AUC=0.9853 (13.0s)
+  [opp_ Ens_M_r32 71dB] C0_baseline          p0=0.672 wnFPR=0.140 ID_Spec=0.925 Th_AUC=0.9812 (12.5s)
+  [opp_ Ens_M_r32 71dB] C1b_bal_train_val    p0=0.515 wnFPR=0.160 ID_Spec=0.918 Th_AUC=0.9802 (12.4s)
+  [opp_ Ens_M_r32 71dB] C2_wn_null_aug       p0=0.939 wnFPR=0.190 ID_Spec=0.908 Th_AUC=0.9834 (13.0s)
+  [opp_ Ens_M_r32 71dB] C3_bal_plus_wn       p0=0.685 wnFPR=0.195 ID_Spec=0.908 Th_AUC=0.9817 (13.2s)
+  [opp_ Ens_M_r32 71dB] C4_wn_plus_std       p0=0.412 wnFPR=0.135 ID_Spec=0.912 Th_AUC=0.9690 (13.5s)
+  [opp_ Ens_M_r32 71dB] C5_bal_wn_plus_std   p0=0.307 wnFPR=0.200 ID_Spec=0.904 Th_AUC=0.9767 (13.1s)
+  [opp_ Ens_M_r32 78dB] C0_baseline          p0=0.780 wnFPR=0.570 ID_Spec=0.949 Th_AUC=0.9998 (12.5s)
+  [opp_ Ens_M_r32 78dB] C1a_unweighted_3to1  p0=0.902 wnFPR=0.865 ID_Spec=0.904 Th_AUC=0.9999 (12.8s)
+  [opp_ Ens_M_r32 78dB] C1b_bal_train_val    p0=0.780 wnFPR=0.570 ID_Spec=0.949 Th_AUC=0.9998 (12.5s)
+  [opp_ Ens_M_r32 78dB] C2_wn_null_aug       p0=0.627 wnFPR=0.735 ID_Spec=0.945 Th_AUC=0.9995 (12.9s)
+  [opp_ Ens_M_r32 78dB] C3_bal_plus_wn       p0=0.627 wnFPR=0.735 ID_Spec=0.945 Th_AUC=0.9995 (13.2s)
+  [opp_ Ens_M_r32 78dB] C4_wn_plus_std       p0=0.122 wnFPR=0.075 ID_Spec=0.954 Th_AUC=0.9959 (13.1s)
+  [opp_ Ens_M_r32 78dB] C5_bal_wn_plus_std   p0=0.122 wnFPR=0.075 ID_Spec=0.954 Th_AUC=0.9959 (13.1s)
+  [skip H0_r32    71dB] C0_baseline          p0=0.890 wnFPR=0.210 ID_Spec=0.780 Th_AUC=0.9490 (12.6s)
+  [skip H0_r32    71dB] C1b_bal_train_val    p0=0.838 wnFPR=0.465 ID_Spec=0.576 Th_AUC=0.9287 (12.5s)
+  [skip H0_r32    71dB] C2_wn_null_aug       p0=0.952 wnFPR=0.405 ID_Spec=0.573 Th_AUC=0.9446 (13.0s)
+  [skip H0_r32    71dB] C3_bal_plus_wn       p0=0.905 wnFPR=0.380 ID_Spec=0.620 Th_AUC=0.9323 (13.0s)
+  [skip H0_r32    71dB] C4_wn_plus_std       p0=0.685 wnFPR=0.175 ID_Spec=0.819 Th_AUC=0.9386 (12.9s)
+  [skip H0_r32    71dB] C5_bal_wn_plus_std   p0=0.612 wnFPR=0.205 ID_Spec=0.781 Th_AUC=0.9513 (13.1s)
+  [skip H0_r32    78dB] C0_baseline          p0=0.963 wnFPR=1.000 ID_Spec=0.085 Th_AUC=0.9750 (12.5s)
+  [skip H0_r32    78dB] C1a_unweighted_3to1  p0=0.996 wnFPR=1.000 ID_Spec=0.095 Th_AUC=0.9914 (12.8s)
+  [skip H0_r32    78dB] C1b_bal_train_val    p0=0.963 wnFPR=1.000 ID_Spec=0.085 Th_AUC=0.9750 (12.5s)
+  [skip H0_r32    78dB] C2_wn_null_aug       p0=0.925 wnFPR=0.945 ID_Spec=0.176 Th_AUC=0.9765 (13.1s)
+  [skip H0_r32    78dB] C3_bal_plus_wn       p0=0.925 wnFPR=0.945 ID_Spec=0.176 Th_AUC=0.9765 (13.1s)
+  [skip H0_r32    78dB] C4_wn_plus_std       p0=0.561 wnFPR=0.770 ID_Spec=0.461 Th_AUC=0.9546 (13.0s)
+  [skip H0_r32    78dB] C5_bal_wn_plus_std   p0=0.561 wnFPR=0.770 ID_Spec=0.461 Th_AUC=0.9546 (12.9s)
+  [skip Ens_M_r32 71dB] C0_baseline          p0=0.775 wnFPR=0.090 ID_Spec=0.960 Th_AUC=0.9808 (13.1s)
+  [skip Ens_M_r32 71dB] C1b_bal_train_val    p0=0.777 wnFPR=0.125 ID_Spec=0.942 Th_AUC=0.9817 (12.8s)
+  [skip Ens_M_r32 71dB] C2_wn_null_aug       p0=0.768 wnFPR=0.100 ID_Spec=0.927 Th_AUC=0.9828 (13.0s)
+  [skip Ens_M_r32 71dB] C3_bal_plus_wn       p0=0.693 wnFPR=0.115 ID_Spec=0.924 Th_AUC=0.9842 (13.1s)
+  [skip Ens_M_r32 71dB] C4_wn_plus_std       p0=0.205 wnFPR=0.115 ID_Spec=0.918 Th_AUC=0.9746 (12.9s)
+  [skip Ens_M_r32 71dB] C5_bal_wn_plus_std   p0=0.236 wnFPR=0.135 ID_Spec=0.936 Th_AUC=0.9755 (13.1s)
+  [skip Ens_M_r32 78dB] C0_baseline          p0=0.654 wnFPR=0.845 ID_Spec=0.934 Th_AUC=0.9987 (12.4s)
+  [skip Ens_M_r32 78dB] C1a_unweighted_3to1  p0=0.965 wnFPR=0.840 ID_Spec=0.938 Th_AUC=0.9997 (12.5s)
+  [skip Ens_M_r32 78dB] C1b_bal_train_val    p0=0.654 wnFPR=0.845 ID_Spec=0.934 Th_AUC=0.9987 (12.4s)
+  [skip Ens_M_r32 78dB] C2_wn_null_aug       p0=0.666 wnFPR=0.515 ID_Spec=0.894 Th_AUC=0.9973 (13.1s)
+  [skip Ens_M_r32 78dB] C3_bal_plus_wn       p0=0.666 wnFPR=0.515 ID_Spec=0.894 Th_AUC=0.9973 (13.0s)
+  [skip Ens_M_r32 78dB] C4_wn_plus_std       p0=0.555 wnFPR=0.200 ID_Spec=0.936 Th_AUC=0.9979 (13.2s)
+  [skip Ens_M_r32 78dB] C5_bal_wn_plus_std   p0=0.555 wnFPR=0.200 ID_Spec=0.936 Th_AUC=0.9979 (13.2s)
+
+[DONE] wall=1551.2s (25.85 min), max_RSS=3706.9 MiB, fb=0
+{
+  "opp_unique_d8__H0_r32__78dB": {
+    "val_th_95": 0.18098,
+    "conformal_95": 0.29441,
+    "shape_max95_Mval": 0.50824,
+    "test_ID_val95_spec": 0.1875,
+    "test_ID_val95_auroc": 0.98221,
+    "logit_zero": 1.9977,
+    "prob_zero": 0.88056,
+    "white78_fpr_val95": 0.985
+  },
+  "opp_unique_d8__Ens_M_r32__78dB": {
+    "val_th_95": 0.10726,
+    "conformal_95": 0.1421,
+    "shape_max95_Mval": 0.25002,
+    "test_ID_val95_spec": 0.94875,
+    "test_ID_val95_auroc": 0.99985,
+    "logit_zero": 1.2628,
+    "prob_zero": 0.7795,
+    "white78_fpr_val95": 0.57
+  },
+  "skip5_d6__H0_r32__78dB": {
+    "val_th_95": 0.26087,
+    "conformal_95": 0.32813,
+    "shape_max95_Mval": 0.53149,
+    "test_ID_val95_spec": 0.085,
+    "test_ID_val95_auroc": 0.96708,
+    "logit_zero": 3.2467,
+    "prob_zero": 0.96256,
+    "white78_fpr_val95": 1.0
+  },
+  "skip5_d6__Ens_M_r32__78dB": {
+    "val_th_95": 0.10972,
+    "conformal_95": 0.11036,
+    "shape_max95_Mval": 0.17758,
+    "test_ID_val95_spec": 0.93375,
+    "test_ID_val95_auroc": 0.99998,
+    "logit_zero": 0.6353,
+    "prob_zero": 0.65369,
+    "white78_fpr_val95": 0.845
+  }
+}
