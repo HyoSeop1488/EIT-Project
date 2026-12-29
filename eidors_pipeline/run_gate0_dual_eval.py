@@ -47,7 +47,7 @@ from src.multimode_pipeline import (
     fit_train_null_pperp,
     reorder_std_to_rel_if_needed,
 )
-from src.planar_tinyml import TinyPlanarMLP
+from src.planar_tinyml import TinyPlanarMLP, audit_planar_zero_and_white_noise_fpr
 
 PIPE_DIR = pathlib.Path(__file__).resolve().parent
 DATA_DIR = PIPE_DIR / "data" / "gate0_dual"
@@ -218,19 +218,21 @@ def _eval_planar_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int 
         epochs=90, batch_size=32, lr=5e-3, w_2cls=0.6, w_q4=0.8, w_uvd=1.0, seed=seed,
     )
 
-    va_i8 = model.forward_int8_sim(X_proj[m_va])
+    # Sigmoid probabilities [0, 1] align planar calibration & audits with _eval_ring_dataset
+    va_i8 = model.forward_int8_sim(X_proj[m_va], return_probs=True)
     va_null = ds.label_bin[m_va] == 0
     ths = fit_null_thresholds(va_i8["bin"][va_null], ds.subject_id[m_va][va_null], alpha=0.05)
     th_val = float(ths.get("shape_max95_Mval", ths.get("val_th_95", 0.0)))
 
-    te_i8 = model.forward_int8_sim(X_proj[m_te])
+    te_i8 = model.forward_int8_sim(X_proj[m_te], return_probs=True)
     te_yb = ds.label_bin[m_te]
     te_pos, te_neg = te_yb == 1, te_yb == 0
     diag = evaluate_threshold_diagnostics(te_i8["bin"][te_pos], te_i8["bin"][te_neg], th_val, neg_shape_ids=ds.subject_id[m_te][te_neg])
     auroc = float(_roc_auc_binary(te_yb, te_i8["bin"]))
 
+    # 2-class (Resistive vs Conductive) on positive test samples (sigmoid probs in [0, 1])
     te_2 = y_2cls[m_te][te_pos]
-    pred_2 = (te_i8["2cls"][te_pos] >= 0.0).astype(np.int64)
+    pred_2 = (te_i8["2cls"][te_pos] >= 0.5).astype(np.int64)
     bal2 = _balanced_acc_binary(te_2, pred_2) if len(np.unique(te_2)) >= 2 else float("nan")
 
     p_q4 = np.argmax(te_i8["quad4"], axis=1)
@@ -244,12 +246,18 @@ def _eval_planar_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int 
     pe_uv = float(np.median(np.linalg.norm(pred_uv[te_pos] - true_uv[te_pos], axis=1)))
     pe_d = float(np.median(np.abs(pred_d[te_pos] - true_d[te_pos])))
 
-    # Quick white-noise FPR check on X_proj space (zero vector + val noise std)
-    rng = np.random.default_rng(seed)
+    # Zero-input & white-noise FPR audit on X_proj space (prob >= th_val, matching diagnostics)
     n_std = float(np.std(X_proj[m_va][va_null])) if np.any(va_null) else 1e-4
-    z_prob = float(1.0 / (1.0 + np.exp(-model.forward_int8_sim(np.zeros((1, X_proj.shape[1])))["bin"][0])))
-    wn_x = rng.normal(0.0, max(n_std, 1e-6), size=(100, X_proj.shape[1]))
-    wn_fpr = float(np.mean(model.forward_int8_sim(wn_x)["bin"] > th_val))
+    wn_aud = audit_planar_zero_and_white_noise_fpr(
+        model,
+        thresholds={"cal_th": th_val},
+        noise_std=max(n_std, 1e-6),
+        n_samples=100,
+        use_int8_sim=True,
+        seed=seed,
+    )
+    z_prob = float(wn_aud["prob_zero"])
+    wn_fpr = float(wn_aud["white_noise_fpr"]["cal_th"])
     fp = model.estimate_int8_bytes_and_macs()
 
     # Representative overlay point
