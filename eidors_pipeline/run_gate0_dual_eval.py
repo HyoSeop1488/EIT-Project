@@ -41,7 +41,12 @@ from src.circ_cnn_shared import (
     make_ring_tensor,
 )
 from src.dataset_schema import Gate0Dataset, load_gate0_dataset, split_disjoint_subjects
-from src.multimode_pipeline import apply_pperp_real, compute_calibrated_fd_features, fit_train_null_pperp
+from src.multimode_pipeline import (
+    apply_pperp_real,
+    compute_calibrated_fd_features,
+    fit_train_null_pperp,
+    reorder_std_to_rel_if_needed,
+)
 from src.planar_tinyml import TinyPlanarMLP
 
 PIPE_DIR = pathlib.Path(__file__).resolve().parent
@@ -67,7 +72,12 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
     splits = split_disjoint_subjects(ds.subject_id, train_subjects=TRAIN_SIDS, val_subjects=VAL_SIDS, test_subjects=TEST_SIDS)
     m_tr, m_va, m_te = splits["train"], splits["val"], splits["test"]
 
-    X_all = compute_calibrated_fd_features(ds)
+    X_all = reorder_std_to_rel_if_needed(
+        compute_calibrated_fd_features(ds),
+        protocol=ds.protocol,
+        sensor_type=ds.sensor_type,
+        input_rel_order=False,
+    )
     U_nuis = fit_train_null_pperp(X_all[m_tr], ds.label_bin[m_tr], max_rank=12)
     X_proj = apply_pperp_real(X_all, U_nuis)
     null_tr = X_proj[m_tr][ds.label_bin[m_tr] == 0]
@@ -85,9 +95,9 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
     y_xy[pos_all, 1] = np.clip((ds.lesion_xyz_r[pos_all, 1] - cy_ref) / xy_scale, -1.0, 1.0)
     y_2cls = ds.label_2cls if ds.label_2cls is not None else np.full(ds.n_samples, -1, dtype=np.int64)
 
-    # NOTE (ML Handoff Step 3): SharedEquivCircCNN.fit() uses pos_weight_2cls=1.0 internally;
-    # handle 2cls imbalance (e.g., cranial 1:3 resistive:conductive) via class-balanced batching
-    # or adding pos_weight_2cls forwarding inside src/circ_cnn_shared.py.
+    # SharedEquivCircCNN.fit() already computes pos_wc (n_neg / n_pos) at
+    # src/circ_cnn_shared.py:839-842 and forwards pos_weight_2cls=pos_wc for training
+    # at :876 (using pos_weight_2cls=1.0 only for M_val checkpoint loss at :901).
     model = SharedEquivCircCNN(C_in=int(R_all.shape[2]), hidden_ch=8, include_xy=True, seed=seed)
     model.fit(
         R_all[m_tr], ds.label_bin[m_tr], y_2cls[m_tr], ds.sector8[m_tr], y_xy[m_tr],
@@ -106,9 +116,9 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
     diag = evaluate_threshold_diagnostics(te_i8["bin"][te_pos], te_i8["bin"][te_neg], th_val, neg_shape_ids=ds.subject_id[m_te][te_neg])
     auroc = float(_roc_auc_binary(te_yb, te_i8["bin"]))
 
-    # 2-class (Resistive vs Conductive) on positive test samples
+    # 2-class (Resistive vs Conductive) on positive test samples (forward_int8_sim returns sigmoid probs)
     te_2 = y_2cls[m_te][te_pos]
-    pred_2 = (te_i8["2cls"][te_pos] >= 0.0).astype(np.int64)
+    pred_2 = (te_i8["2cls"][te_pos] >= 0.5).astype(np.int64)
     bal2 = _balanced_acc_binary(te_2, pred_2) if len(np.unique(te_2)) >= 2 else float("nan")
 
     # Sector8 + ±1 + PE (mm)

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from src.circ_cnn_shared import SharedEquivCircCNN, make_ring_tensor
 from src.dataset_schema import (
     Gate0Dataset,
     load_gate0_dataset,
@@ -15,7 +16,15 @@ from src.dataset_schema import (
     split_disjoint_subjects,
     validate_gate0_dataset,
 )
-from src.multimode_pipeline import export_dl_tensors, train_and_evaluate_mode
+from src.multimode_pipeline import (
+    apply_pperp_real,
+    build_std_to_rel_perm,
+    export_dl_tensors,
+    fit_train_null_pperp,
+    reorder_std_to_rel_if_needed,
+    train_and_evaluate_mode,
+)
+from src.protocols import build_channel_perm_from_pairs, build_protocol_pairs
 
 
 def _make_synthetic_gate0(mode: str = "extremity", n_subj: int = 5, n_per: int = 20, seed: int = 7) -> Gate0Dataset:
@@ -99,12 +108,137 @@ class TestMultiModePipeline(unittest.TestCase):
         art = train_and_evaluate_mode(ds, epochs=8, pperp_max_rank=4, seed=11)
         self.assertEqual(art.mode, "extremity")
         self.assertGreaterEqual(art.metrics["test_auroc_int8_sim"], 0.85)
+        self.assertEqual(art.metrics["w_2cls_used"], 0.0)
+        self.assertIsNone(art.metrics["test_bal2_int8_sim"])
         self.assertEqual(art.metrics["bytes_scope"], "ESTIMATED_INT8_BYTES")
         self.assertEqual(art.metrics["eval_scope"], "SIMULATED_INT8_EVAL")
 
         dl = export_dl_tensors(ds, art.U_nuis, ds.subject_id == 4)
         self.assertEqual(dl["X_ring"].shape[0], 20)
         self.assertEqual(dl["mask_3d"].shape, (20, 16, 16))
+
+    def test_std_to_rel_perm_and_commutes_with_pperp(self) -> None:
+        rng = np.random.default_rng(123)
+        for proto in ("opp_unique_d8", "skip5_d6"):
+            pairs_std = build_protocol_pairs(proto, n_el=16, rel_order=False)
+            pairs_rel = build_protocol_pairs(proto, n_el=16, rel_order=True)
+            perm = build_std_to_rel_perm(proto, n_el=16)
+            self.assertTrue(np.array_equal(pairs_std[perm], pairs_rel))
+
+            M = len(pairs_std)
+            X_c = rng.normal(size=(12, M)) + 1j * rng.normal(size=(12, M))
+            X_r = np.concatenate([X_c.real, X_c.imag], axis=1)
+
+            X_c_rel = reorder_std_to_rel_if_needed(X_c, protocol=proto, sensor_type="ring_g2a")
+            X_r_rel = reorder_std_to_rel_if_needed(X_r, protocol=proto, sensor_type="ring_g2a")
+            np.testing.assert_allclose(X_r_rel[:, :M], X_c_rel.real, atol=0.0)
+            np.testing.assert_allclose(X_r_rel[:, M:], X_c_rel.imag, atol=0.0)
+
+            # Double-reorder guard & planar_4x4 exclusion
+            np.testing.assert_array_equal(
+                reorder_std_to_rel_if_needed(
+                    X_r_rel, protocol=proto, sensor_type="ring_g2a", input_rel_order=True
+                ),
+                X_r_rel,
+            )
+            np.testing.assert_array_equal(
+                reorder_std_to_rel_if_needed(X_r, protocol=proto, sensor_type="planar_4x4"),
+                X_r,
+            )
+
+            # Orthogonal permutation commutes with train-null P_perp
+            y_bin = np.array([0] * 8 + [1] * 4, dtype=np.int64)
+            U_std = fit_train_null_pperp(X_r, y_bin, max_rank=4, energy_keep=0.90)
+            U_rel = fit_train_null_pperp(X_r_rel, y_bin, max_rank=4, energy_keep=0.90)
+            self.assertEqual(U_std.shape, U_rel.shape)
+            proj_then_perm = reorder_std_to_rel_if_needed(
+                apply_pperp_real(X_r, U_std), protocol=proto, sensor_type="ring_g2a"
+            )
+            perm_then_proj = apply_pperp_real(X_r_rel, U_rel)
+            np.testing.assert_allclose(proj_then_perm, perm_then_proj, atol=1e-12)
+
+            with self.assertRaises(ValueError):
+                reorder_std_to_rel_if_needed(X_r[:, :-1], protocol=proto, sensor_type="ring_g2a")
+            with self.assertRaises(ValueError):
+                reorder_std_to_rel_if_needed(
+                    X_r, protocol=proto, sensor_type="ring_g2a", input_rel_order=1  # type: ignore[arg-type]
+                )
+
+    def test_rel_order_restores_cyclic_shift_equivariance_on_circcnn(self) -> None:
+        rng = np.random.default_rng(77)
+        for proto in ("opp_unique_d8", "skip5_d6"):
+            pairs_std = build_protocol_pairs(proto, n_el=16, rel_order=False)
+            M = len(pairs_std)
+            # Rotate electrodes by +1 (22.5 deg) and +2 (45 deg = 1 sector of s8)
+            pi1, sv1 = build_channel_perm_from_pairs(pairs_std, lambda e: (e - 1) % 16)
+            pi2, sv2 = build_channel_perm_from_pairs(pairs_std, lambda e: (e - 2) % 16)
+            v0 = rng.normal(size=(1, M)) + 1j * rng.normal(size=(1, M))
+            v1 = v0[:, pi1] * sv1[None, :]
+            v2 = v0[:, pi2] * sv2[None, :]
+            X0 = np.concatenate([v0.real, v0.imag], axis=1)
+            X1 = np.concatenate([v1.real, v1.imag], axis=1)
+            X2 = np.concatenate([v2.real, v2.imag], axis=1)
+
+            X0_rel = reorder_std_to_rel_if_needed(X0, protocol=proto, sensor_type="ring_g2a")
+            X1_rel = reorder_std_to_rel_if_needed(X1, protocol=proto, sensor_type="ring_g2a")
+            X2_rel = reorder_std_to_rel_if_needed(X2, protocol=proto, sensor_type="ring_g2a")
+            R0_rel = make_ring_tensor(X0_rel, protocol=proto, normalize_l2=False)
+            R1_rel = make_ring_tensor(X1_rel, protocol=proto, normalize_l2=False)
+            R2_rel = make_ring_tensor(X2_rel, protocol=proto, normalize_l2=False)
+            R0_std = make_ring_tensor(X0, protocol=proto, normalize_l2=False)
+            R2_std = make_ring_tensor(X2, protocol=proto, normalize_l2=False)
+
+            model = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, seed=5)
+            o0_rel, _ = model.forward_cache(R0_rel)
+            o1_rel, _ = model.forward_cache(R1_rel)
+            o2_rel, _ = model.forward_cache(R2_rel)
+            o0_std, _ = model.forward_cache(R0_std)
+            o2_std, _ = model.forward_cache(R2_std)
+
+            # Without std->rel_order, equivariance is broken
+            self.assertGreater(
+                float(np.max(np.abs(o2_std["s8"] - np.roll(o0_std["s8"], 1, axis=1)))), 1e-2
+            )
+
+            # With std->rel_order, exact cyclic-shift equivariance holds to <= 1e-12
+            self.assertLessEqual(float(np.max(np.abs(o0_rel["bin"] - o1_rel["bin"]))), 1e-12)
+            self.assertLessEqual(float(np.max(np.abs(o0_rel["2cls"] - o1_rel["2cls"]))), 1e-12)
+            self.assertLessEqual(
+                float(np.max(np.abs(o2_rel["s8"] - np.roll(o0_rel["s8"], 1, axis=1)))), 1e-12
+            )
+            ang = 2.0 * np.pi / 16.0
+            rot_xy = np.array(
+                [
+                    o0_rel["xy"][0, 0] * np.cos(ang) - o0_rel["xy"][0, 1] * np.sin(ang),
+                    o0_rel["xy"][0, 0] * np.sin(ang) + o0_rel["xy"][0, 1] * np.cos(ang),
+                ]
+            )
+            self.assertLessEqual(float(np.max(np.abs(o1_rel["xy"][0] - rot_xy))), 1e-12)
+
+    def test_train_evaluate_wires_imbalanced_2cls_with_prob_threshold(self) -> None:
+        ds = _make_synthetic_gate0("cranial", n_subj=5, n_per=32, seed=19)
+        y2 = np.full(ds.n_samples, -1, dtype=np.int64)
+        pos_idx = np.where(ds.label_bin == 1)[0]
+        # Imbalanced 1:3 resistive(0) vs conductive(1) with clear real/imag sign contrast
+        for k, idx in enumerate(pos_idx):
+            cls_val = 0 if (k % 4 == 0) else 1
+            y2[idx] = cls_val
+            ch0 = (int(ds.sector8[idx]) * 12) % ds.n_channels
+            ds.V_100k[idx, ch0 : ch0 + 6] = ds.V_ref_100k[ds.subject_id[idx], ch0 : ch0 + 6] + (
+                (-0.02 - 0.015j) if cls_val == 0 else (0.02 + 0.015j)
+            )
+        ds.label_2cls = y2
+
+        art = train_and_evaluate_mode(ds, epochs=25, pperp_max_rank=4, w_2cls=0.6, seed=19)
+        self.assertEqual(art.metrics["w_2cls_used"], 0.6)
+        self.assertIsNotNone(art.metrics["test_bal2_int8_sim"])
+        self.assertGreaterEqual(float(art.metrics["test_bal2_int8_sim"]), 0.75)
+
+        # Confirm >= 0.5 probability thresholding predicts both classes (not collapsed to 1)
+        te_pos = ds.label_bin[art.test_indices] == 1
+        preds_2 = (art.test_preds_int8["2cls"][te_pos] >= 0.5).astype(np.int64)
+        self.assertIn(0, preds_2)
+        self.assertIn(1, preds_2)
 
 
 if __name__ == "__main__":

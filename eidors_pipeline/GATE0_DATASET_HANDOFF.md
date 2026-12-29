@@ -172,7 +172,7 @@ Urutan kerja wajib diikuti berurutan — **jangan lompat ke tahap berikutnya seb
 
 ### Step 3 — Lapis 2: Training & Validasi TinyML Multi-Mode (Tim ML)
 - **Model yang direkomendasikan:**
-  - **`ring_g2a` (5 mode):** `src/circ_cnn_shared.py` (`SharedEquivCircCNN` `H8`, ~`1.64 KiB` est., ~`14.9k` MACs) — **perhatikan**: gunakan *balanced class weight* untuk `2cls` (contoh `cranial` 1:3!) agar `bal2` tidak runtuh ke `0.500`. *(Catatan: method `fit()` saat ini belum meneruskan `pos_weight_2cls` dari signature; tambahkan parameter opsional atau gunakan custom batch loop / oversampling kelas minoritas.)*
+  - **`ring_g2a` (5 mode):** `src/circ_cnn_shared.py` (`SharedEquivCircCNN` `H8`, ~`1.64 KiB` est., ~`14.9k` MACs) — **perhatikan**: gunakan ambang `>= 0.5` untuk probabilitas *sigmoid* `2cls` dari `forward_int8_sim`! *(Koreksi audit: `SharedEquivCircCNN.fit()` **sudah** menghitung `pos_wc = n_neg / n_pos` di `src/circ_cnn_shared.py:839-842` dan meneruskan `pos_weight_2cls=pos_wc` saat training di `:876`, sementara `pos_weight_2cls=1.0` hanya dipakai pada `M_val` checkpoint loss di `:901`. Hasil `bal2_i8 = 0.500` sebelumnya berasal dari bug ambang `>= 0.0` pada probabilitas `[0, 1]` di `run_gate0_dual_eval.py:107`.)*
   - **`planar_4x4` (4 mode):** `src/planar_tinyml.py` (`TinyPlanarMLP`, starter sudah ada) — evaluasi `P1` (`96 ch`) vs `P2` (`192 ch`) pada lokalisasi kedalaman (`PE_z mm`).
 - **Objektif & Exit Gate 3 (di `test_unseen` `subject_id=4` `int8_sim`):**
   - `AUROC >= 0.90` (`cranial`/`thorax`/`breast`/`extremity` @ `72–75 dB`).
