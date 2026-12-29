@@ -14,6 +14,7 @@ from src.circ_cnn_shared import (
     ESTIMATED_INT8_BYTES_TAG,
     SIMULATED_INT8_EVAL_TAG,
     SharedEquivCircCNN,
+    audit_zero_and_white_noise_fpr,
     conformal_quantile,
     evaluate_threshold_diagnostics,
     expand_opp8_to_ring16,
@@ -342,6 +343,171 @@ class TestPureNumpyFitAndCalibration(unittest.TestCase):
             evaluate_threshold_diagnostics(pos, neg, threshold=float("nan"))
         with self.assertRaises(ValueError):
             evaluate_threshold_diagnostics(np.array([]), neg, threshold=0.5)
+
+
+class TestAuditZeroAndWhiteNoiseFPR(unittest.TestCase):
+    def _make_biased_net(self, bb2_val: float, seed: int = 7) -> SharedEquivCircCNN:
+        net = SharedEquivCircCNN(C_in=24, hidden_ch=8, Hh=8, k=3, include_xy=True, seed=seed)
+        params = net.get_params()
+        params["bb2"] = np.array([bb2_val], dtype=np.float64)
+        net.set_params(params, input_scale=1.25)
+        return net
+
+    def test_exact_logit_zero_parity_and_reproducibility(self):
+        net = self._make_biased_net(bb2_val=2.25)
+        thresholds = {"val_th_95": 0.25, "shape_max95_Mval": 0.60}
+
+        res1 = audit_zero_and_white_noise_fpr(
+            net, thresholds, input_shape=(16, 24), noise_std=0.05, n_samples=120, seed=42
+        )
+        res2 = audit_zero_and_white_noise_fpr(
+            net, thresholds, input_shape=(16, 24), noise_std=0.05, n_samples=120, seed=42
+        )
+        self.assertEqual(res1, res2)
+
+        # Exact parity with direct forward_cache on raw zero tensor
+        direct_out, _ = net.forward_cache(np.zeros((1, 16, 24), dtype=np.float64) * net.input_scale)
+        expected_logit = float(direct_out["bin"][0])
+        expected_prob = float(1.0 / (1.0 + np.exp(-np.clip(expected_logit, -40.0, 40.0))))
+        self.assertAlmostEqual(res1["logit_zero"], expected_logit, places=12)
+        self.assertAlmostEqual(res1["prob_zero"], expected_prob, places=12)
+        self.assertEqual(res1["sim_eval_scope"], "FP64_EVAL")
+        self.assertFalse(res1["use_int8_sim"])
+        for key in ("min", "p05", "med", "p50", "p95", "max", "mean", "std"):
+            self.assertIn(key, res1["white_noise_logit_summary"])
+            self.assertIn(key, res1["white_noise_prob_summary"])
+        # JSON serializability check
+        import json
+        json.dumps(res1)
+
+    def test_flagged_true_vs_false_and_threshold_rule(self):
+        thresholds = {"val_th_95": 0.50, "shape_max95_Mval": 0.80}
+
+        net_pos = self._make_biased_net(bb2_val=2.5)
+        res_pos = audit_zero_and_white_noise_fpr(
+            net_pos, thresholds, input_shape=(16, 24), noise_std=0.01, n_samples=100, seed=42
+        )
+        self.assertGreaterEqual(res_pos["prob_zero"], 0.50)
+        self.assertGreater(res_pos["white_noise_fpr"]["val_th_95"], 0.90)
+        self.assertTrue(res_pos["flagged"])
+
+        net_neg = self._make_biased_net(bb2_val=-3.5)
+        res_neg = audit_zero_and_white_noise_fpr(
+            net_neg, thresholds, input_shape=(16, 24), noise_std=0.01, n_samples=100, seed=42
+        )
+        self.assertLess(res_neg["prob_zero"], 0.50)
+        self.assertLessEqual(res_neg["white_noise_fpr"]["val_th_95"], 0.10)
+        self.assertLessEqual(res_neg["white_noise_fpr"]["shape_max95_Mval"], 0.10)
+        self.assertFalse(res_neg["flagged"])
+
+        # Pure white-noise FPR trigger even when prob_zero < prob_zero_warn
+        res_fpr_only = audit_zero_and_white_noise_fpr(
+            net_neg,
+            {"ultra_low": 0.0},
+            input_shape=(16, 24),
+            noise_std=0.01,
+            n_samples=50,
+            seed=42,
+            fpr_warn_level=0.10,
+            prob_zero_warn=0.50,
+        )
+        self.assertLess(res_fpr_only["prob_zero"], 0.50)
+        self.assertEqual(res_fpr_only["white_noise_fpr"]["ultra_low"], 1.0)
+        self.assertTrue(res_fpr_only["flagged"])
+
+    def test_preprocess_fn_and_int8_sim_paths(self):
+        net = self._make_biased_net(bb2_val=0.75)
+        thresholds = {"val_th_95": 0.40}
+
+        # preprocess_fn maps flat opp_unique_d8 (N, 192) -> scaled ring tensor (N, 16, 24)
+        called_shapes = []
+
+        def _pre(x_raw: np.ndarray) -> np.ndarray:
+            called_shapes.append(x_raw.shape)
+            return make_ring_tensor(x_raw * 2.0, "opp_unique_d8")
+
+        res_fp = audit_zero_and_white_noise_fpr(
+            net,
+            thresholds,
+            input_shape=(192,),
+            noise_std=0.02,
+            n_samples=64,
+            seed=123,
+            preprocess_fn=_pre,
+            use_int8_sim=False,
+        )
+        self.assertEqual(called_shapes, [(64, 192)])  # zero probe bypasses preprocess_fn
+        self.assertEqual(res_fp["input_shape"], [192])
+
+        res_i8 = audit_zero_and_white_noise_fpr(
+            net,
+            thresholds,
+            input_shape=(192,),
+            noise_std=0.02,
+            n_samples=64,
+            seed=123,
+            preprocess_fn=lambda x: make_ring_tensor(x * 2.0, "opp_unique_d8"),
+            use_int8_sim=True,
+        )
+        self.assertTrue(res_i8["use_int8_sim"])
+        self.assertEqual(res_i8["sim_eval_scope"], SIMULATED_INT8_EVAL_TAG)
+        self.assertTrue(np.isfinite(res_i8["logit_zero"]))
+        self.assertTrue(np.isfinite(res_i8["prob_zero"]))
+        self.assertLess(abs(res_i8["prob_zero"] - res_fp["prob_zero"]), 0.08)
+        self.assertLess(
+            abs(res_i8["white_noise_prob_summary"]["mean"] - res_fp["white_noise_prob_summary"]["mean"]),
+            0.08,
+        )
+
+        # Direct parity of int8_sim prob_zero with model.forward_int8_sim
+        direct_i8 = net.forward_int8_sim(np.zeros((1, 16, 24), dtype=np.float64))
+        self.assertAlmostEqual(res_i8["prob_zero"], float(direct_i8["bin"][0]), places=12)
+
+        # input_shape=None defaults to (16, model.C_in)
+        res_def = audit_zero_and_white_noise_fpr(net, thresholds, noise_std=0.01, n_samples=16, seed=0)
+        self.assertEqual(res_def["input_shape"], [16, 24])
+
+    def test_validation_errors(self):
+        net = self._make_biased_net(bb2_val=0.0)
+        ok_th = {"val_th_95": 0.5}
+
+        with self.assertRaises(TypeError):
+            audit_zero_and_white_noise_fpr("not_a_model", ok_th, (16, 24), 0.01)  # type: ignore[arg-type]
+        for bad_th in (
+            {},
+            {"a": -0.01},
+            {"a": 1.01},
+            {"a": float("nan")},
+            {"a": float("inf")},
+            {"a": True},
+            {"": 0.5},
+        ):
+            with self.assertRaises(ValueError):
+                audit_zero_and_white_noise_fpr(net, bad_th, (16, 24), 0.01)  # type: ignore[arg-type]
+        for bad_std in (-0.1, float("nan"), float("inf"), True):
+            with self.assertRaises(ValueError):
+                audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), bad_std)  # type: ignore[arg-type]
+        for bad_n in (0, -5, True, 10.5):
+            with self.assertRaises(ValueError):
+                audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), 0.01, n_samples=bad_n)  # type: ignore[arg-type]
+        for bad_seed in (-1, True, 1.5):
+            with self.assertRaises(ValueError):
+                audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), 0.01, seed=bad_seed)  # type: ignore[arg-type]
+        for bad_w in (-0.01, 1.01, float("nan"), True):
+            with self.assertRaises(ValueError):
+                audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), 0.01, fpr_warn_level=bad_w)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), 0.01, prob_zero_warn=bad_w)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            audit_zero_and_white_noise_fpr(net, ok_th, (16, 12), 0.01)  # mismatch w/o preprocess_fn
+        with self.assertRaises(ValueError):
+            audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), 0.01, use_int8_sim=1)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            audit_zero_and_white_noise_fpr(net, ok_th, (16, 24), 0.01, preprocess_fn="bad")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            audit_zero_and_white_noise_fpr(
+                net, ok_th, (16, 24), 0.01, use_int8_sim=True, qparams={"W1": None}  # type: ignore[dict-item]
+            )
 
 
 if __name__ == "__main__":

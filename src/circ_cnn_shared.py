@@ -31,7 +31,7 @@ Key verified provenance & design notes:
 from __future__ import annotations
 
 import numbers
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 import numpy as np
 
@@ -51,6 +51,7 @@ __all__ = [
     "conformal_quantile",
     "fit_null_thresholds",
     "evaluate_threshold_diagnostics",
+    "audit_zero_and_white_noise_fpr",
 ]
 
 _SUPPORTED_RING_PROTOCOLS = ("opp_unique_d8", "skip5_d6")
@@ -1074,3 +1075,219 @@ def evaluate_threshold_diagnostics(
         out["raw_pos_scores"] = pos.copy()
         out["raw_neg_scores"] = neg.copy()
     return out
+
+
+def _validate_unit_float(val: Any, name: str) -> float:
+    if isinstance(val, (bool, np.bool_)) or not isinstance(val, numbers.Real):
+        raise ValueError(f"{name} must be a real float in [0, 1], got {val!r}")
+    fval = float(val)
+    if not np.isfinite(fval) or not (0.0 <= fval <= 1.0):
+        raise ValueError(f"{name} must be finite and in [0, 1], got {val!r}")
+    return fval
+
+
+def _validate_shape_tuple(shape: Any, name: str) -> Tuple[int, ...]:
+    if not isinstance(shape, (tuple, list)) or len(shape) == 0:
+        raise ValueError(f"{name} must be a non-empty tuple/list of positive ints, got {shape!r}")
+    dims: List[int] = []
+    for i, d in enumerate(shape):
+        dims.append(_validate_pos_int(d, f"{name}[{i}]"))
+    return tuple(dims)
+
+
+def _int8_sim_bin_logits(
+    model: SharedEquivCircCNN,
+    X_raw: np.ndarray,
+    qparams: Optional[Mapping[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None,
+) -> np.ndarray:
+    """Compute exact pre-sigmoid binary logits matching `model.forward_int8_sim`."""
+    Xr = model._validate_ring_input(X_raw, "X_raw")
+    qp = model.quantize_int8_sim() if qparams is None else qparams
+    if not isinstance(qp, Mapping):
+        raise ValueError(f"qparams must be a mapping when provided, got {type(qp).__name__}")
+    expected_wkeys = {wk for wk, _ in model._quant_pairs()}
+    if set(qp.keys()) != expected_wkeys:
+        raise ValueError(
+            f"qparams keys mismatch: expected {sorted(expected_wkeys)}, "
+            f"got {sorted(qp.keys())}"
+        )
+
+    Xs = (Xr * model.input_scale).astype(np.float32)
+    B = Xs.shape[0]
+    ob = np.empty((B,), dtype=np.float32)
+
+    def _conv_q(
+        x_f: np.ndarray, qe: Tuple[np.ndarray, np.ndarray, np.ndarray]
+    ) -> np.ndarray:
+        Wq, sW, b = qe
+        k, c_in, c_out = Wq.shape
+        pad = k // 2
+        xp = np.concatenate([x_f[-pad:], x_f, x_f[:pad]], axis=0) if pad > 0 else x_f
+        cols = np.concatenate([xp[i : i + 16] for i in range(k)], axis=1)
+        cq, sA = _quant_sym_int8_tensor(cols)
+        acc = cq.astype(np.int32) @ Wq.reshape(k * c_in, c_out).astype(np.int32)
+        return np.maximum(acc.astype(np.float32) * (sA * sW) + b, 0.0)
+
+    def _lin_q(
+        x_f: np.ndarray, qe: Tuple[np.ndarray, np.ndarray, np.ndarray], relu: bool
+    ) -> np.ndarray:
+        Wq, sW, b = qe
+        xq, sA = _quant_sym_int8_tensor(x_f)
+        acc = xq.astype(np.int32) @ Wq.astype(np.int32)
+        y = acc.astype(np.float32) * (sA * sW) + b
+        return np.maximum(y, 0.0) if relu else y
+
+    for n in range(B):
+        a1 = _conv_q(Xs[n], qp["W1"])
+        a2 = _conv_q(a1, qp["W2"])
+        fp = np.concatenate([a2.mean(axis=0), a2.max(axis=0)])[None, :]
+        ob[n] = _lin_q(_lin_q(fp, qp["Wb1"], True), qp["Wb2"], False)[0, 0]
+    return ob.astype(np.float64)
+
+
+def audit_zero_and_white_noise_fpr(
+    model: SharedEquivCircCNN,
+    thresholds: Mapping[str, float],
+    input_shape: Optional[Tuple[int, ...]] = None,
+    noise_std: float = 0.0,
+    n_samples: int = 200,
+    seed: int = 42,
+    preprocess_fn: Optional[Callable[[np.ndarray], np.ndarray]] = None,
+    use_int8_sim: bool = False,
+    fpr_warn_level: float = 0.10,
+    prob_zero_warn: float = 0.50,
+    *,
+    qparams: Optional[Mapping[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None,
+) -> Dict[str, Any]:
+    """Audit a trained `SharedEquivCircCNN` for zero-input and white-noise false-positive bias.
+
+    Background & design rationale (from `af0f01a` and `552e9c6`, `3D_PARAMETRIC_4LAYER_FVM_CEM`
+    `5.0 mm`):
+      - Under `H0_r32 @ 78 dB`, mismatched `M_train` nulls exceeded lesion norms while matched
+        `test_ID` nulls fell near the white-noise floor, causing an inverted low-norm bias
+        boundary (`logit(0) = +1.9977 / +3.2467`, `white78 FPR = 0.970 / 1.000`).
+      - Multi-anatomy `Ens_M_r32` restored `cb3ac82` `test_ID` specificity (`0.94875 / 0.93375`)
+        but retained latent zero-input bias (`prob_zero = 0.77950 / 0.65369`,
+        `white78 FPR = 0.640 / 0.850`).
+      - Follow-up ablation (`552e9c6`) verified that `SharedEquivCircCNN.fit()` already uses
+        `1:1` balanced binary BCE (`pos_wb` at line 837), so `3:1` class imbalance accounts for
+        `0%` of the positive `logit(0)`. Feature-wise `StandardScaler` + white-noise anchors
+        lowered `white78` FPR on `Ens_M_r32` at an `OOD_thick` tradeoff (`bal2 -4.05..-4.31 pp`,
+        `Rc_s -6.83..-11.42 pp`). Keep `C0` defaults (`pos_wb` balanced, `normalize_l2=False`)
+        and pair `Ens_M_r32` + `shape_max95_Mval` with this diagnostic gate.
+
+    Behavior:
+      - Zero-input probe always evaluates an exact raw zero ring tensor `(1, 16, model.C_in)`
+        directly through `model` (bypassing `preprocess_fn`) so `logit_zero` / `prob_zero` match
+        `af0f01a` and `552e9c6`.
+      - White-noise probe draws `rng.normal(0.0, noise_std, size=(n_samples, *input_shape))`,
+        applies optional `preprocess_fn` (for `P_perp`, scalers, `make_ring_tensor`, etc.),
+        validates the resulting `(n_samples, 16, model.C_in)` tensor, and reports JSON-serializable
+        logit/probability summaries and per-threshold FPR (`P(prob >= th)`).
+      - When `use_int8_sim=True`, inference uses `int32` accumulators (`SIMULATED_INT8_EVAL`,
+        NOT physical MCU output).
+    """
+    if not isinstance(model, SharedEquivCircCNN):
+        raise TypeError(f"model must be a SharedEquivCircCNN instance, got {type(model).__name__}")
+    if not isinstance(thresholds, Mapping) or len(thresholds) == 0:
+        raise ValueError("thresholds must be a non-empty mapping of {name: float in [0, 1]}")
+
+    validated_thresholds: Dict[str, float] = {}
+    for k, v in thresholds.items():
+        if not isinstance(k, str) or not k:
+            raise ValueError(f"threshold names must be non-empty strings, got {k!r}")
+        validated_thresholds[k] = _validate_unit_float(v, f"thresholds[{k!r}]")
+
+    if input_shape is None:
+        shape_t: Tuple[int, ...] = (16, model.C_in)
+    else:
+        shape_t = _validate_shape_tuple(input_shape, "input_shape")
+
+    if isinstance(noise_std, (bool, np.bool_)) or not isinstance(noise_std, numbers.Real):
+        raise ValueError(f"noise_std must be a finite real float >= 0, got {noise_std!r}")
+    noise_std_f = float(noise_std)
+    if not np.isfinite(noise_std_f) or noise_std_f < 0.0:
+        raise ValueError(f"noise_std must be finite and >= 0, got {noise_std!r}")
+
+    n_samples_i = _validate_pos_int(n_samples, "n_samples")
+    if isinstance(seed, (bool, np.bool_)) or not isinstance(seed, numbers.Integral) or int(seed) < 0:
+        raise ValueError(f"seed must be a non-negative integer, got {seed!r}")
+    seed_i = int(seed)
+
+    if preprocess_fn is not None and not callable(preprocess_fn):
+        raise ValueError(f"preprocess_fn must be callable or None, got {type(preprocess_fn).__name__}")
+    if preprocess_fn is None and shape_t != (16, model.C_in):
+        raise ValueError(
+            f"input_shape must be (16, {model.C_in}) when preprocess_fn is None, got {shape_t}"
+        )
+
+    if not isinstance(use_int8_sim, (bool, np.bool_)):
+        raise ValueError(f"use_int8_sim must be a bool, got {use_int8_sim!r}")
+    use_i8 = bool(use_int8_sim)
+
+    fpr_warn_f = _validate_unit_float(fpr_warn_level, "fpr_warn_level")
+    prob_zero_warn_f = _validate_unit_float(prob_zero_warn, "prob_zero_warn")
+
+    if (
+        isinstance(model.input_scale, (bool, np.bool_))
+        or not isinstance(model.input_scale, numbers.Real)
+        or not np.isfinite(float(model.input_scale))
+        or float(model.input_scale) <= 0.0
+    ):
+        raise ValueError(f"model.input_scale must be finite and > 0, got {model.input_scale!r}")
+
+    # 1. Raw zero-input probe (bypasses preprocess_fn to match af0f01a / 552e9c6 logit(0))
+    X_zero = np.zeros((1, 16, model.C_in), dtype=np.float64)
+    qp: Optional[Mapping[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None
+    if use_i8:
+        qp = model.quantize_int8_sim() if qparams is None else qparams
+        logit_zero_arr = _int8_sim_bin_logits(model, X_zero, qp)
+    else:
+        outs_zero, _ = model.forward_cache(X_zero * model.input_scale)
+        logit_zero_arr = np.asarray(outs_zero["bin"], dtype=np.float64)
+    logit_zero = float(logit_zero_arr[0])
+    prob_zero = float(_sigmoid(logit_zero_arr)[0])
+
+    # 2. Seeded Gaussian white-noise probe
+    rng = np.random.default_rng(seed_i)
+    X_raw_wn = rng.normal(0.0, noise_std_f, size=(n_samples_i, *shape_t))
+    X_wn_in = preprocess_fn(X_raw_wn) if preprocess_fn is not None else X_raw_wn
+    X_wn = model._validate_ring_input(X_wn_in, "preprocessed white noise")
+    if X_wn.shape[0] != n_samples_i:
+        raise ValueError(
+            f"preprocess_fn must preserve batch size {n_samples_i}, got {X_wn.shape[0]}"
+        )
+
+    if use_i8:
+        wn_logits = _int8_sim_bin_logits(model, X_wn, qp)
+    else:
+        outs_wn, _ = model.forward_cache(X_wn * model.input_scale)
+        wn_logits = np.asarray(outs_wn["bin"], dtype=np.float64)
+    wn_probs = _sigmoid(wn_logits)
+
+    wn_logit_sum = _score_summary(wn_logits)
+    wn_logit_sum["p50"] = wn_logit_sum["med"]
+    wn_prob_sum = _score_summary(wn_probs)
+    wn_prob_sum["p50"] = wn_prob_sum["med"]
+
+    fpr_by_th: Dict[str, float] = {
+        name: float(np.mean(wn_probs >= th)) for name, th in validated_thresholds.items()
+    }
+    flagged = bool((prob_zero >= prob_zero_warn_f) or any(v > fpr_warn_f for v in fpr_by_th.values()))
+
+    return {
+        "logit_zero": logit_zero,
+        "prob_zero": prob_zero,
+        "noise_std": noise_std_f,
+        "n_samples": n_samples_i,
+        "seed": seed_i,
+        "input_shape": list(shape_t),
+        "use_int8_sim": use_i8,
+        "sim_eval_scope": SIMULATED_INT8_EVAL_TAG if use_i8 else "FP64_EVAL",
+        "white_noise_logit_summary": wn_logit_sum,
+        "white_noise_prob_summary": wn_prob_sum,
+        "white_noise_fpr": fpr_by_th,
+        "fpr_warn_level": fpr_warn_f,
+        "prob_zero_warn": prob_zero_warn_f,
+        "flagged": flagged,
+    }
