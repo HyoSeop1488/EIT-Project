@@ -1,0 +1,203 @@
+<USER_HOME>/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-w935ob1y because there was an issue with the default path (<USER_HOME>/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[Start] HAS_NUMBA=True, native_threads (no fork), N_EXACT_NL_MTR_NULLS=80, SEED=42
+[Step 1] Preparing H0, M_train(16), M_val(10) adjoint states + test_ID(1), test_OOD_thick(6)...
+  Prep done in 107.0s (ID bg_variant: wm=0.9737, sk=0.9668, sc=0.9608, csf=0.9814, z=1.0388)
+  MW-Born/adjoint solved in 2.8s
+[Step 2] Running 440 exact-NL 3D FVM solves (single-process multi-threaded Numba)...
+  [NL  40/440] M_val_null       elapsed= 69.3s (1.73 s/solve, ETA=692.6s, fb=0)
+  [NL  80/440] M_val_null       elapsed=138.3s (1.73 s/solve, ETA=622.3s, fb=0)
+  [NL 120/440] test_ID          elapsed=206.3s (1.72 s/solve, ETA=550.2s, fb=0)
+  [NL 160/440] test_ID          elapsed=274.5s (1.72 s/solve, ETA=480.3s, fb=0)
+  [NL 200/440] test_ID          elapsed=348.9s (1.74 s/solve, ETA=418.7s, fb=0)
+  [NL 240/440] test_OOD_thick   elapsed=415.2s (1.73 s/solve, ETA=346.0s, fb=0)
+  [NL 280/440] test_OOD_thick   elapsed=485.5s (1.73 s/solve, ETA=277.4s, fb=0)
+  [NL 320/440] test_OOD_thick   elapsed=559.0s (1.75 s/solve, ETA=209.6s, fb=0)
+  [NL 360/440] M_train_nl_null  elapsed=635.1s (1.76 s/solve, ETA=141.1s, fb=0)
+  [NL 400/440] M_train_nl_null  elapsed=709.7s (1.77 s/solve, ETA= 71.0s, fb=0)
+  [NL 440/440] H0_nom_null      elapsed=784.9s (1.78 s/solve, ETA=  0.0s, fb=0)
+  Exact-NL solves done in 784.9s (1.78 s/solve, fallbacks=0)
+  [Diag] Done proto=opp_unique_d8 P_perp=H0_r32    SNR=  78dB (elapsed=999.9s)
+  [Diag] Done proto=opp_unique_d8 P_perp=H0_r32    SNR=  71dB (elapsed=1087.4s)
+  [Diag] Done proto=opp_unique_d8 P_perp=Ens_M_r32 SNR=  78dB (elapsed=1175.7s)
+  [Diag] Done proto=opp_unique_d8 P_perp=Ens_M_r32 SNR=  71dB (elapsed=1227.8s)
+  [Diag] Done proto=skip5_d6      P_perp=H0_r32    SNR=  78dB (elapsed=1315.3s)
+  [Diag] Done proto=skip5_d6      P_perp=H0_r32    SNR=  71dB (elapsed=1402.8s)
+  [Diag] Done proto=skip5_d6      P_perp=Ens_M_r32 SNR=  78dB (elapsed=1491.0s)
+  [Diag] Done proto=skip5_d6      P_perp=Ens_M_r32 SNR=  71dB (elapsed=1543.3s)
+
+[DONE] Total wall=1543.4s (25.72 min), max_RSS=3671.6 MiB
+{
+  "repro_78dB": {
+    "opp_unique_d8__H0_r32__78dB": {
+      "val_th_95": 0.18098,
+      "conformal_95": 0.29441,
+      "shape_max95_Mval": 0.50824,
+      "best_ep": 9,
+      "input_scale": 33888.0519,
+      "logit_zero": 1.9977,
+      "prob_zero": 0.88056,
+      "test_ID_val95_spec": 0.1875,
+      "test_ID_val95_recall": 0.995,
+      "test_ID_val95_auroc": 0.98221
+    },
+    "opp_unique_d8__Ens_M_r32__78dB": {
+      "val_th_95": 0.10726,
+      "conformal_95": 0.1421,
+      "shape_max95_Mval": 0.25002,
+      "best_ep": 10,
+      "input_scale": 37483.3018,
+      "logit_zero": 1.2628,
+      "prob_zero": 0.7795,
+      "test_ID_val95_spec": 0.94875,
+      "test_ID_val95_recall": 1.0,
+      "test_ID_val95_auroc": 0.99985
+    },
+    "skip5_d6__H0_r32__78dB": {
+      "val_th_95": 0.26087,
+      "conformal_95": 0.32813,
+      "shape_max95_Mval": 0.53149,
+      "best_ep": 9,
+      "input_scale": 50064.5656,
+      "logit_zero": 3.2467,
+      "prob_zero": 0.96256,
+      "test_ID_val95_spec": 0.085,
+      "test_ID_val95_recall": 0.99667,
+      "test_ID_val95_auroc": 0.96708
+    },
+    "skip5_d6__Ens_M_r32__78dB": {
+      "val_th_95": 0.10972,
+      "conformal_95": 0.11036,
+      "shape_max95_Mval": 0.17758,
+      "best_ep": 11,
+      "input_scale": 55985.2171,
+      "logit_zero": 0.6353,
+      "prob_zero": 0.65369,
+      "test_ID_val95_spec": 0.93375,
+      "test_ID_val95_recall": 1.0,
+      "test_ID_val95_auroc": 0.99998
+    }
+  },
+  "norm_sweep": [
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "H0_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.0,
+      "norm_p50": 0.000125,
+      "logit_p50": -0.0582,
+      "prob_p50": 0.48546,
+      "fpr_at_val_th95": 0.94
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "H0_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.1,
+      "norm_p50": 0.000131,
+      "logit_p50": -0.3059,
+      "prob_p50": 0.42411,
+      "fpr_at_val_th95": 0.92
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "H0_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.25,
+      "norm_p50": 0.000151,
+      "logit_p50": -0.8591,
+      "prob_p50": 0.29753,
+      "fpr_at_val_th95": 0.74
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "H0_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.5,
+      "norm_p50": 0.000202,
+      "logit_p50": -2.4487,
+      "prob_p50": 0.07953,
+      "fpr_at_val_th95": 0.27
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "H0_r32",
+      "snr_db": 78.0,
+      "scale_factor": 1.0,
+      "norm_p50": 0.000344,
+      "logit_p50": -5.7617,
+      "prob_p50": 0.00314,
+      "fpr_at_val_th95": 0.05
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "H0_r32",
+      "snr_db": 78.0,
+      "scale_factor": 2.0,
+      "norm_p50": 0.000652,
+      "logit_p50": -12.4367,
+      "prob_p50": 0.0,
+      "fpr_at_val_th95": 0.0
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "Ens_M_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.0,
+      "norm_p50": 0.000125,
+      "logit_p50": -2.0259,
+      "prob_p50": 0.11652,
+      "fpr_at_val_th95": 0.56
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "Ens_M_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.1,
+      "norm_p50": 0.000128,
+      "logit_p50": -1.8464,
+      "prob_p50": 0.1363,
+      "fpr_at_val_th95": 0.65
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "Ens_M_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.25,
+      "norm_p50": 0.00014,
+      "logit_p50": -2.4689,
+      "prob_p50": 0.07807,
+      "fpr_at_val_th95": 0.36
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "Ens_M_r32",
+      "snr_db": 78.0,
+      "scale_factor": 0.5,
+      "norm_p50": 0.000171,
+      "logit_p50": -3.2303,
+      "prob_p50": 0.03806,
+      "fpr_at_val_th95": 0.25
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "Ens_M_r32",
+      "snr_db": 78.0,
+      "scale_factor": 1.0,
+      "norm_p50": 0.000254,
+      "logit_p50": -5.3872,
+      "prob_p50": 0.00455,
+      "fpr_at_val_th95": 0.05
+    },
+    {
+      "protocol": "opp_unique_d8",
+      "projector": "Ens_M_r32",
+      "snr_db": 78.0,
+      "scale_factor": 2.0,
+      "norm_p50": 0.000463,
+      "logit_p50": -10.3961,
+      "prob_p50": 3e-05,
+      "fpr_at_val_th95": 0.01
+    }
+  ]
+}
