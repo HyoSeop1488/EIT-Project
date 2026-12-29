@@ -2,7 +2,7 @@
 
 Portable frequency-difference Electrical Impedance Tomography (fdEIT) early triage pipeline using a 16-electrode circular belt (`22.5°` spacing) and TinyML `int8` inference.
 
-## Scope (`feat/step3b-1` Promoted Core & Backward-Compatible Stage 3A Baseline)
+## Scope (Promoted Core on `main` & Backward-Compatible Stage 3A Baseline)
 
 - **Task:** Binary anomaly detection (`Normal` vs `Anomaly`) and coarse localization (`8` sectors / `4` quadrants), plus `2-class` (`Clot` vs `Conductive`) vs `3-class` (`GBM↔Edema` overlap under `Rasool 2023`) exploration in Phase 3C.
 - **Priority modes:**
@@ -10,9 +10,9 @@ Portable frequency-difference Electrical Impedance Tomography (fdEIT) early tria
   2. `extremity` — homogeneous soft-tissue proxy (`0.25 S/m`, tagged `ASSUMED_SOFT_TISSUE_HOMOGENEOUS_PROXY`).
 - **Target band:** `10–100 kHz` simultaneous dual-frequency fdEIT (`c_i`-calibrated).
 
-## Current Status (`feat/step3b-1`, synced with `fb7e09e`)
+## Current Status (`main`, merged via `66cf1d0` & synced at `cd2e924`)
 
-- **Branch boundary:** `feat/step3b-1` (`fb7e09e`, pushed to `origin/feat/step3b-1`) promotes verified `Step 3B-1`, `Poin 5`, `src/tinygn.py` blind-spot guards, `src/robust_pperp.py` blind-SVD guard, and `src/circ_cnn_shared.py` (`SharedEquivCircCNN`, calibration, and zero/white-noise FPR audit helpers) on top of `main` (`db1b743`, Stage 3A baseline); **not yet merged into `main`**.
+- **Branch status:** `feat/step3b-1` (`8b40774`, pushed to `origin/feat/step3b-1`) is **merged into `main` via `66cf1d0`** and synced with prior `origin/main` (`69fff05`) at `cd2e924`, promoting verified `Step 3B-1`, `Poin 5`, `src/tinygn.py` blind-spot guards, `src/robust_pperp.py` blind-SVD guard, and `src/circ_cnn_shared.py` (`SharedEquivCircCNN`, calibration, and zero/white-noise FPR audit helpers) on top of the Stage 3A baseline (`db1b743`).
 - **Stage 3A backward compatibility:** `src.train_eval --smoke` (`adj_d1` 208-channel PEM, `23.5 KiB` `MLP int8` bundle) remains preserved (`max |diff| = 3.75e-06`).
 - **Dielectrics (`configs/dielectric_params.json`, schema `1.1`):** Preserves PDF single-range constants verbatim; populates `8` `VERIFIED_PRIMARY_LITERATURE` (`Gabriel 1996c` / `IFAC App. C`), `1` `scalp` (`muscle` proxy), `1` `hemorrhage` fresh/clotted bracket (clotted `ε_r=5000.0` `PARAMETRIC_PLACEHOLDER`), and `2` pathology slots (`vasogenic_edema`, `glioblastoma`) kept `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK`.
 - **Promoted physics & TinyML core:** `src/protocols.py`, `src/cem_2d.py` (`23239050` Robin-BC `25/25 ALL_PASS`), `src/tinygn.py` (`s_col_ref` / `s_col_floor_frac` blind-spot guards), `src/features.py` calibration helpers, `src/fvm3d_cem.py` (complex-symmetric `A=A^T`, `MW-Born`, optional `numba`), `src/robust_pperp.py` (default `"ens_r32"`, threshold-gated `z_l(ω)`, dynamic `e0` masking, `rank1_detrend` with `allow_blind_batch_svd` guard), and `src/circ_cnn_shared.py` (pure-NumPy `SharedEquivCircCNN`, `fit_null_thresholds`, `evaluate_threshold_diagnostics`, `audit_zero_and_white_noise_fpr`). Local tests: **`35/35 OK`** (`unittest discover -s tests -v`).
@@ -44,7 +44,7 @@ tests/
 notebooks/
   colab_runner.ipynb           # Google Colab launcher (CPU for checks/FVM, T4 GPU for Phase 3C)
 eit_audit/
-  progress.md                  # Portable stage handoff log (Stage 1A through fb7e09e)
+  progress.md                  # Portable stage handoff log (Stage 1A through cd2e924)
   stage1a/, stage1a_broad/     # Read-only Kaggle discovery (218 unique slugs audited)
   stage1b/                     # File-level audit scripts, logs & report (raw downloads excluded)
   stage1c_ext/                 # Zenodo/HF triage + Stage 1C-C KIT4/KIT5 & Nolte real tank audit
@@ -79,7 +79,7 @@ eit_audit/
 requirements-colab.txt         # Verified package pins (Python 3.11.15, pyeit==1.2.4)
 ```
 
-## Current Verified Status (`feat/step3b-1`)
+## Current Verified Status (`main`, merged from `feat/step3b-1`)
 
 Anchored verbatim to [`eit_audit/progress.md`](eit_audit/progress.md):
 
@@ -182,6 +182,6 @@ Forward modeling uses `pyeit==1.2.4` (BSD license; NumPy 2.x compatibility handl
 
 ## Next Steps (Pure-EIT Priorities)
 
-- **Merge review (`feat/step3b-1 → main`):** Review `git diff --stat main...feat/step3b-1` (promoted core `src/{protocols,cem_2d,tinygn,fvm3d_cem,robust_pperp,circ_cnn_shared}.py`, `schema 1.1` dielectrics, `35/35 OK`, `OPP8_PRIMARY_SKIP5_CONFIRM` / `DUAL_MODE` retained on `G2a`).
+- **Merged to `main` (`DONE`):** `feat/step3b-1` (`8b40774`) integrated via `66cf1d0` and synced with prior `origin/main` (`69fff05`) at `cd2e924` (promoted core `src/{protocols,cem_2d,tinygn,fvm3d_cem,robust_pperp,circ_cnn_shared}.py`, `schema 1.1` dielectrics, `35/35 OK`, `OPP8_PRIMARY_SKIP5_CONFIRM` / `DUAL_MODE` retained on `G2a`).
 - **Optional runtime guard & real-MRI follow-ups:** Evaluate a runtime energy-floor gate (`||P⊥ x||_2` vs calibrated `σ_white`, currently `NOT_YET_TESTED`) and multi-subject real MRI 3D validation beyond `3888381` (`3888381_MSH_NOT_PRESENT_LOCALLY`).
 - **Repository governance:** Choose a root `LICENSE` (`TBD`).
