@@ -414,6 +414,176 @@ def build_smooth_electrodes(
     return patches, info
 
 
+def build_planar_patch_4x4_electrodes(
+    grid: FVM3DGrid,
+    *,
+    normal_axis: str = "+y",
+    pitch_mm: float = 15.0,
+    center_uv_mm: Optional[Tuple[float, float]] = None,
+    shift_uv_mm: Tuple[float, float] = (0.0, 0.0),
+    rot_deg: float = 0.0,
+    sigma_mm: float = 4.0,
+    a_elec_m2: float = 1.0e-4,
+    cutoff_sigma: float = 4.0,
+    surf_xyz_override: Optional[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None,
+) -> Tuple[List[Tuple[np.ndarray, np.ndarray]], Dict]:
+    """Project a 4x4 row-major (0..15) planar electrode patch onto a real 3D skin surface.
+
+    Uses smooth Gaussian surface-weighted Robin patches compatible with
+    `assemble_fvm_cem_complex` and `solve_all_electrodes_fvm3d`.
+
+    Args:
+        grid: `FVM3DGrid` built from the real 3D anatomical volume.
+        normal_axis: Outward patch side (`"+y"`, `"-y"`, `"+x"`, `"-x"`, `"+z"`, `"-z"`).
+            For `"+z"` / `"-z"`, pass `surf_xyz_override=(ci, fx, fy, fz)` from exposed
+            top/bottom caps since `build_fvm_grid` defaults to lateral faces.
+        pitch_mm: Center-to-center spacing between adjacent electrodes in the 4x4 grid.
+        center_uv_mm: Optional `(u0, v0)` patch center in tangent coordinates (mm).
+            Defaults to the centroid of the selected side's surface faces.
+        shift_uv_mm: Rigid tangential probe displacement `(du, dv)` in mm.
+        rot_deg: In-plane probe rotation in degrees.
+        sigma_mm: Gaussian Robin patch width (mm).
+        a_elec_m2: Nominal contact area per electrode (m^2).
+        cutoff_sigma: Truncation radius in units of `sigma_mm`.
+        surf_xyz_override: Optional `(bnd_ci, bnd_fx, bnd_fy, bnd_fz)` surface pool.
+    """
+    axis_defs = {
+        "+y": (0, 2, 1, +1.0),
+        "-y": (0, 2, 1, -1.0),
+        "+x": (1, 2, 0, +1.0),
+        "-x": (1, 2, 0, -1.0),
+        "+z": (0, 1, 2, +1.0),
+        "-z": (0, 1, 2, -1.0),
+    }
+    if normal_axis not in axis_defs:
+        raise ValueError(f"Unsupported normal_axis={normal_axis!r}; expected {tuple(axis_defs)}")
+    u_ax, v_ax, n_ax, n_sign = axis_defs[normal_axis]
+
+    if surf_xyz_override is not None:
+        s_ci, s_fx, s_fy, s_fz = surf_xyz_override
+        pts = np.column_stack([s_fx, s_fy, s_fz]).astype(np.float64)
+        s_ci = np.asarray(s_ci, dtype=np.int32)
+    else:
+        pts = np.column_stack([grid.bnd_fx, grid.bnd_fy, grid.bnd_fz]).astype(np.float64)
+        s_ci = grid.bnd_ci
+
+    # Keep only outer-facing side along n_ax so patch attaches cleanly to one side
+    n_vals = pts[:, n_ax]
+    n_mid = 0.5 * (float(n_vals.min()) + float(n_vals.max()))
+    side_mask = (n_vals >= n_mid) if n_sign > 0 else (n_vals <= n_mid)
+    if not np.any(side_mask):
+        side_mask = np.ones(len(pts), dtype=bool)
+    pts_s = pts[side_mask]
+    ci_s = s_ci[side_mask]
+
+    if center_uv_mm is None:
+        u0 = float(np.median(pts_s[:, u_ax]))
+        v0 = float(np.median(pts_s[:, v_ax]))
+    else:
+        u0, v0 = float(center_uv_mm[0]), float(center_uv_mm[1])
+
+    u0 += float(shift_uv_mm[0])
+    v0 += float(shift_uv_mm[1])
+    ang = np.deg2rad(float(rot_deg))
+    ca, sa = float(np.cos(ang)), float(np.sin(ang))
+
+    # Row-major 4x4 grid centered at (0, 0)
+    coords_1d = np.array([-1.5, -0.5, 0.5, 1.5], dtype=np.float64) * float(pitch_mm)
+    target_uv: List[Tuple[float, float]] = []
+    for r_idx in range(4):
+        for c_idx in range(4):
+            du = coords_1d[c_idx]
+            dv = coords_1d[3 - r_idx]  # top row = +v, bottom row = -v
+            ru = ca * du - sa * dv
+            rv = sa * du + ca * dv
+            target_uv.append((u0 + ru, v0 + rv))
+
+    face_area = grid.h_m ** 2
+    inv_s2 = 1.0 / (float(sigma_mm) ** 2)
+    cut2 = float(cutoff_sigma) ** 2
+
+    patches: List[Tuple[np.ndarray, np.ndarray]] = []
+    tot_face_frac = np.zeros(len(ci_s), dtype=np.float64)
+    n_supp: List[int] = []
+    max_single_frac = 0.0
+    centers_xyz: List[List[float]] = []
+
+    for l, (tu, tv) in enumerate(target_uv):
+        # First find the outermost skin point near (tu, tv) along normal_axis
+        d2_uv = (pts_s[:, u_ax] - tu) ** 2 + (pts_s[:, v_ax] - tv) ** 2
+        near_rad2 = max((0.75 * float(pitch_mm)) ** 2, (2.5 * float(sigma_mm)) ** 2)
+        near = d2_uv <= near_rad2
+        if not np.any(near):
+            idx_nn = int(np.argmin(d2_uv))
+        else:
+            cand_idx = np.where(near)[0]
+            # Pick outermost face along normal_axis among closest neighborhood
+            best_n = np.argmax(n_sign * pts_s[cand_idx, n_ax])
+            idx_nn = int(cand_idx[best_n])
+        anchor = pts_s[idx_nn]
+        d2 = np.sum((pts_s - anchor[None, :]) ** 2, axis=1) * inv_s2
+        mk = d2 <= cut2
+        if not np.any(mk):
+            mk = np.zeros(len(pts_s), dtype=bool)
+            mk[idx_nn] = True
+        w = np.exp(-0.5 * d2[mk])
+        w_sum = float(w.sum())
+        areas = float(a_elec_m2) * (w / w_sum)
+        tot_face_frac[mk] += areas / face_area
+        max_single_frac = max(max_single_frac, float(areas.max() / face_area))
+        patches.append((ci_s[mk].astype(np.int32), areas.astype(np.float64)))
+        n_supp.append(int(mk.sum()))
+        cx = float(np.sum(w * pts_s[mk, 0]) / w_sum)
+        cy = float(np.sum(w * pts_s[mk, 1]) / w_sum)
+        cz = float(np.sum(w * pts_s[mk, 2]) / w_sum)
+        centers_xyz.append([round(cx, 2), round(cy, 2), round(cz, 2)])
+
+    info = {
+        "kernel": "planar_4x4_surface_projected_robin",
+        "normal_axis": normal_axis,
+        "pitch_mm": float(pitch_mm),
+        "sigma_mm": float(sigma_mm),
+        "shift_uv_mm": [float(shift_uv_mm[0]), float(shift_uv_mm[1])],
+        "rot_deg": float(rot_deg),
+        "a_elec_cm2": round(float(a_elec_m2) * 1e4, 3),
+        "n_faces_min_max": [min(n_supp), max(n_supp)],
+        "max_single_face_frac": round(max_single_frac, 4),
+        "max_total_face_frac": round(float(tot_face_frac.max()), 4),
+        "centers_xyz_mm": centers_xyz,
+    }
+    return patches, info
+
+
+def collect_all_exposed_faces(grid: FVM3DGrid) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Collect all 6-direction exposed surface faces `(ci, fx, fy, fz)` for arbitrary patch sides."""
+    active = grid.vol > 0
+    nx, ny, nz = active.shape
+    h = grid.spacing_mm
+    ixs, iys, izs = np.where(active)
+    b_ci, b_fx, b_fy, b_fz = [], [], [], []
+    for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+        nx_i = ixs + dx
+        ny_i = iys + dy
+        nz_i = izs + dz
+        oob = (nx_i < 0) | (nx_i >= nx) | (ny_i < 0) | (ny_i >= ny) | (nz_i < 0) | (nz_i >= nz)
+        is_air = np.zeros(len(ixs), dtype=bool)
+        inb = ~oob
+        is_air[inb] = ~active[nx_i[inb], ny_i[inb], nz_i[inb]]
+        mk = oob | is_air
+        if np.any(mk):
+            kx, ky, kz = ixs[mk], iys[mk], izs[mk]
+            b_ci.append(grid.idx_map[kx, ky, kz])
+            b_fx.append(grid.xs[kx] + 0.5 * dx * h)
+            b_fy.append(grid.ys[ky] + 0.5 * dy * h)
+            b_fz.append(grid.zs[kz] + 0.5 * dz * h)
+    return (
+        np.concatenate(b_ci).astype(np.int32),
+        np.concatenate(b_fx).astype(np.float64),
+        np.concatenate(b_fy).astype(np.float64),
+        np.concatenate(b_fz).astype(np.float64),
+    )
+
+
 def make_sphere_mask_brain(
     grid: FVM3DGrid,
     center_mm: Sequence[float],

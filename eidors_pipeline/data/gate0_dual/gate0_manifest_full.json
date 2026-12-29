@@ -1,0 +1,324 @@
+{
+  "total_files": 18,
+  "total_size_MB": 62.34,
+  "all_schema_and_split_ok": true,
+  "mw_vs_nl": {
+    "cranial_ring": {
+      "n_act": 18462,
+      "cos": 0.99999,
+      "rel": 0.0076
+    },
+    "thorax_ring": {
+      "n_act": 17303,
+      "cos": 0.9968,
+      "rel": 0.3534
+    },
+    "calf_ring": {
+      "n_act": 29320,
+      "cos": 0.99995,
+      "rel": 0.1145
+    },
+    "thigh_ring": {
+      "n_act": 27046,
+      "cos": 0.99975,
+      "rel": 0.1228
+    },
+    "forearm_ring": {
+      "n_act": 20722,
+      "cos": 0.99924,
+      "rel": 0.2083
+    },
+    "breast_planar": {
+      "n_act": 15543,
+      "cos": 0.99819,
+      "rel": 0.2404
+    },
+    "calf_planar": {
+      "n_act": 29320,
+      "cos": 0.99997,
+      "rel": 0.1276
+    },
+    "thigh_planar": {
+      "n_act": 27046,
+      "cos": 0.99673,
+      "rel": 0.3034
+    },
+    "forearm_planar": {
+      "n_act": 20722,
+      "cos": 0.99805,
+      "rel": 0.3071
+    }
+  },
+  "files": [
+    {
+      "file": "gate0_breast_planar.npz",
+      "sensor": "planar_4x4",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.311,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 4.9793,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_breast_planar_skip5.npz",
+      "sensor": "planar_4x4",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.572,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 3.9602,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_calf_planar.npz",
+      "sensor": "planar_4x4",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.326,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 0.2529,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_calf_planar_skip5.npz",
+      "sensor": "planar_4x4",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.613,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 0.255,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_calf_ring.npz",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.324,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 2.3905,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_calf_ring_skip5.npz",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.612,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 2.3729,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_cranial_ring.npz",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.315,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 0.6113,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 120,
+        "1": 360
+      }
+    },
+    {
+      "file": "gate0_cranial_ring_skip5.npz",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.593,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 0.5859,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 120,
+        "1": 360
+      }
+    },
+    {
+      "file": "gate0_forearm_planar.npz",
+      "sensor": "planar_4x4",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.324,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 0.2611,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_forearm_planar_skip5.npz",
+      "sensor": "planar_4x4",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.615,
+      "norm_med_pct": 0.0258,
+      "pos_med_pct": 0.2506,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_forearm_ring.npz",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.326,
+      "norm_med_pct": 0.026,
+      "pos_med_pct": 3.3065,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_forearm_ring_skip5.npz",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.613,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 3.3724,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_thigh_planar.npz",
+      "sensor": "planar_4x4",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.321,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 0.4324,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_thigh_planar_skip5.npz",
+      "sensor": "planar_4x4",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.612,
+      "norm_med_pct": 0.0258,
+      "pos_med_pct": 0.3845,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_thigh_ring.npz",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.321,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 2.7929,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_thigh_ring_skip5.npz",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.612,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 2.7937,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_thorax_ring.npz",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "N": 800,
+      "M": 96,
+      "size_MB": 2.321,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 2.0085,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    },
+    {
+      "file": "gate0_thorax_ring_skip5.npz",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "N": 800,
+      "M": 192,
+      "size_MB": 4.609,
+      "norm_med_pct": 0.0259,
+      "pos_med_pct": 2.019,
+      "counts_2cls": {
+        "-1": 320,
+        "0": 160,
+        "1": 320
+      }
+    }
+  ]
+}
