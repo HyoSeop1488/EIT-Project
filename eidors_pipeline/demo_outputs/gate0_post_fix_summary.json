@@ -1,0 +1,1165 @@
+{
+  "schema": "gate0_post_fix_summary_v1",
+  "git_context": {
+    "branch": "main",
+    "head_short": "8e010af",
+    "merged_commits": [
+      "04a62e8",
+      "09a6aa0"
+    ],
+    "note": "Prompt referenced 89a6aa8; actual verified commit hash in git log is 09a6aa0."
+  },
+  "splits": {
+    "train_sids": [
+      0,
+      1,
+      2
+    ],
+    "val_sids": [
+      3
+    ],
+    "test_sids": [
+      4
+    ],
+    "seed": 42
+  },
+  "scope_tags": [
+    "ESTIMATED_INT8_BYTES",
+    "SIMULATED_INT8_EVAL",
+    "DESKTOP_CPU_TIMING_ONLY",
+    "SANDBOX_SINGLE_GEOMETRY",
+    "NON_CLINICAL_PHANTOM",
+    "MCU_NOT_YET_TESTED"
+  ],
+  "total_wall_s": 67.81,
+  "n_runs": 18,
+  "n_flagged": 3,
+  "footprint_summary": {
+    "ring_opp8_or_skip5_bytes_est": 1684,
+    "ring_opp8_or_skip5_macs_est": 14928,
+    "planar_p1_cross96_bytes_est": 4384,
+    "planar_p1_cross96_macs_est": 4188,
+    "planar_p2_hybrid192_bytes_est": 8224,
+    "planar_p2_hybrid192_macs_est": 8028,
+    "pair_ring_plus_planar_p1_bytes": 6068,
+    "pair_ring_plus_planar_p2_bytes": 9908,
+    "all_3_distinct_arch_bytes": 14292,
+    "note": "ESTIMATED_INT8_BYTES excludes SRAM activation buffers and MCU runtime overhead."
+  },
+  "before_vs_after_diff": [
+    {
+      "pair": "cranial_ring",
+      "protocol": "opp_unique_d8",
+      "auroc_i8": {
+        "before": 0.9956,
+        "after": 0.995,
+        "delta": -0.0006
+      },
+      "recall_cal": {
+        "before": 0.9792,
+        "after": 0.9896,
+        "delta": 0.0104
+      },
+      "spec_cal": {
+        "before": 0.9062,
+        "after": 0.9531,
+        "delta": 0.0469
+      },
+      "bal2_i8": {
+        "before": 0.5,
+        "after": 1.0,
+        "delta": 0.5
+      },
+      "sector8_acc": {
+        "before": 0.6875,
+        "after": 0.8333,
+        "delta": 0.1458
+      },
+      "sector8_pm1": {
+        "before": 0.9167,
+        "after": 0.9583,
+        "delta": 0.0416
+      },
+      "pe_median_mm": {
+        "before": 20.46,
+        "after": 13.32,
+        "delta": -7.14
+      },
+      "wn_prob_zero": {
+        "before": 0.0944,
+        "after": 0.1984,
+        "delta": 0.104
+      },
+      "wn_fpr": {
+        "before": 0.03,
+        "after": 0.02,
+        "delta": -0.01
+      }
+    },
+    {
+      "pair": "cranial_ring",
+      "protocol": "skip5_d6",
+      "auroc_i8": {
+        "before": 0.9881,
+        "after": 1.0,
+        "delta": 0.0119
+      },
+      "recall_cal": {
+        "before": 0.9583,
+        "after": 1.0,
+        "delta": 0.0417
+      },
+      "spec_cal": {
+        "before": 0.9219,
+        "after": 0.875,
+        "delta": -0.0469
+      },
+      "bal2_i8": {
+        "before": 0.5,
+        "after": 1.0,
+        "delta": 0.5
+      },
+      "sector8_acc": {
+        "before": 0.6042,
+        "after": 0.8854,
+        "delta": 0.2812
+      },
+      "sector8_pm1": {
+        "before": 0.8229,
+        "after": 0.9792,
+        "delta": 0.1563
+      },
+      "pe_median_mm": {
+        "before": 34.72,
+        "after": 13.79,
+        "delta": -20.93
+      },
+      "wn_prob_zero": {
+        "before": 0.0716,
+        "after": 0.2189,
+        "delta": 0.1473
+      },
+      "wn_fpr": {
+        "before": 0.08,
+        "after": 0.09,
+        "delta": 0.01
+      }
+    }
+  ],
+  "results": [
+    {
+      "pair": "cranial_ring",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.995,
+      "auroc_fp32": 0.9948,
+      "recall_cal": 0.9896,
+      "spec_cal": 0.9531,
+      "th_val": 0.350494,
+      "bal2_i8": 1.0,
+      "auroc_2cls": 1.0,
+      "cls2_r0": 1.0,
+      "cls2_r1": 1.0,
+      "cls2_cm": [
+        [
+          24,
+          0
+        ],
+        [
+          0,
+          72
+        ]
+      ],
+      "cls2_n0_n1": [
+        24,
+        72
+      ],
+      "bal2_fp32": 1.0,
+      "auroc_2cls_fp32": 1.0,
+      "tr_auroc_2cls": 1.0,
+      "tr_bal2": 1.0,
+      "va_auroc_2cls": 1.0,
+      "va_bal2": 1.0,
+      "sector8_acc": 0.8333,
+      "sector8_pm1": 0.9583,
+      "pe_median_mm": 13.32,
+      "logit_zero": -1.3963,
+      "prob_zero": 0.1984,
+      "wn_fpr": 0.02,
+      "flagged": false,
+      "noise_std": 2.459e-05,
+      "energy_floor": 0.0002887383873026418,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 10,
+      "best_val_loss": 0.734714,
+      "wall_s": 6.3,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "cranial_ring",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.875,
+      "th_val": 0.315744,
+      "bal2_i8": 1.0,
+      "auroc_2cls": 1.0,
+      "cls2_r0": 1.0,
+      "cls2_r1": 1.0,
+      "cls2_cm": [
+        [
+          24,
+          0
+        ],
+        [
+          0,
+          72
+        ]
+      ],
+      "cls2_n0_n1": [
+        24,
+        72
+      ],
+      "bal2_fp32": 1.0,
+      "auroc_2cls_fp32": 1.0,
+      "tr_auroc_2cls": 1.0,
+      "tr_bal2": 1.0,
+      "va_auroc_2cls": 1.0,
+      "va_bal2": 1.0,
+      "sector8_acc": 0.8854,
+      "sector8_pm1": 0.9792,
+      "pe_median_mm": 13.79,
+      "logit_zero": -1.272,
+      "prob_zero": 0.2189,
+      "wn_fpr": 0.09,
+      "flagged": false,
+      "noise_std": 1.792e-05,
+      "energy_floor": 0.00030942189145097943,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 11,
+      "best_val_loss": 0.5836,
+      "wall_s": 6.14,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "thorax_ring",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.9925,
+      "auroc_fp32": 0.9925,
+      "recall_cal": 0.9583,
+      "spec_cal": 0.9219,
+      "th_val": 0.229814,
+      "bal2_i8": 0.875,
+      "auroc_2cls": 0.9683,
+      "cls2_r0": 0.8125,
+      "cls2_r1": 0.9375,
+      "cls2_cm": [
+        [
+          26,
+          6
+        ],
+        [
+          4,
+          60
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.875,
+      "auroc_2cls_fp32": 0.9683,
+      "tr_auroc_2cls": 0.9998,
+      "tr_bal2": 0.9922,
+      "va_auroc_2cls": 0.9702,
+      "va_bal2": 0.8984,
+      "sector8_acc": 0.8438,
+      "sector8_pm1": 0.9479,
+      "pe_median_mm": 42.8,
+      "logit_zero": -2.0882,
+      "prob_zero": 0.1102,
+      "wn_fpr": 0.05,
+      "flagged": false,
+      "noise_std": 2.457e-05,
+      "energy_floor": 0.0002890850440252212,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 26,
+      "best_val_loss": 0.821947,
+      "wall_s": 5.32,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "thorax_ring",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.9884,
+      "auroc_fp32": 0.9893,
+      "recall_cal": 0.9688,
+      "spec_cal": 0.9844,
+      "th_val": 0.467486,
+      "bal2_i8": 0.8594,
+      "auroc_2cls": 0.9585,
+      "cls2_r0": 0.8125,
+      "cls2_r1": 0.9062,
+      "cls2_cm": [
+        [
+          26,
+          6
+        ],
+        [
+          6,
+          58
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.8594,
+      "auroc_2cls_fp32": 0.9585,
+      "tr_auroc_2cls": 0.9959,
+      "tr_bal2": 0.9661,
+      "va_auroc_2cls": 0.9653,
+      "va_bal2": 0.8594,
+      "sector8_acc": 0.8646,
+      "sector8_pm1": 0.9688,
+      "pe_median_mm": 43.63,
+      "logit_zero": -0.8,
+      "prob_zero": 0.31,
+      "wn_fpr": 0.09,
+      "flagged": false,
+      "noise_std": 1.791e-05,
+      "energy_floor": 0.0003099616021326765,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 16,
+      "best_val_loss": 0.694861,
+      "wall_s": 4.58,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "calf_ring",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.999,
+      "auroc_fp32": 0.999,
+      "recall_cal": 1.0,
+      "spec_cal": 0.8906,
+      "th_val": 0.136764,
+      "bal2_i8": 0.8828,
+      "auroc_2cls": 0.9565,
+      "cls2_r0": 0.8438,
+      "cls2_r1": 0.9219,
+      "cls2_cm": [
+        [
+          27,
+          5
+        ],
+        [
+          5,
+          59
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.8828,
+      "auroc_2cls_fp32": 0.9575,
+      "tr_auroc_2cls": 0.9795,
+      "tr_bal2": 0.9375,
+      "va_auroc_2cls": 0.9243,
+      "va_bal2": 0.8516,
+      "sector8_acc": 0.7917,
+      "sector8_pm1": 0.9583,
+      "pe_median_mm": 14.24,
+      "logit_zero": -3.3238,
+      "prob_zero": 0.0348,
+      "wn_fpr": 0.09,
+      "flagged": false,
+      "noise_std": 2.452e-05,
+      "energy_floor": 0.00028939618726637193,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 16,
+      "best_val_loss": 0.986962,
+      "wall_s": 5.49,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "calf_ring",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9219,
+      "th_val": 0.359576,
+      "bal2_i8": 0.9219,
+      "auroc_2cls": 0.9644,
+      "cls2_r0": 0.9375,
+      "cls2_r1": 0.9062,
+      "cls2_cm": [
+        [
+          30,
+          2
+        ],
+        [
+          6,
+          58
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.9219,
+      "auroc_2cls_fp32": 0.9644,
+      "tr_auroc_2cls": 0.9711,
+      "tr_bal2": 0.9323,
+      "va_auroc_2cls": 0.8921,
+      "va_bal2": 0.8359,
+      "sector8_acc": 0.8021,
+      "sector8_pm1": 0.9583,
+      "pe_median_mm": 16.2,
+      "logit_zero": -1.1725,
+      "prob_zero": 0.2364,
+      "wn_fpr": 0.02,
+      "flagged": false,
+      "noise_std": 1.787e-05,
+      "energy_floor": 0.00030940385236415607,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 14,
+      "best_val_loss": 0.987445,
+      "wall_s": 6.09,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "thigh_ring",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9844,
+      "th_val": 0.02809,
+      "bal2_i8": 0.7734,
+      "auroc_2cls": 0.8936,
+      "cls2_r0": 0.6875,
+      "cls2_r1": 0.8594,
+      "cls2_cm": [
+        [
+          22,
+          10
+        ],
+        [
+          9,
+          55
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.7891,
+      "auroc_2cls_fp32": 0.894,
+      "tr_auroc_2cls": 0.9476,
+      "tr_bal2": 0.8776,
+      "va_auroc_2cls": 0.8633,
+      "va_bal2": 0.7656,
+      "sector8_acc": 0.875,
+      "sector8_pm1": 0.9896,
+      "pe_median_mm": 13.56,
+      "logit_zero": -4.3538,
+      "prob_zero": 0.0127,
+      "wn_fpr": 0.02,
+      "flagged": false,
+      "noise_std": 2.459e-05,
+      "energy_floor": 0.00028888707925857387,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 15,
+      "best_val_loss": 0.434364,
+      "wall_s": 6.41,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "thigh_ring",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9219,
+      "th_val": 0.022852,
+      "bal2_i8": 0.7969,
+      "auroc_2cls": 0.9131,
+      "cls2_r0": 0.6562,
+      "cls2_r1": 0.9375,
+      "cls2_cm": [
+        [
+          21,
+          11
+        ],
+        [
+          4,
+          60
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.8047,
+      "auroc_2cls_fp32": 0.9131,
+      "tr_auroc_2cls": 0.9447,
+      "tr_bal2": 0.8385,
+      "va_auroc_2cls": 0.8799,
+      "va_bal2": 0.7578,
+      "sector8_acc": 0.9062,
+      "sector8_pm1": 1.0,
+      "pe_median_mm": 11.56,
+      "logit_zero": -4.6643,
+      "prob_zero": 0.0093,
+      "wn_fpr": 0.05,
+      "flagged": false,
+      "noise_std": 1.792e-05,
+      "energy_floor": 0.00030981911418558197,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 16,
+      "best_val_loss": 0.477306,
+      "wall_s": 4.91,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "forearm_ring",
+      "sensor": "ring_g2a",
+      "protocol": "opp_unique_d8",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9531,
+      "th_val": 0.065506,
+      "bal2_i8": 0.7656,
+      "auroc_2cls": 0.8247,
+      "cls2_r0": 0.625,
+      "cls2_r1": 0.9062,
+      "cls2_cm": [
+        [
+          20,
+          12
+        ],
+        [
+          6,
+          58
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.7656,
+      "auroc_2cls_fp32": 0.8232,
+      "tr_auroc_2cls": 0.833,
+      "tr_bal2": 0.7109,
+      "va_auroc_2cls": 0.8003,
+      "va_bal2": 0.7109,
+      "sector8_acc": 0.7292,
+      "sector8_pm1": 0.9375,
+      "pe_median_mm": 9.39,
+      "logit_zero": -2.9413,
+      "prob_zero": 0.0501,
+      "wn_fpr": 0.03,
+      "flagged": false,
+      "noise_std": 2.464e-05,
+      "energy_floor": 0.000293684022181531,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 11,
+      "best_val_loss": 0.919852,
+      "wall_s": 4.26,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "forearm_ring",
+      "sensor": "ring_g2a",
+      "protocol": "skip5_d6",
+      "model": "CircCNN_shared_H8",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9688,
+      "th_val": 0.030871,
+      "bal2_i8": 0.7109,
+      "auroc_2cls": 0.7476,
+      "cls2_r0": 0.625,
+      "cls2_r1": 0.7969,
+      "cls2_cm": [
+        [
+          20,
+          12
+        ],
+        [
+          13,
+          51
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.7109,
+      "auroc_2cls_fp32": 0.7471,
+      "tr_auroc_2cls": 0.9699,
+      "tr_bal2": 0.8932,
+      "va_auroc_2cls": 0.874,
+      "va_bal2": 0.7422,
+      "sector8_acc": 0.7604,
+      "sector8_pm1": 0.9479,
+      "pe_median_mm": 8.42,
+      "logit_zero": -4.9323,
+      "prob_zero": 0.0072,
+      "wn_fpr": 0.03,
+      "flagged": false,
+      "noise_std": 1.798e-05,
+      "energy_floor": 0.0003099081960220057,
+      "int8_bytes_est": 1684,
+      "macs_est": 14928,
+      "best_epoch": 20,
+      "best_val_loss": 0.794491,
+      "wall_s": 4.34,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "breast_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_cross_96",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9062,
+      "th_val": 0.037213,
+      "bal2_i8": 0.6484,
+      "auroc_2cls": 0.729,
+      "cls2_r0": 0.5938,
+      "cls2_r1": 0.7031,
+      "cls2_cm": [
+        [
+          19,
+          13
+        ],
+        [
+          19,
+          45
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.6328,
+      "auroc_2cls_fp32": 0.7256,
+      "tr_auroc_2cls": 0.9463,
+      "tr_bal2": 0.849,
+      "va_auroc_2cls": 0.7788,
+      "va_bal2": 0.7031,
+      "quad4_acc": 0.9688,
+      "pe_uv_median_mm": 15.65,
+      "pe_depth_median_mm": 6.76,
+      "logit_zero": -4.3701,
+      "prob_zero": 0.0125,
+      "wn_fpr": 0.04,
+      "flagged": false,
+      "noise_std": 2.521e-05,
+      "energy_floor": 0.0002986932062835716,
+      "int8_bytes_est": 4384,
+      "macs_est": 4188,
+      "best_epoch": 66,
+      "best_val_loss": 0.035009,
+      "wall_s": 1.12,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY",
+      "test_med_norm_by_pid": {
+        "pid_0_med_norm": 0.00035,
+        "pid_1_med_norm": 0.0166,
+        "pid_2_med_norm": 0.02441,
+        "pid_3_med_norm": 0.02785
+      }
+    },
+    {
+      "pair": "breast_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_hybrid_192",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 1.0,
+      "auroc_fp32": 1.0,
+      "recall_cal": 1.0,
+      "spec_cal": 0.9531,
+      "th_val": 0.016816,
+      "bal2_i8": 0.7266,
+      "auroc_2cls": 0.8013,
+      "cls2_r0": 0.6562,
+      "cls2_r1": 0.7969,
+      "cls2_cm": [
+        [
+          21,
+          11
+        ],
+        [
+          13,
+          51
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.7266,
+      "auroc_2cls_fp32": 0.8032,
+      "tr_auroc_2cls": 0.9747,
+      "tr_bal2": 0.9531,
+      "va_auroc_2cls": 0.7983,
+      "va_bal2": 0.7656,
+      "quad4_acc": 0.9062,
+      "pe_uv_median_mm": 12.12,
+      "pe_depth_median_mm": 6.62,
+      "logit_zero": -7.1494,
+      "prob_zero": 0.0008,
+      "wn_fpr": 0.0,
+      "flagged": false,
+      "noise_std": 1.826e-05,
+      "energy_floor": 0.00030987848074913595,
+      "int8_bytes_est": 8224,
+      "macs_est": 8028,
+      "best_epoch": 90,
+      "best_val_loss": 0.006793,
+      "wall_s": 1.57,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "calf_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_cross_96",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.8521,
+      "auroc_fp32": 0.8527,
+      "recall_cal": 0.5833,
+      "spec_cal": 0.9531,
+      "th_val": 0.732715,
+      "bal2_i8": 0.8906,
+      "auroc_2cls": 0.9849,
+      "cls2_r0": 0.8438,
+      "cls2_r1": 0.9375,
+      "cls2_cm": [
+        [
+          27,
+          5
+        ],
+        [
+          4,
+          60
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.8906,
+      "auroc_2cls_fp32": 0.9849,
+      "tr_auroc_2cls": 0.9991,
+      "tr_bal2": 0.9818,
+      "va_auroc_2cls": 0.9512,
+      "va_bal2": 0.8672,
+      "quad4_acc": 0.6042,
+      "pe_uv_median_mm": 19.59,
+      "pe_depth_median_mm": 6.12,
+      "logit_zero": -1.8066,
+      "prob_zero": 0.1411,
+      "wn_fpr": 0.12,
+      "flagged": true,
+      "noise_std": 2.564e-05,
+      "energy_floor": 0.0002991246742943514,
+      "int8_bytes_est": 4384,
+      "macs_est": 4188,
+      "best_epoch": 14,
+      "best_val_loss": 0.404011,
+      "wall_s": 1.25,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "calf_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_hybrid_192",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.8983,
+      "auroc_fp32": 0.8984,
+      "recall_cal": 0.7604,
+      "spec_cal": 0.9062,
+      "th_val": 0.633421,
+      "bal2_i8": 0.9531,
+      "auroc_2cls": 0.981,
+      "cls2_r0": 0.9375,
+      "cls2_r1": 0.9688,
+      "cls2_cm": [
+        [
+          30,
+          2
+        ],
+        [
+          2,
+          62
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.9531,
+      "auroc_2cls_fp32": 0.9805,
+      "tr_auroc_2cls": 0.9951,
+      "tr_bal2": 0.987,
+      "va_auroc_2cls": 0.9595,
+      "va_bal2": 0.9219,
+      "quad4_acc": 0.6042,
+      "pe_uv_median_mm": 16.4,
+      "pe_depth_median_mm": 7.31,
+      "logit_zero": -1.3606,
+      "prob_zero": 0.2041,
+      "wn_fpr": 0.06,
+      "flagged": false,
+      "noise_std": 1.842e-05,
+      "energy_floor": 0.00031720937833392847,
+      "int8_bytes_est": 8224,
+      "macs_est": 8028,
+      "best_epoch": 9,
+      "best_val_loss": 0.429202,
+      "wall_s": 2.73,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "thigh_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_cross_96",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.9364,
+      "auroc_fp32": 0.9355,
+      "recall_cal": 0.8438,
+      "spec_cal": 0.8594,
+      "th_val": 0.52861,
+      "bal2_i8": 0.9375,
+      "auroc_2cls": 0.9893,
+      "cls2_r0": 0.9062,
+      "cls2_r1": 0.9688,
+      "cls2_cm": [
+        [
+          29,
+          3
+        ],
+        [
+          2,
+          62
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.9297,
+      "auroc_2cls_fp32": 0.9897,
+      "tr_auroc_2cls": 0.9999,
+      "tr_bal2": 0.9948,
+      "va_auroc_2cls": 0.9956,
+      "va_bal2": 0.9609,
+      "quad4_acc": 0.7083,
+      "pe_uv_median_mm": 15.29,
+      "pe_depth_median_mm": 7.95,
+      "logit_zero": -3.2834,
+      "prob_zero": 0.0361,
+      "wn_fpr": 0.14,
+      "flagged": true,
+      "noise_std": 2.513e-05,
+      "energy_floor": 0.0002987081446217081,
+      "int8_bytes_est": 4384,
+      "macs_est": 4188,
+      "best_epoch": 12,
+      "best_val_loss": 0.244262,
+      "wall_s": 1.22,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "thigh_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_hybrid_192",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.9302,
+      "auroc_fp32": 0.931,
+      "recall_cal": 0.8542,
+      "spec_cal": 0.9219,
+      "th_val": 0.500563,
+      "bal2_i8": 0.9531,
+      "auroc_2cls": 0.9814,
+      "cls2_r0": 0.9062,
+      "cls2_r1": 1.0,
+      "cls2_cm": [
+        [
+          29,
+          3
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.9531,
+      "auroc_2cls_fp32": 0.9814,
+      "tr_auroc_2cls": 0.9998,
+      "tr_bal2": 0.9948,
+      "va_auroc_2cls": 1.0,
+      "va_bal2": 0.9844,
+      "quad4_acc": 0.7396,
+      "pe_uv_median_mm": 13.18,
+      "pe_depth_median_mm": 9.89,
+      "logit_zero": -2.1583,
+      "prob_zero": 0.1036,
+      "wn_fpr": 0.08,
+      "flagged": false,
+      "noise_std": 1.84e-05,
+      "energy_floor": 0.0003179936209951604,
+      "int8_bytes_est": 8224,
+      "macs_est": 8028,
+      "best_epoch": 7,
+      "best_val_loss": 0.281675,
+      "wall_s": 2.26,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "forearm_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_cross_96",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.8709,
+      "auroc_fp32": 0.8711,
+      "recall_cal": 0.6979,
+      "spec_cal": 0.9219,
+      "th_val": 0.601674,
+      "bal2_i8": 0.875,
+      "auroc_2cls": 0.9458,
+      "cls2_r0": 0.8438,
+      "cls2_r1": 0.9062,
+      "cls2_cm": [
+        [
+          27,
+          5
+        ],
+        [
+          6,
+          58
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.875,
+      "auroc_2cls_fp32": 0.9468,
+      "tr_auroc_2cls": 0.9913,
+      "tr_bal2": 0.9453,
+      "va_auroc_2cls": 0.9849,
+      "va_bal2": 0.9297,
+      "quad4_acc": 0.6042,
+      "pe_uv_median_mm": 19.27,
+      "pe_depth_median_mm": 6.86,
+      "logit_zero": -2.3868,
+      "prob_zero": 0.0842,
+      "wn_fpr": 0.13,
+      "flagged": true,
+      "noise_std": 2.503e-05,
+      "energy_floor": 0.00029843377307056836,
+      "int8_bytes_est": 4384,
+      "macs_est": 4188,
+      "best_epoch": 15,
+      "best_val_loss": 0.307445,
+      "wall_s": 1.12,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    },
+    {
+      "pair": "forearm_planar",
+      "sensor": "planar_4x4",
+      "protocol": "planar_hybrid_192",
+      "model": "TinyPlanarMLP_20_12",
+      "n_train": 480,
+      "n_val": 160,
+      "n_test_unseen": 160,
+      "auroc_i8": 0.8566,
+      "auroc_fp32": 0.856,
+      "recall_cal": 0.6354,
+      "spec_cal": 0.9062,
+      "th_val": 0.656829,
+      "bal2_i8": 0.8672,
+      "auroc_2cls": 0.9531,
+      "cls2_r0": 0.75,
+      "cls2_r1": 0.9844,
+      "cls2_cm": [
+        [
+          24,
+          8
+        ],
+        [
+          1,
+          63
+        ]
+      ],
+      "cls2_n0_n1": [
+        32,
+        64
+      ],
+      "bal2_fp32": 0.8594,
+      "auroc_2cls_fp32": 0.9531,
+      "tr_auroc_2cls": 0.9978,
+      "tr_bal2": 0.9792,
+      "va_auroc_2cls": 0.959,
+      "va_bal2": 0.8984,
+      "quad4_acc": 0.6354,
+      "pe_uv_median_mm": 16.8,
+      "pe_depth_median_mm": 5.69,
+      "logit_zero": -1.353,
+      "prob_zero": 0.2054,
+      "wn_fpr": 0.05,
+      "flagged": false,
+      "noise_std": 1.879e-05,
+      "energy_floor": 0.00032062443541188313,
+      "int8_bytes_est": 8224,
+      "macs_est": 8028,
+      "best_epoch": 8,
+      "best_val_loss": 0.360781,
+      "wall_s": 1.28,
+      "bytes_scope": "ESTIMATED_INT8_BYTES",
+      "eval_scope": "SIMULATED_INT8_EVAL",
+      "geometry_scope": "SANDBOX_SINGLE_GEOMETRY",
+      "timing_scope": "DESKTOP_CPU_TIMING_ONLY"
+    }
+  ]
+}
