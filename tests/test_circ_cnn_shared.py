@@ -510,5 +510,101 @@ class TestAuditZeroAndWhiteNoiseFPR(unittest.TestCase):
             )
 
 
+class TestSharedEquivCircCNNSideChannel(unittest.TestCase):
+    def test_extra_2cls_dim_parity_footprint_and_validation(self):
+        rng = np.random.default_rng(88)
+        base = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, seed=5)
+        ext = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, extra_2cls_dim=2, seed=5)
+
+        # Bit-identical trunk, bin, s8, xy initial params
+        for k in base.params:
+            if k != "Wc1":
+                np.testing.assert_array_equal(base.params[k], ext.params[k])
+        self.assertEqual(ext.params["Wc1"].shape, (18, 8))
+
+        # Exact footprint delta: +16 weights (+16 B int8 weights, +16 MACs)
+        fp_b = base.estimate_int8_bytes_and_macs()
+        fp_e = ext.estimate_int8_bytes_and_macs()
+        self.assertEqual(fp_e["est_int8_bytes_4head"] - fp_b["est_int8_bytes_4head"], 16)
+        self.assertEqual(fp_e["est_int8_bytes_4head"], 1700)
+        self.assertEqual(fp_e["macs_4head_worst"] - fp_b["macs_4head_worst"], 16)
+        self.assertEqual(fp_e["macs_4head_worst"], 14944)
+
+        X = rng.normal(size=(4, 16, 24))
+        Xe = rng.normal(size=(4, 2))
+        ob = base.predict(X)
+        oe = ext.predict(X, X_extra=Xe)
+        # bin, s8, xy never consume X_extra -> exact bit parity
+        np.testing.assert_array_equal(oe["bin"], ob["bin"])
+        np.testing.assert_array_equal(oe["s8"], ob["s8"])
+        np.testing.assert_array_equal(oe["xy"], ob["xy"])
+
+        # Cyclic shift equivariance holds identically with extra_2cls_dim=2
+        th = 2.0 * np.pi / 16.0
+        R1 = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
+        oe1 = ext.predict(np.roll(X, shift=1, axis=1), X_extra=Xe)
+        oe2 = ext.predict(np.roll(X, shift=2, axis=1), X_extra=Xe)
+        self.assertEqual(float(np.max(np.abs(oe1["bin"] - oe["bin"]))), 0.0)
+        self.assertLessEqual(float(np.max(np.abs(oe1["2cls"] - oe["2cls"]))), 1e-12)
+        self.assertLessEqual(float(np.max(np.abs(oe2["s8"] - np.roll(oe["s8"], shift=1, axis=1)))), 1e-12)
+        self.assertLessEqual(float(np.max(np.abs(oe1["xy"] - oe["xy"] @ R1.T))), 1e-12)
+
+        # int8_sim parity & white-noise audit compatibility
+        oe_i8 = ext.forward_int8_sim(X, X_extra=Xe)
+        for k in ("bin", "2cls", "s8", "xy"):
+            self.assertTrue(np.all(np.isfinite(oe_i8[k])))
+            self.assertLess(float(np.max(np.abs(oe_i8[k] - oe[k]))), 0.08)
+        aud = audit_zero_and_white_noise_fpr(ext, {"th": 0.5}, noise_std=0.02, n_samples=32, use_int8_sim=True, seed=1)
+        self.assertIn("prob_zero", aud)
+        self.assertIn("th", aud["white_noise_fpr"])
+
+        # Validation errors
+        with self.assertRaises(ValueError):
+            SharedEquivCircCNN(extra_2cls_dim=-1)
+        with self.assertRaises(ValueError):
+            SharedEquivCircCNN(extra_2cls_dim=True)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            base.predict(X, X_extra=Xe)  # disallowed when extra_2cls_dim==0
+        with self.assertRaises(ValueError):
+            ext.predict(X)  # required when extra_2cls_dim>0
+        with self.assertRaises(ValueError):
+            ext.predict(X, X_extra=np.zeros((4, 3)))
+        bad_ex = Xe.copy()
+        bad_ex[0, 0] = np.nan
+        with self.assertRaises(ValueError):
+            ext.predict(X, X_extra=bad_ex)
+
+    def test_extra_2cls_dim_central_fd_gradients(self):
+        rng = np.random.default_rng(1234)
+        eps = 1e-6
+        ext = SharedEquivCircCNN(C_in=24, hidden_ch=6, Hh=6, k=3, include_xy=True, extra_2cls_dim=2, seed=17)
+        X = rng.normal(size=(4, 16, 24))
+        Xe = rng.normal(size=(4, 2))
+        yb = np.array([0, 1, 1, 0])
+        yc = np.array([-1, 0, 1, -1])
+        ys = np.array([-1, 3, 6, -1])
+        yxy = rng.uniform(-0.4, 0.4, size=(4, 2))
+        kw = dict(X_extra=Xe, w_bin=1.0, w_2cls=1.5, w_s8=0.7, w_xy=0.8, pos_weight_bin=1.1, pos_weight_2cls=1.3, weight_decay=1e-3)
+
+        _, grads, _ = ext.loss_and_grads(X, yb, yc, ys, yxy, **kw)
+        max_rel = 0.0
+        for k in ("Wc1", "Wc2", "bc1", "bc2", "W1", "W2"):
+            arr = ext.params[k]
+            idxs = list(np.ndindex(arr.shape)) if arr.size <= 32 else [
+                np.unravel_index(int(fi), arr.shape) for fi in rng.choice(arr.size, size=20, replace=False)
+            ]
+            for idx in idxs:
+                orig = float(arr[idx])
+                arr[idx] = orig + eps
+                lp, _, _ = ext.loss_and_grads(X, yb, yc, ys, yxy, **kw)
+                arr[idx] = orig - eps
+                lm, _, _ = ext.loss_and_grads(X, yb, yc, ys, yxy, **kw)
+                arr[idx] = orig
+                num = (lp - lm) / (2.0 * eps)
+                ana = float(grads[k][idx])
+                max_rel = max(max_rel, abs(ana - num) / max(abs(ana), abs(num), 1e-4))
+        self.assertLess(max_rel, 1e-5)
+
+
 if __name__ == "__main__":
     unittest.main()

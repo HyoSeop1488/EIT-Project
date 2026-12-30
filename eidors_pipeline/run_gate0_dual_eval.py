@@ -17,11 +17,12 @@ Exports:
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import sys
 import time
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import scipy.io as sio
@@ -44,6 +45,7 @@ from src.dataset_schema import Gate0Dataset, load_gate0_dataset, split_disjoint_
 from src.multimode_pipeline import (
     apply_pperp_real,
     compute_calibrated_fd_features,
+    compute_dataset_rho_perp_2d,
     fit_train_null_pperp,
     reorder_std_to_rel_if_needed,
 )
@@ -68,12 +70,30 @@ def _balanced_acc_binary(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return 0.5 * (r0 + r1)
 
 
-def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 42) -> Tuple[Dict, Dict]:
-    splits = split_disjoint_subjects(ds.subject_id, train_subjects=TRAIN_SIDS, val_subjects=VAL_SIDS, test_subjects=TEST_SIDS)
+def _eval_ring_dataset(
+    ds: Gate0Dataset,
+    name: str,
+    proto_tag: str,
+    seed: int = 42,
+    *,
+    ring_mode: str = "legacy",
+    train_sids: Tuple[int, ...] = TRAIN_SIDS,
+    val_sids: Tuple[int, ...] = VAL_SIDS,
+    test_sids: Tuple[int, ...] = TEST_SIDS,
+    wn_samples: int = 100,
+) -> Tuple[Dict, Dict]:
+    if ring_mode not in ("legacy", "b1_clip_rho", "b1_w15"):
+        raise ValueError(f"Unsupported ring_mode={ring_mode!r}")
+    use_clip = ring_mode in ("b1_clip_rho", "b1_w15")
+    use_rho = ring_mode in ("b1_clip_rho", "b1_w15")
+    w_2cls = 1.5 if ring_mode == "b1_w15" else 0.6
+    ci_clip_abs: Optional[float] = 1.2 if use_clip else None
+
+    splits = split_disjoint_subjects(ds.subject_id, train_subjects=train_sids, val_subjects=val_sids, test_subjects=test_sids)
     m_tr, m_va, m_te = splits["train"], splits["val"], splits["test"]
 
     X_all = reorder_std_to_rel_if_needed(
-        compute_calibrated_fd_features(ds),
+        compute_calibrated_fd_features(ds, ci_clip_abs=ci_clip_abs),
         protocol=ds.protocol,
         sensor_type=ds.sensor_type,
         input_rel_order=False,
@@ -95,22 +115,42 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
     y_xy[pos_all, 1] = np.clip((ds.lesion_xyz_r[pos_all, 1] - cy_ref) / xy_scale, -1.0, 1.0)
     y_2cls = ds.label_2cls if ds.label_2cls is not None else np.full(ds.n_samples, -1, dtype=np.int64)
 
+    ex_tr = ex_va = ex_te = None
+    extra_2cls_dim = 0
+    if use_rho:
+        rho_all = compute_dataset_rho_perp_2d(ds, clip_abs=1.2, rho_clip=5.0)
+        tr_pos_m = m_tr & (ds.label_bin == 1)
+        rho_mu = rho_all[tr_pos_m].mean(axis=0, keepdims=True)
+        rho_sd = np.maximum(rho_all[tr_pos_m].std(axis=0, keepdims=True), 1e-6)
+        rho_s = (rho_all - rho_mu) / rho_sd
+        ex_tr, ex_va, ex_te = rho_s[m_tr], rho_s[m_va], rho_s[m_te]
+        extra_2cls_dim = 2
+
     # SharedEquivCircCNN.fit() already computes pos_wc (n_neg / n_pos) at
-    # src/circ_cnn_shared.py:839-842 and forwards pos_weight_2cls=pos_wc for training
-    # at :876 (using pos_weight_2cls=1.0 only for M_val checkpoint loss at :901).
-    model = SharedEquivCircCNN(C_in=int(R_all.shape[2]), hidden_ch=8, include_xy=True, seed=seed)
-    model.fit(
+    # src/circ_cnn_shared.py (using pos_weight_2cls=1.0 only for M_val checkpoint loss).
+    model = SharedEquivCircCNN(
+        C_in=int(R_all.shape[2]),
+        hidden_ch=8,
+        include_xy=True,
+        extra_2cls_dim=extra_2cls_dim,
+        seed=seed,
+    )
+    hist = model.fit(
         R_all[m_tr], ds.label_bin[m_tr], y_2cls[m_tr], ds.sector8[m_tr], y_xy[m_tr],
         R_all[m_va], ds.label_bin[m_va], y_2cls[m_va], ds.sector8[m_va], y_xy[m_va],
-        epochs=65, batch_size=32, lr=4e-3, w_2cls=0.6, seed=seed,
+        epochs=65, batch_size=32, lr=4e-3, w_2cls=w_2cls, seed=seed,
+        X_extra_tr=ex_tr, X_extra_va=ex_va,
     )
+    best_ep = int(np.argmin([h["val_loss"] for h in hist])) + 1
+    best_vl = float(min(h["val_loss"] for h in hist))
 
-    va_i8 = model.forward_int8_sim(R_all[m_va])
+    va_i8 = model.forward_int8_sim(R_all[m_va], X_extra=ex_va)
     va_null = ds.label_bin[m_va] == 0
     ths = fit_null_thresholds(va_i8["bin"][va_null], ds.subject_id[m_va][va_null], alpha=0.05)
     th_val = float(ths.get("shape_max95_Mval", ths.get("val_th_95", 0.0)))
 
-    te_i8 = model.forward_int8_sim(R_all[m_te])
+    te_fp = model.predict(R_all[m_te], X_extra=ex_te)
+    te_i8 = model.forward_int8_sim(R_all[m_te], X_extra=ex_te)
     te_yb = ds.label_bin[m_te]
     te_pos, te_neg = te_yb == 1, te_yb == 0
     diag = evaluate_threshold_diagnostics(te_i8["bin"][te_pos], te_i8["bin"][te_neg], th_val, neg_shape_ids=ds.subject_id[m_te][te_neg])
@@ -118,8 +158,15 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
 
     # 2-class (Resistive vs Conductive) on positive test samples (forward_int8_sim returns sigmoid probs)
     te_2 = y_2cls[m_te][te_pos]
-    pred_2 = (te_i8["2cls"][te_pos] >= 0.5).astype(np.int64)
-    bal2 = _balanced_acc_binary(te_2, pred_2) if len(np.unique(te_2)) >= 2 else float("nan")
+    p2_i8 = te_i8["2cls"][te_pos]
+    p2_fp = te_fp["2cls"][te_pos]
+    pred_2 = (p2_i8 >= 0.5).astype(np.int64)
+    has_2 = len(np.unique(te_2)) >= 2
+    bal2 = _balanced_acc_binary(te_2, pred_2) if has_2 else float("nan")
+    bal2_fp = _balanced_acc_binary(te_2, (p2_fp >= 0.5).astype(np.int64)) if has_2 else float("nan")
+    auc2_i8 = float(_roc_auc_binary(te_2, p2_i8)) if has_2 else float("nan")
+    max_i8_fp_2cls = float(np.max(np.abs(p2_i8 - p2_fp))) if len(p2_i8) else 0.0
+    mean_i8_fp_2cls = float(np.mean(np.abs(p2_i8 - p2_fp))) if len(p2_i8) else 0.0
 
     # Sector8 + ±1 + PE (mm)
     p_s8 = np.argmax(te_i8["s8"], axis=1)
@@ -134,8 +181,16 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
     pe_med = float(np.median(pe_arr))
 
     noise_std = float(np.std(R_all[m_va][va_null])) if np.any(va_null) else 1e-4
-    wn_aud = audit_zero_and_white_noise_fpr(model, thresholds={"cal_th": th_val}, noise_std=max(noise_std, 1e-6), n_samples=100, use_int8_sim=True, seed=seed)
+    wn_aud = audit_zero_and_white_noise_fpr(
+        model,
+        thresholds={"cal_th": th_val},
+        noise_std=max(noise_std, 1e-6),
+        n_samples=wn_samples,
+        use_int8_sim=True,
+        seed=seed,
+    )
     fp = model.estimate_int8_bytes_and_macs()
+    extra_scaler_b = 16 if extra_2cls_dim > 0 else 0
 
     # Pick representative median-error positive test sample for 3D Glass-Mesh overlay
     pos_indices = np.where(te_pos)[0]
@@ -159,19 +214,34 @@ def _eval_ring_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int = 
         "pair": name,
         "sensor": "ring_g2a",
         "protocol": proto_tag,
+        "ring_mode": ring_mode,
+        "feature_contract": "DUAL_FD_PLUS_ALPHA_V2_RES" if use_rho else "PURE_FDEIT",
+        "w_2cls": w_2cls,
+        "ci_clip_abs": ci_clip_abs,
         "model": "CircCNN_shared_H8",
         "n_train": int(m_tr.sum()), "n_val": int(m_va.sum()), "n_test_unseen": int(m_te.sum()),
         "auroc_i8": round(auroc, 4),
         "recall_cal": round(float(diag["recall"]), 4),
         "spec_cal": round(float(diag["spec"]), 4),
         "bal2_i8": round(float(bal2), 4) if not np.isnan(bal2) else None,
+        "bal2_fp64": round(float(bal2_fp), 4) if not np.isnan(bal2_fp) else None,
+        "auroc_2cls": round(float(auc2_i8), 4) if not np.isnan(auc2_i8) else None,
+        "max_abs_i8_fp64_2cls": round(max_i8_fp_2cls, 4),
+        "mean_abs_i8_fp64_2cls": round(mean_i8_fp_2cls, 4),
         "sector8_acc": round(s8_acc, 4),
         "sector8_pm1": round(s8_pm1, 4),
         "pe_median_mm": round(pe_med, 2),
+        "logit_zero": round(float(wn_aud["logit_zero"]), 4),
         "wn_prob_zero": round(float(wn_aud["prob_zero"]), 4),
         "wn_fpr": round(float(wn_aud["white_noise_fpr"]["cal_th"]), 4),
+        "wn_samples": int(wn_samples),
+        "flagged": bool(wn_aud["flagged"]),
+        "best_epoch": best_ep,
+        "best_val_loss": round(best_vl, 6),
         "energy_floor": float(e_floor),
         "int8_bytes_est": int(fp["est_int8_bytes_4head"]),
+        "extra_scaler_bytes_fp32": int(extra_scaler_b),
+        "total_est_bytes_4head": int(fp["est_int8_bytes_4head"] + extra_scaler_b),
         "macs_est": int(fp["macs_4head_worst"]),
         "bytes_scope": ESTIMATED_INT8_BYTES_TAG,
         "eval_scope": SIMULATED_INT8_EVAL_TAG,
@@ -309,7 +379,20 @@ def _eval_planar_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int 
     return metrics, overlay
 
 
-def main() -> None:
+def main(argv: Optional[List[str]] = None) -> None:
+    parser = argparse.ArgumentParser(description="Gate 0 Dual-Interface TinyML evaluation.")
+    parser.add_argument(
+        "--ring-mode",
+        choices=("legacy", "b1_clip_rho", "b1_w15"),
+        default="legacy",
+        help="Opt-in ring_g2a feature/training mode (default: legacy).",
+    )
+    parser.add_argument("--ring-only", action="store_true", help="Evaluate only the 10 ring_g2a runs.")
+    parser.add_argument("--wn-samples", type=int, default=100, help="White-noise audit sample count.")
+    parser.add_argument("--out-json", type=str, default=None, help="Override output JSON path.")
+    parser.add_argument("--no-overlay", action="store_true", help="Skip overwriting gate0_tinyml_overlays.mat.")
+    args = parser.parse_args(argv)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ring_names = ["cranial_ring", "thorax_ring", "calf_ring", "thigh_ring", "forearm_ring"]
     planar_names = ["breast_planar", "calf_planar", "thigh_planar", "forearm_planar"]
@@ -323,38 +406,43 @@ def main() -> None:
             if not p.exists():
                 continue
             ds = load_gate0_dataset(p)
-            m, ov = _eval_ring_dataset(ds, nm, proto_tag, seed=42)
+            m, ov = _eval_ring_dataset(
+                ds, nm, proto_tag, seed=42, ring_mode=args.ring_mode, wn_samples=args.wn_samples
+            )
             all_metrics.append(m)
             if suf == "_skip5" or f"{nm}" not in overlays:
                 overlays[f"{nm}_{proto_tag}"] = ov
             print(
                 f"  [RING  {nm:14s} | {proto_tag:13s}] AUROC={m['auroc_i8']:.3f} R={m['recall_cal']:.3f} "
                 f"Sp={m['spec_cal']:.3f} 2cls={m['bal2_i8']} S8={m['sector8_acc']:.3f} (±1:{m['sector8_pm1']:.3f}) "
-                f"PE={m['pe_median_mm']:.1f}mm  {m['int8_bytes_est']}B",
+                f"PE={m['pe_median_mm']:.1f}mm  {m['total_est_bytes_4head']}B",
                 flush=True,
             )
 
-    for nm in planar_names:
-        for suf, proto_tag in (("", "planar_cross_96"), ("_skip5", "planar_hybrid_192")):
-            p = DATA_DIR / f"gate0_{nm}{suf}.npz"
-            if not p.exists():
-                continue
-            ds = load_gate0_dataset(p)
-            m, ov = _eval_planar_dataset(ds, nm, proto_tag, seed=42)
-            all_metrics.append(m)
-            if suf == "_skip5" or f"{nm}" not in overlays:
-                overlays[f"{nm}_{proto_tag}"] = ov
-            print(
-                f"  [PATCH {nm:14s} | {proto_tag:17s}] AUROC={m['auroc_i8']:.3f} R={m['recall_cal']:.3f} "
-                f"Sp={m['spec_cal']:.3f} 2cls={m['bal2_i8']} Q4={m['quad4_acc']:.3f} "
-                f"PE_uv={m['pe_uv_median_mm']:.1f}mm PE_z={m['pe_depth_median_mm']:.1f}mm  {m['int8_bytes_est']}B",
-                flush=True,
-            )
+    if not args.ring_only:
+        for nm in planar_names:
+            for suf, proto_tag in (("", "planar_cross_96"), ("_skip5", "planar_hybrid_192")):
+                p = DATA_DIR / f"gate0_{nm}{suf}.npz"
+                if not p.exists():
+                    continue
+                ds = load_gate0_dataset(p)
+                m, ov = _eval_planar_dataset(ds, nm, proto_tag, seed=42)
+                all_metrics.append(m)
+                if suf == "_skip5" or f"{nm}" not in overlays:
+                    overlays[f"{nm}_{proto_tag}"] = ov
+                print(
+                    f"  [PATCH {nm:14s} | {proto_tag:17s}] AUROC={m['auroc_i8']:.3f} R={m['recall_cal']:.3f} "
+                    f"Sp={m['spec_cal']:.3f} 2cls={m['bal2_i8']} Q4={m['quad4_acc']:.3f} "
+                    f"PE_uv={m['pe_uv_median_mm']:.1f}mm PE_z={m['pe_depth_median_mm']:.1f}mm  {m['int8_bytes_est']}B",
+                    flush=True,
+                )
 
-    sum_json = OUT_DIR / "gate0_validation_summary.json"
+    sum_json = pathlib.Path(args.out_json) if args.out_json else (OUT_DIR / "gate0_validation_summary.json")
     sum_json.write_text(json.dumps({"results": all_metrics}, indent=2), encoding="utf-8")
-    sio.savemat(str(OVERLAY_MAT), overlays, do_compression=True)
-    print(f"\nSAVED -> {sum_json}\nSAVED -> {OVERLAY_MAT}", flush=True)
+    print(f"\nSAVED -> {sum_json}", flush=True)
+    if not args.no_overlay:
+        sio.savemat(str(OVERLAY_MAT), overlays, do_compression=True)
+        print(f"SAVED -> {OVERLAY_MAT}", flush=True)
 
 
 if __name__ == "__main__":

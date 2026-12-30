@@ -28,7 +28,7 @@ from src.circ_cnn_shared import (
     make_ring_tensor,
 )
 from src.dataset_schema import Gate0Dataset, split_disjoint_subjects
-from src.features import calibrate_ci_complex
+from src.features import calibrate_ci_complex, compute_rho_perp_2d
 from src.protocols import build_protocol_pairs
 from src.robust_pperp import to_real
 
@@ -118,8 +118,24 @@ class MultiModeArtifacts:
     test_preds_int8: Dict[str, np.ndarray]
 
 
-def compute_calibrated_fd_features(ds: Gate0Dataset) -> np.ndarray:
-    """Compute per-subject `c_i`-calibrated real-stacked `[Re; Im]` fdEIT features `(N, 2M)`."""
+def compute_calibrated_fd_features(
+    ds: Gate0Dataset,
+    *,
+    ci_clip_abs: Optional[float] = None,
+) -> np.ndarray:
+    """Compute per-subject `c_i`-calibrated real-stacked `[Re; Im]` fdEIT features `(N, 2M)`.
+
+    When `ci_clip_abs` is provided (opt-in, e.g., `1.2`), applies bounded channel gain
+    `w_i = min(1.0, ci_clip_abs / max(|c_i|, 1e-30))` to suppress zero-crossing `|c_i|` spikes.
+    Default `None` preserves legacy behavior identically.
+    """
+    if ci_clip_abs is not None:
+        if isinstance(ci_clip_abs, (bool, np.bool_)) or not np.isfinite(float(ci_clip_abs)) or float(ci_clip_abs) <= 0.0:
+            raise ValueError(f"ci_clip_abs must be finite and > 0 when set, got {ci_clip_abs!r}")
+        clip_v = float(ci_clip_abs)
+    else:
+        clip_v = None
+
     N, M = ds.V_10k.shape
     out = np.zeros((N, 2 * M), dtype=np.float64)
     for i in range(N):
@@ -127,8 +143,34 @@ def compute_calibrated_fd_features(ds: Gate0Dataset) -> np.ndarray:
         v1h = ds.V_ref_10k[sid]
         v2h = ds.V_ref_100k[sid]
         cal = calibrate_ci_complex(ds.V_10k[i], ds.V_100k[i], v1h, v2h)
+        ddv = cal["ddv_fd_c"]
+        if clip_v is not None:
+            wi = np.minimum(1.0, clip_v / np.maximum(np.abs(cal["c_i"]), 1e-30))
+            ddv = wi * ddv
         norm2 = max(float(np.linalg.norm(v2h)), 1e-30)
-        out[i] = to_real(cal["ddv_fd_c"] / norm2)
+        out[i] = to_real(ddv / norm2)
+    return out
+
+
+def compute_dataset_rho_perp_2d(
+    ds: Gate0Dataset,
+    *,
+    clip_abs: float = 1.2,
+    rho_clip: float = 5.0,
+) -> np.ndarray:
+    """Compute per-sample `[Re(rho_perp), Im(rho_perp)]` `(N, 2)` across a `Gate0Dataset`."""
+    N = ds.V_10k.shape[0]
+    out = np.zeros((N, 2), dtype=np.float64)
+    for i in range(N):
+        sid = int(ds.subject_id[i])
+        out[i] = compute_rho_perp_2d(
+            ds.V_10k[i],
+            ds.V_100k[i],
+            ds.V_ref_10k[sid],
+            ds.V_ref_100k[sid],
+            clip_abs=clip_abs,
+            rho_clip=rho_clip,
+        )
     return out
 
 
@@ -198,9 +240,15 @@ def train_and_evaluate_mode(
     pperp_max_rank: int = 24,
     w_2cls: float = 0.6,
     input_rel_order: bool = False,
+    ci_clip_abs: Optional[float] = None,
+    use_rho_perp: bool = False,
+    rho_clip: float = 5.0,
     seed: int = 42,
 ) -> MultiModeArtifacts:
     """Run Lapis 1 + Lapis 2 end-to-end on a Gate 0 dataset with strictly disjoint subjects."""
+    if not isinstance(use_rho_perp, (bool, np.bool_)):
+        raise ValueError(f"use_rho_perp must be a bool, got {use_rho_perp!r}")
+    use_rho = bool(use_rho_perp)
     splits = split_disjoint_subjects(
         ds.subject_id,
         train_subjects=train_subjects,
@@ -211,7 +259,7 @@ def train_and_evaluate_mode(
 
     # Lapis 1: c_i calibration + std->rel_order alignment (ring_g2a only) + train-only P_perp
     X_all = reorder_std_to_rel_if_needed(
-        compute_calibrated_fd_features(ds),
+        compute_calibrated_fd_features(ds, ci_clip_abs=ci_clip_abs),
         protocol=ds.protocol,
         sensor_type=ds.sensor_type,
         input_rel_order=input_rel_order,
@@ -254,11 +302,28 @@ def train_and_evaluate_mode(
         has_2cls_tr = False
     eff_w_2cls = float(w_2cls) if has_2cls_tr else 0.0
 
+    # Optional rho_perp side-channel strictly for the 2-class head (train-positive scaler only)
+    ex_tr = ex_va = ex_te = None
+    extra_2cls_dim = 0
+    if use_rho and has_2cls_tr:
+        rho_all = compute_dataset_rho_perp_2d(
+            ds,
+            clip_abs=1.2 if ci_clip_abs is None else float(ci_clip_abs),
+            rho_clip=rho_clip,
+        )
+        tr_p_mask = m_tr & (ds.label_bin == 1)
+        rho_mu = rho_all[tr_p_mask].mean(axis=0, keepdims=True)
+        rho_sd = np.maximum(rho_all[tr_p_mask].std(axis=0, keepdims=True), 1e-6)
+        rho_s = (rho_all - rho_mu) / rho_sd
+        ex_tr, ex_va, ex_te = rho_s[m_tr], rho_s[m_va], rho_s[m_te]
+        extra_2cls_dim = 2
+
     # Lapis 2: TinyML SharedEquivCircCNN (CircCNN_shared_H8)
     model = SharedEquivCircCNN(
         C_in=int(R_all.shape[2]),
         hidden_ch=hidden_ch,
         include_xy=True,
+        extra_2cls_dim=extra_2cls_dim,
         seed=seed,
     )
     model.fit(
@@ -277,10 +342,12 @@ def train_and_evaluate_mode(
         lr=4e-3,
         w_2cls=eff_w_2cls,
         seed=seed,
+        X_extra_tr=ex_tr,
+        X_extra_va=ex_va,
     )
 
     # Threshold calibration strictly on validation nulls
-    va_out_i8 = model.forward_int8_sim(R_all[m_va])
+    va_out_i8 = model.forward_int8_sim(R_all[m_va], X_extra=ex_va)
     va_null = ds.label_bin[m_va] == 0
     thresholds = fit_null_thresholds(
         va_out_i8["bin"][va_null],
@@ -289,7 +356,7 @@ def train_and_evaluate_mode(
     )
 
     # Unseen OOD test evaluation (SIMULATED_INT8_EVAL)
-    te_out_i8 = model.forward_int8_sim(R_all[m_te])
+    te_out_i8 = model.forward_int8_sim(R_all[m_te], X_extra=ex_te)
     te_ybin = ds.label_bin[m_te]
     te_s8 = ds.sector8[m_te]
     te_pos = te_ybin == 1
@@ -359,6 +426,12 @@ def train_and_evaluate_mode(
         "test_spec_at_cal_th": float(diag["spec"]),
         "test_bal2_int8_sim": te_2cls_bal,
         "w_2cls_used": eff_w_2cls,
+        "ci_clip_abs": None if ci_clip_abs is None else float(ci_clip_abs),
+        "use_rho_perp": bool(extra_2cls_dim > 0),
+        "feature_contract": (
+            "DUAL_FD_PLUS_ALPHA_V2_RES" if extra_2cls_dim > 0 else "PURE_FDEIT"
+        ),
+        "extra_scaler_bytes_fp32": 16 if extra_2cls_dim > 0 else 0,
         "input_rel_order": bool(input_rel_order),
         "test_sector8_acc": s8_acc,
         "test_sector8_pm1_acc": s8_pm1,

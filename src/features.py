@@ -267,3 +267,68 @@ def calibrate_ci_complex(
         "ddv_fd_c": ddv_fd_c,
         "ddv_fd_c_norm": ddv_fd_c_norm,
     }
+
+
+def compute_rho_perp_2d(
+    v_f1: np.ndarray,
+    v_f2: np.ndarray,
+    v_ref_f1: np.ndarray,
+    v_ref_f2: np.ndarray,
+    *,
+    clip_abs: float = 1.2,
+    rho_clip: float = 5.0,
+    eps: float = 1e-30,
+) -> np.ndarray:
+    """Compute `[Re(rho_perp), Im(rho_perp)]` dispersion-to-static residual ratio.
+
+    Uses the exact same 4 inference arrays `(v_f1, v_f2, v_ref_f1, v_ref_f2)` as
+    `calibrate_ci_complex` (`DUAL_FD_PLUS_ALPHA_V2_RES`):
+        w_i    = min(1.0, clip_abs / max(|c_i|, eps))
+        v2_res = align_alpha_complex(v_f2, v_ref_f2)
+        a      = w_i * v2_res
+        b      = w_i * ddv_fd_c
+        rho    = <a, b> / max(||a||_2^2, eps)
+
+    Supports 1D `(M,)` -> `(2,)` or 2D `(N, M)` -> `(N, 2)` with per-sample or broadcast refs.
+    Exact channel-permutation and global complex scaling/phase-offset invariant on `v_f2`.
+    """
+    if isinstance(clip_abs, (bool, np.bool_)) or not np.isfinite(float(clip_abs)) or float(clip_abs) <= 0.0:
+        raise ValueError(f"clip_abs must be finite and > 0, got {clip_abs!r}")
+    if isinstance(rho_clip, (bool, np.bool_)) or not np.isfinite(float(rho_clip)) or float(rho_clip) <= 0.0:
+        raise ValueError(f"rho_clip must be finite and > 0, got {rho_clip!r}")
+
+    v1 = np.asarray(v_f1, dtype=np.complex128)
+    v2 = np.asarray(v_f2, dtype=np.complex128)
+    r1 = np.asarray(v_ref_f1, dtype=np.complex128)
+    r2 = np.asarray(v_ref_f2, dtype=np.complex128)
+    is_1d = v1.ndim == 1
+    if is_1d:
+        v1, v2 = v1[None, :], v2[None, :]
+    if r1.ndim == 1:
+        r1 = r1[None, :]
+    if r2.ndim == 1:
+        r2 = r2[None, :]
+    if v1.shape != v2.shape or r1.shape != r2.shape:
+        raise ValueError(
+            f"Shape mismatch: v1={v1.shape}, v2={v2.shape}, r1={r1.shape}, r2={r2.shape}"
+        )
+    if v1.shape[1] != r1.shape[1] or (r1.shape[0] not in (1, v1.shape[0])):
+        raise ValueError(
+            f"Ref shape {r1.shape} incompatible with measurement shape {v1.shape}"
+        )
+
+    cal = calibrate_ci_complex(v1, v2, r1, r2, eps=eps)
+    v2_res, _ = align_alpha_complex(v2, r2, normalize=False, eps=eps)
+    wi = np.minimum(1.0, float(clip_abs) / np.maximum(np.abs(cal["c_i"]), eps))
+    w2 = wi * wi
+    den = np.maximum(np.sum(w2 * (v2_res.real ** 2 + v2_res.imag ** 2), axis=1), eps)
+    num = np.sum(w2 * np.conj(v2_res) * cal["ddv_fd_c"], axis=1)
+    rho = num / den
+    out = np.stack(
+        [
+            np.clip(rho.real, -float(rho_clip), float(rho_clip)),
+            np.clip(rho.imag, -float(rho_clip), float(rho_clip)),
+        ],
+        axis=1,
+    )
+    return out[0] if is_1d else out

@@ -16,9 +16,11 @@ from src.dataset_schema import (
     split_disjoint_subjects,
     validate_gate0_dataset,
 )
+from src.features import compute_rho_perp_2d
 from src.multimode_pipeline import (
     apply_pperp_real,
     build_std_to_rel_perm,
+    compute_calibrated_fd_features,
     export_dl_tensors,
     fit_train_null_pperp,
     reorder_std_to_rel_if_needed,
@@ -239,6 +241,64 @@ class TestMultiModePipeline(unittest.TestCase):
         preds_2 = (art.test_preds_int8["2cls"][te_pos] >= 0.5).astype(np.int64)
         self.assertIn(0, preds_2)
         self.assertIn(1, preds_2)
+
+    def test_compute_rho_perp_2d_and_ci_clip_invariants(self) -> None:
+        rng = np.random.default_rng(202)
+        M = 96
+        r1 = rng.normal(size=(3, M)) + 1j * rng.normal(size=(3, M))
+        r2 = rng.normal(size=(3, M)) + 1j * rng.normal(size=(3, M))
+        # Inject one extreme zero-crossing channel |c_i| >> 1.2
+        r1[:, 5] = 0.05 * r1[:, 5]
+        v1 = r1 + 0.03 * (rng.normal(size=(3, M)) + 1j * rng.normal(size=(3, M)))
+        v2 = r2 + 0.03 * (rng.normal(size=(3, M)) + 1j * rng.normal(size=(3, M)))
+
+        rho0 = compute_rho_perp_2d(v1, v2, r1, r2, clip_abs=1.2, rho_clip=5.0)
+        self.assertEqual(rho0.shape, (3, 2))
+        self.assertTrue(np.all(np.isfinite(rho0)))
+
+        # Channel permutation invariance
+        perm = rng.permutation(M)
+        rho_p = compute_rho_perp_2d(v1[:, perm], v2[:, perm], r1[:, perm], r2[:, perm], clip_abs=1.2, rho_clip=5.0)
+        np.testing.assert_allclose(rho_p, rho0, atol=1e-12)
+
+        # Global complex common-mode scaling invariance on (v1, v2)
+        alpha_cm = 1.8 * np.exp(1j * 0.4)
+        rho_s = compute_rho_perp_2d(alpha_cm * v1, alpha_cm * v2, r1, r2, clip_abs=1.2, rho_clip=5.0)
+        np.testing.assert_allclose(rho_s, rho0, atol=1e-12)
+
+        # 1D frame parity vs 2D batch
+        rho_1d = compute_rho_perp_2d(v1[0], v2[0], r1[0], r2[0], clip_abs=1.2, rho_clip=5.0)
+        np.testing.assert_allclose(rho_1d, rho0[0], atol=1e-13)
+
+        # Validation errors
+        with self.assertRaises(ValueError):
+            compute_rho_perp_2d(v1, v2, r1, r2, clip_abs=0.0)
+        with self.assertRaises(ValueError):
+            compute_rho_perp_2d(v1, v2, r1, r2, rho_clip=-1.0)
+
+        # ci_clip_abs matches None when max|c_i| <= clip_abs
+        ds_small = _make_synthetic_gate0("extremity", n_subj=2, n_per=6, seed=31)
+        x_base = compute_calibrated_fd_features(ds_small, ci_clip_abs=None)
+        x_huge = compute_calibrated_fd_features(ds_small, ci_clip_abs=100.0)
+        np.testing.assert_allclose(x_base, x_huge, atol=1e-15)
+
+        # End-to-end opt-in B1_w15 path in train_and_evaluate_mode
+        ds = _make_synthetic_gate0("extremity", n_subj=5, n_per=24, seed=29)
+        y2 = np.full(ds.n_samples, -1, dtype=np.int64)
+        pos_idx = np.where(ds.label_bin == 1)[0]
+        for k, idx in enumerate(pos_idx):
+            cls_val = k % 2
+            y2[idx] = cls_val
+            ds.V_100k[idx] += (0.02 + 0.01j) if cls_val == 1 else (-0.02 + 0.01j)
+        ds.label_2cls = y2
+        art = train_and_evaluate_mode(
+            ds, epochs=10, pperp_max_rank=4, w_2cls=1.5, ci_clip_abs=1.2, use_rho_perp=True, seed=29
+        )
+        self.assertEqual(art.metrics["feature_contract"], "DUAL_FD_PLUS_ALPHA_V2_RES")
+        self.assertEqual(art.metrics["int8_bytes_est"], 1700)
+        self.assertEqual(art.metrics["extra_scaler_bytes_fp32"], 16)
+        self.assertEqual(art.metrics["macs_est"], 14944)
+        self.assertTrue(art.metrics["use_rho_perp"])
 
 
 if __name__ == "__main__":
