@@ -39,6 +39,7 @@ from src.circ_cnn_shared import (
     audit_zero_and_white_noise_fpr,
     evaluate_threshold_diagnostics,
     fit_null_thresholds,
+    fit_w3a_wn_q95_max_threshold,
     make_ring_tensor,
 )
 from src.dataset_schema import Gate0Dataset, load_gate0_dataset, split_disjoint_subjects
@@ -77,13 +78,20 @@ def _eval_ring_dataset(
     seed: int = 42,
     *,
     ring_mode: str = "legacy",
+    th_policy: str = "legacy",
     train_sids: Tuple[int, ...] = TRAIN_SIDS,
     val_sids: Tuple[int, ...] = VAL_SIDS,
     test_sids: Tuple[int, ...] = TEST_SIDS,
     wn_samples: int = 100,
+    wn_cal_n: int = 500,
+    wn_cal_seed: Optional[int] = None,
+    wn_audit_seed: Optional[int] = None,
+    wn_unseen_seed: Optional[int] = None,
 ) -> Tuple[Dict, Dict]:
     if ring_mode not in ("legacy", "b1_clip_rho", "b1_w15"):
         raise ValueError(f"Unsupported ring_mode={ring_mode!r}")
+    if th_policy not in ("legacy", "w3a_wn_q95_max"):
+        raise ValueError(f"Unsupported th_policy={th_policy!r}")
     use_clip = ring_mode in ("b1_clip_rho", "b1_w15")
     use_rho = ring_mode in ("b1_clip_rho", "b1_w15")
     w_2cls = 1.5 if ring_mode == "b1_w15" else 0.6
@@ -146,8 +154,33 @@ def _eval_ring_dataset(
 
     va_i8 = model.forward_int8_sim(R_all[m_va], X_extra=ex_va)
     va_null = ds.label_bin[m_va] == 0
-    ths = fit_null_thresholds(va_i8["bin"][va_null], ds.subject_id[m_va][va_null], alpha=0.05)
-    th_val = float(ths.get("shape_max95_Mval", ths.get("val_th_95", 0.0)))
+    noise_std = float(np.std(R_all[m_va][va_null])) if np.any(va_null) else 1e-4
+    eff_noise_std = max(noise_std, 1e-6)
+    w3a_info: Optional[Dict] = None
+    if th_policy == "w3a_wn_q95_max":
+        te_sid_i = int(test_sids[0])
+        eff_cal_seed = int(55000 + te_sid_i * 100 + seed) if wn_cal_seed is None else int(wn_cal_seed)
+        eff_audit_seed = int(9000 + te_sid_i * 100 + seed) if wn_audit_seed is None else int(wn_audit_seed)
+        eff_unseen_seed = int(29000 + te_sid_i * 100 + seed) if wn_unseen_seed is None else int(wn_unseen_seed)
+        if eff_audit_seed == eff_unseen_seed:
+            raise ValueError(f"wn_audit_seed ({eff_audit_seed}) must differ from wn_unseen_seed ({eff_unseen_seed})")
+        w3a_info = fit_w3a_wn_q95_max_threshold(
+            model,
+            va_i8["bin"][va_null],
+            ds.subject_id[m_va][va_null],
+            noise_std=eff_noise_std,
+            alpha=0.05,
+            wn_cal_n=wn_cal_n,
+            cal_seed=eff_cal_seed,
+            use_int8_sim=True,
+            disjoint_from_seeds=(int(seed), eff_audit_seed, eff_unseen_seed),
+        )
+        th_val = float(w3a_info["threshold"])
+    else:
+        eff_audit_seed = int(seed) if wn_audit_seed is None else int(wn_audit_seed)
+        eff_unseen_seed = None
+        ths = fit_null_thresholds(va_i8["bin"][va_null], ds.subject_id[m_va][va_null], alpha=0.05)
+        th_val = float(ths.get("shape_max95_Mval", ths.get("val_th_95", 0.0)))
 
     te_fp = model.predict(R_all[m_te], X_extra=ex_te)
     te_i8 = model.forward_int8_sim(R_all[m_te], X_extra=ex_te)
@@ -180,15 +213,24 @@ def _eval_ring_dataset(
     pe_arr = np.linalg.norm(pred_xy_mm[te_pos] - true_xyz[te_pos, :2], axis=1)
     pe_med = float(np.median(pe_arr))
 
-    noise_std = float(np.std(R_all[m_va][va_null])) if np.any(va_null) else 1e-4
     wn_aud = audit_zero_and_white_noise_fpr(
         model,
         thresholds={"cal_th": th_val},
-        noise_std=max(noise_std, 1e-6),
+        noise_std=eff_noise_std,
         n_samples=wn_samples,
         use_int8_sim=True,
-        seed=seed,
+        seed=eff_audit_seed,
     )
+    wn_aud_unseen: Optional[Dict] = None
+    if eff_unseen_seed is not None:
+        wn_aud_unseen = audit_zero_and_white_noise_fpr(
+            model,
+            thresholds={"cal_th": th_val},
+            noise_std=eff_noise_std,
+            n_samples=wn_samples,
+            use_int8_sim=True,
+            seed=eff_unseen_seed,
+        )
     fp = model.estimate_int8_bytes_and_macs()
     extra_scaler_b = 16 if extra_2cls_dim > 0 else 0
 
@@ -246,6 +288,24 @@ def _eval_ring_dataset(
         "bytes_scope": ESTIMATED_INT8_BYTES_TAG,
         "eval_scope": SIMULATED_INT8_EVAL_TAG,
     }
+    if w3a_info is not None and wn_aud_unseen is not None:
+        metrics.update(
+            {
+                "th_policy": "w3a_wn_q95_max",
+                "th_val": round(th_val, 6),
+                "th_val_q95": round(float(w3a_info["val_th_95"]), 6),
+                "th_conformal_95": round(float(w3a_info["conformal_95"]), 6),
+                "th_wn_cal_q95": round(float(w3a_info["wn_cal_q95"]), 6),
+                "th_binding_source": str(w3a_info["binding_source"]),
+                "wn_cal_n": int(w3a_info["wn_cal_n"]),
+                "wn_cal_seed": int(w3a_info["cal_seed"]),
+                "wn_audit_seed": int(eff_audit_seed),
+                "wn_unseen_seed": int(eff_unseen_seed),
+                "wn_fpr_unseen": round(float(wn_aud_unseen["white_noise_fpr"]["cal_th"]), 4),
+                "flagged_unseen": bool(wn_aud_unseen["flagged"]),
+                "noise_std": eff_noise_std,
+            }
+        )
     return metrics, overlay
 
 
@@ -376,6 +436,24 @@ def _eval_planar_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int 
         "bytes_scope": ESTIMATED_INT8_BYTES_TAG,
         "eval_scope": SIMULATED_INT8_EVAL_TAG,
     }
+    if w3a_info is not None and wn_aud_unseen is not None:
+        metrics.update(
+            {
+                "th_policy": "w3a_wn_q95_max",
+                "th_val": round(th_val, 6),
+                "th_val_q95": round(float(w3a_info["val_th_95"]), 6),
+                "th_conformal_95": round(float(w3a_info["conformal_95"]), 6),
+                "th_wn_cal_q95": round(float(w3a_info["wn_cal_q95"]), 6),
+                "th_binding_source": str(w3a_info["binding_source"]),
+                "wn_cal_n": int(w3a_info["wn_cal_n"]),
+                "wn_cal_seed": int(w3a_info["cal_seed"]),
+                "wn_audit_seed": int(eff_audit_seed),
+                "wn_unseen_seed": int(eff_unseen_seed),
+                "wn_fpr_unseen": round(float(wn_aud_unseen["white_noise_fpr"]["cal_th"]), 4),
+                "flagged_unseen": bool(wn_aud_unseen["flagged"]),
+                "noise_std": eff_noise_std,
+            }
+        )
     return metrics, overlay
 
 
@@ -387,6 +465,13 @@ def main(argv: Optional[List[str]] = None) -> None:
         default="legacy",
         help="Opt-in ring_g2a feature/training mode (default: legacy).",
     )
+    parser.add_argument(
+        "--th-policy",
+        choices=("legacy", "w3a_wn_q95_max"),
+        default="legacy",
+        help="Opt-in ring_g2a threshold calibration policy (default: legacy).",
+    )
+    parser.add_argument("--wn-cal-n", type=int, default=500, help="Calibration white-noise draws for w3a_wn_q95_max.")
     parser.add_argument("--ring-only", action="store_true", help="Evaluate only the 10 ring_g2a runs.")
     parser.add_argument("--wn-samples", type=int, default=100, help="White-noise audit sample count.")
     parser.add_argument("--out-json", type=str, default=None, help="Override output JSON path.")
@@ -407,7 +492,14 @@ def main(argv: Optional[List[str]] = None) -> None:
                 continue
             ds = load_gate0_dataset(p)
             m, ov = _eval_ring_dataset(
-                ds, nm, proto_tag, seed=42, ring_mode=args.ring_mode, wn_samples=args.wn_samples
+                ds,
+                nm,
+                proto_tag,
+                seed=42,
+                ring_mode=args.ring_mode,
+                th_policy=args.th_policy,
+                wn_samples=args.wn_samples,
+                wn_cal_n=args.wn_cal_n,
             )
             all_metrics.append(m)
             if suf == "_skip5" or f"{nm}" not in overlays:

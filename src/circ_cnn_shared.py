@@ -31,7 +31,7 @@ Key verified provenance & design notes:
 from __future__ import annotations
 
 import numbers
-from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -50,6 +50,7 @@ __all__ = [
     "SharedEquivCircCNN",
     "conformal_quantile",
     "fit_null_thresholds",
+    "fit_w3a_wn_q95_max_threshold",
     "evaluate_threshold_diagnostics",
     "audit_zero_and_white_noise_fpr",
 ]
@@ -1353,4 +1354,126 @@ def audit_zero_and_white_noise_fpr(
         "fpr_warn_level": fpr_warn_f,
         "prob_zero_warn": prob_zero_warn_f,
         "flagged": flagged,
+    }
+
+
+def fit_w3a_wn_q95_max_threshold(
+    model: SharedEquivCircCNN,
+    null_scores: np.ndarray,
+    null_shape_ids: Any,
+    noise_std: float,
+    *,
+    alpha: float = 0.05,
+    wn_cal_n: int = 500,
+    cal_seed: int = 55042,
+    use_int8_sim: bool = True,
+    qparams: Optional[Mapping[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None,
+    preprocess_fn: Optional[Callable[[np.ndarray], np.ndarray]] = None,
+    input_shape: Optional[Tuple[int, ...]] = None,
+    disjoint_from_seeds: Optional[Sequence[int]] = None,
+) -> Dict[str, Any]:
+    """Opt-in `W3a_wn_q95_max` calibration: `max(conformal_95(va_null), Q_{1-alpha}(wn_cal))`.
+
+    Addresses high tail variance of `np.quantile(va_null, 0.95)` on small validation null sets
+    (e.g., `n=64`, `Beta(4.15, 60.85)`, `P(FPR > 10%) = 12.04%`) with **0 extra model bytes**
+    and **0 extra runtime MACs**.
+
+    Uses an explicit calibration RNG seed (`cal_seed`) disjoint from training and evaluation
+    white-noise audit seeds (`disjoint_from_seeds` enforces non-collision programmatically).
+    Existing `fit_null_thresholds(...)` defaults remain completely unchanged.
+    """
+    if not isinstance(model, SharedEquivCircCNN):
+        raise TypeError(f"model must be a SharedEquivCircCNN instance, got {type(model).__name__}")
+    a = _validate_alpha(alpha)
+    base_ths = fit_null_thresholds(null_scores, null_shape_ids, alpha=a)
+
+    if isinstance(noise_std, (bool, np.bool_)) or not isinstance(noise_std, numbers.Real):
+        raise ValueError(f"noise_std must be a finite real float >= 0, got {noise_std!r}")
+    noise_std_f = float(noise_std)
+    if not np.isfinite(noise_std_f) or noise_std_f < 0.0:
+        raise ValueError(f"noise_std must be finite and >= 0, got {noise_std!r}")
+
+    wn_cal_n_i = _validate_pos_int(wn_cal_n, "wn_cal_n")
+    if isinstance(cal_seed, (bool, np.bool_)) or not isinstance(cal_seed, numbers.Integral) or int(cal_seed) < 0:
+        raise ValueError(f"cal_seed must be a non-negative integer, got {cal_seed!r}")
+    cal_seed_i = int(cal_seed)
+
+    if disjoint_from_seeds is not None:
+        forbidden: List[int] = []
+        for idx, s in enumerate(disjoint_from_seeds):
+            if isinstance(s, (bool, np.bool_)) or not isinstance(s, numbers.Integral) or int(s) < 0:
+                raise ValueError(f"disjoint_from_seeds[{idx}] must be a non-negative integer, got {s!r}")
+            forbidden.append(int(s))
+        if cal_seed_i in forbidden:
+            raise ValueError(
+                f"cal_seed={cal_seed_i} must be disjoint from training/eval seeds {forbidden}"
+            )
+
+    if not isinstance(use_int8_sim, (bool, np.bool_)):
+        raise ValueError(f"use_int8_sim must be a bool, got {use_int8_sim!r}")
+    use_i8 = bool(use_int8_sim)
+
+    if preprocess_fn is not None and not callable(preprocess_fn):
+        raise ValueError(f"preprocess_fn must be callable or None, got {type(preprocess_fn).__name__}")
+    if input_shape is None:
+        shape_t: Tuple[int, ...] = (16, model.C_in)
+    else:
+        shape_t = _validate_shape_tuple(input_shape, "input_shape")
+    if preprocess_fn is None and shape_t != (16, model.C_in):
+        raise ValueError(
+            f"input_shape must be (16, {model.C_in}) when preprocess_fn is None, got {shape_t}"
+        )
+
+    rng_cal = np.random.default_rng(cal_seed_i)
+    X_raw_cal = rng_cal.normal(0.0, noise_std_f, size=(wn_cal_n_i, *shape_t))
+    X_cal_in = preprocess_fn(X_raw_cal) if preprocess_fn is not None else X_raw_cal
+    X_cal = model._validate_ring_input(X_cal_in, "preprocessed calibration white noise")
+    if X_cal.shape[0] != wn_cal_n_i:
+        raise ValueError(
+            f"preprocess_fn must preserve batch size {wn_cal_n_i}, got {X_cal.shape[0]}"
+        )
+
+    if use_i8:
+        qp = model.quantize_int8_sim() if qparams is None else qparams
+        wn_logits = _int8_sim_bin_logits(model, X_cal, qp)
+    else:
+        ex_cal = (
+            np.zeros((wn_cal_n_i, model.extra_2cls_dim), dtype=np.float64)
+            if model.extra_2cls_dim > 0
+            else None
+        )
+        outs_cal, _ = model.forward_cache(X_cal * model.input_scale, X_extra=ex_cal)
+        wn_logits = np.asarray(outs_cal["bin"], dtype=np.float64)
+    wn_probs = _sigmoid(wn_logits)
+
+    q = 1.0 - a
+    th_conf = float(base_ths["conformal_95"])
+    th_wn_cal = float(np.quantile(wn_probs, q))
+    th_w3a = float(max(th_conf, th_wn_cal))
+    if th_wn_cal > th_conf:
+        binding = "wn_cal_q95"
+    elif th_conf > th_wn_cal:
+        binding = "conformal_95"
+    else:
+        binding = "tie"
+
+    return {
+        "policy": "w3a_wn_q95_max",
+        "alpha": a,
+        "target_spec": float(q),
+        "threshold": th_w3a,
+        "val_th_95": float(base_ths["val_th_95"]),
+        "conformal_95": th_conf,
+        "shape_max95_Mval": float(base_ths["shape_max95_Mval"]),
+        "wn_cal_q95": th_wn_cal,
+        "binding_source": binding,
+        "wn_cal_n": wn_cal_n_i,
+        "cal_seed": cal_seed_i,
+        "noise_std": noise_std_f,
+        "use_int8_sim": use_i8,
+        "sim_eval_scope": SIMULATED_INT8_EVAL_TAG if use_i8 else "FP64_EVAL",
+        "wn_cal_prob_summary": _score_summary(wn_probs),
+        "extra_model_bytes": 0,
+        "extra_runtime_macs": 0,
+        "base_thresholds": base_ths,
     }
