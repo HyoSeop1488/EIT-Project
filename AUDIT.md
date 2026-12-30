@@ -1,6 +1,6 @@
 # AUDIT: Diagnosis & Evaluasi Celah Akurasi 2-Class pada `ring_g2a`
 
-> **Status Dokumen:** Ringkasan hasil audit branch `exp/ring-2cls-ablation` (`c0b530e`), dibuat sebagai bahan pengambilan keputusan sebelum mengubah kode di `src/`.  
+> **Status Dokumen:** Audit cabang `exp/ring-2cls-ablation` (`HEAD` di `f9d4c9b`, belum di-*push* dan belum di-*merge* ke `main`), mencakup diagnosis `2-class` (`c0b530e`), implementasi *opt-in* preset **`B1_w15`** pada **`CircCNN_shared_H8`** (`f9d4c9b`), audit & perbaikan `doop` V3 (`610wt9Zo_p`), serta investigasi & re-validasi penuh **`wnFPR Flag`**.  
 > **Batas Ruang Lingkup:** Seluruh hasil berasal dari simulasi lokal (`SANDBOX_SINGLE_GEOMETRY`, `NON_CLINICAL_PHANTOM`, `SIMULATED_INT8_EVAL`, `ESTIMATED_INT8_BYTES`, `DESKTOP_CPU_TIMING_ONLY`, `MCU_NOT_YET_TESTED`, `SYNTHETIC_SENSITIVITY_CHECK`).
 
 ---
@@ -113,34 +113,80 @@ Dua kandidat yang lolos disandingkan terhadap `C0_baseline` menggunakan **`5-fol
 
 *Sumber:* `eidors_pipeline/demo_outputs/ring_2cls_ablation_summary.json` (`total_wall_s = 798.8s`, `DESKTOP_CPU_TIMING_ONLY`).
 
-### Status Repositori & Verifikasi
-- **Branch aktif:** `exp/ring-2cls-ablation` (`HEAD` di `c0b530e`, belum di-*push* dan belum di-*merge* ke `main`).
-- **Commit terbaru (`git log -n 5 --oneline`):**
+### Status Repositori & Verifikasi (Snapshot Saat Ini)
+- **Branch aktif:** `exp/ring-2cls-ablation` (`HEAD` di `f9d4c9b`, 2 commit di atas `main @ 774a54b`, belum di-*push* dan belum di-*merge* ke `main`).
+- **Commit terbaru (`git log -n 6 --oneline`):**
+  - `f9d4c9b` `feat(ring-2cls): add opt-in ci_clip_abs and rho_perp side-channel (B1_w15 validated)`
   - `c0b530e` `exp(ring-2cls): validate clip_fd+w2cls and rho_perp across 10 ring_g2a pairs`
   - `774a54b` `chore(gate0): record post-fix 18-run TinyML benchmark summary` (`origin/main`, `main`)
   - `8e010af` `merge: integrate fix/gate0-alignment (rel_order, 2cls >=0.5, planar prob calibration & FPR audit)`
   - `09a6aa0` `fix(gate0): use sigmoid probs for planar null calibration and 2cls eval`
   - `04a62e8` `fix(gate0): align ring rel_order, fix 2cls >=0.5 threshold, wire planar FPR audit`
-- **Unit tests:** `47/47 OK` (`./.venv_eit/bin/python -m unittest discover -s tests -q`, `16.556s`).
-- **Working tree:** Hanya `AUDIT.md` (file baru ini) dan `.gitignore` lokal yang sudah dimodifikasi sebelumnya (tidak disentuh).
+- **Unit tests:** `50/50 OK` (`./.venv_eit/bin/python -m unittest discover -s tests -v`, `17.892s`).
+- **Catatan status:** `src/`, `configs/`, `*.npz`, JSON *baseline*, dan `.gitignore` lokal tidak diubah oleh eksperimen `wnFPR` (eksperimen tersimpan terpisah di `eidors_pipeline/exp_ring_wnfpr_ablation.py` dan `eidors_pipeline/demo_outputs/ring_wnfpr_ablation_summary.json`).
 
 ---
 
-## 7. Addendum: Validasi Lanjutan & Implementasi Opt-In `B1_w15`
+## 7. Addendum: Validasi Lanjutan & Implementasi Opt-In Preset `B1_w15` (`f9d4c9b`)
+
+> **Klarifikasi Penamaan:** **`B1_w15`** adalah **preset konfigurasi *opt-in*** (`ci_clip_abs=1.2`, `use_rho_perp=True`, `rho_clip=5.0`, `w_2cls=1.5`, `extra_2cls_dim=2`) pada model **`CircCNN_shared_H8`** (`SharedEquivCircCNN`), **bukan** model atau arsitektur baru.
 
 Validasi tambahan pada `exp/ring-2cls-ablation` sebelum mengubah `src/` menemukan perbaikan kecil yang **mengungguli `B1_clip_rho` tanpa menambah 1 byte memori maupun 1 MAC**:
 
-- **Alternatif minimal pemenang — `B1_w15` (`clip_abs=1.2`, `rho_perp`, `w_2cls=1.5`):** Mengganti `w_2cls` dari `0.6` ke `1.5` menutup penuh ketertinggalan `thorax_ring` terhadap `A4c_clip_w15` (`opp8`: `0.9333 → 0.9573`, `+2.40 pp`; `skip5`: `0.9297 → 0.9531`, `+2.34 pp`), sekaligus menaikkan `forearm_ring skip5` (`0.9490 → 0.9688`, `+1.98 pp`, `flg2k: 4/15 → 0/15`) dan `thigh_ring opp8` (`0.9802 → 0.9891`).
+- **Alternatif minimal pemenang — preset `B1_w15` (`clip_abs=1.2`, `rho_perp`, `w_2cls=1.5`):** Mengganti `w_2cls` dari `0.6` ke `1.5` menutup penuh ketertinggalan `thorax_ring` terhadap `A4c_clip_w15` (`opp8`: `0.9333 → 0.9573`, `+2.40 pp`; `skip5`: `0.9297 → 0.9531`, `+2.34 pp`), sekaligus menaikkan `forearm_ring skip5` (`0.9490 → 0.9688`, `+1.98 pp`, `flg2k: 4/15 → 0/15`) dan `thigh_ring opp8` (`0.9802 → 0.9891`).
 - **Clipping `|c_i| <= 1.2` terbukti wajib di `forearm_ring`:** Tanpa *clipping* (`B0_unclip_rho`), `forearm_ring` turun `−2.18 pp` (`opp8`) dan `−1.10 pp` (`skip5`); di organ lain (`max|c_i| <= 1.2`), identik bit-demi-bit.
 - **Akar selisih `0.2864` `int8_sim` vs `fp64` (`forearm_ring opp8`, `fold=4, seed=43`, sampel `54`):** Aktivasi *trunk* `max|pool|=34.76` (outlier `|R*scale|=92.97` vs `p95=25.20`) menekan fitur `ex=[0.38, 0.46]` saat kuantisasi bersama `Wc1` (`ex_q=[1, 2]`). *Split-scale* memperbaiki `opp8` (`0.2864 → 0.1848`) tetapi memperburuk `skip5` (`0.0743 → 0.1390`), sehingga kuantisasi standar tetap dipertahankan.
 - **Audit `wnFPR` dengan `n=2,000` (vs `n=100`):** Mayoritas *flag* tipis berasal dari variansi sampel kecil; hanya `thorax_ring skip5_d6` yang konsisten memiliki ekor lebih tinggi di **semua** model (`C0`: `0.082 / max 0.157`, `B1_w15`: `0.076 / max 0.152`, `B1_clip_rho`: `0.086 / max 0.260`).
 - **Biaya preprocessing `rho_perp` terverifikasi:** `M=96` = `3,840` ops *real* (`3,456` dengan referensi terprakomputasi, `134.31 µs/frame` `DESKTOP_CPU_TIMING_ONLY`); `M=192` = `7,680` ops *real* (`6,912` terprakomputasi, `140.52 µs/frame`).
-- **Implementasi *opt-in* di `src/` (paritas *legacy* tepat `0.000000`):**
-  - `src/features.py`: `compute_rho_perp_2d(...)` (reuses `calibrate_ci_complex` & `align_alpha_complex`).
+- **Implementasi *opt-in* di `src/` (commit `f9d4c9b`, paritas *legacy* tepat `0.000000`):**
+  - `src/features.py`: `compute_rho_perp_2d(...)` (memakai ulang `calibrate_ci_complex` & `align_alpha_complex`).
   - `src/circ_cnn_shared.py`: `extra_2cls_dim: int = 0` pada `SharedEquivCircCNN` (default `0` tidak berubah; saat `2`, `Wc1` menjadi `(18, 8)`, `1,700 B` bobot + `16 B` *scaler* `fp32` = `1,716 B` `ESTIMATED_INT8_BYTES`, `14,944` MACs).
   - `src/multimode_pipeline.py`: `ci_clip_abs=None`, `use_rho_perp=False`, `rho_clip=5.0`, plus `compute_dataset_rho_perp_2d`.
   - `eidors_pipeline/run_gate0_dual_eval.py`: flag CLI `--ring-mode {legacy,b1_clip_rho,b1_w15}`, `--ring-only`, `--wn-samples`, `--out-json`, `--no-overlay`.
   - Unit tests: **`50/50 OK`** (`+3` tes baru di `tests/test_circ_cnn_shared.py` & `tests/test_multimode_pipeline.py`).
 - **Hasil post-apply (`eidors_pipeline/demo_outputs/gate0_ring_b1_w15_post_apply_summary.json`):**
-  - Locked `sid=4`, `seed=42`: **`10/10` `ring_g2a` lulus `bal2 >= 85%`** (`87.50%–100.00%`; `thigh 100.0%/100.0%`, `forearm 93.75%/94.53%`, `calf 96.88%/98.44%`, `thorax 87.50%/90.62%`, `cranial 100.0%/100.0%`), `2/10` *flag* `wnFPR(2k)` tipis (`cranial skip5 12.25%`, `thigh skip5 10.75%`).
-  - `5-fold LOOSV × 3 seed` (`150` *fit*): **`150/150` *fit* >= `89.84%`** (`cranial 1.0000/1.0000`, `thorax 0.9573/0.9531`, `calf 0.9672/0.9531`, `thigh 0.9891/0.9844`, `forearm 0.9703/0.9688`).
+  - Locked `sid=4`, `seed=42`: **`10/10` `ring_g2a` lulus `bal2 >= 85%`** (`87.50%–100.00%`), namun **hanya `8/10` yang lolos `bal2 >= 85%` sekaligus `wnFPR(2k) <= 10%`** (`11/18` total hijau `OK` jika digabung `planar_4x4` `3/8`). Dua *flag* tipis `wnFPR(2k)`: `cranial skip5 12.25%` & `thigh skip5 10.75%`.
+  - `5-fold LOOSV × 3 seed` (`150` *fit*): **`150/150` *fit* >= `89.84%`** (`cranial 1.0000/1.0000`, `thorax 0.9573/0.9531`, `calf 0.9672/0.9531`, `thigh 0.9891/0.9844`, `forearm 0.9703/0.9688`), dengan **`13/150` *fit* (`8.67%`)** terkena *flag* `wnFPR(2k)`.
+
+---
+
+## 8. Audit & Perbaikan Terverifikasi Laporan `doop` V3 (`610wt9Zo_p`)
+
+Seluruh 5 *frame* kanvas `doop` V3 (`QUICK-EIT — Ringkasan TinyML Gate 0 (V3)`) diperiksa langsung melalui HTML *live* dan screenshot `get_frame_screenshot`, lalu dibandingkan terhadap JSON lokal. **Hanya klaim yang terbukti benar-benar bermasalah yang diedit;** artefak ekstraksi PDF/OCR dibiarkan.
+
+| Klaim | Vonis | Bukti Utama (`live` + JSON) | Tindakan |
+|---|---|---|---|
+| 1. Penamaan `B1_w15` | `CONFIRMED_ISSUE` | Kanvas lama tidak menyebut `CircCNN_shared_H8` dan `Frame 04` menulis `"Semua 3 Arsitektur: ring B1 + P1 + P2"`. JSON mencatat `"model": "CircCNN_shared_H8"`, `"ring_mode": "b1_w15"`. | **FIXED** (`01–05` diperjelas sebagai preset *opt-in* pada `CircCNN_shared_H8`; `Frame 04` → `"3 Konfigurasi Model"`). |
+| 2. Hitungan lulus vs legenda hijau | `PARTIALLY_TRUE` | `10/10` & `16/18` valid untuk `bal2 >= 85%` saja, namun legenda hijau `Frame 01` mensyaratkan **`bal2 >= 85%` DAN `wnFPR <= 10%`** (`8/10` ring, `3/8` planar, `11/18` total). Pill `wnFPR` Tabel B juga merah (`p-bad`) padahal sekelas dengan Tabel A (kuning `p-warn`). | **FIXED** (`Frame 01/04` kini memisahkan `bal2` vs hijau `OK` `8/10` / `11/18`; Tabel B diselaraskan ke `p-warn`). |
+| 3. Ukuran sampel `wnFPR` & `LOOSV` flag | `PARTIALLY_TRUE` | `Frame 02` sudah memuat `n=2,000` vs `n=100`, tetapi header Tabel B `Frame 05` belum menulis `(n=100)` dan total `13/150` `LOOSV` *flag* belum tercantum di kanvas. | **FIXED** (Tabel B → `wnFPR (n=100)`; `13/150` `LOOSV` ditambahkan di `Frame 01/02/05`). |
+| 4. Pergeseran metrik non-`bal2` vs `C0` | `PARTIALLY_TRUE` | Lonjakan `sid=4` (`thorax PE +8.98 mm`, `thigh s5 Spec −9.38 pp`) adalah variansi 1 *split* (`LOOSV` rata-rata `B1_w15−C0`: `ΔS8 +0.41 pp`, `ΔPE −0.39 mm`, `ΔSpec +0.10 pp`), namun `max|i8−fp64|` *2-class* naik di `thigh`/`forearm` (`0.141–0.227`, walau `mean` turun ke `0.0002–0.0040`). | **FIXED** (catatan ringkas 1 baris ditambahkan di footer `Frame 03`). |
+| 5. Istilah & render visual (`PE_uv / PE_z`, `P⊥`, fase, `calf`) | `PARTIALLY_TRUE` | Simbol `PE_uv / PE_z`, `P⊥`, tanda fase, dan angka `calf_ring LOOSV` (`96.7 ± 2.1%` / `95.3 ± 2.2%`) **tampil bersih** (`FALSE_OR_OCR_ARTIFACT` / cocok JSON). Namun istilah `LOOSV`, `fit`, `sid=4`, `dual-mode`, `P⊥`, `ops real`, `energy_floor`, `temporal_afe`, `phase_quant_1deg` belum dijelaskan. | **Visual visual: SKIPPED** (sudah bersih). **Istilah teknis: FIXED** (glosarium ringkas di `Frame 02/04/05`). |
+
+---
+
+## 9. Investigasi, Komparasi Solusi & Re-Validasi `wnFPR Flag` (`ring_g2a`, Fokus Aktif)
+
+Eksperimen mandiri tanpa menyentuh `src/` (`eidors_pipeline/exp_ring_wnfpr_ablation.py`, hasil di `eidors_pipeline/demo_outputs/ring_wnfpr_ablation_summary.json`, **`900` *fit* `LOOSV` + `20` *fit* locked `sid=4`**, paritas eksak `max_abs_delta = 0.000000` vs `gate0_ring_b1_w15_post_apply_summary.json`, paritas batch `int8_sim` `0.00e+00`, `total_wall_s = 1,587.64 s` `DESKTOP_CPU_TIMING_ONLY`):
+
+### A. Akar Masalah (*Root Cause*)
+- **Penyebab utama (`CONFIRMED_ROOT_CAUSE`):** Kalibrasi ambang **`np.quantile(va_null, 0.95)` pada sampel kecil `n_va_null = 64` (1 subjek validasi)** memiliki distribusi *exceedance* **`Beta(4.15, 60.85)`** dengan rata-rata teoritis **`6.38% ± 3.01%`** dan peluang melampaui `10%` sebesar **`12.04%`**. Itulah sebabnya `10–19/150` *fit* memicu `wnFPR > 10%` dengan korelasi kuat terhadap `FPR` data uji nyata (`r = +0.71..+0.76`) maupun *seed* *white-noise* tak terlihat (`r = +0.96..+0.98`, `mean|Δ| = 0.0057–0.0066`).
+- **Terbukti BUKAN penyebab (`RULED_OUT`):**
+  - **Bukan akibat preset `B1_w15`:** Pada `150` *fit* `LOOSV` dengan *seed* identik, **`C0_baseline` justru memicu lebih banyak *flag* (`19/150`, max `16.45%`)** dibanding `B1_w15` (`10/150` eval, `13/150` *unseen*, max `14.70%`).
+  - **Bukan bias *inverted low-norm* (`af0f01a`)**: `prob_zero_max = 0.383 < 0.50`, korelasi `logit` vs *norm* positif (`+0.10..+0.18`), dan FPR pada `0.00×–0.50×` *noise* = **`0.00%`** di seluruh `10/10` pasangan.
+  - **Bukan `preprocess_fn=None` atau kuantisasi `int8_sim`:** Selisih `wn_pp` vs `wn_raw` hanya `0.0009` (`r = 0.937`), dan `int8_sim` vs `fp64` identik pada rata-rata `5.73%`.
+- **Faktor sekunder / batas lingkup:** `fit_train_null_pperp(max_rank=12)` menangkap `41.8%` energi *noise* `m_tr` vs `20.8%` di `m_va` (efek kecil `~0.1–0.3 pp`; **jangan hapus `P⊥`** karena krusial pada *drift* nyata). Selain itu, **semua** kebijakan ambang masih sensitif bila *noise* naik ke **`1.5×–2.0×`** (`50–85%` FPR), sehingga ambang harus dikalibrasi ulang terhadap lantai *noise* perangkat nyata.
+
+### B. Ringkasan Kandidat & Rekomendasi (`B1_w15`, `150` *fit* `LOOSV`)
+
+| Kebijakan | `wnFPR` eval (max, flag) | `wnFPR` *unseen* (max, flag) | `Recall` (min) | `Spec` | `weak5_rej` | Vonis |
+|---|---:|---:|---:|---:|---:|---|
+| `W0_val_q95` (saat ini) | `5.73%` (`14.70%`, `10/150`) | `5.80%` (`15.10%`, `13/150`) | `98.63%` (`92.71%`) | `93.51%` | `19.73%` | *Baseline* |
+| `W1_conf_a05` (`conformal_95`) | `3.99%` (`12.60%`, `2/150`) | `4.04%` (`11.55%`, `2/150`) | `98.37%` (`92.71%`) | `95.29%` | `22.93%` | `OPTIONAL` (sisa `2/10` `sid=4`) |
+| `W2a_conf_a03` (`k=63/64`) | `1.24%` (`8.50%`, `0/150`) | `1.27%` (`8.15%`, `0/150`) | `97.64%` (`87.50%`) | `98.44%` | `30.13%` | `OPTIONAL` (*Recall* turun lebih dalam) |
+| **`W3a_wn_q95_max`** | **`3.52%` (`7.70%`, `0/150`)** | **`3.56%` (`8.25%`, `0/150`)** | **`98.33%` (`92.71%`)** | **`95.90%`** | **`23.47%`** | **`RECOMMEND`** (`0 B`, `0 MACs`) |
+| **`W3b_wn_q97_max`** | **`2.70%` (`5.40%`, `0/150`)** | **`2.74%` (`6.10%`, `0/150`)** | **`98.23%` (`92.71%`)** | **`96.82%`** | **`24.53%`** | **`OPTIONAL_CONSERVATIVE`** (`0 B`, `0 MACs`) |
+| `W4c_efloor_p05_w3a` | `3.52%` (`7.70%`, `0/150`) | `3.56%` (`8.20%`, `0/150`) | `98.33%` (`92.71%`) | `95.90%` | `23.47%` | **`RECOMMEND` (jika butuh penjaga `x=0`, `+4 B` / `384` ops)** |
+| `W4b_efloor_p95_w0` | `0.40%` (`1.50%`, `0/150`) | `0.39%` (`1.55%`, `0/150`) | `98.33%` (`91.67%`) | `99.25%` | `25.07%` | `CAUTION` (`minLes/p95 = 0.982–0.988×` di `cranial`/`thorax`!) |
+| `W5a/W5b` (`P⊥ r=4/0`) & `W6` (`wn_aug`) | `5.45–5.60%` (`11–16/150`) | `5.36–5.66%` (`11–12/150`) | `98.64–98.65%` | `93.66–94.00%` | — | `PRUNED_LOW_IMPACT` |
+
+- **Langkah rekomendasi minimal berikutnya (menunggu persetujuan sebelum edit `src/`):** Ganti pemilihan ambang `np.quantile(va_null, 0.95)` di `eidors_pipeline/run_gate0_dual_eval.py` (dan opsional *helper* di `src/multimode_pipeline.py`) menjadi **`W3a_wn_q95_max`** = `max(conformal_95(va_null), Q_0.95(wn_cal[n=500]))` dengan *seed* kalibrasi terpisah dari *seed* evaluasi — plus opsional penjaga *dead-sensor* `efloor_p05` (`W4c`, `+4 B`, `3.33 µs/frame` CPU). Seluruh metrik `bal2` (`97.43%`), `AUC2`, `S8`, `PE`, *equivariance* (`<= 1.11e-16`), serta ukuran model (`1,716 B` `ESTIMATED_INT8_BYTES`) tetap tidak berubah.
