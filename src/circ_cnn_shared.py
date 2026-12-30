@@ -31,7 +31,7 @@ Key verified provenance & design notes:
 from __future__ import annotations
 
 import numbers
-from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -50,6 +50,7 @@ __all__ = [
     "SharedEquivCircCNN",
     "conformal_quantile",
     "fit_null_thresholds",
+    "fit_w3a_wn_q95_max_threshold",
     "evaluate_threshold_diagnostics",
     "audit_zero_and_white_noise_fpr",
 ]
@@ -329,9 +330,14 @@ class SharedEquivCircCNN:
         *,
         H1: Optional[int] = None,
         H2: Optional[int] = None,
+        extra_2cls_dim: int = 0,
     ) -> None:
         if not isinstance(include_xy, (bool, np.bool_)):
             raise ValueError(f"include_xy must be a bool, got {include_xy!r}")
+        if isinstance(extra_2cls_dim, (bool, np.bool_)) or not isinstance(
+            extra_2cls_dim, numbers.Integral
+        ) or int(extra_2cls_dim) < 0:
+            raise ValueError(f"extra_2cls_dim must be an int >= 0, got {extra_2cls_dim!r}")
         self.C_in = _validate_pos_int(C_in, "C_in")
         self.hidden_ch = _validate_pos_int(hidden_ch, "hidden_ch")
         self.H1 = self.hidden_ch if H1 is None else _validate_pos_int(H1, "H1")
@@ -339,6 +345,7 @@ class SharedEquivCircCNN:
         self.Hh = _validate_pos_int(Hh, "Hh")
         self.k = _validate_pos_int(k, "k", odd=True)
         self.include_xy = bool(include_xy)
+        self.extra_2cls_dim = int(extra_2cls_dim)
         self.input_scale: float = 1.0
         self.sector_pairs = np.arange(16, dtype=np.int32).reshape(8, 2)
         angles = np.arange(16, dtype=np.float64) * (2.0 * np.pi / 16.0)
@@ -376,6 +383,11 @@ class SharedEquivCircCNN:
                     "bx2": np.zeros(2, dtype=np.float64),
                 }
             )
+        if self.extra_2cls_dim > 0:
+            # Isolated RNG preserves bit-identical trunk/bin/s8/xy initial weights vs default
+            rng_ex = np.random.default_rng(seed + 999)
+            in_c = 2 * h2 + self.extra_2cls_dim
+            self.params["Wc1"] = rng_ex.normal(0.0, np.sqrt(2.0 / in_c), size=(in_c, hh))
 
     def _quant_pairs(self) -> List[Tuple[str, str]]:
         pairs = [
@@ -397,6 +409,23 @@ class SharedEquivCircCNN:
         if arr.shape[1] != 16 or arr.shape[2] != self.C_in:
             raise ValueError(f"{name} must have shape (B, 16, {self.C_in}), got {arr.shape}")
         return arr
+
+    def _validate_extra_2cls(self, X_extra: Any, batch_size: int) -> Optional[np.ndarray]:
+        if self.extra_2cls_dim == 0:
+            if X_extra is not None:
+                raise ValueError("X_extra must be None when extra_2cls_dim == 0")
+            return None
+        if X_extra is None:
+            raise ValueError(
+                f"X_extra with shape ({batch_size}, {self.extra_2cls_dim}) is required "
+                f"when extra_2cls_dim == {self.extra_2cls_dim}"
+            )
+        arr = _validate_real_array(X_extra, "X_extra", ndim=2)
+        if arr.shape != (batch_size, self.extra_2cls_dim):
+            raise ValueError(
+                f"X_extra must have shape ({batch_size}, {self.extra_2cls_dim}), got {arr.shape}"
+            )
+        return arr.astype(np.float64, copy=False)
 
     def get_params(self) -> Dict[str, np.ndarray]:
         """Return a deep copy of all trainable parameter arrays."""
@@ -487,10 +516,15 @@ class SharedEquivCircCNN:
         """Alias for `estimate_int8_bytes_and_macs()`."""
         return self.estimate_int8_bytes_and_macs()
 
-    def forward_cache(self, X: np.ndarray) -> Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray]]:
+    def forward_cache(
+        self,
+        X: np.ndarray,
+        X_extra: Optional[np.ndarray] = None,
+    ) -> Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray]]:
         """Run FP64 forward pass returning raw logits (`bin`, `2cls`, `s8`, optional `xy`) and cache."""
         Xf = self._validate_ring_input(X, "X").astype(np.float64, copy=False)
         B = Xf.shape[0]
+        Xe = self._validate_extra_2cls(X_extra, B)
         z1, cols1 = _circ_conv_fwd(Xf, self.params["W1"], self.params["b1"])
         a1 = np.maximum(z1, 0.0)
         z2, cols2 = _circ_conv_fwd(a1, self.params["W2"], self.params["b2"])
@@ -501,13 +535,14 @@ class SharedEquivCircCNN:
         p_max = np.take_along_axis(a2, idx_max[:, None, :], axis=1)[:, 0, :]
         feat_pool = np.concatenate([p_mean, p_max], axis=1)
 
-        # Binary head
+        # Binary head (never consumes X_extra, preserving bin zero/WN FPR safety)
         zh_b = feat_pool @ self.params["Wb1"] + self.params["bb1"]
         ah_b = np.maximum(zh_b, 0.0)
         out_b = (ah_b @ self.params["Wb2"] + self.params["bb2"])[:, 0]
 
-        # 2-class head
-        zh_c = feat_pool @ self.params["Wc1"] + self.params["bc1"]
+        # 2-class head (optional side-channel concatenation)
+        feat_c = np.concatenate([feat_pool, Xe], axis=1) if Xe is not None else feat_pool
+        zh_c = feat_c @ self.params["Wc1"] + self.params["bc1"]
         ah_c = np.maximum(zh_c, 0.0)
         out_c = (ah_c @ self.params["Wc2"] + self.params["bc2"])[:, 0]
 
@@ -529,6 +564,7 @@ class SharedEquivCircCNN:
             "a2": a2,
             "idx_max": idx_max,
             "feat_pool": feat_pool,
+            "feat_c": feat_c,
             "zh_b": zh_b,
             "ah_b": ah_b,
             "zh_c": zh_c,
@@ -556,6 +592,7 @@ class SharedEquivCircCNN:
         y_s8: np.ndarray,
         y_xy: Optional[np.ndarray] = None,
         *,
+        X_extra: Optional[np.ndarray] = None,
         w_bin: float = 1.0,
         w_2cls: float = 0.6,
         w_s8: float = 0.7,
@@ -565,7 +602,7 @@ class SharedEquivCircCNN:
         weight_decay: float = 5e-4,
     ) -> Tuple[float, Dict[str, np.ndarray], Dict[str, float]]:
         """Compute multi-task loss and exact analytic gradients across all active heads."""
-        outs, c = self.forward_cache(X)
+        outs, c = self.forward_cache(X, X_extra=X_extra)
         B = c["X"].shape[0]
         yb_raw = _validate_real_array(y_bin, "y_bin", ndim=1)
         yc_raw = _validate_real_array(y_2cls, "y_2cls", ndim=1)
@@ -621,9 +658,10 @@ class SharedEquivCircCNN:
                 grads["Wc2"] = c["ah_c"].T @ dlog_c_full
                 grads["bc2"] = dlog_c_full.sum(axis=0)
                 dzh_c = dah_c * (c["zh_c"] > 0.0)
-                grads["Wc1"] = c["feat_pool"].T @ dzh_c
+                grads["Wc1"] = c["feat_c"].T @ dzh_c
                 grads["bc1"] = dzh_c.sum(axis=0)
-                dfeat_p = dfeat_p + (dzh_c @ self.params["Wc1"].T)
+                dfeat_c = dzh_c @ self.params["Wc1"].T
+                dfeat_p = dfeat_p + dfeat_c[:, : 2 * self.H2]
 
         # Backprop pooled mean/max feature into a2
         da2 += (dfeat_p[:, : self.H2] / 16.0)[:, None, :]
@@ -706,10 +744,14 @@ class SharedEquivCircCNN:
         losses["total"] = float(total)
         return float(total), grads, losses
 
-    def predict(self, X_raw: np.ndarray) -> Dict[str, np.ndarray]:
+    def predict(
+        self,
+        X_raw: np.ndarray,
+        X_extra: Optional[np.ndarray] = None,
+    ) -> Dict[str, np.ndarray]:
         """Run FP64 inference returning probabilities (`bin`, `2cls`, `s8`) and optional `xy`."""
         Xr = self._validate_ring_input(X_raw, "X_raw")
-        outs, _ = self.forward_cache(Xr * self.input_scale)
+        outs, _ = self.forward_cache(Xr * self.input_scale, X_extra=X_extra)
         res: Dict[str, np.ndarray] = {
             "bin": _sigmoid(outs["bin"]),
             "2cls": _sigmoid(outs["2cls"]),
@@ -731,9 +773,13 @@ class SharedEquivCircCNN:
         self,
         X_raw: np.ndarray,
         qparams: Optional[Dict[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None,
+        *,
+        X_extra: Optional[np.ndarray] = None,
     ) -> Dict[str, np.ndarray]:
         """Simulated int8 inference using `int32` accumulators (`SIMULATED_INT8_EVAL`)."""
         Xr = self._validate_ring_input(X_raw, "X_raw")
+        Xe = self._validate_extra_2cls(X_extra, Xr.shape[0])
+        Xe_f = Xe.astype(np.float32) if Xe is not None else None
         qp = self.quantize_int8_sim() if qparams is None else qparams
         expected_wkeys = {wk for wk, _ in self._quant_pairs()}
         if set(qp.keys()) != expected_wkeys:
@@ -774,8 +820,9 @@ class SharedEquivCircCNN:
             a1 = _conv_q(Xs[n], qp["W1"])
             a2 = _conv_q(a1, qp["W2"])
             fp = np.concatenate([a2.mean(axis=0), a2.max(axis=0)])[None, :]
+            fc = np.concatenate([fp, Xe_f[n : n + 1]], axis=1) if Xe_f is not None else fp
             ob[n] = _lin_q(_lin_q(fp, qp["Wb1"], True), qp["Wb2"], False)[0, 0]
-            oc[n] = _lin_q(_lin_q(fp, qp["Wc1"], True), qp["Wc2"], False)[0, 0]
+            oc[n] = _lin_q(_lin_q(fc, qp["Wc1"], True), qp["Wc2"], False)[0, 0]
             fs = np.concatenate(
                 [a2[self.sector_pairs[:, 0]], a2[self.sector_pairs[:, 1]]], axis=1
             )
@@ -817,10 +864,14 @@ class SharedEquivCircCNN:
         w_s8: float = 0.7,
         w_xy: float = 0.8,
         seed: int = 42,
+        X_extra_tr: Optional[np.ndarray] = None,
+        X_extra_va: Optional[np.ndarray] = None,
     ) -> List[Dict[str, float]]:
         """Train via pure-NumPy Adam + cosine LR with `best_val_loss` checkpointing."""
         X_tr_v = self._validate_ring_input(X_tr_raw, "X_tr_raw")
         X_va_v = self._validate_ring_input(X_va_raw, "X_va_raw")
+        ex_tr = self._validate_extra_2cls(X_extra_tr, X_tr_v.shape[0])
+        ex_va = self._validate_extra_2cls(X_extra_va, X_va_v.shape[0])
         epochs_i = _validate_pos_int(epochs, "epochs")
         bs_i = _validate_pos_int(batch_size, "batch_size")
 
@@ -862,12 +913,14 @@ class SharedEquivCircCNN:
             for start in range(0, N, bs_i):
                 bi = perm[start : start + bs_i]
                 yxy_b = y_xy_tr[bi] if (self.include_xy and y_xy_tr is not None) else None
+                ex_b = ex_tr[bi] if ex_tr is not None else None
                 _, grads, ldict = self.loss_and_grads(
                     Xtr[bi],
                     yb_tr[bi],
                     yc_tr[bi],
                     y_s8_tr[bi],
                     yxy_b,
+                    X_extra=ex_b,
                     w_bin=w_bin,
                     w_2cls=w_2cls,
                     w_s8=w_s8,
@@ -893,6 +946,7 @@ class SharedEquivCircCNN:
                 yc_va,
                 ys_va,
                 y_xy_va if self.include_xy else None,
+                X_extra=ex_va,
                 w_bin=w_bin,
                 w_2cls=w_2cls,
                 w_s8=w_s8,
@@ -901,7 +955,7 @@ class SharedEquivCircCNN:
                 pos_weight_2cls=1.0,
                 weight_decay=0.0,
             )
-            vp, _ = self.forward_cache(Xva)
+            vp, _ = self.forward_cache(Xva, X_extra=ex_va)
             p_b = _sigmoid(vp["bin"])
             val_auroc = _roc_auc_binary(yb_va, p_b)
             val_s8 = (
@@ -1238,12 +1292,17 @@ def audit_zero_and_white_noise_fpr(
 
     # 1. Raw zero-input probe (bypasses preprocess_fn to match af0f01a / 552e9c6 logit(0))
     X_zero = np.zeros((1, 16, model.C_in), dtype=np.float64)
+    ex_zero = (
+        np.zeros((1, model.extra_2cls_dim), dtype=np.float64)
+        if model.extra_2cls_dim > 0
+        else None
+    )
     qp: Optional[Mapping[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None
     if use_i8:
         qp = model.quantize_int8_sim() if qparams is None else qparams
         logit_zero_arr = _int8_sim_bin_logits(model, X_zero, qp)
     else:
-        outs_zero, _ = model.forward_cache(X_zero * model.input_scale)
+        outs_zero, _ = model.forward_cache(X_zero * model.input_scale, X_extra=ex_zero)
         logit_zero_arr = np.asarray(outs_zero["bin"], dtype=np.float64)
     logit_zero = float(logit_zero_arr[0])
     prob_zero = float(_sigmoid(logit_zero_arr)[0])
@@ -1261,7 +1320,12 @@ def audit_zero_and_white_noise_fpr(
     if use_i8:
         wn_logits = _int8_sim_bin_logits(model, X_wn, qp)
     else:
-        outs_wn, _ = model.forward_cache(X_wn * model.input_scale)
+        ex_wn = (
+            np.zeros((n_samples_i, model.extra_2cls_dim), dtype=np.float64)
+            if model.extra_2cls_dim > 0
+            else None
+        )
+        outs_wn, _ = model.forward_cache(X_wn * model.input_scale, X_extra=ex_wn)
         wn_logits = np.asarray(outs_wn["bin"], dtype=np.float64)
     wn_probs = _sigmoid(wn_logits)
 
@@ -1290,4 +1354,126 @@ def audit_zero_and_white_noise_fpr(
         "fpr_warn_level": fpr_warn_f,
         "prob_zero_warn": prob_zero_warn_f,
         "flagged": flagged,
+    }
+
+
+def fit_w3a_wn_q95_max_threshold(
+    model: SharedEquivCircCNN,
+    null_scores: np.ndarray,
+    null_shape_ids: Any,
+    noise_std: float,
+    *,
+    alpha: float = 0.05,
+    wn_cal_n: int = 500,
+    cal_seed: int = 55042,
+    use_int8_sim: bool = True,
+    qparams: Optional[Mapping[str, Tuple[np.ndarray, np.ndarray, np.ndarray]]] = None,
+    preprocess_fn: Optional[Callable[[np.ndarray], np.ndarray]] = None,
+    input_shape: Optional[Tuple[int, ...]] = None,
+    disjoint_from_seeds: Optional[Sequence[int]] = None,
+) -> Dict[str, Any]:
+    """Opt-in `W3a_wn_q95_max` calibration: `max(conformal_95(va_null), Q_{1-alpha}(wn_cal))`.
+
+    Addresses high tail variance of `np.quantile(va_null, 0.95)` on small validation null sets
+    (e.g., `n=64`, `Beta(4.15, 60.85)`, `P(FPR > 10%) = 12.04%`) with **0 extra model bytes**
+    and **0 extra runtime MACs**.
+
+    Uses an explicit calibration RNG seed (`cal_seed`) disjoint from training and evaluation
+    white-noise audit seeds (`disjoint_from_seeds` enforces non-collision programmatically).
+    Existing `fit_null_thresholds(...)` defaults remain completely unchanged.
+    """
+    if not isinstance(model, SharedEquivCircCNN):
+        raise TypeError(f"model must be a SharedEquivCircCNN instance, got {type(model).__name__}")
+    a = _validate_alpha(alpha)
+    base_ths = fit_null_thresholds(null_scores, null_shape_ids, alpha=a)
+
+    if isinstance(noise_std, (bool, np.bool_)) or not isinstance(noise_std, numbers.Real):
+        raise ValueError(f"noise_std must be a finite real float >= 0, got {noise_std!r}")
+    noise_std_f = float(noise_std)
+    if not np.isfinite(noise_std_f) or noise_std_f < 0.0:
+        raise ValueError(f"noise_std must be finite and >= 0, got {noise_std!r}")
+
+    wn_cal_n_i = _validate_pos_int(wn_cal_n, "wn_cal_n")
+    if isinstance(cal_seed, (bool, np.bool_)) or not isinstance(cal_seed, numbers.Integral) or int(cal_seed) < 0:
+        raise ValueError(f"cal_seed must be a non-negative integer, got {cal_seed!r}")
+    cal_seed_i = int(cal_seed)
+
+    if disjoint_from_seeds is not None:
+        forbidden: List[int] = []
+        for idx, s in enumerate(disjoint_from_seeds):
+            if isinstance(s, (bool, np.bool_)) or not isinstance(s, numbers.Integral) or int(s) < 0:
+                raise ValueError(f"disjoint_from_seeds[{idx}] must be a non-negative integer, got {s!r}")
+            forbidden.append(int(s))
+        if cal_seed_i in forbidden:
+            raise ValueError(
+                f"cal_seed={cal_seed_i} must be disjoint from training/eval seeds {forbidden}"
+            )
+
+    if not isinstance(use_int8_sim, (bool, np.bool_)):
+        raise ValueError(f"use_int8_sim must be a bool, got {use_int8_sim!r}")
+    use_i8 = bool(use_int8_sim)
+
+    if preprocess_fn is not None and not callable(preprocess_fn):
+        raise ValueError(f"preprocess_fn must be callable or None, got {type(preprocess_fn).__name__}")
+    if input_shape is None:
+        shape_t: Tuple[int, ...] = (16, model.C_in)
+    else:
+        shape_t = _validate_shape_tuple(input_shape, "input_shape")
+    if preprocess_fn is None and shape_t != (16, model.C_in):
+        raise ValueError(
+            f"input_shape must be (16, {model.C_in}) when preprocess_fn is None, got {shape_t}"
+        )
+
+    rng_cal = np.random.default_rng(cal_seed_i)
+    X_raw_cal = rng_cal.normal(0.0, noise_std_f, size=(wn_cal_n_i, *shape_t))
+    X_cal_in = preprocess_fn(X_raw_cal) if preprocess_fn is not None else X_raw_cal
+    X_cal = model._validate_ring_input(X_cal_in, "preprocessed calibration white noise")
+    if X_cal.shape[0] != wn_cal_n_i:
+        raise ValueError(
+            f"preprocess_fn must preserve batch size {wn_cal_n_i}, got {X_cal.shape[0]}"
+        )
+
+    if use_i8:
+        qp = model.quantize_int8_sim() if qparams is None else qparams
+        wn_logits = _int8_sim_bin_logits(model, X_cal, qp)
+    else:
+        ex_cal = (
+            np.zeros((wn_cal_n_i, model.extra_2cls_dim), dtype=np.float64)
+            if model.extra_2cls_dim > 0
+            else None
+        )
+        outs_cal, _ = model.forward_cache(X_cal * model.input_scale, X_extra=ex_cal)
+        wn_logits = np.asarray(outs_cal["bin"], dtype=np.float64)
+    wn_probs = _sigmoid(wn_logits)
+
+    q = 1.0 - a
+    th_conf = float(base_ths["conformal_95"])
+    th_wn_cal = float(np.quantile(wn_probs, q))
+    th_w3a = float(max(th_conf, th_wn_cal))
+    if th_wn_cal > th_conf:
+        binding = "wn_cal_q95"
+    elif th_conf > th_wn_cal:
+        binding = "conformal_95"
+    else:
+        binding = "tie"
+
+    return {
+        "policy": "w3a_wn_q95_max",
+        "alpha": a,
+        "target_spec": float(q),
+        "threshold": th_w3a,
+        "val_th_95": float(base_ths["val_th_95"]),
+        "conformal_95": th_conf,
+        "shape_max95_Mval": float(base_ths["shape_max95_Mval"]),
+        "wn_cal_q95": th_wn_cal,
+        "binding_source": binding,
+        "wn_cal_n": wn_cal_n_i,
+        "cal_seed": cal_seed_i,
+        "noise_std": noise_std_f,
+        "use_int8_sim": use_i8,
+        "sim_eval_scope": SIMULATED_INT8_EVAL_TAG if use_i8 else "FP64_EVAL",
+        "wn_cal_prob_summary": _score_summary(wn_probs),
+        "extra_model_bytes": 0,
+        "extra_runtime_macs": 0,
+        "base_thresholds": base_ths,
     }

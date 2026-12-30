@@ -19,6 +19,7 @@ from src.circ_cnn_shared import (
     evaluate_threshold_diagnostics,
     expand_opp8_to_ring16,
     fit_null_thresholds,
+    fit_w3a_wn_q95_max_threshold,
     make_ring_tensor,
 )
 
@@ -508,6 +509,290 @@ class TestAuditZeroAndWhiteNoiseFPR(unittest.TestCase):
             audit_zero_and_white_noise_fpr(
                 net, ok_th, (16, 24), 0.01, use_int8_sim=True, qparams={"W1": None}  # type: ignore[dict-item]
             )
+
+
+class TestSharedEquivCircCNNSideChannel(unittest.TestCase):
+    def test_extra_2cls_dim_parity_footprint_and_validation(self):
+        rng = np.random.default_rng(88)
+        base = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, seed=5)
+        ext = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, extra_2cls_dim=2, seed=5)
+
+        # Bit-identical trunk, bin, s8, xy initial params
+        for k in base.params:
+            if k != "Wc1":
+                np.testing.assert_array_equal(base.params[k], ext.params[k])
+        self.assertEqual(ext.params["Wc1"].shape, (18, 8))
+
+        # Exact footprint delta: +16 weights (+16 B int8 weights, +16 MACs)
+        fp_b = base.estimate_int8_bytes_and_macs()
+        fp_e = ext.estimate_int8_bytes_and_macs()
+        self.assertEqual(fp_e["est_int8_bytes_4head"] - fp_b["est_int8_bytes_4head"], 16)
+        self.assertEqual(fp_e["est_int8_bytes_4head"], 1700)
+        self.assertEqual(fp_e["macs_4head_worst"] - fp_b["macs_4head_worst"], 16)
+        self.assertEqual(fp_e["macs_4head_worst"], 14944)
+
+        X = rng.normal(size=(4, 16, 24))
+        Xe = rng.normal(size=(4, 2))
+        ob = base.predict(X)
+        oe = ext.predict(X, X_extra=Xe)
+        # bin, s8, xy never consume X_extra -> exact bit parity
+        np.testing.assert_array_equal(oe["bin"], ob["bin"])
+        np.testing.assert_array_equal(oe["s8"], ob["s8"])
+        np.testing.assert_array_equal(oe["xy"], ob["xy"])
+
+        # Cyclic shift equivariance holds identically with extra_2cls_dim=2
+        th = 2.0 * np.pi / 16.0
+        R1 = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
+        oe1 = ext.predict(np.roll(X, shift=1, axis=1), X_extra=Xe)
+        oe2 = ext.predict(np.roll(X, shift=2, axis=1), X_extra=Xe)
+        self.assertEqual(float(np.max(np.abs(oe1["bin"] - oe["bin"]))), 0.0)
+        self.assertLessEqual(float(np.max(np.abs(oe1["2cls"] - oe["2cls"]))), 1e-12)
+        self.assertLessEqual(float(np.max(np.abs(oe2["s8"] - np.roll(oe["s8"], shift=1, axis=1)))), 1e-12)
+        self.assertLessEqual(float(np.max(np.abs(oe1["xy"] - oe["xy"] @ R1.T))), 1e-12)
+
+        # int8_sim parity & white-noise audit compatibility
+        oe_i8 = ext.forward_int8_sim(X, X_extra=Xe)
+        for k in ("bin", "2cls", "s8", "xy"):
+            self.assertTrue(np.all(np.isfinite(oe_i8[k])))
+            self.assertLess(float(np.max(np.abs(oe_i8[k] - oe[k]))), 0.08)
+        aud = audit_zero_and_white_noise_fpr(ext, {"th": 0.5}, noise_std=0.02, n_samples=32, use_int8_sim=True, seed=1)
+        self.assertIn("prob_zero", aud)
+        self.assertIn("th", aud["white_noise_fpr"])
+
+        # Validation errors
+        with self.assertRaises(ValueError):
+            SharedEquivCircCNN(extra_2cls_dim=-1)
+        with self.assertRaises(ValueError):
+            SharedEquivCircCNN(extra_2cls_dim=True)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            base.predict(X, X_extra=Xe)  # disallowed when extra_2cls_dim==0
+        with self.assertRaises(ValueError):
+            ext.predict(X)  # required when extra_2cls_dim>0
+        with self.assertRaises(ValueError):
+            ext.predict(X, X_extra=np.zeros((4, 3)))
+        bad_ex = Xe.copy()
+        bad_ex[0, 0] = np.nan
+        with self.assertRaises(ValueError):
+            ext.predict(X, X_extra=bad_ex)
+
+    def test_extra_2cls_dim_central_fd_gradients(self):
+        rng = np.random.default_rng(1234)
+        eps = 1e-6
+        ext = SharedEquivCircCNN(C_in=24, hidden_ch=6, Hh=6, k=3, include_xy=True, extra_2cls_dim=2, seed=17)
+        X = rng.normal(size=(4, 16, 24))
+        Xe = rng.normal(size=(4, 2))
+        yb = np.array([0, 1, 1, 0])
+        yc = np.array([-1, 0, 1, -1])
+        ys = np.array([-1, 3, 6, -1])
+        yxy = rng.uniform(-0.4, 0.4, size=(4, 2))
+        kw = dict(X_extra=Xe, w_bin=1.0, w_2cls=1.5, w_s8=0.7, w_xy=0.8, pos_weight_bin=1.1, pos_weight_2cls=1.3, weight_decay=1e-3)
+
+        _, grads, _ = ext.loss_and_grads(X, yb, yc, ys, yxy, **kw)
+        max_rel = 0.0
+        for k in ("Wc1", "Wc2", "bc1", "bc2", "W1", "W2"):
+            arr = ext.params[k]
+            idxs = list(np.ndindex(arr.shape)) if arr.size <= 32 else [
+                np.unravel_index(int(fi), arr.shape) for fi in rng.choice(arr.size, size=20, replace=False)
+            ]
+            for idx in idxs:
+                orig = float(arr[idx])
+                arr[idx] = orig + eps
+                lp, _, _ = ext.loss_and_grads(X, yb, yc, ys, yxy, **kw)
+                arr[idx] = orig - eps
+                lm, _, _ = ext.loss_and_grads(X, yb, yc, ys, yxy, **kw)
+                arr[idx] = orig
+                num = (lp - lm) / (2.0 * eps)
+                ana = float(grads[k][idx])
+                max_rel = max(max_rel, abs(ana - num) / max(abs(ana), abs(num), 1e-4))
+        self.assertLess(max_rel, 1e-5)
+
+
+class TestW3aThresholdCalibration(unittest.TestCase):
+    def test_w3a_formula_disjoint_seed_and_parity(self):
+        rng = np.random.default_rng(321)
+        net = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, extra_2cls_dim=2, seed=13)
+        fp_before = net.estimate_int8_bytes_and_macs()
+        null_scores = rng.uniform(0.01, 0.25, size=64)
+        sids = np.full(64, 3, dtype=np.int64)
+        noise_std = 0.02
+        wn_cal_n = 500
+        cal_seed = 55442
+        eval_seed = 9442
+
+        # Exact expected conformal_95 & Q_0.95(wn_cal) using int8_sim
+        qp = net.quantize_int8_sim()
+        expected_conf = conformal_quantile(null_scores, alpha=0.05)
+        X_cal = np.random.default_rng(cal_seed).normal(0.0, noise_std, size=(wn_cal_n, 16, 24))
+        p_cal = net.forward_int8_sim(X_cal, qparams=qp, X_extra=np.zeros((wn_cal_n, 2)))["bin"]
+        expected_wn_q95 = float(np.quantile(p_cal, 0.95))
+        expected_th = max(expected_conf, expected_wn_q95)
+
+        res1 = fit_w3a_wn_q95_max_threshold(
+            net,
+            null_scores,
+            sids,
+            noise_std=noise_std,
+            alpha=0.05,
+            wn_cal_n=wn_cal_n,
+            cal_seed=cal_seed,
+            use_int8_sim=True,
+            qparams=qp,
+            disjoint_from_seeds=(42, eval_seed, 29442),
+        )
+        res2 = fit_w3a_wn_q95_max_threshold(
+            net,
+            null_scores,
+            sids,
+            noise_std=noise_std,
+            alpha=0.05,
+            wn_cal_n=wn_cal_n,
+            cal_seed=cal_seed,
+            use_int8_sim=True,
+            qparams=qp,
+            disjoint_from_seeds=(42, eval_seed, 29442),
+        )
+        self.assertEqual(res1["threshold"], res2["threshold"])
+        self.assertAlmostEqual(res1["conformal_95"], expected_conf, places=15)
+        self.assertAlmostEqual(res1["wn_cal_q95"], expected_wn_q95, places=12)
+        self.assertAlmostEqual(res1["threshold"], expected_th, places=12)
+        self.assertEqual(res1["policy"], "w3a_wn_q95_max")
+        self.assertEqual(res1["extra_model_bytes"], 0)
+        self.assertEqual(res1["extra_runtime_macs"], 0)
+        self.assertEqual(res1["base_thresholds"], fit_null_thresholds(null_scores, sids, alpha=0.05))
+        self.assertEqual(net.estimate_int8_bytes_and_macs(), fp_before)
+
+        # Verify both binding branches: conformal_95 wins when null tail is high
+        high_null = np.full(64, 0.90)
+        res_conf = fit_w3a_wn_q95_max_threshold(
+            net, high_null, sids, noise_std=noise_std, wn_cal_n=64, cal_seed=cal_seed, qparams=qp
+        )
+        self.assertEqual(res_conf["binding_source"], "conformal_95")
+        self.assertAlmostEqual(res_conf["threshold"], 0.90, places=15)
+
+        # Verify wn_cal_q95 wins when null scores are near zero
+        low_null = np.full(64, 0.001)
+        res_wn = fit_w3a_wn_q95_max_threshold(
+            net, low_null, sids, noise_std=noise_std, wn_cal_n=wn_cal_n, cal_seed=cal_seed, qparams=qp
+        )
+        self.assertEqual(res_wn["binding_source"], "wn_cal_q95")
+        self.assertAlmostEqual(res_wn["threshold"], expected_wn_q95, places=12)
+
+        # Disjoint seed guard & invalid-input errors
+        with self.assertRaises(ValueError):
+            fit_w3a_wn_q95_max_threshold(
+                net, null_scores, sids, noise_std=noise_std, cal_seed=eval_seed, disjoint_from_seeds=(42, eval_seed)
+            )
+        with self.assertRaises(ValueError):
+            fit_w3a_wn_q95_max_threshold(
+                net, null_scores, sids, noise_std=-0.1, cal_seed=cal_seed
+            )
+        with self.assertRaises(ValueError):
+            fit_w3a_wn_q95_max_threshold(
+                net, null_scores, sids, noise_std=noise_std, wn_cal_n=0, cal_seed=cal_seed
+            )
+        with self.assertRaises(ValueError):
+            fit_w3a_wn_q95_max_threshold(
+                net, null_scores, sids, noise_std=noise_std, cal_seed=-1
+            )
+        with self.assertRaises(ValueError):
+            fit_w3a_wn_q95_max_threshold(
+                net, null_scores, sids, noise_std=noise_std, alpha=1.0, cal_seed=cal_seed
+            )
+        with self.assertRaises(TypeError):
+            fit_w3a_wn_q95_max_threshold(
+                "not_a_model", null_scores, sids, noise_std=noise_std  # type: ignore[arg-type]
+            )
+
+    def test_w3a_fp64_path_and_non_bin_heads_untouched(self):
+        rng = np.random.default_rng(77)
+        net = SharedEquivCircCNN(C_in=24, hidden_ch=8, include_xy=True, extra_2cls_dim=2, seed=21)
+        X = rng.normal(size=(4, 16, 24))
+        Xe = rng.normal(size=(4, 2))
+        out_before = net.predict(X, X_extra=Xe)
+
+        null_scores = rng.uniform(0.05, 0.2, size=32)
+        sids = np.zeros(32, dtype=np.int64)
+        res_fp = fit_w3a_wn_q95_max_threshold(
+            net, null_scores, sids, noise_std=0.02, wn_cal_n=64, cal_seed=12345, use_int8_sim=False
+        )
+        self.assertEqual(res_fp["sim_eval_scope"], "FP64_EVAL")
+        X_cal = np.random.default_rng(12345).normal(0.0, 0.02, size=(64, 16, 24))
+        p_cal = net.predict(X_cal, X_extra=np.zeros((64, 2)))["bin"]
+        self.assertAlmostEqual(res_fp["wn_cal_q95"], float(np.quantile(p_cal, 0.95)), places=12)
+
+        # Calibration never mutates model weights or non-bin heads
+        out_after = net.predict(X, X_extra=Xe)
+        for k in ("bin", "2cls", "s8", "xy"):
+            np.testing.assert_array_equal(out_before[k], out_after[k])
+
+    def test_run_gate0_eval_ring_legacy_vs_w3a_contract(self):
+        from pathlib import Path
+        from src.dataset_schema import load_gate0_dataset
+        from eidors_pipeline.run_gate0_dual_eval import _eval_ring_dataset
+
+        p = Path("eidors_pipeline/data/gate0_dual/gate0_cranial_ring.npz")
+        if not p.exists():
+            self.skipTest("gate0_cranial_ring.npz not present")
+        ds = load_gate0_dataset(p)
+        m_leg, _ = _eval_ring_dataset(
+            ds, "cranial_ring", "opp_unique_d8", seed=42, ring_mode="b1_w15", th_policy="legacy", wn_samples=64
+        )
+        m_w3a, _ = _eval_ring_dataset(
+            ds, "cranial_ring", "opp_unique_d8", seed=42, ring_mode="b1_w15", th_policy="w3a_wn_q95_max", wn_samples=64, wn_cal_n=500
+        )
+        self.assertNotIn("th_policy", m_leg)
+        self.assertEqual(m_w3a["th_policy"], "w3a_wn_q95_max")
+        self.assertNotEqual(m_w3a["wn_cal_seed"], m_w3a["wn_audit_seed"])
+        self.assertNotEqual(m_w3a["wn_cal_seed"], m_w3a["wn_unseen_seed"])
+        self.assertNotEqual(m_w3a["wn_audit_seed"], m_w3a["wn_unseen_seed"])
+        # Non-threshold heads & footprint remain bit-identical
+        for k in ("auroc_i8", "bal2_i8", "bal2_fp64", "auroc_2cls", "sector8_acc", "sector8_pm1", "pe_median_mm", "total_est_bytes_4head", "macs_est"):
+            self.assertEqual(m_leg[k], m_w3a[k])
+
+    def test_run_gate0_eval_symtable_no_undefined_names(self):
+        import builtins
+        import symtable
+        from pathlib import Path
+
+        src_path = Path("eidors_pipeline/run_gate0_dual_eval.py")
+        source = src_path.read_text(encoding="utf-8")
+        mod_table = symtable.symtable(source, str(src_path), "exec")
+
+        module_defined = {
+            sym.get_name()
+            for sym in mod_table.get_symbols()
+            if sym.is_assigned() or sym.is_imported() or sym.is_namespace()
+        } | set(dir(builtins)) | {
+            "__name__",
+            "__file__",
+            "__doc__",
+            "__package__",
+            "__spec__",
+            "__builtins__",
+        }
+
+        targets = ("_eval_ring_dataset", "_eval_planar_dataset", "main")
+        target_tables = {
+            child.get_name(): child
+            for child in mod_table.get_children()
+            if child.get_type() == "function" and child.get_name() in targets
+        }
+        self.assertEqual(set(target_tables.keys()), set(targets))
+
+        undefined = {}
+        for fn_name, fn_table in target_tables.items():
+            stack = [fn_table]
+            missing = set()
+            while stack:
+                tbl = stack.pop()
+                for sym in tbl.get_symbols():
+                    if sym.is_referenced() and sym.is_global() and sym.get_name() not in module_defined:
+                        missing.add(sym.get_name())
+                stack.extend(tbl.get_children())
+            if missing:
+                undefined[fn_name] = sorted(missing)
+
+        self.assertEqual(undefined, {}, f"Undefined global references found: {undefined}")
 
 
 if __name__ == "__main__":

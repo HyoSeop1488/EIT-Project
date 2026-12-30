@@ -302,13 +302,15 @@ def main() -> None:
     args = parser.parse_args()
 
     modes = ("cranial", "extremity", "thorax") if args.mode == "all" else (args.mode,)
+    png_dir = args.out_dir / "legacy_multimode"
+    png_dir.mkdir(parents=True, exist_ok=True)
     summary: Dict[str, Dict] = {}
 
     for m in modes:
         ds_path = args.data_dir / f"{m}_gate0.npz"
         ds = load_gate0_dataset(ds_path)
         art = train_and_evaluate_mode(ds, epochs=args.epochs, seed=args.seed)
-        png_path = render_mode_dashboard(ds, art, args.out_dir / f"demo_{m}_mri_vs_eit.png")
+        png_path = render_mode_dashboard(ds, art, png_dir / f"demo_{m}_mri_vs_eit.png")
         summary[m] = art.metrics
         mt = art.metrics
         print(
