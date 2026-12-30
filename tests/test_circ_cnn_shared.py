@@ -749,6 +749,51 @@ class TestW3aThresholdCalibration(unittest.TestCase):
         for k in ("auroc_i8", "bal2_i8", "bal2_fp64", "auroc_2cls", "sector8_acc", "sector8_pm1", "pe_median_mm", "total_est_bytes_4head", "macs_est"):
             self.assertEqual(m_leg[k], m_w3a[k])
 
+    def test_run_gate0_eval_symtable_no_undefined_names(self):
+        import builtins
+        import symtable
+        from pathlib import Path
+
+        src_path = Path("eidors_pipeline/run_gate0_dual_eval.py")
+        source = src_path.read_text(encoding="utf-8")
+        mod_table = symtable.symtable(source, str(src_path), "exec")
+
+        module_defined = {
+            sym.get_name()
+            for sym in mod_table.get_symbols()
+            if sym.is_assigned() or sym.is_imported() or sym.is_namespace()
+        } | set(dir(builtins)) | {
+            "__name__",
+            "__file__",
+            "__doc__",
+            "__package__",
+            "__spec__",
+            "__builtins__",
+        }
+
+        targets = ("_eval_ring_dataset", "_eval_planar_dataset", "main")
+        target_tables = {
+            child.get_name(): child
+            for child in mod_table.get_children()
+            if child.get_type() == "function" and child.get_name() in targets
+        }
+        self.assertEqual(set(target_tables.keys()), set(targets))
+
+        undefined = {}
+        for fn_name, fn_table in target_tables.items():
+            stack = [fn_table]
+            missing = set()
+            while stack:
+                tbl = stack.pop()
+                for sym in tbl.get_symbols():
+                    if sym.is_referenced() and sym.is_global() and sym.get_name() not in module_defined:
+                        missing.add(sym.get_name())
+                stack.extend(tbl.get_children())
+            if missing:
+                undefined[fn_name] = sorted(missing)
+
+        self.assertEqual(undefined, {}, f"Undefined global references found: {undefined}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -436,24 +436,6 @@ def _eval_planar_dataset(ds: Gate0Dataset, name: str, proto_tag: str, seed: int 
         "bytes_scope": ESTIMATED_INT8_BYTES_TAG,
         "eval_scope": SIMULATED_INT8_EVAL_TAG,
     }
-    if w3a_info is not None and wn_aud_unseen is not None:
-        metrics.update(
-            {
-                "th_policy": "w3a_wn_q95_max",
-                "th_val": round(th_val, 6),
-                "th_val_q95": round(float(w3a_info["val_th_95"]), 6),
-                "th_conformal_95": round(float(w3a_info["conformal_95"]), 6),
-                "th_wn_cal_q95": round(float(w3a_info["wn_cal_q95"]), 6),
-                "th_binding_source": str(w3a_info["binding_source"]),
-                "wn_cal_n": int(w3a_info["wn_cal_n"]),
-                "wn_cal_seed": int(w3a_info["cal_seed"]),
-                "wn_audit_seed": int(eff_audit_seed),
-                "wn_unseen_seed": int(eff_unseen_seed),
-                "wn_fpr_unseen": round(float(wn_aud_unseen["white_noise_fpr"]["cal_th"]), 4),
-                "flagged_unseen": bool(wn_aud_unseen["flagged"]),
-                "noise_std": eff_noise_std,
-            }
-        )
     return metrics, overlay
 
 
