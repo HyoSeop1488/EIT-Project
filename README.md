@@ -10,12 +10,12 @@ Portable frequency-difference Electrical Impedance Tomography (fdEIT) early tria
   2. `extremity` — homogeneous soft-tissue proxy (`0.25 S/m`, tagged `ASSUMED_SOFT_TISSUE_HOMOGENEOUS_PROXY`).
 - **Target band:** `10–100 kHz` simultaneous dual-frequency fdEIT (`c_i`-calibrated).
 
-## Current Status (`main`, merged via `66cf1d0` & synced at `cd2e924`)
+## Current Status (`main @ 07cc14f`, unpushed vs `origin/main @ 774a54b`)
 
-- **Branch status:** `feat/step3b-1` (`8b40774`, pushed to `origin/feat/step3b-1`) is **merged into `main` via `66cf1d0`** and synced with prior `origin/main` (`69fff05`) at `cd2e924`, promoting verified `Step 3B-1`, `Poin 5`, `src/tinygn.py` blind-spot guards, `src/robust_pperp.py` blind-SVD guard, and `src/circ_cnn_shared.py` (`SharedEquivCircCNN`, calibration, and zero/white-noise FPR audit helpers) on top of the Stage 3A baseline (`db1b743`).
+- **Branch status:** `feat/step3b-1` (`8b40774`, pushed to `origin/feat/step3b-1`) is merged into `main` via `66cf1d0` (synced at `cd2e924`), and `exp/ring-2cls-ablation` (`40d02f6`) is **merged locally into `main @ 07cc14f`** (adding opt-in `B1_w15` & `W3a_wn_q95_max` for `ring_g2a`, `AUDIT.md`, `demo_outputs/` updates, and `_eval_planar_dataset` fix + `symtable` guard; **not yet pushed** to `origin/main @ 774a54b`).
 - **Stage 3A backward compatibility:** `src.train_eval --smoke` (`adj_d1` 208-channel PEM, `23.5 KiB` `MLP int8` bundle) remains preserved (`max |diff| = 3.75e-06`).
 - **Dielectrics (`configs/dielectric_params.json`, schema `1.1`):** Preserves PDF single-range constants verbatim; populates `8` `VERIFIED_PRIMARY_LITERATURE` (`Gabriel 1996c` / `IFAC App. C`), `1` `scalp` (`muscle` proxy), `1` `hemorrhage` fresh/clotted bracket (clotted `ε_r=5000.0` `PARAMETRIC_PLACEHOLDER`), and `2` pathology slots (`vasogenic_edema`, `glioblastoma`) kept `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK`.
-- **Promoted physics & TinyML core:** `src/protocols.py`, `src/cem_2d.py` (`23239050` Robin-BC `25/25 ALL_PASS`), `src/tinygn.py` (`s_col_ref` / `s_col_floor_frac` blind-spot guards), `src/features.py` calibration helpers, `src/fvm3d_cem.py` (complex-symmetric `A=A^T`, `MW-Born`, optional `numba`), `src/robust_pperp.py` (default `"ens_r32"`, threshold-gated `z_l(ω)`, dynamic `e0` masking, `rank1_detrend` with `allow_blind_batch_svd` guard), and `src/circ_cnn_shared.py` (pure-NumPy `SharedEquivCircCNN`, `fit_null_thresholds`, `evaluate_threshold_diagnostics`, `audit_zero_and_white_noise_fpr`). Local tests: **`35/35 OK`** (`unittest discover -s tests -v`).
+- **Promoted physics & TinyML core:** `src/protocols.py`, `src/cem_2d.py` (`23239050` Robin-BC `25/25 ALL_PASS`), `src/tinygn.py` (`s_col_ref` / `s_col_floor_frac` blind-spot guards), `src/features.py` calibration helpers (incl. opt-in `compute_rho_perp_2d`), `src/fvm3d_cem.py` (complex-symmetric `A=A^T`, `MW-Born`, optional `numba`), `src/robust_pperp.py` (default `"ens_r32"`, threshold-gated `z_l(ω)`, dynamic `e0` masking, `rank1_detrend` with `allow_blind_batch_svd` guard), and `src/circ_cnn_shared.py` (pure-NumPy `SharedEquivCircCNN`, `fit_null_thresholds`, `fit_w3a_wn_q95_max_threshold`, `evaluate_threshold_diagnostics`, `audit_zero_and_white_noise_fpr`). Local tests: **`54/54 OK`** (`unittest discover -s tests -q`).
 - **Full history & live status:** See [`eit_audit/progress.md`](eit_audit/progress.md).
 
 ## Repository Layout
@@ -44,7 +44,7 @@ tests/
 notebooks/
   colab_runner.ipynb           # Google Colab launcher (CPU for checks/FVM, T4 GPU for Phase 3C)
 eit_audit/
-  progress.md                  # Portable stage handoff log (Stage 1A through cd2e924)
+  progress.md                  # Portable stage handoff log (Stage 1A through 07cc14f)
   stage1a/, stage1a_broad/     # Read-only Kaggle discovery (218 unique slugs audited)
   stage1b/                     # File-level audit scripts, logs & report (raw downloads excluded)
   stage1c_ext/                 # Zenodo/HF triage + Stage 1C-C KIT4/KIT5 & Nolte real tank audit
@@ -139,7 +139,7 @@ pip install --no-deps pyeit==1.2.4
 pip install numpy==2.4.6 scipy==1.17.1 pandas==3.1.2 matplotlib==3.11.2 scikit-learn==1.9.1
 ```
 
-Generate the synthetic Stage 2A `.npz` datasets (gitignored, **`4.89 MB` SI** across 9 `.npz` files; **`5.85 MB` SI / `5.58 MiB`** including `manifest.csv` and `generation_metadata.json`) or copy them from Google Drive into `eit_audit/stage2a/data/`, then run the local unit suite (**`35/35 OK`**) and Stage 3A parity smoke test (optional `numba==0.68.1` is verified locally with `numpy==2.4.6`, `HAS_NUMBA: True`, alongside pure-SciPy fallback):
+Generate the synthetic Stage 2A `.npz` datasets (gitignored, **`4.89 MB` SI** across 9 `.npz` files; **`5.85 MB` SI / `5.58 MiB`** including `manifest.csv` and `generation_metadata.json`) or copy them from Google Drive into `eit_audit/stage2a/data/`, then run the local unit suite (**`54/54 OK`**) and Stage 3A parity smoke test (optional `numba==0.68.1` is verified locally with `numpy==2.4.6`, `HAS_NUMBA: True`, alongside pure-SciPy fallback):
 
 ```bash
 ./.venv_eit/bin/python -m unittest discover -s tests -v
@@ -182,6 +182,6 @@ Forward modeling uses `pyeit==1.2.4` (BSD license; NumPy 2.x compatibility handl
 
 ## Next Steps (Pure-EIT Priorities)
 
-- **Merged to `main` (`DONE`):** `feat/step3b-1` (`8b40774`) integrated via `66cf1d0` and synced with prior `origin/main` (`69fff05`) at `cd2e924` (promoted core `src/{protocols,cem_2d,tinygn,fvm3d_cem,robust_pperp,circ_cnn_shared}.py`, `schema 1.1` dielectrics, `35/35 OK`, `OPP8_PRIMARY_SKIP5_CONFIRM` / `DUAL_MODE` retained on `G2a`).
+- **Merged locally to `main` (`07cc14f`, unpushed vs `origin/main @ 774a54b`):** `feat/step3b-1` (`8b40774`) integrated via `66cf1d0` (synced at `cd2e924`), followed by Gate 0 alignment (`8e010af`, `774a54b`) and `exp/ring-2cls-ablation` (`40d02f6`, opt-in `B1_w15` & `W3a_wn_q95_max`, `AUDIT.md`, `_eval_planar_dataset` fix + `symtable` guard, **`54/54 OK`**). Legacy defaults remain preserved (`max|Δ| = 0.000000`).
 - **Optional runtime guard & real-MRI follow-ups:** Evaluate a runtime energy-floor gate (`||P⊥ x||_2` vs calibrated `σ_white`, currently `NOT_YET_TESTED`) and multi-subject real MRI 3D validation beyond `3888381` (`3888381_MSH_NOT_PRESENT_LOCALLY`).
 - **Repository governance:** Choose a root `LICENSE` (`TBD`).

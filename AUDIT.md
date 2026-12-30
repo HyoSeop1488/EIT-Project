@@ -1,6 +1,6 @@
 # AUDIT: Diagnosis, Solusi & Validasi `bal2` dan `wnFPR` pada `ring_g2a`
 
-> **Snapshot:** Cabang `exp/ring-2cls-ablation` (di atas `3d1dab3` / `f9d4c9b`; perubahan opt-in `W3a_wn_q95_max` dan pembaruan dokumen ini belum di-*push* dan belum di-*merge* ke `main @ 774a54b`).  
+> **Snapshot:** `main @ 07cc14f` (`exp/ring-2cls-ablation @ 40d02f6` sudah di-*merge* lokal via `--no-ff`; **`54/54` unit tests OK**; belum di-*push* ke `origin/main @ 774a54b`).  
 > **Batas Ruang Lingkup:** Seluruh angka berasal dari simulasi lokal dan berkas JSON di repositori (`SANDBOX_SINGLE_GEOMETRY`, `NON_CLINICAL_PHANTOM`, `ESTIMATED_INT8_BYTES`, `SIMULATED_INT8_EVAL`, `DESKTOP_CPU_TIMING_ONLY`, `MCU_NOT_YET_TESTED`, `SYNTHETIC_SENSITIVITY_CHECK`).
 
 ---
@@ -55,7 +55,7 @@ Dua persoalan pada model sabuk melingkar **`CircCNN_shared_H8`** (`SharedEquivCi
 ### B. `wnFPR` — **Sudah Diterapkan *Opt-In*: Kebijakan Kalibrasi `W3a_wn_q95_max`**
 > **Pemisahan peran yang jelas:** **`CircCNN_shared_H8`** = arsitektur model; **`B1_w15`** = preset fitur & bobot *loss* (`ci_clip_abs=1.2`, `use_rho_perp=True`, `w_2cls=1.5`); **`W3a_wn_q95_max`** = kebijakan ambang kalibrasi pasca-*training* (`max(conformal_95(va_null), Q_0.95(wn_cal[n=500]))`).
 
-- **Komponen yang diubah (opt-in, belum di-*merge*):** `fit_w3a_wn_q95_max_threshold(...)` di `src/circ_cnn_shared.py:1360` (dengan penjaga `disjoint_from_seeds` agar *seed* kalibrasi tidak pernah bertabrakan dengan *seed* *training*/*audit*), flag CLI `--th-policy {legacy,w3a_wn_q95_max}` + `--wn-cal-n` di `eidors_pipeline/run_gate0_dual_eval.py`, dan `3` *unit test* baru di `tests/test_circ_cnn_shared.py`.
+- **Komponen yang diubah (opt-in, sudah di-*merge* lokal ke `main @ 07cc14f`):** `fit_w3a_wn_q95_max_threshold(...)` di `src/circ_cnn_shared.py:1360` (dengan penjaga `disjoint_from_seeds` agar *seed* kalibrasi tidak pernah bertabrakan dengan *seed* *training*/*audit*), flag CLI `--th-policy {legacy,w3a_wn_q95_max}` + `--wn-cal-n` di `eidors_pipeline/run_gate0_dual_eval.py`, dan `3` *unit test* baru di `tests/test_circ_cnn_shared.py`.
 - **Dari `12` kebijakan kalibrasi dan `3` eksperimen pelatihan tambahan (`W5a/W5b`, `W6`) pada `900` *fit* `LOOSV` + `20` *fit* *locked* `sid=4`:**
 
 - **Ditolak / dipangkas:** `W5a/W5b` dan `W6` tetap memicu `11–16/150` *flag*. `W1_conf_a05` menyisakan `2/150` *flag* (`2/10` `sid=4`). `W2a/W2b_conf_a03/a02` (`0/150`) menekan `Recall_min` ke `87.50%` dan menaikkan `weak5_rej` ke `30.13%`. `W4b_efloor_p95_w0` berbahaya untuk lesi lemah (`minLes/p95_va` terukur langsung `< 1.0×` pada `4/5` *fold* `cranial opp8/skip5` & `thorax opp8` serta `3/5` *fold* `thorax skip5`, `Recall_min 91.67%`).
@@ -91,7 +91,7 @@ Dua persoalan pada model sabuk melingkar **`CircCNN_shared_H8`** (`SharedEquivCi
 ## 6. Langkah Selanjutnya yang Direkomendasikan
 
 1. **Aktifkan perturbasi stres di generator** (`afe_gain1/2`, `d_th`, `d_z`, serta uji *drift* `temporal_afe` dan `phase_quant_1deg`) pada split uji terpisah sebelum klaim ketahanan hardware.
-2. **Tinjau kontrak fitur `DUAL_FD_PLUS_ALPHA_V2_RES` & *merge* `exp/ring-2cls-ablation → main`** (termasuk merapikan catatan usang *imbalance* `1:3` di `eidors_pipeline/GATE0_DATASET_HANDOFF.md`).
+2. **Tinjau kontrak fitur `DUAL_FD_PLUS_ALPHA_V2_RES` sebelum *push* `main @ 07cc14f`** (*merge* lokal `exp/ring-2cls-ablation @ 40d02f6` selesai; catatan usang *imbalance* `1:3` di `eidors_pipeline/GATE0_DATASET_HANDOFF.md` dapat dirapikan terpisah).
 3. **Kalibrasi ulang `wnFPR` & `energy_floor` di perangkat nyata** saat transisi ke pengukuran tangki/MCU (mengingat `wn_1.50x–2.00x` tetap menaikkan FPR tanpa estimasi *noise floor* aktual).
 
 ---
@@ -125,5 +125,5 @@ Dua persoalan pada model sabuk melingkar **`CircCNN_shared_H8`** (`SharedEquivCi
 *Sumber: `eidors_pipeline/demo_outputs/ring_2cls_ablation_summary.json`, `eidors_pipeline/demo_outputs/gate0_ring_b1_w15_post_apply_summary.json`, `eidors_pipeline/demo_outputs/ring_wnfpr_ablation_summary.json`, dan `eidors_pipeline/demo_outputs/gate0_ring_b1_w15_w3a_post_apply_summary.json`.*
 
 ### Status Repositori
-- **Branch:** `exp/ring-2cls-ablation` (di atas `3d1dab3`, `main @ 774a54b`; commit implementasi `W3a_wn_q95_max` + `AUDIT.md` dilakukan setelah penyuntingan dokumen ini sehingga hash `HEAD` terbaru dicatat di `git log`). Belum di-*push* dan belum di-*merge* ke `main`.
-- **Unit tests:** **`53/53 OK`** (`./.venv_eit/bin/python -m unittest discover -s tests -v`, `31.267s`).
+- **Branch:** `main @ 07cc14f` (`exp/ring-2cls-ablation @ 40d02f6` sudah di-*merge* lokal via `--no-ff`; belum di-*push* ke `origin/main @ 774a54b`).
+- **Unit tests:** **`54/54 OK`** (`./.venv_eit/bin/python -m unittest discover -s tests -q`, `27.014s`, termasuk `symtable` guard test dari `40d02f6`).

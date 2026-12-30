@@ -110,9 +110,9 @@ Stop and request explicit confirmation before:
 ## 9. Ground-Truth Anchors
 
 - [`configs/baseline_mvp.json`](configs/baseline_mvp.json) — canonical Stage 2A/2B protocol, seeds, and `int8` bundles.
-- [`configs/dielectric_params.json`](configs/dielectric_params.json) — `schema 1.1` (`8+1+1` populated, `2` `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK`), merged into `main` from `feat/step3b-1` (`8b40774`) via `66cf1d0` (synced at `cd2e924`; Stage 3A `db1b743` held PDF single-range values + `12` `null` slots).
+- [`configs/dielectric_params.json`](configs/dielectric_params.json) — `schema 1.1` (`8+1+1` populated, `2` `PARAMETRIC_PATHOLOGY_BRACKET` / `NEEDS_MANUAL_CITATION_CHECK`), merged into `main` from `feat/step3b-1` (`8b40774`) via `66cf1d0` (latest local `main`: `07cc14f`, unpushed vs `origin/main @ 774a54b`; Stage 3A `db1b743` held PDF single-range values + `12` `null` slots).
 - [`eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json`](eit_audit/stage3b_explore_fdeit/results/proposed_dielectric_params_verified.json) — cited `10/100 kHz` proposal (superseded on `main` by `schema 1.1` for the `8+1+1` promoted slots; kept for provenance).
-- [`README.md`](README.md) — public collaborator overview and setup instructions (synced on `main` with `cd2e924`).
+- [`README.md`](README.md) — public collaborator overview and setup instructions (synced on local `main` with `07cc14f`).
 - [`eit_audit/progress.md`](eit_audit/progress.md) — live snapshot, verified history, caveats, roadmap, and changelog.
 
-*Boundary:* `feat/step3b-1` (`8b40774`: `schema 1.1` dielectrics, promoted `src/{protocols,cem_2d,tinygn,fvm3d_cem,robust_pperp,circ_cnn_shared}.py`, `tests/` `35/35 OK`, synced [`notebooks/colab_runner.ipynb`](notebooks/colab_runner.ipynb) & [`README.md`](README.md)) is **merged into `main` via `66cf1d0`** and synced with `origin/main` (`69fff05`) at `cd2e924` (Stage 3A baseline was `db1b743`). Prior `eit_audit/stage1c_ext/stage1c_c/` and `eit_audit/stage3*/` directories remain read-only checkpoints.
+*Boundary:* `feat/step3b-1` (`8b40774`) is merged into `main` (`66cf1d0`, synced `cd2e924`), and `exp/ring-2cls-ablation` (`40d02f6`: opt-in `B1_w15` & `W3a_wn_q95_max`, `_eval_planar_dataset` fix + `symtable` guard, **`54/54 OK`**) is **merged locally into `main @ 07cc14f`** (unpushed vs `origin/main @ 774a54b`). Prior `eit_audit/stage1c_ext/stage1c_c/` and `eit_audit/stage3*/` directories remain read-only checkpoints.
