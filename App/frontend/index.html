@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QUICK-EIT</title>
+  <link rel="stylesheet" href="/tokens.css">
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Pure Locked-v6 Hardware Chassis (680x416 -> 480x320 Logical TFT) -->
+    <section class="chassis" id="chassis" data-state="Standby" aria-label="QUICK-EIT Display">
+      <div class="bezel-wordmark pix-sm">QUICK-EIT</div>
+
+      <div class="bezel-status" id="bezel-status">
+        <span class="bezel-status-dot bezel-status-dot--hollow-muted" id="bezel-dot" aria-hidden="true"></span>
+        <span class="bezel-status-label bezel-status-label--muted pix-sm" id="bezel-label">Ready</span>
+      </div>
+
+      <div class="tft-recess">
+        <div class="tft-display" id="tft-display">
+          <!-- StatusBanner (480x40) -->
+          <div class="status-banner" id="status-banner">
+            <svg class="banner-icon" id="banner-icon" viewBox="0 0 18 18" aria-hidden="true">
+              <!-- Ready -->
+              <g id="icon-ready">
+                <circle cx="9" cy="9" r="7.25" fill="none" stroke="#A3A3A3" stroke-width="1.5"></circle>
+                <circle cx="9" cy="9" r="2" fill="#A3A3A3"></circle>
+              </g>
+              <!-- NoAnomaly -->
+              <g id="icon-ok" class="is-hidden">
+                <circle cx="9" cy="9" r="7.25" fill="none" stroke="#D4D4D4" stroke-width="1.5"></circle>
+                <path d="M5.2 9.1 L7.9 11.7 L12.8 6.5" fill="none" stroke="#E5E5E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </g>
+              <!-- PossibleAnomaly (Borderline) -->
+              <g id="icon-possible" class="is-hidden">
+                <circle cx="9" cy="9" r="7.25" fill="none" stroke="#F0B100" stroke-width="1.5"></circle>
+                <rect x="8" y="5" width="2" height="5" rx="1" fill="#F0B100"></rect>
+                <rect x="8" y="11" width="2" height="2" rx="1" fill="#F0B100"></rect>
+              </g>
+              <!-- Anomaly / Fault / InvalidCal -->
+              <g id="icon-alert" class="is-hidden">
+                <path d="M9 2 L16.5 15.5 L1.5 15.5 Z" fill="none" stroke="#F0B100" stroke-width="1.5" stroke-linejoin="round"></path>
+                <rect x="8" y="6" width="2" height="6" rx="1" fill="#F0B100"></rect>
+                <rect x="8" y="13" width="2" height="2" rx="1" fill="#F0B100"></rect>
+              </g>
+            </svg>
+            <div class="banner-title pix-sm" id="banner-title">READY TO SCAN</div>
+          </div>
+
+          <!-- Zone_Ring_Card (224x256) -->
+          <div class="ring-card" id="zone-ring-card">
+            <div class="ring-card-title pix-sm">Cross-Section</div>
+
+            <svg class="ring-svg" id="ring-svg" viewBox="0 0 224 204" aria-hidden="true">
+              <defs>
+                <pattern id="hatch-resistive-ring" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="7" height="7" fill="#F97316"></rect>
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="#0A0A0A" stroke-width="2.1"></line>
+                </pattern>
+              </defs>
+              <g id="ring-sectors"></g>
+              <circle id="ring-inner-void" cx="102" cy="122" r="32" fill="#0A0A0A" stroke="#525252" stroke-width="1.5"></circle>
+              <rect id="ring-e1-tick" x="176" y="121" width="6" height="2" fill="#FCFCFC"></rect>
+            </svg>
+
+            <div class="ring-sector-pill pix-sm is-hidden" id="ring-sector-pill">S1</div>
+            <div class="ring-status-pill ring-status-pill--fault pix-sm is-hidden" id="ring-fault-pill">CHECK CONTACT</div>
+            <div class="ring-status-pill ring-status-pill--nocal pix-sm is-hidden" id="ring-nocal-pill">NO CAL DATA</div>
+            <div class="ring-e1-label pix-sm">E1</div>
+
+            <div class="ring-legend-divider"></div>
+            <div class="ring-legend-row">
+              <span class="legend-item pix-sm">
+                <span class="legend-swatch legend-swatch--conductive" aria-hidden="true"></span>
+                <span>HIGHER COND.</span>
+              </span>
+              <span class="legend-item pix-sm">
+                <svg class="legend-swatch" viewBox="0 0 12 12" aria-hidden="true">
+                  <defs>
+                    <pattern id="hatch-resistive-legend" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="4.5" height="4.5" fill="#F97316"></rect>
+                      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#0A0A0A" stroke-width="1.4"></line>
+                    </pattern>
+                  </defs>
+                  <rect x="0" y="0" width="12" height="12" fill="url(#hatch-resistive-legend)"></rect>
+                </svg>
+                <span>LOWER COND.</span>
+              </span>
+            </div>
+            <div class="ring-orientation-note pix-sm" id="orientation-note">Orientation unverified</div>
+          </div>
+
+          <!-- Card/Type (148x76) -->
+          <div class="tft-card card-type" id="card-type">
+            <div class="type-label pix-sm">TYPE</div>
+            <div class="type-value type-value--muted pix-lg" id="type-value">None</div>
+            <div class="type-sub-row">
+              <span class="type-swatch type-swatch--conductive is-hidden" id="type-swatch-conductive" aria-hidden="true"></span>
+              <svg class="type-swatch is-hidden" id="type-swatch-resistive" viewBox="0 0 10 10" aria-hidden="true">
+                <defs>
+                  <pattern id="hatch-resistive-card" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="4.5" height="4.5" fill="#F97316"></rect>
+                    <line x1="0" y1="0" x2="0" y2="4.5" stroke="#0A0A0A" stroke-width="1.4"></line>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="10" height="10" fill="url(#hatch-resistive-card)"></rect>
+              </svg>
+              <span class="type-sub pix-sm" id="type-sub">NO SIGNAL</span>
+            </div>
+          </div>
+
+          <!-- Card/Location (68x76) -->
+          <div class="tft-card card-location" id="card-location">
+            <div class="location-label pix-sm">LOCATION</div>
+            <div class="location-value pix-lg" id="location-value">—</div>
+          </div>
+
+          <!-- Card_Score / SIGNAL (224x120) -->
+          <div class="tft-card card-score" id="card-score">
+            <div class="score-label pix-sm" id="score-label">SIGNAL</div>
+            <div class="score-hero score-hero--muted pix-lg" id="score-hero">—</div>
+
+            <div class="score-zones" id="score-zones">
+              <span class="score-zone-below pix-sm" id="zone-below">BELOW</span>
+              <span class="score-zone-near pix-sm" id="zone-near">NEAR</span>
+              <span class="score-zone-above pix-sm" id="zone-above">ABOVE</span>
+            </div>
+            <div class="score-zone-msg pix-sm is-hidden" id="score-zone-msg">CHECK ELECTRODES</div>
+
+            <svg class="score-bar-svg" id="score-bar-svg" viewBox="0 0 212 22" aria-hidden="true">
+              <defs>
+                <pattern id="hatch-resistive-bar" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6" fill="#F97316"></rect>
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#0A0A0A" stroke-width="1.8"></line>
+                </pattern>
+                <clipPath id="score-track-clip">
+                  <rect x="0" y="4" width="200" height="14" rx="4"></rect>
+                </clipPath>
+              </defs>
+
+              <!-- Base track -->
+              <rect id="score-track-bg" x="0" y="4" width="200" height="14" rx="4" fill="#0A0A0A"></rect>
+
+              <g clip-path="url(#score-track-clip)">
+                <!-- NEAR zone background (100..125px) -->
+                <rect id="score-near-bg" x="100" y="4" width="25" height="14" fill="#1E1E1E"></rect>
+                <!-- Dynamic bar fill -->
+                <rect id="score-bar-fill" x="0" y="4" width="0" height="14" fill="#737373"></rect>
+                <!-- Inner NEAR boundary tick at 125px -->
+                <rect id="score-near-inner-tick" x="125" y="4" width="1" height="14" fill="#525252"></rect>
+              </g>
+
+              <!-- Track border (solid normally; dashed on Fault / InvalidCal) -->
+              <rect id="score-track-border" x="0.5" y="4.5" width="199" height="13" rx="3.5" fill="none" stroke="#525252" stroke-width="1"></rect>
+
+              <!-- LIMIT halo + tick at exact 100px -->
+              <g id="score-limit-group">
+                <rect x="98" y="4" width="4" height="14" fill="#0A0A0A"></rect>
+                <rect x="99" y="1" width="2" height="20" fill="#FCFCFC"></rect>
+                <rect x="125" y="18" width="1" height="4" fill="#737373"></rect>
+              </g>
+
+              <!-- OverflowCap chevron '>' -->
+              <path id="score-overflow-chevron" class="is-hidden" d="M204 7 L207 11 L204 15" fill="none" stroke="#FCFCFC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+
+            <div class="score-tick-limit pix-sm" id="score-tick-limit">LIMIT</div>
+            <div class="score-tick-max pix-sm" id="score-tick-max">MAX</div>
+          </div>
+
+          <!-- Card/ScanArea (224x44) -->
+          <div class="tft-card card-scan-area" id="card-scan-area">
+            <span class="scan-area-label pix-sm">SCAN AREA</span>
+            <span class="scan-area-value pix-sm" id="scan-area-value">REGIO FEMORALIS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Icon-only Button/StartStop (centered ▷ + top-right LED; zero label/divider/□) -->
+      <div class="button-seat">
+        <div class="keycap-skirt" id="keycap-skirt" aria-hidden="true"></div>
+        <button
+          type="button"
+          class="startstop-btn"
+          id="startstop-btn"
+          data-variant="Start"
+          aria-label="Start scan"
+          aria-disabled="false"
+        >
+          <span class="keycap-top-edge" id="keycap-top-edge" aria-hidden="true"></span>
+          <svg class="keycap-icon" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M3 2 L12 7 L3 12 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          </svg>
+          <span class="keycap-led keycap-led--start" id="keycap-led" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Quiet In-Frame Chassis Footer (680x36) -->
+      <footer class="chassis-footer" id="chassis-footer">
+        <span class="chassis-footer-text pix-sm" id="footer-text">PROTOTYPE · NON-CLINICAL</span>
+      </footer>
+    </section>
+
+    <!-- Outside-Chassis Collapsible Workbench Drawer (default collapsed) -->
+    <details class="workbench" id="workbench">
+      <summary class="workbench-toggle">
+        <span class="workbench-chevron" aria-hidden="true">▸</span>
+        <span>Workbench · Source, Replay &amp; §5 Telemetry</span>
+        <span class="wb-badge" id="wb-health-badge">connecting…</span>
+      </summary>
+
+      <div class="workbench-panel">
+        <!-- Source & Replay -->
+        <div class="wb-section">
+          <h2 class="wb-heading">
+            <span>Frame Source &amp; Replay</span>
+            <span id="wb-active-id" class="wb-label">—</span>
+          </h2>
+          <div class="wb-row">
+            <label class="wb-field">
+              <span class="wb-label">Dataset / Source</span>
+              <select class="wb-select" id="wb-source-select"></select>
+            </label>
+            <label class="wb-field" style="max-width: 170px;">
+              <span class="wb-label">Split Filter</span>
+              <select class="wb-select" id="wb-split-select">
+                <option value="test" selected>test (sid=4)</option>
+                <option value="all">all splits</option>
+                <option value="train">train (sid=0..2)</option>
+                <option value="val">val (sid=3)</option>
+              </select>
+            </label>
+          </div>
+          <div class="wb-row">
+            <button type="button" class="wb-btn" id="wb-prev-btn">Prev</button>
+            <input type="range" class="wb-slider" id="wb-frame-slider" min="0" max="0" value="0" aria-label="Frame index">
+            <button type="button" class="wb-btn" id="wb-next-btn">Next</button>
+            <span class="wb-counter" id="wb-frame-counter">0 / 0</span>
+          </div>
+          <div class="wb-row">
+            <button type="button" class="wb-btn" id="wb-autoplay-btn">Auto-Play: Off</button>
+            <label class="wb-field-inline">
+              <span>Interval</span>
+              <select class="wb-select" id="wb-interval-select">
+                <option value="300">300 ms</option>
+                <option value="600" selected>600 ms</option>
+                <option value="1000">1000 ms</option>
+                <option value="2000">2000 ms</option>
+              </select>
+            </label>
+          </div>
+          <p class="wb-hint is-hidden" id="wb-cache-hint"></p>
+        </div>
+
+        <!-- Upload -->
+        <div class="wb-section">
+          <h2 class="wb-heading"><span>Upload .npz / .csv / .json (≤ 25 MB)</span></h2>
+          <form id="wb-upload-form">
+            <div class="wb-row">
+              <input type="file" class="wb-input" id="wb-upload-file" accept=".npz,.csv,.json" style="flex: 1 1 220px;">
+              <button type="submit" class="wb-btn" id="wb-upload-btn">Upload &amp; Select</button>
+            </div>
+            <div class="wb-row" style="margin-top: 6px;">
+              <label class="wb-field" style="max-width: 170px;">
+                <span class="wb-label">Anatomy (optional)</span>
+                <select class="wb-select" id="wb-upload-anatomy">
+                  <option value="">Auto from file</option>
+                  <option value="thigh_ring">thigh_ring</option>
+                  <option value="calf_ring">calf_ring</option>
+                  <option value="forearm_ring">forearm_ring</option>
+                  <option value="thorax_ring">thorax_ring</option>
+                  <option value="cranial_ring">cranial_ring</option>
+                </select>
+              </label>
+              <label class="wb-field" style="max-width: 170px;">
+                <span class="wb-label">Protocol (optional)</span>
+                <select class="wb-select" id="wb-upload-protocol">
+                  <option value="">Auto from file</option>
+                  <option value="opp_unique_d8">opp_unique_d8 (96)</option>
+                  <option value="skip5_d6">skip5_d6 (192)</option>
+                </select>
+              </label>
+              <label class="wb-field-inline">
+                <input type="checkbox" id="wb-upload-rel-order">
+                <span>input_rel_order</span>
+              </label>
+              <label class="wb-field-inline">
+                <input type="checkbox" id="wb-upload-fault">
+                <span>contact_fault</span>
+              </label>
+            </div>
+          </form>
+          <p class="wb-hint">Single-frame .csv/.json requires V_10k, V_100k, V_ref_10k, V_ref_100k, protocol, and anatomy.</p>
+          <div class="wb-alert is-hidden" id="wb-error-box" role="alert"></div>
+        </div>
+
+        <!-- DEMO_OVERRIDE -->
+        <div class="wb-section">
+          <h2 class="wb-heading">
+            <span>Preview Triggers</span>
+            <span class="wb-badge wb-badge--warning">DEMO_OVERRIDE · MOCKUP_ILLUSTRATIVE</span>
+          </h2>
+          <div class="wb-row">
+            <button type="button" class="wb-btn wb-btn--warning" id="wb-demo-fault-btn">Simulate Fault</button>
+            <button type="button" class="wb-btn wb-btn--warning" id="wb-demo-cal-btn">Simulate InvalidCal</button>
+            <button type="button" class="wb-btn" id="wb-demo-clear-btn">Clear Override</button>
+          </div>
+          <p class="wb-note" id="wb-override-note">Live backend inference active (no DEMO_OVERRIDE).</p>
+        </div>
+
+        <!-- Two-Tier §5 Telemetry -->
+        <div class="wb-section">
+          <h2 class="wb-heading">
+            <span>§5 Scientific Honesty &amp; Telemetry</span>
+            <span class="wb-badge" id="wb-mockup-badge" hidden>MOCKUP_ILLUSTRATIVE</span>
+          </h2>
+          <div class="wb-badge-list" id="wb-scope-badges"></div>
+          <div class="wb-footprint" id="wb-footprint">
+            1.68 KiB (1,716 B) ESTIMATED_INT8_BYTES · 14,944 MACs · W3a +0 B / +0 MACs
+          </div>
+          <div class="wb-kv-grid" id="wb-kv-grid"></div>
+          <p class="wb-note" id="wb-ratio-note"></p>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
