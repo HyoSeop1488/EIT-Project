@@ -1,0 +1,43 @@
+schema: spec-driven
+
+context: |
+  Project: QUICK-EIT Prototype Device UI (Locked v6, tokenized in FigCraft; pre-app-code Gate A).
+  Scope boundary: All artifacts live strictly inside App/. Everything outside App/
+  (including pre-existing M .gitignore) is READ-ONLY.
+  Current asset state: App/design/quick-eit-base-layout.figcraft holds 8 locked v6 runtime frames,
+  untouched ui.shadcn.com_ reference node [88], 27 semantic Variables (quick-eit collection, dark mode),
+  and 7 reusable Components / Component Sets (22 variants, 56 live instances on Page 1; mains on Page 2).
+  Process: No application code (App/backend/, App/frontend/) until Gate A user sign-off.
+  Do not commit App/Pix32.ttf or modify .gitignore.
+  Source of truth: App/Rules/app_requirements_specification.md,
+  App/Rules/AGENTS-App.md, and root AGENTS.md.
+  Excluded scope: breast_planar, *_planar, thorax_hr.npz, dual Heat/Grid toggle,
+  multi-page dashboards, auth, cloud backend, high-res CT/MRI reconstruction,
+  SaaS chrome, live hardware/BLE drivers.
+  Honesty & hygiene: Zero absolute local paths, emails, tokens, secrets, or phone numbers
+  in any file or stdout. Use repo-relative paths only. Keep on-device footer minimal
+  (PROTOTYPE · NON-CLINICAL) and keep full §5 scope tags in the external essay caption
+  (SIMULATED_INT8_EVAL, NON_CLINICAL_PHANTOM, MCU_NOT_YET_TESTED, SANDBOX_SINGLE_GEOMETRY,
+  ESTIMATED_INT8_BYTES).
+
+rules:
+  proposal:
+    - Clearly separate locked v6 requirements from deferred app-implementation tasks.
+    - Explicitly list excluded items (breast_planar, *_planar, thorax_hr.npz, Heat mode, app code).
+  specs:
+    - Keep requirements grounded in locked v6 FigCraft assets, verified ring_g2a data, and app_requirements_specification.md.
+    - Document exact Variables (27) and Components (7 sets/singles, 22 variants, 56 instances) without drifting locked hexes or F1 ΔL math.
+  design:
+    - Record locked v6 tokens, F1 ΔL pw[-3.0, +6.0] formula, TA2 labels, S1-S8 mapping, two-tier §5 honesty split, and RGB565/print notes.
+    - Reference MCP design references (shadcn/ui, 21st.dev) with repo-relative paths.
+  tasks:
+    - Gate app implementation on explicit user approval (Gate A).
+
+operations:
+  apply:
+    guidance:
+      - "Pre-Gate A: no backend/frontend code writes without explicit user approval."
+      - "Keep App/Pix32.ttf uncommitted and leave pre-existing M .gitignore untouched."
+  archive:
+    guidance:
+      - "Do not archive until the user approves the final design specification."
